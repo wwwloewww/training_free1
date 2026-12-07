@@ -28,7 +28,10 @@
     }
   ],
   "test_evaluation_performed": false,
-  "github_push_performed": false,
+  "github_push_performed_at_stage1a_stop": false,
+  "publication_authorized_by_user": true,
+  "publication_authorization_date": "2026-12-07",
+  "publication_scope_commit": "236b3f52cd79c0e8826e6ef1127810f088d78a7b",
   "stage1b_started": false,
   "execution_code_commit": "e6e022d10502b5acc39fdc6afcf0a22798109c1e",
   "audit_source_sha256": "477a1fd1fe817a9bc23ce58d7c8f966a74685a1006fbf934187080bb96133b26",
