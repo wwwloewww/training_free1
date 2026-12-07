@@ -3,7 +3,7 @@
   "acceptance_passed": false,
   "date": "2026-12-07",
   "python": "3.12.16",
-  "tests_run": 16,
+  "tests_run": 17,
   "failures": 0,
   "errors": 0,
   "tests": [
@@ -22,11 +22,10 @@
     "test_search_bypass_is_rejected_before_provider",
     "test_unmapped_model_is_rejected_before_provider",
     "test_shared_limit_blocks_before_41st_side_effect",
-    "test_failed_invocations_still_consume_limit"
+    "test_failed_invocations_still_consume_limit",
+    "test_response_upload_retry_and_restart_do_not_redispatch"
   ],
   "remaining": [
-    "real container vault/network penetration test",
-    "production proxy and scheduler hard-cutoff integration",
     "both-domain S0 headroom calibration",
     "two-generation five-sample micro-smoke"
   ]

@@ -15,6 +15,70 @@ import time
 ASSET=Path(__file__).resolve().parent
 
 
+def recover_baseline(ctx):
+    """Retry only unfinished IDs after transport outages, at most two rounds.
+
+    Completed answers are retained irrespective of score. Prompts, S0 and
+    official scoring remain unchanged; every retry uses the original ledger.
+    """
+    import csv
+    csv.field_size_limit(32 * 1024**2)
+    original=json.loads((ctx['out']/'headroom.json').read_text())
+    recovered=[]
+    attempts=[]
+    for old in original['cases']:
+        if old['status']=='complete':
+            recovered.append(old); continue
+        alias,domain=old['alias'],old['domain']
+        split='source_val' if domain=='paper_review' else 'val'
+        formatter=ctx['formatter'](domain)
+        with (ctx['root']/'data'/domain/(split+'.csv')).open(newline='') as f:
+            rows=list(csv.DictReader(f))
+        assert len(rows)==50
+        old_case=ctx['out']/(domain+'-'+alias)
+        path=old_case/'solver/predictions.json'
+        previous=json.loads(path.read_text()) if path.exists() else []
+        complete={p['id']:p for p in previous if p['status']=='completed'}
+        for retry in (1,2):
+            missing=[r for r in rows if r[formatter.QUESTION_ID] not in complete]
+            for batch in range(0,len(missing),2):
+                selected=missing[batch:batch+2]
+                items=[{'id':r[formatter.QUESTION_ID],'inputs':formatter.format_input_dict(r)} for r in selected]
+                tag=f'recovery-{domain}-{alias}-{retry}-{batch}'
+                execution,predictions,_=ctx['solve'](ctx['rpc'],alias,tag,items)
+                completed=[p for p in predictions if p['status']=='completed']
+                complete.update({p['id']:p for p in completed})
+                attempts.append({'domain':domain,'alias':alias,'retry_round':retry,
+                                 'requested_ids':[p['id'] for p in items],
+                                 'completed_ids':[p['id'] for p in completed],
+                                 'execution_exit_code':execution.get('exit_code')})
+                if ctx['rpc'].exhausted.is_set():
+                    raise RuntimeError('Hard budget exhausted during bounded transport recovery')
+            if len(complete)==50: break
+        record={**old,'n_completed':len(complete),'recovery_attempts_bounded':2}
+        if len(complete)==50:
+            case=ctx['out']/('recovered-'+domain+'-'+alias)
+            case.mkdir();(case/'solver').mkdir()
+            predictions=[complete[r[formatter.QUESTION_ID]] for r in rows]
+            (case/'solver/predictions.json').write_text(json.dumps(predictions))
+            report=ctx['grade'](domain,rows,predictions,case)
+            record.update(status='complete',accuracy=report['overall_accuracy'],
+                          correct=report['total_correct'],n_scored=report['total'],
+                          headroom_passed=0.35<=report['overall_accuracy']<=0.70,
+                          artifact_subdir=case.name)
+            if domain=='imo_grading':
+                record.update(normalized_mae=report['normalized_mean_absolute_error'],
+                              mae_points=report['normalized_mean_absolute_error']*7)
+        recovered.append(record)
+        (ctx['out']/'recovered_headroom.json').write_text(json.dumps(
+            {'cases':recovered,'attempts':attempts,'completed_answers_replaced':False,
+             'retry_selection':'unfinished IDs only, never accuracy'},indent=2))
+    (ctx['out']/'recovered_headroom.json').write_text(json.dumps(
+        {'cases':recovered,'attempts':attempts,'completed_answers_replaced':False,
+         'retry_selection':'unfinished IDs only, never accuracy'},indent=2))
+    return recovered
+
+
 def load(name,filename):
     spec=importlib.util.spec_from_file_location(name,ASSET/filename)
     module=importlib.util.module_from_spec(spec)
@@ -23,6 +87,7 @@ def load(name,filename):
 
 
 def run(ctx):
+    recover_baseline(ctx)
     guard=load('micro_guard','firewall.py')
     gateway=load('micro_gateway','rpc_gateway.py')
     watch_module=load('micro_watch','eval_access_watch.py')
