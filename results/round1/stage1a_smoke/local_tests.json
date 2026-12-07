@@ -1,0 +1,25 @@
+{
+  "status": "local_unit_tests_only_not_stage1a_acceptance",
+  "acceptance_passed": false,
+  "date": "2026-12-07",
+  "python": "3.12.16",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "tests": [
+    "test_budget_cannot_reset_on_resume",
+    "test_concurrent_exact_limit_and_restart",
+    "test_usage_reconciliation_and_unknown_fail_closed",
+    "test_missing_evidence_is_not_a_pass",
+    "test_probe_is_not_acceptance",
+    "test_allowlisted_task_edit_is_kept",
+    "test_evaluator_tamper_discards_entire_candidate",
+    "test_symlink_escape_is_rejected_without_following_it"
+  ],
+  "remaining": [
+    "real container vault/network penetration test",
+    "production proxy and scheduler hard-cutoff integration",
+    "both-domain S0 headroom calibration",
+    "two-generation five-sample micro-smoke"
+  ]
+}

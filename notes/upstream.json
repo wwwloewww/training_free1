@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/facebookresearch/HyperAgents.git",
+  "commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d",
+  "reference_branch": "transfer-isolation-results",
+  "checkout_state": "no-checkout; data not exposed to evolution",
+  "reference_scope": "Directory structure and isolation design only; reported upstream scores are not project results"
+}

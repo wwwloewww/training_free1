@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+work/
+external/HyperAgents/
+__pycache__/
+*.pyc
+*.log
+*.tar*
+*.zip
+*.csv
+!results/**/*.csv

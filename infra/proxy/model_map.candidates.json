@@ -1,0 +1,11 @@
+{
+  "status": "candidates_only_not_frozen",
+  "verified_probe_models": {
+    "qwen_flagship": "qwen4-max",
+    "qwen_candidate_solver": "qwen3.6-plus",
+    "deepseek_candidate": "deepseek-v4-pro",
+    "glm_candidate": "glm-5",
+    "minimax_candidate": "MiniMax-M2.5"
+  },
+  "selection_rule": "Freeze only after both-domain S0 headroom and valid-diff calibration"
+}

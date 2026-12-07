@@ -1,0 +1,859 @@
+{
+  "status": "probe_only_not_stage1a_acceptance",
+  "available_models": [
+    "qwen4-35b-a3b",
+    "glm-5.4",
+    "ZHIPU/GLM-5.4",
+    "stepfun/step-5",
+    "qwen3-coder-flash-2025-07-28",
+    "qwen-deep-research",
+    "qwen-flash-2025-07-28",
+    "gui-plus-2026-02-26",
+    "tongyi-intent-detect-v3",
+    "qwen-plus-character",
+    "qwen-doc-turbo",
+    "qwen4-max",
+    "Xing/Xing4.1-Preview",
+    "kimi-k3.1-pro",
+    "antdigital/Ling-3.1-flash",
+    "vanchin/deepseek-v4.1-flash-1017",
+    "qwen-audio-3.1-realtime-flash",
+    "cmaas-glm-5.3",
+    "kimi/kimi-k3.1-pro-highspeed",
+    "kimi/kimi-k3.1-pro",
+    "MiniMax/MiniMax-M3.1-Flash",
+    "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "deepseek-v4.1-flash-1017",
+    "cmaas-qwen3.8-flash",
+    "qwen-image-2.1-pro",
+    "qwen3.8-omni-flash-realtime",
+    "stepfun/step-5-preview",
+    "glm-5.3-prime",
+    "ZHIPU/GLM-5.3-FlashX",
+    "vanchin/deepseek-v4.1-flash",
+    "qwen-audio-3.1-realtime-plus",
+    "qwen-mt-uni",
+    "qwen3.8-omni-flash",
+    "qwen3.8-livetranslate-flash-realtime",
+    "kimi/kimi-k2.8-preview",
+    "glm-5.3",
+    "deepseek-v4.1-flash",
+    "qwen3.8-max-0902",
+    "qwen3.7-text-embedding-flash",
+    "qwen3.7-text-rerank",
+    "ZHIPU/GLM-5.3-Flash",
+    "stepfun/step-3.7-flash",
+    "vanchin/deepseek-v4-pro",
+    "unisound/unisound-u2",
+    "vanchin/deepseek-v4-pro-0813",
+    "qwen3.8-flash",
+    "kimi-k3",
+    "qwen3.8-27b",
+    "ZHIPU/GLM-5.3",
+    "deepseek-v4-pro-0813",
+    "qwen3.8-2.4t-a95b",
+    "qwen-image-3.0-pro",
+    "qwen-image-3.0",
+    "qwen3.8-max",
+    "deepseek-v4-flash-0731",
+    "qwen-audio-3.0-asr-flash",
+    "qwen3.7-flash-2026-07-15",
+    "qwen3.7-flash",
+    "kimi/kimi-k3",
+    "qwen3.7-text-embedding",
+    "qwen-audio-3.0-realtime-flash",
+    "qwen-audio-3.0-realtime-plus",
+    "glm-5.2-fast-preview",
+    "kimi/kimi-k2.7-code-highspeed",
+    "MiniMax/MiniMax-M3",
+    "ZHIPU/GLM-5.2",
+    "qwen-image-2.0-pro-2026-06-22",
+    "fun-asr-flash-2026-06-15",
+    "glm-5.2",
+    "kimi/kimi-k2.7-code",
+    "kimi-k2.7-code",
+    "qwen3.7-max-2026-06-08",
+    "qwen3.5-ocr",
+    "qwen3.7-plus-2026-05-26",
+    "qwen3.7-plus",
+    "qwen3.7-max-2026-05-17",
+    "qwen3.7-max-preview",
+    "ZHIPU/GLM-5",
+    "qwen3.7-max-2026-05-20",
+    "qwen3.7-max",
+    "qwen3.5-livetranslate-flash-realtime-2026-05-19",
+    "qwen3.5-livetranslate-flash-realtime",
+    "ZHIPU/GLM-5.1",
+    "kimi/kimi-k2.6",
+    "deepseek-v4-pro",
+    "qwen-image-2.0-pro-2026-04-22",
+    "qwen3.5-plus-2026-04-20",
+    "qwen3.6-27b",
+    "kimi-k2.6",
+    "qwen3.6-35b-a3b",
+    "qwen3.6-flash-2026-04-16",
+    "qwen3.6-flash",
+    "glm-5.1",
+    "vanchin/deepseek-v3.1-terminus",
+    "vanchin/deepseek-v3",
+    "vanchin/deepseek-r1",
+    "vanchin/deepseek-ocr",
+    "vanchin/deepseek-v3.2-think",
+    "qwen3.5-omni-plus-realtime-2026-03-15",
+    "qwen3.5-omni-plus-realtime",
+    "qwen3.5-omni-plus-2026-03-15",
+    "qwen3.5-omni-plus",
+    "qwen3.5-omni-flash-realtime-2026-03-15",
+    "qwen3.5-omni-flash-realtime",
+    "qwen3.5-omni-flash-2026-03-15",
+    "qwen3.5-omni-flash",
+    "qwen3.6-plus-2026-04-02",
+    "qwen3.6-plus",
+    "wan2.7-image-pro",
+    "wan2.7-image",
+    "MiniMax/MiniMax-M2.7",
+    "MiniMax/speech-2.8-hd",
+    "MiniMax/speech-2.8-turbo",
+    "MiniMax/speech-02-turbo",
+    "MiniMax/speech-02-hd",
+    "qwen-deep-research-2025-12-15",
+    "qwen-image-2.0-2026-03-03",
+    "qwen-image-2.0-pro",
+    "qwen-image-2.0-pro-2026-03-03",
+    "qwen-image-2.0",
+    "glm-5",
+    "qwen-flash-character-2026-02-26",
+    "MiniMax-M2.5",
+    "qwen3.5-flash-2026-02-23",
+    "qwen3.5-flash",
+    "qwen3.5-122b-a10b",
+    "qwen3.5-35b-a3b",
+    "qwen3.5-27b",
+    "qwen3.5-397b-a17b",
+    "qwen3.5-plus-2026-02-15",
+    "qwen3.5-plus",
+    "MiniMax/MiniMax-M2.1",
+    "MiniMax/MiniMax-M2.5",
+    "kimi-k2.5",
+    "tongyi-xiaomi-analysis-flash",
+    "tongyi-xiaomi-analysis-pro",
+    "siliconflow/deepseek-v3.2",
+    "siliconflow/deepseek-v3.1-terminus",
+    "siliconflow/deepseek-v3-0324",
+    "siliconflow/deepseek-r1-0528",
+    "qwen-flash-character",
+    "qwen-flash",
+    "z-image-turbo",
+    "qwen3-livetranslate-flash-2025-12-01",
+    "qwen3-livetranslate-flash",
+    "qwen-plus-2025-12-01",
+    "qwen-plus-2025-11-05",
+    "qwen-mt-lite",
+    "qwen-vl-ocr-2025-11-20",
+    "qwen-mt-flash",
+    "gui-plus",
+    "qwen-deep-search-planning",
+    "qwen3-asr-flash-realtime",
+    "qwen3-tts-flash",
+    "qwen3-tts-flash-realtime",
+    "qwen3-omni-flash",
+    "qwen3-omni-flash-realtime-2025-09-15",
+    "qwen3-s2s-flash-realtime-2025-09-22",
+    "qwen-turbo-2024-11-01",
+    "qwen-plus-2025-01-25",
+    "qwen-plus-2025-04-28",
+    "qwen3-coder-flash",
+    "qwen3-vl-plus",
+    "qwen-plus-2025-07-14",
+    "qwen-mt-plus",
+    "deepseek-r1-distill-llama-70b",
+    "deepseek-r1-distill-qwen-1.5b",
+    "qwen1.5-7b-chat",
+    "qwen-vl-ocr",
+    "qwen2.5-math-1.5b-instruct",
+    "qwen-turbo-0919",
+    "qwen2.5-0.5b-instruct",
+    "qwen-plus-latest",
+    "qwen2.5-1.5b-instruct",
+    "qwen2-57b-a14b-instruct",
+    "qwen2-7b-instruct",
+    "qwen2-1.5b-instruct",
+    "qwen2-0.5b-instruct",
+    "qwen-long",
+    "qwen1.5-110b-chat",
+    "qwen-14b-chat",
+    "qwen-7b-chat",
+    "qwen1.5-0.5b-chat",
+    "qwen-1.8b-chat",
+    "qwen-72b-chat",
+    "qwen-1.8b-longcontext-chat",
+    "qwen-max-1201",
+    "qwen1.5-1.8b-chat",
+    "qwen1.5-14b-chat",
+    "qwen1.5-32b-chat",
+    "qwen1.5-72b-chat",
+    "qwen-max-longcontext",
+    "qwen-plus",
+    "qwen-max-0107",
+    "qwen-max"
+  ],
+  "selected_candidates": {
+    "qwen": [
+      "qwen4-max",
+      "qwen3.6-plus"
+    ],
+    "deepseek": [
+      "deepseek-v4-pro"
+    ],
+    "glm": [
+      "glm-5"
+    ],
+    "minimax": [
+      "MiniMax-M2.5"
+    ]
+  },
+  "requests": [
+    {
+      "family": "qwen",
+      "model_id": "qwen4-max",
+      "repeat": 0,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1107,
+        "total_tokens": 1120,
+        "completion_tokens": 13,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 1107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "latency_ms": 16147,
+      "model": "qwen4-max",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "qwen",
+      "model_id": "qwen4-max",
+      "repeat": 1,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1107,
+        "total_tokens": 1117,
+        "completion_tokens": 10,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        }
+      },
+      "latency_ms": 1802,
+      "model": "qwen4-max",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "qwen",
+      "model_id": "qwen4-max",
+      "repeat": 2,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1107,
+        "total_tokens": 1117,
+        "completion_tokens": 10,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        }
+      },
+      "latency_ms": 2409,
+      "model": "qwen4-max",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "qwen",
+      "model_id": "qwen3.6-plus",
+      "repeat": 0,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1095,
+        "total_tokens": 1301,
+        "completion_tokens": 206,
+        "completion_tokens_details": {
+          "reasoning_tokens": 200,
+          "text_tokens": 206
+        }
+      },
+      "latency_ms": 13242,
+      "model": "qwen3.6-plus",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "qwen",
+      "model_id": "qwen3.6-plus",
+      "repeat": 1,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1095,
+        "total_tokens": 1378,
+        "completion_tokens": 283,
+        "completion_tokens_details": {
+          "reasoning_tokens": 277,
+          "text_tokens": 283
+        }
+      },
+      "latency_ms": 16212,
+      "model": "qwen3.6-plus",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "qwen",
+      "model_id": "qwen3.6-plus",
+      "repeat": 2,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1095,
+        "total_tokens": 1316,
+        "completion_tokens": 221,
+        "completion_tokens_details": {
+          "reasoning_tokens": 215,
+          "text_tokens": 221
+        }
+      },
+      "latency_ms": 15159,
+      "model": "qwen3.6-plus",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "deepseek",
+      "model_id": "deepseek-v4-pro",
+      "repeat": 0,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1089,
+        "total_tokens": 1128,
+        "completion_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "latency_ms": 3445,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "deepseek",
+      "model_id": "deepseek-v4-pro",
+      "repeat": 1,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1089,
+        "total_tokens": 1142,
+        "completion_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        }
+      },
+      "latency_ms": 4097,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "deepseek",
+      "model_id": "deepseek-v4-pro",
+      "repeat": 2,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1089,
+        "total_tokens": 1135,
+        "completion_tokens": 46,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "latency_ms": 3792,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "glm",
+      "model_id": "glm-5",
+      "repeat": 0,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1090,
+        "total_tokens": 1307,
+        "completion_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 214
+        }
+      },
+      "latency_ms": 4950,
+      "model": "glm-5",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "glm",
+      "model_id": "glm-5",
+      "repeat": 1,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1090,
+        "total_tokens": 1338,
+        "completion_tokens": 248,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 245
+        }
+      },
+      "latency_ms": 6053,
+      "model": "glm-5",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "glm",
+      "model_id": "glm-5",
+      "repeat": 2,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1090,
+        "total_tokens": 1311,
+        "completion_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 218
+        }
+      },
+      "latency_ms": 4489,
+      "model": "glm-5",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "minimax",
+      "model_id": "MiniMax-M2.5",
+      "repeat": 0,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1123,
+        "total_tokens": 1253,
+        "completion_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 124
+        }
+      },
+      "latency_ms": 2185,
+      "model": "MiniMax-M2.5",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "minimax",
+      "model_id": "MiniMax-M2.5",
+      "repeat": 1,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1123,
+        "total_tokens": 1265,
+        "completion_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        }
+      },
+      "latency_ms": 2253,
+      "model": "MiniMax-M2.5",
+      "finish_reason": "stop"
+    },
+    {
+      "family": "minimax",
+      "model_id": "MiniMax-M2.5",
+      "repeat": 2,
+      "success": true,
+      "usage": {
+        "prompt_tokens": 1123,
+        "total_tokens": 1262,
+        "completion_tokens": 139,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133
+        }
+      },
+      "latency_ms": 2957,
+      "model": "MiniMax-M2.5",
+      "finish_reason": "stop"
+    }
+  ],
+  "ledger": [
+    {
+      "request_id": "c3506a9cdba44f1fa80b3394dddd501c",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1120,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "qwen4-max",
+      "usage": {
+        "prompt_tokens": 1107,
+        "total_tokens": 1120,
+        "completion_tokens": 13,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 1107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "timestamp": 1796623262.993479
+    },
+    {
+      "request_id": "5c0c50ec336045839f269f13ae11ca37",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1117,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "qwen4-max",
+      "usage": {
+        "prompt_tokens": 1107,
+        "total_tokens": 1117,
+        "completion_tokens": 10,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        }
+      },
+      "timestamp": 1796623264.8020558
+    },
+    {
+      "request_id": "ce739a0ec5ab4af1b1f6fd7f1a5785b9",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1117,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "qwen4-max",
+      "usage": {
+        "prompt_tokens": 1107,
+        "total_tokens": 1117,
+        "completion_tokens": 10,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "text_tokens": 1107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        }
+      },
+      "timestamp": 1796623265.4087548
+    },
+    {
+      "request_id": "8663fef3978640a98a0ead72a2c17c39",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1301,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "qwen3.6-plus",
+      "usage": {
+        "prompt_tokens": 1095,
+        "total_tokens": 1301,
+        "completion_tokens": 206,
+        "completion_tokens_details": {
+          "reasoning_tokens": 200,
+          "text_tokens": 206
+        }
+      },
+      "timestamp": 1796623278.653012
+    },
+    {
+      "request_id": "29f0be02995440e59874910be925c8f9",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1378,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "qwen3.6-plus",
+      "usage": {
+        "prompt_tokens": 1095,
+        "total_tokens": 1378,
+        "completion_tokens": 283,
+        "completion_tokens_details": {
+          "reasoning_tokens": 277,
+          "text_tokens": 283
+        }
+      },
+      "timestamp": 1796623294.868351
+    },
+    {
+      "request_id": "7fd3c947d636479184296fc6e735b5c3",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1316,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "qwen3.6-plus",
+      "usage": {
+        "prompt_tokens": 1095,
+        "total_tokens": 1316,
+        "completion_tokens": 221,
+        "completion_tokens_details": {
+          "reasoning_tokens": 215,
+          "text_tokens": 221
+        }
+      },
+      "timestamp": 1796623293.815825
+    },
+    {
+      "request_id": "e7dcfbb5debb484587d75154eeb0820a",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1128,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "deepseek-v4-pro",
+      "usage": {
+        "prompt_tokens": 1089,
+        "total_tokens": 1128,
+        "completion_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "timestamp": 1796623298.315766
+    },
+    {
+      "request_id": "5e462921688240c59622f2fa72de9f28",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1135,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "deepseek-v4-pro",
+      "usage": {
+        "prompt_tokens": 1089,
+        "total_tokens": 1135,
+        "completion_tokens": 46,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "timestamp": 1796623302.110869
+    },
+    {
+      "request_id": "7bfed1cd119040b88603290f65747f86",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1142,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "deepseek-v4-pro",
+      "usage": {
+        "prompt_tokens": 1089,
+        "total_tokens": 1142,
+        "completion_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        }
+      },
+      "timestamp": 1796623302.416218
+    },
+    {
+      "request_id": "6b935fed048f4cb6ae06c54b905947a8",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1307,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "glm-5",
+      "usage": {
+        "prompt_tokens": 1090,
+        "total_tokens": 1307,
+        "completion_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 214
+        }
+      },
+      "timestamp": 1796623307.3690372
+    },
+    {
+      "request_id": "5504572f88f74426816bdfc837fbcebf",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1338,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "glm-5",
+      "usage": {
+        "prompt_tokens": 1090,
+        "total_tokens": 1338,
+        "completion_tokens": 248,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 245
+        }
+      },
+      "timestamp": 1796623313.424864
+    },
+    {
+      "request_id": "b55b5990a87b49d2954f4af11f60c2f8",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1311,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "glm-5",
+      "usage": {
+        "prompt_tokens": 1090,
+        "total_tokens": 1311,
+        "completion_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 218
+        }
+      },
+      "timestamp": 1796623311.860964
+    },
+    {
+      "request_id": "da01c9ac9b6949fea4248b69e9c39066",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1253,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "MiniMax-M2.5",
+      "usage": {
+        "prompt_tokens": 1123,
+        "total_tokens": 1253,
+        "completion_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 124
+        }
+      },
+      "timestamp": 1796623315.613517
+    },
+    {
+      "request_id": "c826e76b556d40e08bed17bc704cae18",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1262,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "MiniMax-M2.5",
+      "usage": {
+        "prompt_tokens": 1123,
+        "total_tokens": 1262,
+        "completion_tokens": 139,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133
+        }
+      },
+      "timestamp": 1796623318.573364
+    },
+    {
+      "request_id": "00121fadb9fb4b6894cc79d299e26ead",
+      "state": "settled",
+      "reserved": 2000000,
+      "used": 1265,
+      "run_id": "stage1a-api-probe",
+      "seed": 42,
+      "stage": "1A",
+      "role": "solver_task",
+      "model": "MiniMax-M2.5",
+      "usage": {
+        "prompt_tokens": 1123,
+        "total_tokens": 1265,
+        "completion_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        }
+      },
+      "timestamp": 1796623317.869547
+    }
+  ],
+  "budget": 49000000
+}
