@@ -8,6 +8,18 @@ from experiments.round1_hyperagents.firewall import enforce, snapshot
 
 
 class Rev2PolicyTests(unittest.TestCase):
+    def test_official_parser_wrapper_is_explicit_without_changing_parser(self):
+        import ast
+        import json
+        import re
+        source=Path('work/s0_pristine/utils/common.py').read_text()
+        node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='extract_jsons')
+        namespace={'json':json,'re':re}
+        exec(compile(ast.Module(body=[node],type_ignores=[]),'<official-parser>','exec'),namespace)
+        self.assertIsNone(namespace['extract_jsons']('{"response":"accept"}'))
+        self.assertEqual(namespace['extract_jsons']('<json>{"response":"accept"}</json>'),[{'response':'accept'}])
+        self.assertIn('Enclose the JSON object in <json> and </json> tags',ADDITION)
+
     def test_fixed_textbook_has_no_domain_specific_instructions(self):
         from experiments.round1_hyperagents import textbook_coach
         source = Path(textbook_coach.__file__).read_text().lower()

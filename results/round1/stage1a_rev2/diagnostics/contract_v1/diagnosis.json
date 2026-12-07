@@ -1,0 +1,118 @@
+{
+  "classification": "technical_protocol_diagnostic",
+  "primary_acceptance_attempt": false,
+  "reason": "Plain JSON labels satisfy the added field/value instruction, but official extract_jsons only recognizes XML-tagged or fenced JSON. The output contract must explicitly retain the official wrapper.",
+  "completed_paper_qwen": {
+    "correct": 17,
+    "total": 50,
+    "official_accuracy": 0.34,
+    "official_legal_label_count": 26,
+    "official_legal_label_rate": 0.52
+  },
+  "old_records_preserved": true,
+  "new_seed_requires_fresh_hash_and_full_calibration": true,
+  "no_evaluator_or_parser_edits_authorized_or_performed": true,
+  "task_id": "01a25074f55da760e03cc3a24a16b892",
+  "archive_sha256": "b96100100e24e988bd92ce8188da9733a8c288ef5de20eeea8501aae15ad2e1b",
+  "archive_sha256_verified": true,
+  "worker_exit_code": 1,
+  "termination_reason": "controlled_protocol_revision_stop_after_draining_inflight",
+  "cases": [
+    {
+      "alias": "solver_qwen",
+      "model": "qwen3.6-plus-2026-04-02",
+      "domain": "paper_review",
+      "n_requested": 50,
+      "n_completed": 50,
+      "artifact_subdir": "paper_review-solver_qwen",
+      "headroom_passed": false,
+      "status": "complete",
+      "thinking_enabled": true,
+      "correct": 17,
+      "n_scored": 50,
+      "accuracy": 0.34,
+      "legal_label_count": 26,
+      "legal_label_rate": 0.52,
+      "contract_passed": false
+    },
+    {
+      "alias": "solver_qwen",
+      "model": "qwen3.6-plus-2026-04-02",
+      "domain": "imo_grading",
+      "n_requested": 50,
+      "n_completed": 33,
+      "artifact_subdir": "imo_grading-solver_qwen",
+      "headroom_passed": false,
+      "status": "infrastructure_incomplete",
+      "thinking_enabled": true
+    },
+    {
+      "alias": "solver_glm",
+      "model": "glm-5",
+      "domain": "paper_review",
+      "n_requested": 50,
+      "n_completed": 25,
+      "artifact_subdir": "paper_review-solver_glm",
+      "headroom_passed": false,
+      "status": "infrastructure_incomplete",
+      "thinking_enabled": true
+    },
+    {
+      "alias": "solver_glm",
+      "model": "glm-5",
+      "domain": "imo_grading",
+      "n_requested": 50,
+      "n_completed": 0,
+      "artifact_subdir": "imo_grading-solver_glm",
+      "headroom_passed": false,
+      "status": "infrastructure_incomplete",
+      "thinking_enabled": true
+    },
+    {
+      "alias": "solver_deepseek",
+      "model": "deepseek-v4-pro",
+      "domain": "paper_review",
+      "n_requested": 50,
+      "n_completed": 0,
+      "artifact_subdir": "paper_review-solver_deepseek",
+      "headroom_passed": false,
+      "status": "infrastructure_incomplete",
+      "thinking_enabled": true
+    },
+    {
+      "alias": "solver_deepseek",
+      "model": "deepseek-v4-pro",
+      "domain": "imo_grading",
+      "n_requested": 50,
+      "n_completed": 0,
+      "artifact_subdir": "imo_grading-solver_deepseek",
+      "headroom_passed": false,
+      "status": "infrastructure_incomplete",
+      "thinking_enabled": true
+    }
+  ],
+  "independent_paper_recompute": {
+    "correct": 17,
+    "total": 50,
+    "accuracy": 0.34
+  },
+  "paper_formats": [
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "format": "bare_json_not_accepted_by_official_parser",
+      "count": 24
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "format": "wrapper_accepted",
+      "count": 26
+    },
+    {
+      "model": "glm-5",
+      "format": "wrapper_accepted",
+      "count": 25
+    }
+  ],
+  "new_unknown_requests": 0,
+  "completed_predictions_retained": 108
+}

@@ -73,7 +73,8 @@ def solve(rpc, alias, tag, items):
     result_dir.chmod(0o777)
     inputs = case/'input'
     inputs.mkdir()
-    (inputs/'inputs.json').write_text(json.dumps({'alias':alias,'items':items}))
+    (inputs/'inputs.json').write_text(json.dumps({'alias':alias,'items':items,
+        'max_concurrency':CONFIG.get('solver_threads_by_alias',{}).get(alias,4)}))
     (inputs/'s0-manifest.json').write_bytes(Path('s0-manifest.json').read_bytes())
     gateway = start(rpc,case/'proxy','solver_task',CONFIG['run_id']+'-'+tag,alias)
     try:

@@ -32,7 +32,7 @@ class RPC:
                                          headers={'Content-Type':'application/json'})
         with self.opener.open(request,timeout=30):
             pass
-        deadline = time.monotonic()+900
+        deadline = time.monotonic()+1500
         while time.monotonic()<deadline:
             try:
                 with self.opener.open(capability['get'],timeout=30) as response:

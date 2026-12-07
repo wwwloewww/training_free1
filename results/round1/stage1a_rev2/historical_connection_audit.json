@@ -38,7 +38,18 @@
     "RemoteDisconnected": 4,
     "TimeoutError": 1
   },
-  "root_cause_limit": "Failure latency and provider-side traces were not recorded; peer disconnect/timeout observed, long-context idle termination is a hypothesis, not proven for every request.",
+  "root_cause_limit": "One GLM IMO failure is consistent with the 540-second client read timeout (540.158s claim-to-error). Four RemoteDisconnected events identify peer EOF before an HTTP response; upstream traces and error timing are unavailable, so the server-side cause cannot be asserted. urllib has no reusable connection pool in this implementation.",
   "rev2_transport": "SSE include_usage, 600s read timeout, explicit Connection close; exact usage required",
-  "reset_or_release_performed": false
+  "reset_or_release_performed": false,
+  "historical_timeout_evidence": {
+    "slot": "00164",
+    "request_id": "f98faf2e0d1949f99c76b1ec5c231aee",
+    "model": "glm-5",
+    "domain": "imo_grading",
+    "error_type": "TimeoutError",
+    "claim_to_durable_error_seconds": 540.158,
+    "configured_read_timeout_seconds": 540,
+    "interpretation": "Consistent with the configured client read timeout; measured interval includes dispatch and local response persistence overhead.",
+    "error_envelope_sha256": "f769f117e169a6f086a83d99c283b981ac6c3548259e6e4421703d898d4136ef"
+  }
 }

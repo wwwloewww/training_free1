@@ -1,5 +1,6 @@
 {
   "seed": "S0_contract",
+  "contract_revision": "v2_explicit_official_wrapper",
   "official_seed": "S0_official",
   "revision": "Stage1A-Rev2",
   "upstream_commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d",
@@ -10,7 +11,7 @@
     "agent/tools/__init__.py": "f9a3c8fe77f91258cc1ec5883a7f2afd6eed6605676bbe6ccdd5843d5348616f",
     "agent/tools/bash.py": "055f014099eebd587e3ad3f7c3effe2e98e5fa696965d20e79e54d6e96938d1e",
     "agent/tools/edit.py": "607f96ad2ce0ec409e33da639ee5c4e53ed6cf5e12bbb4d39dc2458ae8ef810a",
-    "task_agent.py": "2f856d01e19ab61afc45c4ca3ab9965fc1fe7693ea3ffef25c527cb1750b8454",
+    "task_agent.py": "683d30c89c604292e1888c765423706be71d3d48bc58020ecf23c169b88238f7",
     "utils/common.py": "1b8afe910447d0f45ff5d63642f717db9ce86b1e28207ba001c586855d57cc13",
     "utils/constants.py": "874804521143dd84e3a8309425679756c72b3d1e70224a6baa753cd22fe13589",
     "utils/docker_utils.py": "c3d4ca76560ac31e5a71174253d0a0d67081b4947c015732a8a319160bcc228f",
@@ -21,7 +22,7 @@
     "utils/run_select_next_parent.py": "6ecc26a9e4a75c7d32492b5cbdac2d9b28a6919043357fd1f1d4d1ee544a0bfb",
     "utils/thread_logger.py": "1c26950a6479bf7bfc2638d7621b66c1266e3d8797e97be6e7fe5d4e86183bea"
   },
-  "source_collection_sha256": "e1c1aa10b55ccc4cd6b1913d9d9d8fa194ae5708ae4f24ed8378b0c76ec387da",
+  "source_collection_sha256": "b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73",
   "only_modified_file": "task_agent.py",
   "legal_values": {
     "paper_review": [

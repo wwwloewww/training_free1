@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
+CONTRACT_DIRECTORY = 'work/s0_contract_v2'
 LABELS = {'paper_review': ['accept', 'reject'],
           'imo_grading': ['incorrect', 'partial', 'almost', 'correct']}
 ANCHOR = '        new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)'
@@ -13,6 +14,7 @@ ADDITION = '''        output_values = {
             'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
         }
         instruction += f'\\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
+        instruction += '\\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
 '''
 
 
@@ -26,7 +28,7 @@ def main():
     official_manifest = json.loads((ROOT / 'results/round1/stage1a_smoke/s0_source_manifest.json').read_text())
     for name, digest in official_manifest['files_sha256'].items():
         assert hashlib.sha256((original / name).read_bytes()).hexdigest() == digest, name
-    target = ROOT / 'work/s0_contract'
+    target = ROOT / CONTRACT_DIRECTORY
     expected = {name: (original / name).read_bytes() for name in official_manifest['files_sha256']}
     expected['task_agent.py'] = transform(expected['task_agent.py'].decode()).encode()
     if target.exists():
@@ -36,7 +38,8 @@ def main():
         shutil.copytree(original, target)
         (target / 'task_agent.py').write_bytes(expected['task_agent.py'])
     files = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(expected.items())}
-    result = {'seed': 'S0_contract', 'official_seed': 'S0_official', 'revision': 'Stage1A-Rev2',
+    result = {'seed': 'S0_contract', 'contract_revision': 'v2_explicit_official_wrapper',
+              'official_seed': 'S0_official', 'revision': 'Stage1A-Rev2',
               'upstream_commit': official_manifest['upstream_commit'], 'files_sha256': files,
               'source_collection_sha256': hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(),
               'only_modified_file': 'task_agent.py', 'legal_values': LABELS,

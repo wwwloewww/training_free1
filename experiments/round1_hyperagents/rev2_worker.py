@@ -64,7 +64,9 @@ def main():
                     if domain == 'imo_grading':
                         result['normalized_mae'] = report['normalized_mean_absolute_error']
                 return result
-            with ThreadPoolExecutor(max_workers=2) as pool:
+            concurrency = base.CONFIG.get('case_concurrency',2)
+            assert type(concurrency) is int and 1 <= concurrency <= 6
+            with ThreadPoolExecutor(max_workers=concurrency) as pool:
                 futures = [pool.submit(evaluate, alias, domain, split)
                     for alias in ('solver_qwen','solver_glm','solver_deepseek')
                     for domain, split in (('paper_review','source_val'),('imo_grading','val'))]

@@ -41,7 +41,12 @@ class Proxy:
         self.base_url, self.key = base_url, key
         self.model_map = model_map or {m:m for m in MODELS}
         self.model_policy = model_policy or {}
+        self.reservation_upper_bound = max(self.model_policy.get(m,{}).get('reservation_tokens',2000000)
+                                           for m in self.model_map.values())
+        if type(self.reservation_upper_bound) is not int or not 0 < self.reservation_upper_bound <= 2000000:
+            raise ValueError('Invalid trusted reservation policy')
         self.lock = threading.RLock()
+        self.active_reservations = set()
         root = Path('work/probe') if root is None else Path(root)
         root.mkdir(parents=True, exist_ok=True)
         # This is the same persisted budget used by the initial real probes.
@@ -107,6 +112,9 @@ class Proxy:
         if mapped not in MODELS:
             raise ValueError('Unmapped model')
         policy = self.model_policy.get(mapped, {})
+        request_bound = policy.get('reservation_tokens',2000000)
+        if type(request_bound) is not int or not 0 < request_bound <= 2000000:
+            raise ValueError('Invalid trusted request bound')
         if 'enable_thinking' in policy:
             if 'enable_thinking' in body and body['enable_thinking'] != policy['enable_thinking']:
                 raise ValueError('Thinking mode differs from frozen model policy')
@@ -116,6 +124,8 @@ class Proxy:
         output_limit = body.get('max_tokens',body.get('max_completion_tokens',16384))
         if type(output_limit) is not int or not 0 < output_limit <= 16384:
             raise ValueError('Output limit outside frozen protocol')
+        if 'max_tokens' not in body and 'max_completion_tokens' not in body:
+            body = {**body, 'max_tokens':output_limit}
         if len(json.dumps(body).encode()) > 2000000:
             raise ValueError('Request too large')
         meta = {'timestamp_utc':datetime.now(timezone.utc).isoformat(), 'run_id':run_id,
@@ -125,12 +135,15 @@ class Proxy:
                 'thinking_enabled':body.get('enable_thinking', policy.get('thinking_enabled')),
                 'thinking_policy':policy.get('description', 'caller_explicit' if 'enable_thinking' in body else 'legacy_provider_default_unknown'),
                 'upstream_read_timeout_seconds':600,
+                'reservation_bound_tokens':request_bound,
+                'reservation_bound_basis':policy.get('reservation_basis','legacy_conservative_context_bound'),
                 'duplicate_legacy_text_fields_removed':duplicate_text_fields,
                 'normalized_request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
         with self.lock:
             child_id = child.reserve(child_bound, meta) if child is not None else None
-            rid = self.ledger.reserve(2000000, meta)
-            self.append({'event':'reserved','request_id':rid,'reserved_tokens':2000000,**meta})
+            rid = self.ledger.reserve(request_bound, meta)
+            self.append({'event':'reserved','request_id':rid,'reserved_tokens':request_bound,**meta})
+            self.active_reservations.add(rid)
         started = time.monotonic()
         try:
             forwarded = {**body,'model':mapped}
@@ -161,6 +174,9 @@ class Proxy:
                              'latency_ms':round((time.monotonic()-started)*1000),
                              'reservation_retained':state[0] != 'settled','actual_tokens_charged':state[1],**meta})
             raise
+        finally:
+            with self.lock:
+                self.active_reservations.discard(rid)
 
 
 def serve(proxy, role, run_id, child=None, child_bound=None, port=0):

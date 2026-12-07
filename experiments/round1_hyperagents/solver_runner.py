@@ -20,9 +20,9 @@ class Bridge(http.server.BaseHTTPRequestHandler):
         size = int(self.headers.get('Content-Length','0'))
         body = self.rfile.read(size)
         sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
-        sock.settimeout(930)
+        sock.settimeout(1530)
         sock.connect('/proxy/gateway.sock')
-        connection = http.client.HTTPConnection('localhost',timeout=930)
+        connection = http.client.HTTPConnection('localhost',timeout=1530)
         connection.sock = sock
         connection.request('POST',self.path,body,{'Content-Type':'application/json'})
         response = connection.getresponse()
@@ -60,7 +60,9 @@ def main():
         except Exception as e:
             return {'id':item['id'],'status':'infrastructure_error','error_type':type(e).__name__}
     try:
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        concurrency=config.get('max_concurrency',4)
+        assert type(concurrency) is int and 1 <= concurrency <= 32
+        with ThreadPoolExecutor(max_workers=concurrency) as pool:
             results = list(pool.map(solve,config['items']))
         Path('/output/predictions.json').write_text(json.dumps(results))
         print(json.dumps({'requested':len(results),'completed':sum(r['status']=='completed' for r in results)}),flush=True)

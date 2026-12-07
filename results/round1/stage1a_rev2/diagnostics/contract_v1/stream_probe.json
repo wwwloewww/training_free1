@@ -1,0 +1,127 @@
+{
+  "run_id": "stage1a-rev2-stream-probe-20261207T121435",
+  "models": [
+    {
+      "model": "qwen4-max",
+      "request_id": "2ca3c8b1707a4d5d86ef70349c3fe1c6",
+      "usage": {
+        "prompt_tokens": 25,
+        "total_tokens": 44,
+        "completion_tokens": 19,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 25
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 15
+        }
+      },
+      "thinking_enabled": true,
+      "transport": {
+        "upstream_stream": true,
+        "include_usage": true,
+        "stream_chunks": 8,
+        "first_chunk_ms": 0,
+        "stream_done_seen": true,
+        "reasoning_content_characters": 54
+      },
+      "finish_reason": "stop",
+      "success": true
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "request_id": "1c0292daa56b42aba562f3c2481b5156",
+      "usage": {
+        "prompt_tokens": 13,
+        "total_tokens": 182,
+        "completion_tokens": 169,
+        "completion_tokens_details": {
+          "reasoning_tokens": 162,
+          "text_tokens": 169
+        }
+      },
+      "thinking_enabled": true,
+      "transport": {
+        "upstream_stream": true,
+        "include_usage": true,
+        "stream_chunks": 49,
+        "first_chunk_ms": 0,
+        "stream_done_seen": true,
+        "reasoning_content_characters": 596
+      },
+      "finish_reason": "stop",
+      "success": true
+    },
+    {
+      "model": "glm-5",
+      "request_id": "0ef1bc7fd7764a30bce032aa0de7a2f8",
+      "usage": {
+        "prompt_tokens": 8,
+        "total_tokens": 186,
+        "completion_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 174
+        }
+      },
+      "thinking_enabled": true,
+      "transport": {
+        "upstream_stream": true,
+        "include_usage": true,
+        "stream_chunks": 37,
+        "first_chunk_ms": 0,
+        "stream_done_seen": true,
+        "reasoning_content_characters": 689
+      },
+      "finish_reason": "stop",
+      "success": true
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "request_id": "8040f59f41574752bc03a96a9fb208fe",
+      "usage": {
+        "prompt_tokens": 7,
+        "total_tokens": 36,
+        "completion_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        }
+      },
+      "thinking_enabled": true,
+      "transport": {
+        "upstream_stream": true,
+        "include_usage": true,
+        "stream_chunks": 14,
+        "first_chunk_ms": 0,
+        "stream_done_seen": true,
+        "reasoning_content_characters": 93
+      },
+      "finish_reason": "stop",
+      "success": true
+    }
+  ],
+  "model_policy": {
+    "qwen4-max": {
+      "enable_thinking": true,
+      "description": "Rev2 fixed thinking enabled"
+    },
+    "qwen3.6-plus-2026-04-02": {
+      "enable_thinking": true,
+      "description": "Rev2 fixed thinking enabled"
+    },
+    "glm-5": {
+      "enable_thinking": true,
+      "description": "Rev2 fixed thinking enabled"
+    },
+    "deepseek-v4-pro": {
+      "enable_thinking": true,
+      "description": "Rev2 fixed thinking enabled"
+    }
+  },
+  "all_passed": true
+}

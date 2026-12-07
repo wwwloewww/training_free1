@@ -163,14 +163,15 @@ def run(ctx):
                 case.mkdir()
                 inputs=case/'input'; inputs.mkdir()
                 result_dir=case/'solver'; result_dir.mkdir(); result_dir.chmod(0o777)
-                (inputs/'inputs.json').write_text(json.dumps({'alias':'solver_qwen','items':items(split)}))
+                (inputs/'inputs.json').write_text(json.dumps({'alias':'solver_qwen','items':items(split),
+                    'max_concurrency':ctx['config'].get('solver_threads_by_alias',{}).get('solver_qwen',4)}))
                 snap=guard.snapshot(code)
                 (inputs/'s0-manifest.json').write_text(json.dumps({'kind':'evolved_candidate','files_sha256':guard.hashes(snap)}))
                 server=gateway.start(rpc,case/'proxy','solver_task',ctx['config']['run_id']+'-'+tag,'solver_qwen')
                 try:
                     execution=ctx['container']('tf1-'+tag,[(code,'/initial','ro'),(inputs,'/input','ro'),
                         (result_dir,'/output','rw'),(case/'proxy','/proxy','ro'),
-                        (root/'solver_runner.py','/runner.py','ro')],['python','/runner.py'],timeout=900,
+                        (root/'solver_runner.py','/runner.py','ro')],['python','/runner.py'],timeout=1800,
                         env={'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
                              'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
                              'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/initial')

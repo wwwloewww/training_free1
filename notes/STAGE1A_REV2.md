@@ -12,4 +12,12 @@
 - 外层选择继续使用未改的官方 score_child_prop、关闭 edit_select_parent，记录所有尝试。五代至少4代有非空、可应用且语法/导入通过的补丁，合法候选的训练/验证均须非零。不得重跑失败代来替换分母。
 - 全部自动化与真实复验结束后核对账本、防火墙、硬熔断、I_textbook 约束与独立评分；提交轻量结果和 LOG.md，修复本仓库 GitHub 凭据并核验远端 SHA。Stage 1B 始终需要后续人工明确放行。
 
-连接调查：旧代理 urllib 未采用连接池，读超时已经是540秒；旧记录证明4次 RemoteDisconnected 和1次 TimeoutError，但未记录失败耗时/上游请求追踪，不能据此断言每次的服务端根因。Rev2 将读超时设600秒，启用上游 SSE 和 include_usage，显式 Connection: close，并补充失败耗时、流式完成状态、思考设置和推理 Token。官方参考：https://www.alibabacloud.com/help/en/model-studio/stream 。流式只降低空闲断连风险，并不能在最终 usage 丢失时恢复精确用量。
+连接调查：旧代理 urllib 未采用连接池，读超时已经是540秒；旧记录证明4次 RemoteDisconnected 和1次 TimeoutError。GLM IMO 的持久化派发/错误时间差为540.158秒，与读超时吻合；另4次缺少上游追踪与错误耗时，不能断言服务端根因。Rev2 将读超时设600秒，启用上游 SSE 和 include_usage，显式 Connection: close，并补充失败耗时、流式完成状态、思考设置和推理 Token。官方参考：https://www.alibabacloud.com/help/en/model-studio/stream 。流式只降低空闲断连风险，并不能在最终 usage 丢失时恢复精确用量。
+
+契约技术修订v2：首个契约种子未在追加的格式说明中明确保留官方解析器需要的 `<json>` 包裹；Qwen首个50题条件有24份合法裸JSON被原解析器忽略，官方分17/50、合法标签26/50。该尝试已控制性停止新付费派发，108份完成输出完整归档，SHA b96100100e24e988bd92ce8188da9733a8c288ef5de20eeea8501aae15ad2e1b；无新增未知用量。其种子哈希、测试回执与诊断独立保留在 diagnostics/contract_v1，不替换官方0/50结果，不将未完成条件算错。v2仅在 task_agent.py 输出格式说明中明确包裹标签，解析器、评估器和样本不改，源码集合新哈希 b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73。
+
+提速配置：用户指出原4CPU配置后，先在原作业将代理4并发无损切换8并发，所有在途请求结算后再恢复，没有重复派发。契约v2新作业申请12CPU/24GiB、6条件并行和代理最多12并发；代理根据已结算与未知预留动态收缩在途容量，保留49M硬上限，资源与算法/样本修订分开记录。
+
+用户进一步确认已验证Qwen支持数十路并发：契约v2采用Qwen每条件16线程（两域共32路），其他家族每条件4线程，代理最多32路，按可用账本容量自动下调（提交前剩余约29.7M，起始可完整资助24路）。只对已核验的四个模型把新请求预留从2M收紧到1.2M：Qwen3.6最大输入991808+最大思维链81920+原有回答上限16384=1090112；Qwen4与DeepSeek的max_tokens已覆盖思考+回答，输入不超过1M；GLM-5为200K上下文且原生输出上限131072。1.2M保留余量。原五笔2M未知预留不改；没有改变原始TaskAgent发出的16384输出参数。若新演化代码省略输出长度，代理显式兑现其既有16384默认上限。
+
+上界依据：https://help.aliyun.com/zh/model-studio/qwen3-6-plus 、https://help.aliyun.com/zh/model-studio/qwen4-max 、https://help.aliyun.com/zh/model-studio/deepseek-v4-pro 、https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions （max_tokens语义）及 https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/model-card-zai-glm-5.html （GLM-5原生200K上下文）。完整请求按实际usage结算；单次若突破预留仍会强制失败并保留审计，不能释放未知预留来增加并发。

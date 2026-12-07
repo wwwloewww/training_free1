@@ -3,12 +3,12 @@
   "status": "real_provider_http_cutoff",
   "acceptance_passed": true,
   "source_sha256": {
-    "infra/proxy/service.py": "8a83dfdffc5d0e42df92420a636a6e34ba9ee107174fdf02af5eec07ef7f5510",
+    "infra/proxy/service.py": "d2ca127aca8885a7f981a9547687e99a4f6423a668dd2daab09959f2caf30861",
     "infra/proxy/streaming.py": "f731304202db0444dafad78b5aa939436125fe448a07934bde202373b4444ab5",
     "infra/proxy/ledger.py": "e13351b0521058622f61c040ce7d4aa353aae242ec768b307821858e8e94b0bd",
     "experiments/round1_hyperagents/real_cutoff_test.py": "66da04e65ecab70030c2c46deec3f19ec6ff7ec98a0b57e7897463d95a8675de"
   },
-  "run_id": "cutoff-20261207T122117",
+  "run_id": "cutoff-20261207T125555",
   "model": "qwen3.6-plus-2026-04-02",
   "HARD_TOKEN_BUDGET": 36,
   "budget_rule": "two copies of measured fixed prompt plus provider max_tokens=1, non-thinking",
@@ -30,12 +30,12 @@
   ],
   "ledger": [
     {
-      "request_id": "962e15aa80404c7db9b3c51f5193a829",
+      "request_id": "e46bcaee2f9d4c0a8304ea1602158dd3",
       "state": "settled",
       "reserved": 18,
       "used": 18,
-      "timestamp_utc": "2026-12-07T12:21:18.353016+00:00",
-      "run_id": "cutoff-20261207T122117",
+      "timestamp_utc": "2026-12-07T12:55:56.399448+00:00",
+      "run_id": "cutoff-20261207T125555",
       "stage": "1A",
       "seed": 42,
       "role": "solver_task",
@@ -46,9 +46,11 @@
       "thinking_enabled": false,
       "thinking_policy": "caller_explicit",
       "upstream_read_timeout_seconds": 600,
+      "reservation_bound_tokens": 2000000,
+      "reservation_bound_basis": "legacy_conservative_context_bound",
       "duplicate_legacy_text_fields_removed": 0,
       "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
-      "latency_ms": 763,
+      "latency_ms": 843,
       "prompt_tokens": 17,
       "output_tokens": 1,
       "total_tokens": 18,
@@ -72,15 +74,15 @@
         "total_tokens": 18,
         "completion_tokens": 1
       },
-      "timestamp": 1796646079.1184158
+      "timestamp": 1796648157.244551
     },
     {
-      "request_id": "9124c82441ba438dbce371ace3f100a4",
+      "request_id": "59fc4827b3fa47af91684d415daa5153",
       "state": "settled",
       "reserved": 18,
       "used": 18,
-      "timestamp_utc": "2026-12-07T12:21:19.121564+00:00",
-      "run_id": "cutoff-20261207T122117",
+      "timestamp_utc": "2026-12-07T12:55:57.246945+00:00",
+      "run_id": "cutoff-20261207T125555",
       "stage": "1A",
       "seed": 42,
       "role": "solver_task",
@@ -91,9 +93,11 @@
       "thinking_enabled": false,
       "thinking_policy": "caller_explicit",
       "upstream_read_timeout_seconds": 600,
+      "reservation_bound_tokens": 2000000,
+      "reservation_bound_basis": "legacy_conservative_context_bound",
       "duplicate_legacy_text_fields_removed": 0,
       "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
-      "latency_ms": 618,
+      "latency_ms": 880,
       "prompt_tokens": 17,
       "output_tokens": 1,
       "total_tokens": 18,
@@ -117,10 +121,10 @@
         "total_tokens": 18,
         "completion_tokens": 1
       },
-      "timestamp": 1796646079.741106
+      "timestamp": 1796648158.128542
     }
   ],
-  "elapsed_seconds": 1.391,
+  "elapsed_seconds": 1.733,
   "completed_usage_records_saved": 2,
   "retries_after_exhaustion": 0
 }

@@ -14,14 +14,23 @@ from infra.proxy.ledger import BudgetExhausted
 from infra.proxy.service import Proxy, load_api
 
 
+def dispatch_capacity(proxy, maximum):
+    """Leave room for every active request's full bound, including queued I/O."""
+    with proxy.lock:
+        spent = sum(row['used'] if row['state']=='settled' else row['reserved']
+                    for row in proxy.ledger.export()
+                    if row['state']=='settled' or row['request_id'] not in proxy.active_reservations)
+        return min(maximum, max(0, (proxy.ledger.budget - spent) // proxy.reservation_upper_bound))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--plan',type=Path,required=True)
     parser.add_argument('--timeout',type=int,default=7200)
     parser.add_argument('--max-concurrency',type=int,default=4)
     args = parser.parse_args()
-    if not 1 <= args.max_concurrency <= 8:
-        raise ValueError('Concurrency must be between one and eight')
+    if not 1 <= args.max_concurrency <= 32:
+        raise ValueError('Concurrency must be between one and thirty-two')
     plan = json.loads(args.plan.read_text())
     prefix = plan['rpc_prefix']
     if not prefix.startswith(PREFIX):
@@ -73,9 +82,14 @@ def main():
             return 409
         payload = json.loads(transport(lambda: worker_store.get_object(key).read()))
         try:
-            result = proxy.dispatch(payload['body'],payload['role'],payload['run_id'],payload.get('seed',42),
-                                    requested_model=payload.get('requested_model'))
-            status = 200
+            if (root/'dispatch_stop.json').exists():
+                # Explicit operator/protocol stop, never misreported as budget
+                # exhaustion. Completed cached responses above still replay.
+                status,result = 400,{'error':{'code':'protocol_revision_stopped_before_dispatch'}}
+            else:
+                result = proxy.dispatch(payload['body'],payload['role'],payload['run_id'],payload.get('seed',42),
+                                        requested_model=payload.get('requested_model'))
+                status = 200
         except BudgetExhausted:
             status,result = 429,{'error':{'code':'hard_token_budget_exhausted'}}
         except urllib.error.HTTPError as e:
@@ -110,11 +124,16 @@ def main():
                     print(json.dumps({'status':'worker_terminal',**stats}),flush=True)
                     return
             objects = transport(lambda: list(oss2.ObjectIterator(store,prefix=prefix+'requests/')))
+            capacity = dispatch_capacity(proxy, args.max_concurrency)
+            # If no request is active and no reservation can fit, dispatch
+            # exactly one to return the real hard-budget terminal response.
+            if capacity == 0 and not active:
+                capacity = 1
             for obj in objects:
                 key = obj.key
                 if key in completed or key in active or not key.endswith('.json'):
                     continue
-                if len(active) >= args.max_concurrency:
+                if len(active) >= capacity:
                     break
                 active[key] = pool.submit(handle,key)
             time.sleep(1)

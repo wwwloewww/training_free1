@@ -10,6 +10,7 @@ import sys
 
 from experiments.round1_hyperagents.prepare_micro_artifact import SELECTOR_HEADER, SELECTOR_FOOTER
 from experiments.round1_hyperagents.rev2_probe import POLICY
+from experiments.round1_hyperagents.contract_seed import CONTRACT_DIRECTORY
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'experiments/round1_hyperagents'
@@ -30,9 +31,12 @@ def main():
     plan = json.loads(plan_path.read_text())
     target = Path(plan['bundle'])
     shutil.rmtree(target / 's0')
-    shutil.copytree(ROOT / 'work/s0_contract', target / 's0')
+    shutil.copytree(ROOT / CONTRACT_DIRECTORY, target / 's0')
     shutil.copyfile(ROOT / 'results/round1/stage1a_rev2/s0_contract_manifest.json', target / 's0-manifest.json')
     shutil.copyfile(SOURCE / 'rev2_worker.py', target / 'rev2_worker.py')
+    shutil.copyfile(SOURCE / 'baseline_worker.py', target / 'baseline_worker.py')
+    shutil.copyfile(SOURCE / 'solver_runner.py', target / 'solver_runner.py')
+    shutil.copyfile(SOURCE / 'rpc_gateway.py', target / 'rpc_gateway.py')
     meta = subprocess.check_output(['git', '-C', str(ROOT / 'external/HyperAgents'), 'show', SHA + ':meta_agent.py'])
     original = subprocess.check_output(['git', '-C', str(ROOT / 'external/HyperAgents'), 'show', SHA + ':utils/gl_utils.py'], text=True)
     node = next(n for n in ast.parse(original).body if isinstance(n, ast.FunctionDef) and n.name == 'select_parent')
@@ -55,12 +59,16 @@ def main():
     config = json.loads(private.read_text())
     aliases = {'solver_qwen':'qwen3.6-plus-2026-04-02', 'solver_glm':'glm-5',
                'solver_deepseek':'deepseek-v4-pro', 'solver_cross':'glm-5', 'coach_qwen':'qwen4-max'}
-    config.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY)
+    config.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY, case_concurrency=6,
+                  solver_threads_by_alias={'solver_qwen':16,'solver_glm':4,'solver_deepseek':4})
     private.write_text(json.dumps(config))
     private.chmod(0o600)
     plan.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY,
                 solver_candidates=['solver_qwen', 'solver_glm', 'solver_deepseek'],
                 textbook_generations=2, micro_generations=5)
+    plan['resource_profile'] = {'worker_cpu':12, 'worker_memory_mb':24576, 'gpu':0,
+                               'case_concurrency':6, 'proxy_max_concurrency':32,
+                               'qwen_solver_threads_per_case':16,'reservation_tokens_per_request':1200000}
     plan_path.write_text(json.dumps(plan, indent=2))
     manifest = {'run_id':args.run_id, 'revision':'Stage1A-Rev2', 'upstream_commit':SHA,
                 'files':{p.relative_to(target).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
