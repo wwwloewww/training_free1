@@ -39,6 +39,7 @@ def run(ctx):
     assert hashlib.sha256((initial/'meta_agent.py').read_bytes()).hexdigest()==manifest['official_meta_sha256']
     formatter=ctx['formatter']('paper_review')
     import csv
+    csv.field_size_limit(32 * 1024**2)
     rows={}
     for split in ('train','val'):
         with (root/'data/paper_review'/('source_'+split+'.csv')).open(newline='') as f:

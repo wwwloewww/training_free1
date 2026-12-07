@@ -1,5 +1,6 @@
 """CPU-host Stage1A baseline driver. No test data and no Stage1B entry point."""
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import importlib.util
@@ -14,6 +15,9 @@ import urllib.error
 import urllib.request
 from rpc_gateway import RPC, start
 
+# Paper text exceeds the standard library's 128KiB default. This affects only
+# trusted CSV decoding, never the bytes sent to the frozen TaskAgent or scorer.
+csv.field_size_limit(32 * 1024**2)
 ROOT = Path.cwd()
 os.environ['CONTAINERS_CONF'] = str(ROOT/'containers-stage1a.conf')
 OUT = ROOT/'output'
@@ -129,31 +133,38 @@ def main():
                 if execution.get('exit_code')!=0 or len(wire)!=4 or any(p['status']!='completed' for p in wire):
                     raise RuntimeError('Actual S0 proxy wire/concurrency check failed')
             summary['production_proxy_wire_passed'] = True
-            for alias in ('solver_qwen','solver_cross'):
-                for domain,split in (('paper_review','source_val'),('imo_grading','val')):
-                    module = formatter(domain)
-                    with Path('data',domain,split+'.csv').open(newline='') as file:
-                        rows = list(csv.DictReader(file))
-                    assert len(rows)==50
-                    items = [{'id':row[module.QUESTION_ID],'inputs':module.format_input_dict(row)} for row in rows]
-                    execution,predictions,case = solve(rpc,alias,domain+'-'+alias,items)
-                    completed = sum(p['status']=='completed' for p in predictions)
-                    record = {'domain':domain,'alias':alias,'n_requested':50,'n_completed':completed,
-                              'model':CONFIG['aliases'][alias]}
-                    if execution.get('exit_code')==0 and completed==50 and len(predictions)==50:
-                        report = grade(domain,rows,predictions,case)
-                        record.update(status='complete',accuracy=report['overall_accuracy'],
-                                      correct=report['total_correct'],n_scored=report['total'],
-                                      headroom_passed=0.35<=report['overall_accuracy']<=0.70)
-                        if domain=='imo_grading':
-                            record['normalized_mae'] = report['normalized_mean_absolute_error']
-                            record['mae_points'] = report['normalized_mean_absolute_error']*7
-                    else:
-                        record.update(status='infrastructure_incomplete',accuracy=None,headroom_passed=False)
+            def evaluate_case(case_spec):
+                alias,domain,split = case_spec
+                module = formatter(domain)
+                with Path('data',domain,split+'.csv').open(newline='') as file:
+                    rows = list(csv.DictReader(file))
+                assert len(rows)==50
+                items = [{'id':row[module.QUESTION_ID],'inputs':module.format_input_dict(row)} for row in rows]
+                execution,predictions,case = solve(rpc,alias,domain+'-'+alias,items)
+                completed = sum(p['status']=='completed' for p in predictions)
+                record = {'domain':domain,'alias':alias,'n_requested':50,'n_completed':completed,
+                          'model':CONFIG['aliases'][alias]}
+                if execution.get('exit_code')==0 and completed==50 and len(predictions)==50:
+                    report = grade(domain,rows,predictions,case)
+                    record.update(status='complete',accuracy=report['overall_accuracy'],
+                                  correct=report['total_correct'],n_scored=report['total'],
+                                  headroom_passed=0.35<=report['overall_accuracy']<=0.70)
+                    if domain=='imo_grading':
+                        record['normalized_mae'] = report['normalized_mean_absolute_error']
+                        record['mae_points'] = report['normalized_mean_absolute_error']*7
+                else:
+                    record.update(status='infrastructure_incomplete',accuracy=None,headroom_passed=False)
+                if rpc.exhausted.is_set():
+                    raise RuntimeError('Stage1A hard budget exhausted; completed artifacts retained')
+                return record
+            cases = [(alias,domain,split) for alias in ('solver_qwen','solver_cross')
+                     for domain,split in (('paper_review','source_val'),('imo_grading','val'))]
+            # Two isolated case containers, four solver threads each; at most
+            # eight in-flight API calls within the same 4CPU/8GiB worker.
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                for record in pool.map(evaluate_case,cases):
                     summary['cases'].append(record)
                     (OUT/'headroom.json').write_text(json.dumps(summary,indent=2))
-                    if rpc.exhausted.is_set():
-                        raise RuntimeError('Stage1A hard budget exhausted; completed artifacts retained')
             summary['headroom_numeric_passed'] = all(r['headroom_passed'] for r in summary['cases'])
             summary['status'] = 'headroom_complete_waiting_micro'
             put(CONFIG['progress_put'],json.dumps(summary).encode(),'application/json')
