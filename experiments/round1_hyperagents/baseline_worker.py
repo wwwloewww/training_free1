@@ -15,6 +15,7 @@ import urllib.request
 from rpc_gateway import RPC, start
 
 ROOT = Path.cwd()
+os.environ['CONTAINERS_CONF'] = str(ROOT/'containers-stage1a.conf')
 OUT = ROOT/'output'
 OUT.mkdir(exist_ok=True)
 CONFIG = json.loads(Path('private-rpc.json').read_text())

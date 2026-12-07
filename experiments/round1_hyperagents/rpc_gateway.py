@@ -47,11 +47,13 @@ class RPC:
         raise TimeoutError('RPC response timeout; do not redispatch this slot')
 
 
-def start(rpc, directory, role, run_id, expected_alias=None):
+def start(rpc, directory, role, run_id, expected_alias=None, max_requests=None):
     directory = Path(directory)
     directory.mkdir(parents=True,exist_ok=True)
     directory.chmod(0o755)
     path = directory / 'gateway.sock'
+    count_lock = threading.Lock()
+    request_count = 0
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self,*args):
             pass
@@ -63,6 +65,7 @@ def start(rpc, directory, role, run_id, expected_alias=None):
             self.wfile.write(data)
 
         def do_POST(self):
+            nonlocal request_count
             try:
                 if self.path != '/v1/chat/completions':
                     raise ValueError('Invalid proxy path')
@@ -71,6 +74,10 @@ def start(rpc, directory, role, run_id, expected_alias=None):
                     raise ValueError('Invalid size')
                 body = json.loads(self.rfile.read(size))
                 requested_model = body.get('model')
+                with count_lock:
+                    if max_requests is not None and request_count >= max_requests:
+                        raise ValueError('Per-step request limit exhausted')
+                    request_count += 1
                 legacy = {'gpt-4o','gpt-4o-mini','o3','o3-mini','o4-mini','gpt-5','gpt-5-mini','gpt-5.2'}
                 if expected_alias is not None:
                     if requested_model!=expected_alias and requested_model not in legacy:

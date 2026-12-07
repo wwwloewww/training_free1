@@ -23,6 +23,7 @@ for src, name in (
     (SOURCE / 'Dockerfile.cpu', 'Dockerfile.cpu'),
     (SOURCE / 'Dockerfile.offline', 'Dockerfile.offline'),
     (SOURCE / 'requirements-cpu.txt', 'requirements-cpu.txt'),
+    (SOURCE / 'containers-stage1a.conf', 'containers-stage1a.conf'),
     (SOURCE / 'container_probe.py', 'container_probe.py'),
     (SOURCE / 'container_firewall.py', 'container_firewall.py'),
     (SOURCE / 'firewall.py', 'firewall.py'),

@@ -6,6 +6,7 @@ import shutil
 
 def snapshot(root):
     result = {}
+    total_bytes = 0
     for p in sorted(root.rglob('*')):
         name = p.relative_to(root).as_posix()
         if '.git' in p.relative_to(root).parts:
@@ -13,6 +14,10 @@ def snapshot(root):
         if p.is_symlink():
             raise ValueError('Symlinks forbidden in agent tree: ' + name)
         if p.is_file():
+            size = p.stat().st_size
+            total_bytes += size
+            if size > 1048576 or total_bytes > 20*1048576 or len(result) >= 5000:
+                raise ValueError('Candidate source size limit exceeded: ' + name)
             result[name] = (p.read_bytes(), p.stat().st_mode & 0o777)
     return result
 

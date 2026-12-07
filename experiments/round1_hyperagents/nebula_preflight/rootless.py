@@ -12,6 +12,8 @@ import sys
 import urllib.request
 
 records = []
+if Path('containers-stage1a.conf').exists():
+    os.environ['CONTAINERS_CONF'] = str(Path('containers-stage1a.conf').resolve())
 transfer = json.loads(Path('private-transfer.json').read_text()) if Path('private-transfer.json').exists() else {}
 
 
