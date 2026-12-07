@@ -1,0 +1,372 @@
+diff --git a/agent/llm.py b/agent/llm.py
+index b8ba343..c0e1e99 100644
+--- a/agent/llm.py
++++ b/agent/llm.py
+@@ -27,9 +27,26 @@ GEMINI_FLASH_MODEL = "gemini/gemini-2.5-flash"
+ 
+ litellm.drop_params=True
+ 
++# Transient failures that are worth retrying: network problems, malformed
++# responses, and provider-side rate limits / timeouts / 5xx errors (litellm
++# errors do not inherit from requests.exceptions.RequestException).
++RETRYABLE_EXCEPTIONS = tuple(
++    exc for exc in (
++        requests.exceptions.RequestException,
++        json.JSONDecodeError,
++        KeyError,
++        getattr(litellm, 'RateLimitError', None),
++        getattr(litellm, 'Timeout', None),
++        getattr(litellm, 'APIConnectionError', None),
++        getattr(litellm, 'InternalServerError', None),
++        getattr(litellm, 'ServiceUnavailableError', None),
++        getattr(litellm, 'APIError', None),
++    ) if isinstance(exc, type) and issubclass(exc, Exception)
++)
++
+ @backoff.on_exception(
+     backoff.expo,
+-    (requests.exceptions.RequestException, json.JSONDecodeError, KeyError),
++    RETRYABLE_EXCEPTIONS,
+     max_time=600,
+     max_value=60,
+ )
+@@ -43,9 +60,12 @@ def get_response_from_llm(
+     if msg_history is None:
+         msg_history = []
+ 
+-    # Convert text to content, compatible with LITELLM API
++    # Convert text to content, compatible with LITELLM API.
++    # Build new dicts instead of popping from the caller's dicts so that the
++    # caller's history is never left in a half-converted state.
+     msg_history = [
+-        {**msg, "content": msg.pop("text")} if "text" in msg else msg
++        {**{k: v for k, v in msg.items() if k != "text"}, "content": msg["text"]}
++        if "text" in msg else dict(msg)
+         for msg in msg_history
+     ]
+ 
+@@ -76,11 +96,14 @@ def get_response_from_llm(
+ 
+     response = litellm.completion(**completion_kwargs)
+     response_text = response['choices'][0]['message']['content']  # pyright: ignore
+-    new_msg_history.append({"role": "assistant", "content": response['choices'][0]['message']['content']})
++    if response_text is None:
++        response_text = ""
++    new_msg_history.append({"role": "assistant", "content": response_text})
+ 
+     # Convert content to text, compatible with MetaGen API
+     new_msg_history = [
+-        {**msg, "text": msg.pop("content")} if "content" in msg else msg
++        {**{k: v for k, v in msg.items() if k != "content"}, "text": msg["content"]}
++        if "content" in msg else dict(msg)
+         for msg in new_msg_history
+     ]
+ 
+diff --git a/task_agent.py b/task_agent.py
+index c305d83..ea30627 100644
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -1,7 +1,114 @@
++# Copyright (c) Meta Platforms, Inc. and affiliates.
++
++import json
++import re
++
+ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
+ 
++# Valid verdicts per domain (kept identical to the evaluation harness).
++OUTPUT_VALUES = {
++    'paper_review': ('accept', 'reject'),
++    'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++}
++
++# Last-resort verdicts, only used when the model never produces a usable label.
++# Emitting a valid label is always better than emitting "None", which is
++# guaranteed to be scored as a mistake.
++DEFAULT_LABEL = {
++    'paper_review': 'reject',
++    'imo_grading': 'partial',
++}
++
++# Common ways a model phrases a verdict, mapped onto the canonical labels.
++LABEL_ALIASES = {
++    'accept': 'accept', 'accepted': 'accept', 'acceptance': 'accept',
++    'reject': 'reject', 'rejected': 'reject', 'rejection': 'reject',
++    'correct': 'correct', 'fully correct': 'correct', 'completely correct': 'correct',
++    'fully solved': 'correct', 'full credit': 'correct', 'full marks': 'correct',
++    'almost': 'almost', 'almost correct': 'almost', 'almost there': 'almost',
++    'nearly correct': 'almost', 'nearly complete': 'almost', 'minor gaps': 'almost',
++    'partial': 'partial', 'partially correct': 'partial', 'partial credit': 'partial',
++    'partially solved': 'partial', 'some progress': 'partial',
++    'incorrect': 'incorrect', 'wrong': 'incorrect', 'no credit': 'incorrect',
++    'not correct': 'incorrect', 'no progress': 'incorrect', 'unsolved': 'incorrect',
++}
++
++DOMAIN_GUIDANCE = {
++    'paper_review': """You are an experienced area chair at a selective machine learning conference.
++Read the submission and predict the final decision of the program committee.
++
++Reason in this order:
++1. State the paper's main claim and contribution in one or two sentences.
++2. Judge, with concrete evidence quoted or paraphrased from the text: novelty relative to
++   prior work, technical soundness, empirical support (baselines, ablations, datasets,
++   significance of the gains), clarity and reproducibility.
++3. Write the single strongest argument for acceptance and the single strongest argument
++   for rejection.
++4. Weigh them against the bar of a competitive venue: a paper is accepted only when it
++   makes a clear and well-supported contribution. Interesting ideas backed by weak or
++   missing experiments, absent comparisons, overclaimed results, or unresolved soundness
++   concerns are rejected.
++5. If the text contains reviews, scores, rebuttals or a meta-review, treat them as the
++   strongest available evidence about the actual outcome.
++
++Calibration: most submissions are rejected, so do not accept a paper merely because it is
++well written or the topic is fashionable. Equally, do not reject a solid, well-validated
++contribution just because the idea is simple.""",
++    'imo_grading': """You are a meticulous olympiad grader. You receive a problem, a reference solution,
++grading guidelines, and a student's answer. Decide how much credit the student's answer earns.
++
++Reason in this order:
++1. Read the grading guidelines first: note which steps earn credit and which errors are fatal.
++   The guidelines override your own opinion whenever they conflict.
++2. Understand the problem and the reference solution, then verify the student's answer line by
++   line: is every claim justified, is every computation right, is the final answer correct and
++   properly derived?
++3. Give no credit for unjustified assertions, for hand-waving over the hard step, or for a right
++   answer reached through invalid reasoning. Do not penalise a valid alternative approach,
++   different notation, or harmless typos.
++4. Pick the label:
++   - correct: essentially complete and rigorous; every key step justified, conclusion right,
++     at most cosmetic slips.
++   - almost: the main argument is right and nearly complete, but a small gap, an unhandled edge
++     case, or a minor error blocks full credit.
++   - partial: genuine, correct progress (a key lemma, a substantial case) but important parts
++     are missing or wrong.
++   - incorrect: no substantial correct progress, a fundamentally flawed argument, or a bare
++     unsupported answer.
++5. If torn between two labels, ask whether the missing piece is the crux of the problem
++   (drop to partial/incorrect) or a detail (stay at almost/correct).""",
++}
++
++
++def normalize_label(value, valid_labels):
++    """Map a free-form verdict onto one of `valid_labels`, or return None."""
++    if value is None or not valid_labels:
++        return None
++    if not isinstance(value, str):
++        value = str(value)
++    text = value.strip().strip('`\"\'').strip().lower()
++    text = re.sub(r'[\s_]+', ' ', text).strip(' .!:;*')
++    if not text:
++        return None
++    if text in valid_labels:
++        return text
++    if LABEL_ALIASES.get(text) in valid_labels:
++        return LABEL_ALIASES[text]
++    # Multi-word aliases first ("almost correct" must not be read as "correct").
++    for alias in sorted(LABEL_ALIASES, key=len, reverse=True):
++        if re.search(r'\b' + re.escape(alias) + r'\b', text):
++            if LABEL_ALIASES[alias] in valid_labels:
++                return LABEL_ALIASES[alias]
++    # Fall back to the first canonical label mentioned in the text.
++    hits = [(m.start(), m.group(0)) for label in valid_labels
++            for m in re.finditer(r'\b' + re.escape(label) + r'\b', text)]
++    if hits:
++        return min(hits)[1]
++    return None
++
++
+ class TaskAgent(AgentSystem):
+     def forward(self, inputs):
+         """
+@@ -15,36 +122,101 @@ class TaskAgent(AgentSystem):
+                 - prediction (str): The prediction made by the agent.
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+-        domain = inputs['domain']
+-        instruction = f"""You are an agent.
++        domain = inputs.get('domain') if isinstance(inputs, dict) else None
++        valid_labels = OUTPUT_VALUES.get(domain, ())
++        guidance = DOMAIN_GUIDANCE.get(domain, 'Solve the task described by the input below.')
++
++        try:
++            task_str = json.dumps(inputs, indent=2, ensure_ascii=False, default=str)
++        except Exception:
++            task_str = str(inputs)
++
++        instruction = f"""{guidance}
+ 
+ Task input:
+ ```
+-{inputs}
++{task_str}
+ ```
+ 
++Work through the reasoning above in your reply, then finish with the final verdict.
+ Respond in JSON format with the following schema:
+ <json>
+ {{
+     "response": ...
+ }}
+ </json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+-        instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
++        if valid_labels:
++            instruction += f'\nThe JSON field "response" must be a string with one of these values: {valid_labels}.'
++            instruction += '\nUse the lowercase label only, with no extra words, punctuation or explanation inside the JSON.'
+         instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
++        instruction += '\nThe last <json> block of your reply must contain the final verdict.'
++
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+ 
+-        # Extract the response
+-        prediction = "None"
+-        try:
+-            extracted_jsons = extract_jsons(new_msg_history[-1]['text'])
+-            if extracted_jsons is not None and "response" in extracted_jsons[-1]:
+-                prediction = extracted_jsons[-1]['response']
+-        except Exception as e:
+-            self.log(f"Error extracting prediction: {e}")
+-            prediction = "None"
++        prediction = self.extract_prediction(new_msg_history, valid_labels)
++
++        # One cheap repair round: a malformed or missing verdict should not cost us the task.
++        if prediction is None:
++            self.log("No valid verdict found; requesting a formatted verdict.")
++            repair = 'Your reply did not contain a usable verdict. Reply now with only the JSON object' \
++                     ' in <json> and </json> tags, with the single field "response".'
++            if valid_labels:
++                repair += f' Its value must be exactly one of: {valid_labels}.'
++            try:
++                new_msg_history = chat_with_agent(
++                    repair, model=self.model, msg_history=new_msg_history, logging=self.log,
++                )
++                prediction = self.extract_prediction(new_msg_history, valid_labels)
++            except Exception as e:
++                self.log(f"Error during verdict repair: {e}")
++
++        if prediction is None:
++            prediction = self.fallback_prediction(new_msg_history, valid_labels, domain)
++            self.log(f"Falling back to verdict: {prediction}")
+ 
+         return prediction, new_msg_history
++
++    def extract_prediction(self, msg_history, valid_labels):
++        """Scan the assistant turns backwards for the last usable verdict."""
++        for msg in reversed(msg_history or []):
++            if not isinstance(msg, dict) or msg.get('role') == 'user':
++                continue
++            text = msg.get('text', msg.get('content'))
++            if not isinstance(text, str) or not text.strip():
++                continue
++            try:
++                extracted_jsons = extract_jsons(text) or []
++            except Exception as e:
++                self.log(f"Error extracting JSON: {e}")
++                extracted_jsons = []
++            for obj in reversed(extracted_jsons):
++                if isinstance(obj, dict) and 'response' in obj:
++                    label = normalize_label(obj['response'], valid_labels)
++                    if label is not None:
++                        return label
++                    if not valid_labels and obj['response'] is not None:
++                        return str(obj['response'])
++            # No JSON verdict: accept an unambiguous label at the very end of the reply.
++            tail = text.strip()[-200:].lower()
++            found = {label for label in valid_labels if re.search(r'\b' + re.escape(label) + r'\b', tail)}
++            if len(found) == 1:
++                return found.pop()
++        return None
++
++    def fallback_prediction(self, msg_history, valid_labels, domain):
++        """Pick the most discussed valid label, else the domain default."""
++        default = DEFAULT_LABEL.get(domain)
++        if not valid_labels:
++            return "None"
++        text = ''
++        for msg in reversed(msg_history or []):
++            if isinstance(msg, dict) and msg.get('role') != 'user':
++                candidate = msg.get('text', msg.get('content'))
++                if isinstance(candidate, str) and candidate.strip():
++                    text = candidate.lower()
++                    break
++        counts = {label: len(re.findall(r'\b' + re.escape(label) + r'\b', text)) for label in valid_labels}
++        best = max(counts, key=lambda label: counts[label])
++        if counts[best] > 0:
++            return best
++        return default if default in valid_labels else valid_labels[0]
+diff --git a/utils/common.py b/utils/common.py
+index d7b55d3..c1770a9 100644
+--- a/utils/common.py
++++ b/utils/common.py
+@@ -8,13 +8,49 @@ def read_file(file_path):
+         content = file.read()
+     return content
+ 
++def _iter_json_objects(text):
++    """Yield every top-level balanced {...} substring of `text`."""
++    depth = 0
++    start = None
++    in_string = False
++    escaped = False
++    for i, ch in enumerate(text):
++        if in_string:
++            if escaped:
++                escaped = False
++            elif ch == '\\':
++                escaped = True
++            elif ch == '"':
++                in_string = False
++            continue
++        if ch == '"':
++            in_string = True
++        elif ch == '{':
++            if depth == 0:
++                start = i
++            depth += 1
++        elif ch == '}' and depth > 0:
++            depth -= 1
++            if depth == 0 and start is not None:
++                yield text[start:i + 1]
++                start = None
++
++
+ def extract_jsons(response):
+     """
+     Extracts all JSON objects from the given response string.
++
++    Tagged (<json>...</json>) and fenced (```json ... ```) blocks are preferred.
++    If neither yields a parsable object, fall back to scanning for bare JSON
++    objects so that a missing wrapper does not lose an otherwise valid answer.
+     """
++    if not isinstance(response, str) or not response.strip():
++        return None
++
+     patterns = [
+         r'<json>(.*?)</json>',
+         r'```json(.*?)```',
++        r'```(.*?)```',
+     ]
+     extracted_jsons = []
+ 
+@@ -26,6 +62,15 @@ def extract_jsons(response):
+                 extracted_jsons.append(extracted_json)
+             except json.JSONDecodeError:
+                 continue  # Skip malformed JSON blocks
++        if extracted_jsons:
++            return extracted_jsons
++
++    # Fallback: unwrapped JSON objects anywhere in the response.
++    for candidate in _iter_json_objects(response):
++        try:
++            extracted_jsons.append(json.loads(candidate))
++        except json.JSONDecodeError:
++            continue
+ 
+     return extracted_jsons if extracted_jsons else None
+ 

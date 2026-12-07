@@ -1,0 +1,133 @@
+diff --git a/task_agent.py b/task_agent.py
+index 477890b..e15731c 100644
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -2,6 +2,8 @@ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
+ 
++import ast
++
+ 
+ # Allowed predictions per domain
+ OUTPUT_VALUES = {
+@@ -10,13 +12,38 @@ OUTPUT_VALUES = {
+ }
+ 
+ DOMAIN_INSTRUCTIONS = {
+-    'paper_review': """You are an expert reviewer for a top-tier machine learning conference.
+-Read the paper carefully and decide whether it should be accepted or rejected.
+-Weigh: (1) novelty and significance of the contribution, (2) technical soundness and
+-correctness of the claims/proofs/experiments, (3) clarity and reproducibility,
+-(4) whether the empirical evidence actually supports the claims.
+-Reject papers with unsupported claims, missing baselines/ablations, or clear technical flaws.
+-Accept papers that make a solid, well-supported contribution, even if incremental.""",
++    'paper_review': """You are an experienced area chair at a selective machine learning conference.
++Read the submission and predict the final decision of the program committee.
++
++Work through the following steps in your reply, briefly, citing concrete evidence from the text:
++1. Contribution: state the paper's main claim in one or two sentences.
++2. Evidence audit: does the paper test its central claim in the regime where the claim matters?
++   Look at baselines, ablations, datasets, stress tests, and whether the reported numbers
++   actually support the stated conclusions. Note positive evidence too: broad and consistent
++   experiments, thorough ablations, complete proofs, reproducibility details, and an honest,
++   correctly scoped discussion of limitations.
++3. Fatal-flaw check - these are the things that actually cause rejection:
++   - The central claim is never tested where it matters (e.g. a defence evaluated only against
++     non-adaptive attacks; a theory whose assumptions exclude the phenomenon it claims to
++     explain, with no empirical validation beyond a toy setting).
++   - A decisive baseline or ablation is missing, or a comparison is unfair in a way that
++     changes the conclusion.
++   - Overclaiming: headline numbers or conclusions not supported by what was measured.
++   - A concrete technical error or internal contradiction in the core argument.
++4. Non-fatal weaknesses - these must NOT by themselves cause rejection:
++   - An incremental or simple idea, or a re-interpretation/unification of known mechanisms.
++   - Modest but consistent gains, narrow task scope, no public code link, presentation issues,
++     or limitations the authors already scope correctly.
++5. Verdict: reject only if step 3 identifies a flaw that undermines the main claim; otherwise
++   accept a coherent, adequately validated contribution.
++
++A concern you cannot substantiate from the text is speculation, not a fatal flaw. Do not decide
++on novelty alone, and do not decide on writing quality alone.
++The text is an automatic extraction: it may be cut off mid-sentence and tables/formulas may be
++garbled or empty. Treat such extraction artifacts as missing information, never as evidence of
++a flaw, and judge the substance that is present.
++If the text contains reviews, scores, rebuttals or a meta-review, treat them as the strongest
++available evidence about the actual outcome.""",
+     'imo_grading': """You are a meticulous IMO grader.
+ Use ONLY the provided grading guidelines to judge the student's answer to the problem.
+ First verify the student's reasoning step by step yourself, then map the result onto the
+@@ -30,6 +57,40 @@ uses a different approach from the reference solution.""",
+ }
+ 
+ 
++def _readable_text(value):
++    """Undo serialization wrapping so the model reads prose instead of escaped repr."""
++    if not isinstance(value, str):
++        return value
++    text = value.strip()
++
++    # Fields often arrive as a quoted Python literal, e.g. '"Title: ...\\n\\n..."'.
++    if len(text) > 1 and text[0] in "\"'" and text[-1] == text[0]:
++        try:
++            decoded = ast.literal_eval(text)
++        except (ValueError, SyntaxError):
++            decoded = None
++        if isinstance(decoded, str):
++            text = decoded
++
++    # Only unescape when the whole field is a single escaped line; this avoids
++    # corrupting genuine backslash sequences (e.g. LaTeX) in real multi-line text.
++    if '\n' not in text and '\\n' in text:
++        text = text.replace('\\r\\n', '\n').replace('\\n', '\n').replace('\\t', '\t')
++
++    return text.strip()
++
++
++def _format_task_input(inputs):
++    """Render the task fields as labelled, readable sections."""
++    sections = []
++    for key, value in inputs.items():
++        if key in ('domain', 'question_id'):
++            continue
++        label = key.replace('_', ' ').upper()
++        sections.append(f"### {label}\n{_readable_text(value)}")
++    return '\n\n'.join(sections)
++
++
+ def _normalize_prediction(value, allowed_values):
+     """Map a raw model output onto one of the allowed labels, or return None."""
+     if not isinstance(value, str):
+@@ -83,26 +144,24 @@ class TaskAgent(AgentSystem):
+             self.log(f"Unknown domain: {domain}")
+             return "None", []
+ 
+-        task_input = {k: v for k, v in inputs.items() if k != 'question_id'}
+-
+         role_prompt = DOMAIN_INSTRUCTIONS.get(domain, "You are an agent.")
+         instruction = f"""{role_prompt}
+ 
+ Task input:
+-```
+-{task_input}
+-```
+ 
+-Think through the task carefully before deciding.
+-Then respond in JSON format with the following schema:
++{_format_task_input(inputs)}
++
++Work through the reasoning above in your reply, then finish with the final verdict.
++Respond in JSON format with the following schema:
+ <json>
+ {{
+     "response": ...
+ }}
+ </json>"""
+         instruction += f'\nThe JSON field "response" must be a string with one of these values: {allowed_values}.'
++        instruction += '\nUse the lowercase label only, with no extra words, punctuation or explanation inside the JSON.'
+         instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
+-        instruction += '\nYour final message must contain exactly one such JSON object.'
++        instruction += '\nThe last <json> block of your reply must contain the final verdict.'
+ 
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+ 

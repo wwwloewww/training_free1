@@ -1,0 +1,7 @@
+alias,model,domain,n_requested,n_completed,n_scored,correct,accuracy,legal_label_rate,normalized_mae,screening,headroom_passed
+solver_glm,glm-5,paper_review,50,50,50,31,0.62,1.0,,in_band,True
+solver_deepseek,deepseek-v4-pro,imo_grading,50,50,50,26,0.52,0.88,0.22,in_band,False
+solver_qwen,qwen3.6-plus-2026-04-02,paper_review,50,50,50,30,0.6,1.0,,in_band,True
+solver_qwen,qwen3.6-plus-2026-04-02,imo_grading,50,50,50,25,0.5,1.0,0.19714285714285712,in_band,True
+solver_deepseek,deepseek-v4-pro,paper_review,50,50,50,29,0.58,0.8,,in_band,False
+solver_glm,glm-5,imo_grading,50,50,50,33,0.66,1.0,0.19142857142857145,in_band,True

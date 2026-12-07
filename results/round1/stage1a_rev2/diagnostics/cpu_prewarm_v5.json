@@ -1,0 +1,15 @@
+{
+  "task_id": "01a2510586f6f89be6b93a0c45eba9e6",
+  "phase_scope": [
+    "I_textbook"
+  ],
+  "gpu": 0,
+  "code_commit": "2d76f9776d60ac8da32858924d431c7362eea990",
+  "platform_status": "FAILED",
+  "application_status": "READY",
+  "worker_created": false,
+  "coordinator_started": false,
+  "provider_calls": 0,
+  "failure_stage": "nebula_submit_before_worker",
+  "error_message": "'list' object has no attribute 'get'"
+}

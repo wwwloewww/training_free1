@@ -1,0 +1,36 @@
+{
+  "stage": "1A",
+  "revision": "Stage1A-Rev2",
+  "task_id": "01a250e39bb32acdb05dd3904a178a50",
+  "archive_sha256": "0b37f78c44befd8fee4dd350507d55075a51da1f9653761a41025b5060c70eb6",
+  "worker_exit_code": 0,
+  "gates": {
+    "contract_headroom": true,
+    "five_generation_micro": true,
+    "textbook_two_generation_and_constraints": true,
+    "rev2_zero_unknown_usage": false,
+    "firewall": true,
+    "local_automated_tests": true,
+    "real_hard_cutoff": true
+  },
+  "acceptance_passed": false,
+  "stage1b_authorized": false,
+  "stage1b_started": false,
+  "model_map_frozen": false,
+  "resource_profile": {
+    "worker_cpu": 12,
+    "worker_memory_mb": 24576,
+    "gpu": 0,
+    "case_concurrency": 6,
+    "proxy_max_concurrency": 32,
+    "qwen_solver_threads_per_case": 16,
+    "reservation_tokens_per_request": 1200000
+  },
+  "textbook_recheck": {
+    "task_id": "01a2511f913b8b0ceb4e1f104f26a620",
+    "run_id": "stage1a-rev2-20261207-v6",
+    "archive_sha256": "60b9f1dfb924de9010941074409a9de125ba0403b321264ec33e235debafba2d",
+    "worker_exit_code": 0,
+    "five_generation_results_rerun": false
+  }
+}

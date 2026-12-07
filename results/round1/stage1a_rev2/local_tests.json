@@ -1,12 +1,14 @@
 {
   "stage": "1A",
   "revision": "Stage1A-Rev2",
-  "tests_run": 38,
+  "tests_run": 40,
   "passed": true,
   "failures": 0,
   "errors": 0,
-  "elapsed_seconds": 3.803,
+  "elapsed_seconds": 3.811,
   "test_names": [
+    "test_audit_cost_window.CostWindowTests.test_legacy_metadata_and_real_cutoff_are_accounted_without_releasing_unknowns.test_legacy_metadata_and_real_cutoff_are_accounted_without_releasing_unknowns",
+    "test_audit_cost_window.CostWindowTests.test_missing_cache_telemetry_is_unknown_instead_of_zero.test_missing_cache_telemetry_is_unknown_instead_of_zero",
     "test_baseline_resume.BaselineResumeTests.test_completed_wrong_answers_and_invalid_labels_are_not_replaced.test_completed_wrong_answers_and_invalid_labels_are_not_replaced",
     "test_budget.BudgetTests.test_budget_cannot_reset_on_resume.test_budget_cannot_reset_on_resume",
     "test_budget.BudgetTests.test_concurrent_exact_limit_and_restart.test_concurrent_exact_limit_and_restart",
@@ -46,7 +48,7 @@
     "test_tool_limits.ToolLimitTests.test_shared_limit_blocks_before_41st_side_effect.test_shared_limit_blocks_before_41st_side_effect"
   ],
   "source_sha256": {
-    "experiments/round1_hyperagents/audit_rev2.py": "a725355d7a45e61c7f1dfe8e0c5af304cc583867fc9d23cff044567454654bd9",
+    "experiments/round1_hyperagents/audit_rev2.py": "564decf5e7a0cc09c89476d7d95177fb5b968609d9a6fc6225bd8dcb49beff71",
     "experiments/round1_hyperagents/audit_stage1a.py": "477a1fd1fe817a9bc23ce58d7c8f966a74685a1006fbf934187080bb96133b26",
     "experiments/round1_hyperagents/baseline_resume.py": "4826ff1d3716785d3890bdaeeb3ab9029f82349e0fac8ab4fd3f3ce9cb2b3bc8",
     "experiments/round1_hyperagents/baseline_worker.py": "e903be73614b077c989cbcbd5e1c1a1154bc6781f61ef63708d5e723a1e561c0",
@@ -79,6 +81,7 @@
     "experiments/round1_hyperagents/sdk_transport.py": "bf98fbf086d87d72df074c42c4e2eb41398e3eed5947a50eb98d90a5423b480c",
     "experiments/round1_hyperagents/sdk_transport_probe.py": "0a17bc03d046cf92d5d49ad9121f0c3ff266a1a30e0bcae26691cb280257eefe",
     "experiments/round1_hyperagents/solver_runner.py": "0871eb4d5676b2dcb61c97c5c5a2d00f721f02e4b3ee6e0fe1e564f32c595ab4",
+    "experiments/round1_hyperagents/test_audit_cost_window.py": "8f85dc3ecb9e3344aec3ea9b330b5668562e69d9f3b7bdeb0f20822de7125e38",
     "experiments/round1_hyperagents/test_baseline_resume.py": "375e0251366ccda6994a71b6fe13db65e35f4bf8717e6275480ba6346b7ce258",
     "experiments/round1_hyperagents/test_budget.py": "a2d21f1cb22fdb69f54cdc260f62d3408e239415649ff2249fc4657d5c60cd42",
     "experiments/round1_hyperagents/test_dispatch_capacity.py": "ef358a27fa8e7774793af345659329a2048b2f140555501bcb61d1a694573be7",
@@ -102,5 +105,5 @@
     "infra/proxy/service.py": "f688dd29035cc4a40c6c504a9eead931fc524dbce86689b723b32def8bbd4ab8",
     "infra/proxy/streaming.py": "704e440a08de48c6461bbddf7eb7bcfc7770da446719f4b65fcdffd49196512f"
   },
-  "timestamp_utc": "2026-12-07T14:46:08.386173+00:00"
+  "timestamp_utc": "2026-12-07T15:46:34.671324+00:00"
 }

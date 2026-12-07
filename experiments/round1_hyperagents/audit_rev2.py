@@ -29,11 +29,23 @@ def write(name, value):
     (RESULTS / name).write_text(json.dumps(value, indent=2) + '\n')
 
 
+def rev2_events(events):
+    """The append-only ledger reservation order also covers older metadata."""
+    first=next(i for i,row in enumerate(events) if row['run_id'].startswith('stage1a-rev2'))
+    return events[first:]
+
+
 def usage(events):
     settled = [r for r in events if r['state'] == 'settled']
     unknown = [r for r in events if r['state'] != 'settled']
     reserved = sum(r['reserved'] for r in unknown)
     charged = sum(r['used'] if r['state']=='settled' else r['reserved'] for r in events)
+    cached=[(r.get('cached_tokens',r['usage'].get('prompt_tokens_details',{}).get('cached_tokens')),
+             r['usage']['prompt_tokens']) for r in settled]
+    known_cache=[(value,prompt) for value,prompt in cached if type(value) is int and 0<=value<=prompt]
+    cached_observed=sum(value for value,prompt in known_cache)
+    known_prompt=sum(prompt for value,prompt in known_cache)
+    all_prompt=sum(prompt for value,prompt in cached)
     return {'requests':len(events), 'settled_requests':len(settled), 'unknown_requests':len(unknown),
             'unknown_request_fraction':len(unknown)/len(events) if events else None,
             'prompt_tokens':sum(r['usage']['prompt_tokens'] for r in settled),
@@ -44,7 +56,11 @@ def usage(events):
             'charged_upper_bound':charged,
             'reasoning_tokens_observed':sum(r.get('reasoning_tokens') or 0 for r in settled),
             'reasoning_telemetry_unknown_requests':sum(r.get('reasoning_tokens') is None for r in settled),
-            'cache_telemetry_unknown_requests':sum(r.get('cached_tokens', r['usage'].get('prompt_tokens_details',{}).get('cached_tokens')) is None for r in settled)}
+            'cache_telemetry_unknown_requests':len(settled)-len(known_cache),
+            'cached_prompt_tokens_observed':cached_observed,
+            'cache_telemetry_request_coverage':len(known_cache)/len(settled) if settled else None,
+            'cache_hit_rate':cached_observed/all_prompt if all_prompt and len(known_cache)==len(settled) else None,
+            'observed_cache_hit_rate':cached_observed/known_prompt if known_prompt else None}
 
 
 def audit(plan_path, textbook_plan_path=None):
@@ -164,7 +180,10 @@ def audit(plan_path, textbook_plan_path=None):
     for row in events:
         if row['state']=='settled':
             assert row['used']==row['usage']['total_tokens']==row['usage']['prompt_tokens']+row['usage']['completion_tokens']
-    incremental=[r for r in events if r['run_id'].startswith('stage1a-rev2')]
+    # Include real hard-cutoff measurements, whose IDs start with cutoff-.
+    # They share this project ledger but are outside the comparison run tags.
+    incremental=rev2_events(events)
+    rev2_start=datetime.fromisoformat(incremental[0]['timestamp_utc'])
     def primary_component(row):
         if textbook_plan_path is None:
             return row['run_id'].startswith(plan['run_id'])
@@ -177,6 +196,8 @@ def audit(plan_path, textbook_plan_path=None):
             'technical_diagnostics_and_probes':usage([r for r in incremental if not primary_component(r)]),
             'component_run_ids':{'calibration_and_five_generations':plan['run_id'],
                                  'textbook_two_generations':textbook_plan['run_id']},
+            'rev2_window_started_utc':rev2_start.isoformat(),
+            'rev2_cost_scope':'All append-only project-ledger rows reserved since the first Rev2 request, including real cutoff diagnostics',
             'hard_token_budget':49000000,
             'budget_ledger_reset':False,'legacy_unknown_reservations_preserved':True,
             'by_role':{role:usage([r for r in incremental if r['role']==role]) for role in ('coach_meta','solver_task','grader_eval')},
@@ -238,6 +259,9 @@ def audit(plan_path, textbook_plan_path=None):
             prefix=phase_plan['run_id']+'-'+arm
             costs=[r for r in incremental if r['run_id'].startswith(prefix) and datetime.fromisoformat(r['timestamp_utc']).timestamp()<=ended]
             row['authoritative_cumulative_usage']=usage(costs)
+            row['cumulative_tokens']=row['authoritative_cumulative_usage']['confirmed_total_tokens']
+            row['cache_hit_rate']=row['authoritative_cumulative_usage']['cache_hit_rate']
+            row['token_reconciliation']='reconciled_against_unchanged_global_ledger_with_unknown_reservations_retained'
             row['model_patch_sha256']=digest(patch)
         valid=[r for r in rows if r['effective_valid_diff']]
         ok=(len(rows)==generations and len(valid)/generations>=.8 and all(r['valid_parent'] and r['full_train_score']>0 and r['validation_score']>0 for r in valid))

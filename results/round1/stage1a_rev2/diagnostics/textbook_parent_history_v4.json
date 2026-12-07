@@ -1,0 +1,11 @@
+{
+  "source_run": "stage1a-rev2-20261207-v4",
+  "source_sha256": "b730b8456afec55889b3126c73c68fbf9f6857c449ffbb1736b03ef2ae2c79a1",
+  "reproduced_error": "FileNotFoundError",
+  "attempted_history_suffix": "1/train_failures.json",
+  "existing_history_suffix": "gen1/train_failures.json",
+  "diagnostic_provider_calls": 0,
+  "actor_code_executed_on_mac": false,
+  "original_attempts_preserved": true,
+  "fix": "Map numeric selector parent IDs to evaluated gen directories"
+}

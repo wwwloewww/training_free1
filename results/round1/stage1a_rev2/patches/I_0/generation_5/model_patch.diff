@@ -1,0 +1,222 @@
+diff --git a/agent/llm_withtools.py b/agent/llm_withtools.py
+index ca90967..0d921a0 100644
+--- a/agent/llm_withtools.py
++++ b/agent/llm_withtools.py
+@@ -96,6 +96,7 @@ def chat_with_agent(
+     tools_available=[],  # Empty list means no tools, 'all' means all tools
+     multiple_tool_calls=False,  # Whether to allow multiple tool calls in a single response
+     max_tool_calls=40,  # Maximum number of tool calls allowed in a single response, -1 for unlimited
++    temperature=0.0,  # Sampling temperature; >0 enables diverse independent samples
+ ):
+     get_response_fn = get_response_from_llm
+     # Construct message
+@@ -116,6 +117,7 @@ def chat_with_agent(
+             msg=system_msg + msg,
+             model=model,
+             msg_history=new_msg_history,
++            temperature=temperature,
+         )
+         logging(f"Output: {repr(response)}")
+         # logging(f"Info: {repr(info)}")
+@@ -165,6 +167,7 @@ def chat_with_agent(
+                 msg=system_msg + '\n\n'.join(tool_msgs),
+                 model=model,
+                 msg_history=new_msg_history,
++                temperature=temperature,
+             )
+             logging(f"Output: {repr(response)}")
+             # logging(f"Info: {repr(info)}")
+diff --git a/task_agent.py b/task_agent.py
+index ea30627..40b17f1 100644
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -1,7 +1,9 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+ 
+ import json
++import os
+ import re
++from concurrent.futures import ThreadPoolExecutor
+ 
+ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+@@ -21,6 +23,18 @@ DEFAULT_LABEL = {
+     'imo_grading': 'partial',
+ }
+ 
++# Self-consistency: several independent reasoning traces are sampled and their
++# verdicts aggregated. A single greedy trace is a high-variance estimator on
++# borderline items; voting removes much of that variance at modest cost.
++NUM_SAMPLES = int(os.environ.get('TASK_AGENT_NUM_SAMPLES', '3'))
++SAMPLE_TEMPERATURE = float(os.environ.get('TASK_AGENT_SAMPLE_TEMPERATURE', '0.7'))
++SAMPLE_MAX_WORKERS = int(os.environ.get('TASK_AGENT_MAX_WORKERS', '3'))
++
++# Ordinal credit scale used by the IMO evaluation (see domains/report.py).
++# Aggregating with this scale minimises the expected grading error instead of
++# treating "almost" and "incorrect" as equally distant from "correct".
++LABEL_POINTS = {'incorrect': 0, 'partial': 1, 'almost': 6, 'correct': 7}
++
+ # Common ways a model phrases a verdict, mapped onto the canonical labels.
+ LABEL_ALIASES = {
+     'accept': 'accept', 'accepted': 'accept', 'acceptance': 'accept',
+@@ -114,6 +128,10 @@ class TaskAgent(AgentSystem):
+         """
+         An agent that solves a given task.
+ 
++        Several independent reasoning traces are sampled and their verdicts are
++        aggregated (self-consistency), which is markedly more reliable than a
++        single trace on borderline items.
++
+         Args:
+             inputs (dict): A dictionary with input data for the task.
+ 
+@@ -124,8 +142,41 @@ class TaskAgent(AgentSystem):
+         """
+         domain = inputs.get('domain') if isinstance(inputs, dict) else None
+         valid_labels = OUTPUT_VALUES.get(domain, ())
+-        guidance = DOMAIN_GUIDANCE.get(domain, 'Solve the task described by the input below.')
++        instruction = self.build_instruction(inputs, domain, valid_labels)
++
++        num_samples = max(1, NUM_SAMPLES)
++        samples = self.run_samples(instruction, num_samples)
++
++        traces = []  # (history, verdict) pairs, verdict may be None
++        for history in samples:
++            if not history:
++                continue
++            label = self.extract_prediction(history, valid_labels)
++            if label is None:
++                label, history = self.repair_verdict(history, valid_labels)
++            traces.append((history, label))
++
++        votes = [label for _, label in traces if label is not None]
++        if votes:
++            prediction = self.aggregate_votes(votes, valid_labels, domain)
++            self.log(f"Votes: {votes} -> {prediction}")
++        else:
++            history = traces[0][0] if traces else []
++            prediction = self.fallback_prediction(history, valid_labels, domain)
++            self.log(f"No usable verdict in any sample; falling back to: {prediction}")
++
++        # Return the trace that actually produced the chosen verdict so that the
++        # last message of the history stays consistent with the prediction.
++        new_msg_history = next(
++            (history for history, label in traces if label == prediction),
++            traces[0][0] if traces else [],
++        )
+ 
++        return prediction, new_msg_history
++
++    def build_instruction(self, inputs, domain, valid_labels):
++        """Render the domain-specific reasoning prompt for one task."""
++        guidance = DOMAIN_GUIDANCE.get(domain, 'Solve the task described by the input below.')
+         try:
+             task_str = json.dumps(inputs, indent=2, ensure_ascii=False, default=str)
+         except Exception:
+@@ -150,31 +201,87 @@ Respond in JSON format with the following schema:
+             instruction += '\nUse the lowercase label only, with no extra words, punctuation or explanation inside the JSON.'
+         instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
+         instruction += '\nThe last <json> block of your reply must contain the final verdict.'
++        return instruction
+ 
+-        new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+-
+-        prediction = self.extract_prediction(new_msg_history, valid_labels)
+-
+-        # One cheap repair round: a malformed or missing verdict should not cost us the task.
+-        if prediction is None:
+-            self.log("No valid verdict found; requesting a formatted verdict.")
+-            repair = 'Your reply did not contain a usable verdict. Reply now with only the JSON object' \
+-                     ' in <json> and </json> tags, with the single field "response".'
+-            if valid_labels:
+-                repair += f' Its value must be exactly one of: {valid_labels}.'
++    def run_samples(self, instruction, num_samples):
++        """Collect `num_samples` independent traces, tolerating individual failures."""
++        def one_sample(index):
++            # A single sample stays greedy; multiple samples need diversity.
++            temperature = SAMPLE_TEMPERATURE if num_samples > 1 else 0.0
+             try:
+-                new_msg_history = chat_with_agent(
+-                    repair, model=self.model, msg_history=new_msg_history, logging=self.log,
++                return chat_with_agent(
++                    instruction, model=self.model, msg_history=[], logging=self.log,
++                    temperature=temperature,
+                 )
+-                prediction = self.extract_prediction(new_msg_history, valid_labels)
+             except Exception as e:
+-                self.log(f"Error during verdict repair: {e}")
++                self.log(f"Error in sample {index}: {e}")
++                return []
+ 
+-        if prediction is None:
+-            prediction = self.fallback_prediction(new_msg_history, valid_labels, domain)
+-            self.log(f"Falling back to verdict: {prediction}")
++        if num_samples == 1:
++            return [one_sample(0)]
+ 
+-        return prediction, new_msg_history
++        samples = [[] for _ in range(num_samples)]
++        try:
++            workers = max(1, min(SAMPLE_MAX_WORKERS, num_samples))
++            with ThreadPoolExecutor(max_workers=workers) as executor:
++                futures = {executor.submit(one_sample, i): i for i in range(num_samples)}
++                for future in futures:
++                    idx = futures[future]
++                    try:
++                        samples[idx] = future.result()
++                    except Exception as e:
++                        self.log(f"Error collecting sample {idx}: {e}")
++        except Exception as e:
++            self.log(f"Error running parallel samples: {e}")
++            samples = [one_sample(i) for i in range(num_samples)]
++        return samples
++
++    def repair_verdict(self, msg_history, valid_labels):
++        """One cheap repair round; returns (verdict, updated history)."""
++        self.log("No valid verdict found; requesting a formatted verdict.")
++        repair = 'Your reply did not contain a usable verdict. Reply now with only the JSON object' \
++                 ' in <json> and </json> tags, with the single field "response".'
++        if valid_labels:
++            repair += f' Its value must be exactly one of: {valid_labels}.'
++        try:
++            repaired_history = chat_with_agent(
++                repair, model=self.model, msg_history=msg_history, logging=self.log,
++            )
++            label = self.extract_prediction(repaired_history, valid_labels)
++            return label, repaired_history
++        except Exception as e:
++            self.log(f"Error during verdict repair: {e}")
++            return None, msg_history
++
++    def aggregate_votes(self, votes, valid_labels, domain):
++        """Combine sampled verdicts into a single prediction."""
++        if not votes:
++            return None
++        counts = {label: votes.count(label) for label in dict.fromkeys(votes)}
++        top = max(counts.values())
++        winners = [label for label, count in counts.items() if count == top]
++        if len(winners) == 1:
++            return winners[0]
++
++        # Tie: for an ordinal scale pick the weighted median, i.e. the label that
++        # minimises the expected absolute grading error under the vote distribution.
++        if all(label in LABEL_POINTS for label in winners):
++            ordered = sorted(counts, key=lambda label: LABEL_POINTS[label])
++            total = sum(counts.values())
++            cumulative = 0
++            for label in ordered:
++                cumulative += counts[label]
++                if cumulative * 2 >= total:
++                    return label
++
++        default = DEFAULT_LABEL.get(domain)
++        if default in winners:
++            return default
++        if valid_labels:
++            for label in valid_labels:
++                if label in winners:
++                    return label
++        return winners[0]
+ 
+     def extract_prediction(self, msg_history, valid_labels):
+         """Scan the assistant turns backwards for the last usable verdict."""

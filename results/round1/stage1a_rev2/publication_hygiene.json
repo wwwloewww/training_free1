@@ -1,0 +1,11 @@
+{
+  "unpublished_commits_scanned": 8,
+  "sensitive_pattern_hits": 0,
+  "raw_files_ignored": true,
+  "patch_files": 9,
+  "all_unknown_reservations_preserved": true,
+  "pending_unknown_requests": 16,
+  "hard_token_budget": 49000000,
+  "charged_upper_bound": 45529817,
+  "stage1b_started": false
+}

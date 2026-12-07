@@ -1,0 +1,240 @@
+diff --git a/task_agent.py b/task_agent.py
+index c305d83..477890b 100644
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -2,6 +2,68 @@ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
+ 
++
++# Allowed predictions per domain
++OUTPUT_VALUES = {
++    'paper_review': ('accept', 'reject'),
++    'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++}
++
++DOMAIN_INSTRUCTIONS = {
++    'paper_review': """You are an expert reviewer for a top-tier machine learning conference.
++Read the paper carefully and decide whether it should be accepted or rejected.
++Weigh: (1) novelty and significance of the contribution, (2) technical soundness and
++correctness of the claims/proofs/experiments, (3) clarity and reproducibility,
++(4) whether the empirical evidence actually supports the claims.
++Reject papers with unsupported claims, missing baselines/ablations, or clear technical flaws.
++Accept papers that make a solid, well-supported contribution, even if incremental.""",
++    'imo_grading': """You are a meticulous IMO grader.
++Use ONLY the provided grading guidelines to judge the student's answer to the problem.
++First verify the student's reasoning step by step yourself, then map the result onto the
++grading scale defined by the guidelines:
++- "correct": a complete and rigorous solution reaching the right conclusion.
++- "almost": essentially complete, with only a minor gap, slip, or missing justification.
++- "partial": meaningful, correct progress but a substantial part of the solution missing or wrong.
++- "incorrect": little or no valid progress (including an unjustified correct final answer).
++Do not reward confident but unjustified assertions, and do not penalize correct work that
++uses a different approach from the reference solution.""",
++}
++
++
++def _normalize_prediction(value, allowed_values):
++    """Map a raw model output onto one of the allowed labels, or return None."""
++    if not isinstance(value, str):
++        return None
++    text = value.strip().strip('"\'`*.,').lower()
++    if text in allowed_values:
++        return text
++    for label in allowed_values:
++        if text.startswith(label + ' ') or text.endswith(' ' + label):
++            return label
++    return None
++
++
++def _extract_prediction(msg_history, allowed_values):
++    """Scan the message history (latest first) for a valid 'response' field."""
++    for msg in reversed(msg_history or []):
++        if not isinstance(msg, dict):
++            continue
++        text = msg.get('text', msg.get('content', ''))
++        if not isinstance(text, str):
++            continue
++        try:
++            extracted_jsons = extract_jsons(text)
++        except Exception:
++            continue
++        for obj in reversed(extracted_jsons or []):
++            if not isinstance(obj, dict) or 'response' not in obj:
++                continue
++            prediction = _normalize_prediction(obj['response'], allowed_values)
++            if prediction is not None:
++                return prediction
++    return None
++
++
+ class TaskAgent(AgentSystem):
+     def forward(self, inputs):
+         """
+@@ -15,36 +77,56 @@ class TaskAgent(AgentSystem):
+                 - prediction (str): The prediction made by the agent.
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+-        domain = inputs['domain']
+-        instruction = f"""You are an agent.
++        domain = inputs.get('domain')
++        allowed_values = OUTPUT_VALUES.get(domain)
++        if allowed_values is None:
++            self.log(f"Unknown domain: {domain}")
++            return "None", []
++
++        task_input = {k: v for k, v in inputs.items() if k != 'question_id'}
++
++        role_prompt = DOMAIN_INSTRUCTIONS.get(domain, "You are an agent.")
++        instruction = f"""{role_prompt}
+ 
+ Task input:
+ ```
+-{inputs}
++{task_input}
+ ```
+ 
+-Respond in JSON format with the following schema:
++Think through the task carefully before deciding.
++Then respond in JSON format with the following schema:
+ <json>
+ {{
+     "response": ...
+ }}
+ </json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+-        instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
++        instruction += f'\nThe JSON field "response" must be a string with one of these values: {allowed_values}.'
+         instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
++        instruction += '\nYour final message must contain exactly one such JSON object.'
++
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+ 
+         # Extract the response
+-        prediction = "None"
+-        try:
+-            extracted_jsons = extract_jsons(new_msg_history[-1]['text'])
+-            if extracted_jsons is not None and "response" in extracted_jsons[-1]:
+-                prediction = extracted_jsons[-1]['response']
+-        except Exception as e:
+-            self.log(f"Error extracting prediction: {e}")
++        prediction = _extract_prediction(new_msg_history, allowed_values)
++
++        # One corrective retry if the answer was missing or malformed
++        if prediction is None:
++            self.log("No valid prediction found; requesting a corrected response.")
++            try:
++                new_msg_history = chat_with_agent(
++                    'Your previous answer did not contain a valid response. '
++                    'Reply with ONLY a JSON object wrapped in <json> and </json> tags, '
++                    f'where "response" is exactly one of: {allowed_values}.',
++                    model=self.model,
++                    msg_history=new_msg_history,
++                    logging=self.log,
++                )
++                prediction = _extract_prediction(new_msg_history, allowed_values)
++            except Exception as e:
++                self.log(f"Error during prediction retry: {e}")
++
++        if prediction is None:
++            self.log("Error extracting prediction: falling back to 'None'")
+             prediction = "None"
+ 
+         return prediction, new_msg_history
+diff --git a/utils/common.py b/utils/common.py
+index d7b55d3..1263c60 100644
+--- a/utils/common.py
++++ b/utils/common.py
+@@ -8,24 +8,84 @@ def read_file(file_path):
+         content = file.read()
+     return content
+ 
++def _try_load_json(text):
++    """
++    Best-effort parsing of a single JSON object.
++    Handles trailing commas and python-style literals (True/False/None, single quotes).
++    Returns the parsed object or None.
++    """
++    if text is None:
++        return None
++    text = text.strip()
++    if not text:
++        return None
++
++    try:
++        return json.loads(text)
++    except (json.JSONDecodeError, ValueError):
++        pass
++
++    # Remove trailing commas before a closing brace/bracket
++    cleaned = re.sub(r",\s*([}\]])", r"\1", text)
++    try:
++        return json.loads(cleaned)
++    except (json.JSONDecodeError, ValueError):
++        pass
++
++    # Last resort: python literal (single quotes, True/False/None)
++    try:
++        import ast
++        obj = ast.literal_eval(cleaned)
++        return obj if isinstance(obj, (dict, list)) else None
++    except Exception:
++        return None
++
++
+ def extract_jsons(response):
+     """
+     Extracts all JSON objects from the given response string.
++
++    Looks at <json>...</json> blocks first, then fenced code blocks, and finally
++    falls back to scanning for bare (unwrapped) JSON objects. Malformed blocks are
++    skipped instead of aborting the whole extraction.
+     """
++    if not response or not isinstance(response, str):
++        return None
++
+     patterns = [
+         r'<json>(.*?)</json>',
+         r'```json(.*?)```',
++        r'```(.*?)```',
+     ]
+     extracted_jsons = []
++    seen = set()
++
++    def _add(obj):
++        if isinstance(obj, (dict, list)):
++            key = json.dumps(obj, sort_keys=True, default=str)
++            if key not in seen:
++                seen.add(key)
++                extracted_jsons.append(obj)
+ 
+     for pattern in patterns:
+         matches = re.findall(pattern, response, re.DOTALL)
+         for match in matches:
+-            try:
+-                extracted_json = json.loads(match.strip())
+-                extracted_jsons.append(extracted_json)
+-            except json.JSONDecodeError:
+-                continue  # Skip malformed JSON blocks
++            _add(_try_load_json(match))
++
++    # An unclosed <json> block (e.g. truncated output) still often holds valid JSON
++    if '<json>' in response and '</json>' not in response:
++        _add(_try_load_json(response.split('<json>')[-1]))
++
++    # Fallback: bare JSON objects anywhere in the text
++    decoder = json.JSONDecoder()
++    for idx, char in enumerate(response):
++        if char != '{':
++            continue
++        try:
++            obj, _ = decoder.raw_decode(response[idx:])
++        except (json.JSONDecodeError, ValueError):
++            continue
++        _add(obj)
+ 
+     return extracted_jsons if extracted_jsons else None
+ 

@@ -1,0 +1,27 @@
+{
+  "worker_cpu": 12,
+  "worker_memory_mb": 24576,
+  "worker_gpu": 0,
+  "metrics": {
+    "I_0": {
+      "image_size_bytes": 520515129,
+      "sequential_startup_seconds": [
+        3.508,
+        3.749,
+        3.347
+      ],
+      "startup_scope": "sandbox start, python exit and cleanup; no API calls",
+      "gpu_requested": 0
+    },
+    "I_textbook": {
+      "image_size_bytes": 520515129,
+      "sequential_startup_seconds": [
+        4.591,
+        4.497,
+        4.725
+      ],
+      "startup_scope": "sandbox start, python exit and cleanup; no API calls",
+      "gpu_requested": 0
+    }
+  }
+}

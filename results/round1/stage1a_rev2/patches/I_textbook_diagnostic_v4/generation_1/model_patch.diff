@@ -1,0 +1,67 @@
+diff --git a/task_agent.py b/task_agent.py
+index c305d83..c216a5e 100644
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -16,23 +16,57 @@ class TaskAgent(AgentSystem):
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+         domain = inputs['domain']
+-        instruction = f"""You are an agent.
++        output_values = {
++            'paper_review': ('accept', 'reject'),
++            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++        }
++        # Domain-specific judging criteria. Without them the model defaults to the
++        # most positive label (e.g. always 'accept'), which is the main failure mode.
++        domain_guidance = {
++            'paper_review': (
++                "You are a strict, experienced reviewer for a top-tier machine learning conference "
++                "(e.g. ICLR), where only about 30% of submissions are accepted: most papers are rejected. "
++                "Judge the submission on its merits, not on the confidence of its writing.\n"
++                "Assess, in order: (1) Novelty - is the contribution more than a small recombination of "
++                "existing components, and is it clearly differentiated from the closest cited work? "
++                "(2) Soundness - are the claims actually supported by the theory/experiments, are the "
++                "assumptions realistic, are baselines, ablations and hyper-parameter studies adequate and "
++                "fair? (3) Significance and clarity - are the reported gains meaningful and consistent "
++                "across settings, and are limitations and reproducibility details addressed?\n"
++                "Reasons to reject include: incremental or vaguely described contributions, overclaimed "
++                "'state-of-the-art' results, weak/cherry-picked or inconsistent comparisons, missing "
++                "baselines or ablations, unrealistic or heavily restricted assumptions, results that only "
++                "hold in narrow special cases, and garbled, incomplete or poorly organised presentation. "
++                "Accept only if the paper is clearly novel, technically sound, convincingly supported and "
++                "well written. If you remain genuinely unsure, reject."
++            ),
++            'imo_grading': (
++                "You are a strict IMO grader. Apply the provided grading guidelines exactly and award "
++                "credit only for correct reasoning that is actually present in the student answer. "
++                "Do not credit unproved assertions, skipped essential steps, or a correct final answer "
++                "reached by flawed reasoning. 'correct' = complete and rigorous solution; 'almost' = "
++                "essentially complete with only minor, easily repairable gaps; 'partial' = genuine but "
++                "limited progress with substantial missing or incorrect reasoning; 'incorrect' = no "
++                "meaningful correct progress."
++            ),
++        }
++        guidance = domain_guidance.get(domain, "You are a careful, critical expert judge.")
++        instruction = f"""{guidance}
+ 
+ Task input:
+ ```
+ {inputs}
+ ```
+ 
++Weigh the concrete evidence for and against each allowed label before deciding, then commit to the
++single best-supported label. Do not default to the most positive label.
++
+ Respond in JSON format with the following schema:
+ <json>
+ {{
+     "response": ...
+ }}
+ </json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+         instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
+         instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)

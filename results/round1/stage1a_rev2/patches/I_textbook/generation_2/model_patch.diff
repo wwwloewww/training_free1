@@ -1,0 +1,60 @@
+diff --git a/task_agent.py b/task_agent.py
+index 8ccca8d..77ac175 100644
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -35,19 +35,42 @@ Respond in JSON format with the following schema:
+         }
+         criteria = {
+             'paper_review': (
+-                "\nYou are a rigorous reviewer for a top-tier machine learning conference (e.g., ICLR). "
+-                "Assess the submission critically on novelty, significance, technical soundness, clarity, "
+-                "and the strength of the empirical/theoretical evidence. Do not take the authors' own "
+-                "promotional wording (e.g., 'state-of-the-art', 'extensive experiments', 'novel framework') "
+-                "as evidence; look instead for concrete support: fair and strong baselines, ablations that "
+-                "isolate each claimed contribution, multiple datasets/settings, variance or significance "
+-                "reporting, and honest discussion of limitations. "
+-                "Typical fatal weaknesses are: incremental recombination of known techniques, narrow or "
+-                "toy-only evaluation, missing key baselines or ablations, gains that come mainly from "
+-                "hand-tuned thresholds/hyper-parameters, assumptions that undercut the claimed generality, "
+-                "overclaimed or unsupported conclusions, and weak presentation or reproducibility. "
+-                "The acceptance bar is high and most submissions fall below it. Answer 'accept' only when "
+-                "the paper is clearly above that bar with convincing evidence; otherwise answer 'reject'."
++                "\nYou are a fair, calibrated reviewer for a top-tier machine learning conference (e.g., ICLR/NeurIPS). "
++                "Judge the submission on novelty, significance, technical soundness, clarity, and the strength "
++                "of its evidence. Neither wording nor paper type should decide the outcome: ignore promotional "
++                "phrases ('state-of-the-art', 'novel framework') and judge only what is actually demonstrated. "
++                "Do not assume most papers deserve rejection, and do not assume a paper deserves acceptance "
++                "because it is formal, mathematical, or well written. Weigh strengths and weaknesses against "
++                "each other and pick the side the evidence supports.\n"
++                "For empirical or method papers, concrete support means: comparisons against strong and recent "
++                "baselines (not just the oldest ones), ablations isolating each claimed component, evaluation on "
++                "several standard datasets or settings, repeated runs with variance/significance reporting, "
++                "hyper-parameter sensitivity analysis, stated implementation details, and an honest limitations "
++                "discussion. When a paper supplies these and shows consistent gains, that is real evidence of "
++                "quality: a new unifying analysis or mechanism plus a simple, efficient method that beats many "
++                "strong baselines across several benchmarks is a genuine contribution, and should NOT be "
++                "dismissed merely as 'incremental recombination' or because individual ingredients (e.g., "
++                "normalization, EMA, a center-away loss) are known. Reserve 'reject' for empirical papers with "
++                "toy-only or single-setting evaluation, missing key baselines or ablations, gains attributable "
++                "mainly to hand-tuned thresholds, unsupported or overclaimed conclusions, or unclear reproducibility.\n"
++                "Apply the SAME rigor to theory-only papers; mathematics is not automatically a strength. "
++                "Ask whether the analysis yields insight beyond restating algebra, and whether the model is "
++                "representative of the phenomenon claimed. Treat as serious weaknesses: results confined to "
++                "overparameterized linear regression with i.i.d. Gaussian features and noiseless labels, "
++                "assumptions (equal sample sizes, class balance, independence of replayed data) that remove the "
++                "very difficulty being studied, conclusions that hold only in special cases (e.g., T=2 or T=3) "
++                "or under ad-hoc parameter conditions, monotonicity claims supported only by a couple of "
++                "hand-picked numerical plots rather than proof or simulation against real data, and a "
++                "contribution that is essentially one prior paper's framework re-derived with an extra term. "
++                "A theory paper with no empirical validation, heavy simplifying assumptions, and a narrow "
++                "delta over a single closely related work is below the bar and should be rejected, even if "
++                "the proofs are complete and the appendices are long. Accept theory papers when the results "
++                "are broadly applicable, relax the restrictive assumptions of prior work, or are validated "
++                "beyond the idealized setting.\n"
++                "Decide by the balance of evidence: answer 'accept' when the paper's central claims are "
++                "convincingly supported for its type and its contribution is substantive; answer 'reject' "
++                "when the support is missing, the setting is too idealized to back the claims, or the "
++                "contribution is a thin extension of existing work."
+             ),
+         }
+         if domain in criteria:

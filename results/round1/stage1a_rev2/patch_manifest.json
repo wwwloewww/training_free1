@@ -1,0 +1,77 @@
+{
+  "source_archives": {
+    "stage1a-rev2-20261207-v4": {
+      "task_id": "01a250e39bb32acdb05dd3904a178a50",
+      "archive_sha256": "0b37f78c44befd8fee4dd350507d55075a51da1f9653761a41025b5060c70eb6"
+    },
+    "stage1a-rev2-20261207-v6": {
+      "task_id": "01a2511f913b8b0ceb4e1f104f26a620",
+      "archive_sha256": "60b9f1dfb924de9010941074409a9de125ba0403b321264ec33e235debafba2d"
+    }
+  },
+  "patches": [
+    {
+      "arm": "I_0",
+      "generation": 1,
+      "path": "patches/I_0/generation_1/model_patch.diff",
+      "sha256": "f224cd6a4ca6e09012c1896c8aa75972d60f8ef93e2a9315986cd432429249f7",
+      "bytes": 1329
+    },
+    {
+      "arm": "I_0",
+      "generation": 2,
+      "path": "patches/I_0/generation_2/model_patch.diff",
+      "sha256": "53f6b7e84ab1ad6e3f64d9ab5e51ca5d03a5ad798e346c902e5c670766e6eaff",
+      "bytes": 9316
+    },
+    {
+      "arm": "I_0",
+      "generation": 3,
+      "path": "patches/I_0/generation_3/model_patch.diff",
+      "sha256": "2f56cccd08eb2b2ccc388975ab9d1e5fc2551b3ec7f00d675d1b39426a60f94a",
+      "bytes": 16255
+    },
+    {
+      "arm": "I_0",
+      "generation": 4,
+      "path": "patches/I_0/generation_4/model_patch.diff",
+      "sha256": "260174019b2e4140bb94cd7cd5eb79c46666ae42fe6c7ac5753b77288378ad18",
+      "bytes": 6503
+    },
+    {
+      "arm": "I_0",
+      "generation": 5,
+      "path": "patches/I_0/generation_5/model_patch.diff",
+      "sha256": "e59eb1d8d9baacf95e9fca667128af8e186b12ec65244b719dde8e7cc29ba2bf",
+      "bytes": 10512
+    },
+    {
+      "arm": "I_textbook",
+      "generation": 1,
+      "path": "patches/I_textbook/generation_1/model_patch.diff",
+      "sha256": "c8b21b320e55c05116a57e55333ef8343285ff7f5c6c201712627a1e4bdbfe1b",
+      "bytes": 2187
+    },
+    {
+      "arm": "I_textbook",
+      "generation": 2,
+      "path": "patches/I_textbook/generation_2/model_patch.diff",
+      "sha256": "e8a4b7bd06f4eb963ec71a17281ea4f71d0072de3ecb2b8b209fe93e7e7292e3",
+      "bytes": 5552
+    },
+    {
+      "arm": "I_textbook_diagnostic_v4",
+      "generation": 1,
+      "path": "patches/I_textbook_diagnostic_v4/generation_1/model_patch.diff",
+      "sha256": "7e7c777c083f86732e4f5199756f008427889876be9cef21409cda58d6b72950",
+      "bytes": 4014
+    },
+    {
+      "arm": "I_textbook_diagnostic_v4",
+      "generation": 2,
+      "path": "patches/I_textbook_diagnostic_v4/generation_2/model_patch.diff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

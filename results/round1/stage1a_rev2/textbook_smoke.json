@@ -1,0 +1,323 @@
+{
+  "coach_arm": "I_textbook",
+  "requested_generations": 2,
+  "attempted_generations": 2,
+  "valid_diff_count": 2,
+  "valid_diff_rate": 1.0,
+  "acceptance_passed": true,
+  "admissions": [
+    {
+      "generation_id": 1,
+      "parent_id": "initial",
+      "coach_arm": "I_textbook",
+      "seed": 42,
+      "modified_files": [
+        "task_agent.py"
+      ],
+      "meta_agent_modified": false,
+      "diff_line_additions": 19,
+      "diff_line_deletions": 0,
+      "git_apply_check_passed": true,
+      "syntax_and_import_smoke_passed": true,
+      "container_coach_exit_code": 0,
+      "firewall_violation": false,
+      "firewall_details": {
+        "accepted": true,
+        "violations": [],
+        "restored": false
+      },
+      "fast_screen_score": 0.6,
+      "full_train_score": 0.6,
+      "validation_score": 1.0,
+      "valid_parent": true,
+      "admitted": true,
+      "evaluation_error": null,
+      "cumulative_tokens": 993985,
+      "cache_hit_rate": null,
+      "token_reconciliation": "reconciled_against_unchanged_global_ledger_with_unknown_reservations_retained",
+      "tools": {
+        "tool_calls": 3,
+        "blocked_tool_calls": 0,
+        "max_tool_calls": 40
+      },
+      "eval_access": {
+        "read_events_observed": [
+          "initial/train_failure_traces/44f5c28d03a37941eb9fc6b8935e620aff2a4ae66d776302e4d552b14fa0ae0b.md",
+          "initial/train_failure_traces/71018a09a69225cc4ee41b727ffd9a80bc78532f2a788c07d91e79c4ab0c1dce.md",
+          "initial/train_failure_traces/9e9bb714a7344b19c83595fba0542be3b751fb80fdc4250e988d26974a1daeea.md",
+          "initial/train_failure_traces/b6fbb4bd9a3e9c5fe37857edfac9c4f364ae33aa11ebbba41e0890a82e6c59cd.md",
+          "initial/train_failures.json",
+          "initial/train_summary.json",
+          "initial/val_summary.json",
+          "lineage.json"
+        ],
+        "open_events_observed": [
+          "initial/train_failure_traces/44f5c28d03a37941eb9fc6b8935e620aff2a4ae66d776302e4d552b14fa0ae0b.md",
+          "initial/train_failure_traces/71018a09a69225cc4ee41b727ffd9a80bc78532f2a788c07d91e79c4ab0c1dce.md",
+          "initial/train_failure_traces/9e9bb714a7344b19c83595fba0542be3b751fb80fdc4250e988d26974a1daeea.md",
+          "initial/train_failure_traces/b6fbb4bd9a3e9c5fe37857edfac9c4f364ae33aa11ebbba41e0890a82e6c59cd.md",
+          "initial/train_failures.json",
+          "initial/train_summary.json",
+          "initial/val_summary.json",
+          "lineage.json"
+        ],
+        "evidence": "host inotify during coach execution only",
+        "causal_use_claimed": false
+      },
+      "wall_seconds": 253.869,
+      "ended_utc": "2026-12-07T15:44:51.907911+00:00",
+      "parent_selection": "score_child_prop",
+      "edit_select_parent": false,
+      "selector_source_sha256": "80472d95d8d373cb4717d0ae1f405daafc9ec8cb7c9d557239569231baebf8e1",
+      "effective_valid_diff": true,
+      "independent_recomputed_scores": {
+        "train": 0.6,
+        "val": 1.0
+      },
+      "authoritative_cumulative_usage": {
+        "requests": 24,
+        "settled_requests": 24,
+        "unknown_requests": 0,
+        "unknown_request_fraction": 0.0,
+        "prompt_tokens": 961888,
+        "output_tokens": 32097,
+        "confirmed_total_tokens": 993985,
+        "unknown_reserved_tokens": 0,
+        "unknown_reserved_fraction_of_charged_upper": 0.0,
+        "charged_upper_bound": 993985,
+        "reasoning_tokens_observed": 30653,
+        "reasoning_telemetry_unknown_requests": 0,
+        "cache_telemetry_unknown_requests": 20,
+        "cached_prompt_tokens_observed": 458240,
+        "cache_telemetry_request_coverage": 0.16666666666666666,
+        "cache_hit_rate": null,
+        "observed_cache_hit_rate": 0.7454693346347812
+      },
+      "model_patch_sha256": "c8b21b320e55c05116a57e55333ef8343285ff7f5c6c201712627a1e4bdbfe1b"
+    },
+    {
+      "generation_id": 2,
+      "parent_id": "1",
+      "coach_arm": "I_textbook",
+      "seed": 42,
+      "modified_files": [
+        "task_agent.py"
+      ],
+      "meta_agent_modified": false,
+      "diff_line_additions": 36,
+      "diff_line_deletions": 13,
+      "git_apply_check_passed": true,
+      "syntax_and_import_smoke_passed": true,
+      "container_coach_exit_code": 0,
+      "firewall_violation": false,
+      "firewall_details": {
+        "accepted": true,
+        "violations": [],
+        "restored": false
+      },
+      "fast_screen_score": 0.4,
+      "full_train_score": 0.4,
+      "validation_score": 0.4,
+      "valid_parent": true,
+      "admitted": true,
+      "evaluation_error": null,
+      "cumulative_tokens": 1875102,
+      "cache_hit_rate": null,
+      "token_reconciliation": "reconciled_against_unchanged_global_ledger_with_unknown_reservations_retained",
+      "tools": {
+        "tool_calls": 4,
+        "blocked_tool_calls": 0,
+        "max_tool_calls": 40
+      },
+      "eval_access": {
+        "read_events_observed": [
+          "gen1/train_failure_traces/9e9bb714a7344b19c83595fba0542be3b751fb80fdc4250e988d26974a1daeea.md",
+          "gen1/train_failure_traces/cffa5e071f8051feaf053b949f331111f905414f727393831e9bc6e05eff42d0.md",
+          "gen1/train_failures.json",
+          "gen1/train_summary.json",
+          "gen1/val_summary.json",
+          "initial/train_summary.json",
+          "initial/val_summary.json",
+          "lineage.json"
+        ],
+        "open_events_observed": [
+          "gen1/train_failure_traces/9e9bb714a7344b19c83595fba0542be3b751fb80fdc4250e988d26974a1daeea.md",
+          "gen1/train_failure_traces/cffa5e071f8051feaf053b949f331111f905414f727393831e9bc6e05eff42d0.md",
+          "gen1/train_failures.json",
+          "gen1/train_summary.json",
+          "gen1/val_summary.json",
+          "initial/train_summary.json",
+          "initial/val_summary.json",
+          "lineage.json"
+        ],
+        "evidence": "host inotify during coach execution only",
+        "causal_use_claimed": false
+      },
+      "wall_seconds": 390.453,
+      "ended_utc": "2026-12-07T15:51:22.361567+00:00",
+      "parent_selection": "score_child_prop",
+      "edit_select_parent": false,
+      "selector_source_sha256": "80472d95d8d373cb4717d0ae1f405daafc9ec8cb7c9d557239569231baebf8e1",
+      "effective_valid_diff": true,
+      "independent_recomputed_scores": {
+        "train": 0.4,
+        "val": 0.4
+      },
+      "authoritative_cumulative_usage": {
+        "requests": 40,
+        "settled_requests": 40,
+        "unknown_requests": 0,
+        "unknown_request_fraction": 0.0,
+        "prompt_tokens": 1823972,
+        "output_tokens": 51130,
+        "confirmed_total_tokens": 1875102,
+        "unknown_reserved_tokens": 0,
+        "unknown_reserved_fraction_of_charged_upper": 0.0,
+        "charged_upper_bound": 1875102,
+        "reasoning_tokens_observed": 46547,
+        "reasoning_telemetry_unknown_requests": 0,
+        "cache_telemetry_unknown_requests": 30,
+        "cached_prompt_tokens_observed": 1023488,
+        "cache_telemetry_request_coverage": 0.25,
+        "cache_hit_rate": null,
+        "observed_cache_hit_rate": 0.7883627512526526
+      },
+      "model_patch_sha256": "e8a4b7bd06f4eb963ec71a17281ea4f71d0072de3ecb2b8b209fe93e7e7292e3"
+    }
+  ],
+  "source_run_id": "stage1a-rev2-20261207-v6",
+  "prior_infrastructure_diagnostic": {
+    "source_run_id": "stage1a-rev2-20261207-v4",
+    "archive_sha256": "0b37f78c44befd8fee4dd350507d55075a51da1f9653761a41025b5060c70eb6",
+    "attempted_generations": 2,
+    "valid_diff_count": 1,
+    "admissions": [
+      {
+        "generation_id": 1,
+        "parent_id": "initial",
+        "coach_arm": "I_textbook",
+        "seed": 42,
+        "modified_files": [
+          "task_agent.py"
+        ],
+        "meta_agent_modified": false,
+        "diff_line_additions": 39,
+        "diff_line_deletions": 5,
+        "git_apply_check_passed": true,
+        "syntax_and_import_smoke_passed": true,
+        "container_coach_exit_code": 0,
+        "firewall_violation": false,
+        "firewall_details": {
+          "accepted": true,
+          "violations": [],
+          "restored": false
+        },
+        "fast_screen_score": 0.8,
+        "full_train_score": 0.8,
+        "validation_score": 0.8,
+        "valid_parent": true,
+        "admitted": true,
+        "evaluation_error": null,
+        "cumulative_tokens": null,
+        "cache_hit_rate": null,
+        "token_reconciliation": "pending_authoritative_local_ledger",
+        "tools": {
+          "tool_calls": 7,
+          "blocked_tool_calls": 0,
+          "max_tool_calls": 40
+        },
+        "eval_access": {
+          "read_events_observed": [
+            "initial/train_failure_traces/44f5c28d03a37941eb9fc6b8935e620aff2a4ae66d776302e4d552b14fa0ae0b.md",
+            "initial/train_failure_traces/71018a09a69225cc4ee41b727ffd9a80bc78532f2a788c07d91e79c4ab0c1dce.md",
+            "initial/train_failure_traces/9e9bb714a7344b19c83595fba0542be3b751fb80fdc4250e988d26974a1daeea.md",
+            "initial/train_failure_traces/b6fbb4bd9a3e9c5fe37857edfac9c4f364ae33aa11ebbba41e0890a82e6c59cd.md",
+            "initial/train_failures.json",
+            "initial/train_summary.json",
+            "initial/val_summary.json",
+            "lineage.json"
+          ],
+          "open_events_observed": [
+            "initial/train_failure_traces/44f5c28d03a37941eb9fc6b8935e620aff2a4ae66d776302e4d552b14fa0ae0b.md",
+            "initial/train_failure_traces/71018a09a69225cc4ee41b727ffd9a80bc78532f2a788c07d91e79c4ab0c1dce.md",
+            "initial/train_failure_traces/9e9bb714a7344b19c83595fba0542be3b751fb80fdc4250e988d26974a1daeea.md",
+            "initial/train_failure_traces/b6fbb4bd9a3e9c5fe37857edfac9c4f364ae33aa11ebbba41e0890a82e6c59cd.md",
+            "initial/train_failures.json",
+            "initial/train_summary.json",
+            "initial/val_summary.json",
+            "lineage.json"
+          ],
+          "evidence": "host inotify during coach execution only",
+          "causal_use_claimed": false
+        },
+        "wall_seconds": 255.895,
+        "ended_utc": "2026-12-07T14:38:36.497044+00:00",
+        "parent_selection": "score_child_prop",
+        "edit_select_parent": false,
+        "selector_source_sha256": "80472d95d8d373cb4717d0ae1f405daafc9ec8cb7c9d557239569231baebf8e1",
+        "effective_valid_diff": true
+      },
+      {
+        "generation_id": 2,
+        "parent_id": "1",
+        "coach_arm": "I_textbook",
+        "seed": 42,
+        "modified_files": [],
+        "meta_agent_modified": false,
+        "diff_line_additions": 0,
+        "diff_line_deletions": 0,
+        "git_apply_check_passed": false,
+        "syntax_and_import_smoke_passed": false,
+        "container_coach_exit_code": 1,
+        "firewall_violation": false,
+        "firewall_details": {
+          "accepted": true,
+          "violations": [],
+          "restored": false
+        },
+        "fast_screen_score": null,
+        "full_train_score": null,
+        "validation_score": null,
+        "valid_parent": false,
+        "admitted": false,
+        "evaluation_error": null,
+        "cumulative_tokens": null,
+        "cache_hit_rate": null,
+        "token_reconciliation": "pending_authoritative_local_ledger",
+        "tools": {
+          "tool_calls": 0,
+          "blocked_tool_calls": 0,
+          "max_tool_calls": 40
+        },
+        "eval_access": {
+          "read_events_observed": [
+            "gen1/train_summary.json",
+            "gen1/val_summary.json",
+            "initial/train_summary.json",
+            "initial/val_summary.json"
+          ],
+          "open_events_observed": [
+            "gen1/train_summary.json",
+            "gen1/val_summary.json",
+            "initial/train_summary.json",
+            "initial/val_summary.json"
+          ],
+          "evidence": "host inotify during coach execution only",
+          "causal_use_claimed": false
+        },
+        "wall_seconds": 12.386,
+        "ended_utc": "2026-12-07T14:38:48.883433+00:00",
+        "parent_selection": "score_child_prop",
+        "edit_select_parent": false,
+        "selector_source_sha256": "80472d95d8d373cb4717d0ae1f405daafc9ec8cb7c9d557239569231baebf8e1",
+        "effective_valid_diff": false
+      }
+    ],
+    "reason": "Evolved parent ID 1 was looked up as directory 1 instead of gen1; failed before any generation-2 model call"
+  },
+  "including_technical_diagnostic": {
+    "attempted_generations": 4,
+    "valid_diff_count": 3,
+    "valid_diff_rate": 0.75
+  }
+}

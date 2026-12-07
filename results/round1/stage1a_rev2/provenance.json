@@ -1,0 +1,30 @@
+{
+  "stage": "1A",
+  "revision": "Stage1A-Rev2",
+  "stage1b_started": false,
+  "source_archives": {
+    "stage1a-rev2-20261207-v4": {
+      "task_id": "01a250e39bb32acdb05dd3904a178a50",
+      "archive_sha256": "0b37f78c44befd8fee4dd350507d55075a51da1f9653761a41025b5060c70eb6"
+    },
+    "stage1a-rev2-20261207-v6": {
+      "task_id": "01a2511f913b8b0ceb4e1f104f26a620",
+      "archive_sha256": "60b9f1dfb924de9010941074409a9de125ba0403b321264ec33e235debafba2d"
+    }
+  },
+  "runtime_commits": {
+    "calibration_and_I0": "193da998201e659b128d2ccb4063d9fa3c5543e2",
+    "fixed_coach_recheck": "2d76f9776d60ac8da32858924d431c7362eea990"
+  },
+  "upstream_commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d",
+  "s0_source_collection_sha256": "b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73",
+  "original_split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "audit_source_sha256": "564decf5e7a0cc09c89476d7d95177fb5b968609d9a6fc6225bd8dcb49beff71",
+  "coordinators_exited": true,
+  "workers_official_status": "SUCCESS/FINISHED",
+  "raw_actor_code_executed_on_mac": false,
+  "raw_trajectories_in_git": false,
+  "ledger_reset": false,
+  "unknown_reservations_released": false,
+  "hard_token_budget": 49000000
+}
