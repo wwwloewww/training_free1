@@ -22,7 +22,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run-id', required=True)
     parser.add_argument('--resume-plan', type=Path)
+    parser.add_argument('--textbook-only', action='store_true',
+                        help='Recheck fixed coach after an infrastructure fix; retain the prior five-generation run')
     args = parser.parse_args()
+    assert not args.textbook_only or args.resume_plan, 'A recheck must identify its retained prior run'
     subprocess.run([sys.executable, '-m', 'experiments.round1_hyperagents.contract_seed'], check=True)
     plan_path = ROOT / 'work/baseline_plans' / args.run_id / 'plan.json'
     if plan_path.exists():
@@ -68,6 +71,7 @@ def main():
                'solver_deepseek':'deepseek-v4-pro', 'solver_cross':'glm-5', 'coach_qwen':'qwen4-max'}
     config.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY, case_concurrency=6,
                   solver_threads_by_alias={'solver_qwen':16,'solver_glm':8,'solver_deepseek':4})
+    config['micro_arms'] = ['I_textbook'] if args.textbook_only else ['I_textbook','I_0']
     if args.resume_plan:
         previous = json.loads(args.resume_plan.read_text())
         receipt = json.loads((args.resume_plan.parent/'retrieved/collection_receipt.json').read_text())
@@ -83,7 +87,8 @@ def main():
     private.chmod(0o600)
     plan.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY,
                 solver_candidates=['solver_qwen', 'solver_glm', 'solver_deepseek'],
-                textbook_generations=2, micro_generations=5)
+                textbook_generations=2, micro_generations=0 if args.textbook_only else 5,
+                micro_arms=config['micro_arms'])
     plan['resource_profile'] = {'worker_cpu':12, 'worker_memory_mb':24576, 'gpu':0,
                                'case_concurrency':6, 'proxy_max_concurrency':32,
                                'qwen_solver_threads_per_case':16,'reservation_tokens_per_request':1200000}
@@ -95,7 +100,7 @@ def main():
     (target / 'source-manifest.json').write_text(json.dumps(manifest, indent=2))
     print(json.dumps({'plan':str(plan_path), 'bundle':str(target), 'stage':'1A', 'revision':'Rev2',
                       'solver_candidates':3, 'baseline_predictions_requested':300,
-                      'textbook_generations':2, 'micro_generations':5, 'gpu':0}))
+                      'textbook_generations':2, 'micro_generations':plan['micro_generations'], 'gpu':0}))
 
 
 if __name__ == '__main__':

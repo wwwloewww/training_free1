@@ -14,6 +14,15 @@ decides its eligibility. Do not access validation examples or sealed data.
 '''
 
 
+def parent_history(history, parent_id):
+    """Selector IDs are numeric; evaluated node directories use a gen prefix."""
+    if parent_id == 'initial':
+        return Path(history) / 'initial'
+    if not str(parent_id).isdigit():
+        raise ValueError('Invalid parent generation ID')
+    return Path(history) / ('gen' + str(parent_id))
+
+
 def run(config):
     from agent.llm_withtools import chat_with_agent
     from utils.thread_logger import ThreadLoggerManager
@@ -24,13 +33,14 @@ def run(config):
             summaries[folder.name] = {p.name: json.loads(p.read_text())
                                      for p in sorted(folder.glob('*_summary.json'))}
     parent = config['parent_id']
-    failures = json.loads((history / parent / 'train_failures.json').read_text())
+    parent_dir = parent_history(history, parent)
+    failures = json.loads((parent_dir / 'train_failures.json').read_text())
     selected = random.Random(42).sample(failures, min(5, len(failures)))
     traces = {}
     import hashlib
     for item in selected:
         name = hashlib.sha256(item['id'].encode()).hexdigest() + '.md'
-        path = history / parent / 'train_failure_traces' / name
+        path = parent_dir / 'train_failure_traces' / name
         if path.exists():
             traces[item['id']] = path.read_text()
     diagnostics = {'aggregate_scores':summaries,

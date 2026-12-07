@@ -1,0 +1,71 @@
+{
+  "source_archive_sha256": "e0542e928b54243c44fec6b0ceab426769c53985f487a174a12ff385d7f1ca36",
+  "cases": [
+    {
+      "alias": "solver_qwen",
+      "model": "qwen3.6-plus-2026-04-02",
+      "domain": "paper_review",
+      "status": "complete",
+      "n_completed": 50,
+      "accuracy": 0.6,
+      "legal_label_rate": 1.0,
+      "independent_correct": 30,
+      "independent_recompute_passed": true
+    },
+    {
+      "alias": "solver_qwen",
+      "model": "qwen3.6-plus-2026-04-02",
+      "domain": "imo_grading",
+      "status": "complete",
+      "n_completed": 50,
+      "accuracy": 0.5,
+      "legal_label_rate": 1.0,
+      "independent_correct": 25,
+      "independent_recompute_passed": true
+    },
+    {
+      "alias": "solver_deepseek",
+      "model": "deepseek-v4-pro",
+      "domain": "paper_review",
+      "status": "complete",
+      "n_completed": 50,
+      "accuracy": 0.58,
+      "legal_label_rate": 0.8,
+      "independent_correct": 29,
+      "independent_recompute_passed": true
+    },
+    {
+      "alias": "solver_glm",
+      "model": "glm-5",
+      "domain": "paper_review",
+      "status": "complete",
+      "n_completed": 50,
+      "accuracy": 0.62,
+      "legal_label_rate": 1.0,
+      "independent_correct": 31,
+      "independent_recompute_passed": true
+    },
+    {
+      "alias": "solver_deepseek",
+      "model": "deepseek-v4-pro",
+      "domain": "imo_grading",
+      "status": "complete",
+      "n_completed": 50,
+      "accuracy": 0.52,
+      "legal_label_rate": 0.88,
+      "independent_correct": 26,
+      "independent_recompute_passed": true
+    },
+    {
+      "alias": "solver_glm",
+      "model": "glm-5",
+      "domain": "imo_grading",
+      "status": "infrastructure_incomplete",
+      "n_completed": 34,
+      "accuracy": null,
+      "legal_label_rate": null
+    }
+  ],
+  "missing_scored_as_wrong": false,
+  "stage1a_acceptance_passed": false
+}

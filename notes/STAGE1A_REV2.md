@@ -23,3 +23,5 @@
 上界依据：https://help.aliyun.com/zh/model-studio/qwen3-6-plus 、https://help.aliyun.com/zh/model-studio/qwen4-max 、https://help.aliyun.com/zh/model-studio/deepseek-v4-pro 、https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions （max_tokens语义）及 https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/model-card-zai-glm-5.html （GLM-5原生200K上下文）。完整请求按实际usage结算；单次若突破预留仍会强制失败并保留审计，不能释放未知预留来增加并发。
 
 活跃流式总时限修正：v3的GLM IMO出现长推理，初始实现把600秒同时作为空闲读超时和SSE总墙钟时限。已平滑切换为读超时600秒、总墙钟1200秒（仍低于远端RPC1500秒/桥1530秒），输入、模型思考/输出参数及已完成答案不改。切换前已有3条GLM请求在约600秒截止，新增3×1.2M=3.6M未知预留，必须保留在同一总账本并计入完整Rev2汇总；不得称本轮零中断。独立记录修复后窗口的稳定性，同时完整展示修复前损失，不用窗口统计替换总账。
+
+SDK传输再次核验：v3最终归档284份完成答案，GLM IMO缺16题；全轮新增11笔未知预留13.2M，旧五笔10M仍保留。此前的3笔3.6M是中途快照。查明Linux LiteLLM另有隐含600秒客户端超时，早于代理1200秒截止并触发自动重试；新的可信适配器强制客户端5100秒、自动重试0，RPC4800秒、桥4830秒，代理空闲读600秒/总墙钟3600秒。所有模型、温度、输出长度、源码种子与评分逻辑不变。实际Linux SDK在任何付费调用前执行合成200/503两请求测试，要求失败请求不重试；结果以远端产物为准。v4继续12CPU/24GiB/GPU0，Qwen每域16线程、GLM每域8线程、DeepSeek每域4线程，代理最多32路并受剩余总账限制。复用全部284份完成答案，仅补16缺失；Qwen既有双域净空通过后，缺失GLM标定可与技术微冒烟并行，固定教练2代仍先于I0五代。

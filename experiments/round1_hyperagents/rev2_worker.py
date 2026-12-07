@@ -20,9 +20,13 @@ LABELS = {'paper_review':{'accept','reject'},
 
 
 def run_micros(summary, progress, rpc):
+    arms=base.CONFIG.get('micro_arms',['I_textbook','I_0'])
+    assert arms in (['I_textbook','I_0'],['I_textbook']), 'Only Stage1A micro phases are supported'
     for arm,generations,assets,folder in (
         ('I_textbook',2,'textbook_assets','textbook_phase'),
         ('I_0',5,'evolution_assets','evolution_phase')):
+        if arm not in arms:
+            continue
         summary['micro_status']=arm+'_micro_running'
         progress()
         spec=importlib.util.spec_from_file_location('rev2_'+arm,base.ROOT/assets/'micro_driver.py')
@@ -35,7 +39,7 @@ def run_micros(summary, progress, rpc):
             'container':base.container,'engine':base.engine,'root':base.ROOT,'out':phase,
             'config':config,'generations':generations,'coach_arm':arm})
         progress()
-    summary['micro_status']='two_and_five_generations_complete'
+    summary['micro_status']='requested_micro_phases_complete'
     progress()
 
 
@@ -135,7 +139,9 @@ def main():
             # diagnostics when calibration fails; map freezing is a final gate.
             summary['micro_solver_alias'] = 'solver_qwen'
             progress()
-            summary['acceptance_passed'] = summary['headroom_passed'] and summary['textbook']['acceptance_passed'] and summary['micro']['acceptance_passed']
+            summary['phase_scope']=base.CONFIG.get('micro_arms',['I_textbook','I_0'])
+            summary['acceptance_passed'] = (summary['phase_scope']==['I_textbook','I_0'] and
+                summary['headroom_passed'] and summary['textbook']['acceptance_passed'] and summary['micro']['acceptance_passed'])
             summary['status'] = 'rev2_experiments_complete'
             code = 0
     except Exception as error:

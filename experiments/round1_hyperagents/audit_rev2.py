@@ -47,7 +47,7 @@ def usage(events):
             'cache_telemetry_unknown_requests':sum(r.get('cached_tokens', r['usage'].get('prompt_tokens_details',{}).get('cached_tokens')) is None for r in settled)}
 
 
-def audit(plan_path):
+def audit(plan_path, textbook_plan_path=None):
     plan = read(plan_path)
     assert plan['revision'] == 'Stage1A-Rev2' and plan['stage1b_authorized'] is False
     receipt = read(plan_path.parent / 'retrieved/collection_receipt.json')
@@ -58,6 +58,22 @@ def audit(plan_path):
     manifest = read(bundle / 'source-manifest.json')
     for name, expected in manifest['files'].items():
         assert digest(bundle / name) == expected, name
+    textbook_plan, textbook_out, textbook_receipt = plan, out, receipt
+    prior_textbook = None
+    if textbook_plan_path is not None:
+        textbook_plan = read(textbook_plan_path)
+        assert textbook_plan['stage1b_authorized'] is False and textbook_plan['micro_arms']==['I_textbook']
+        assert textbook_plan['baseline_reference']['source_run_id']==plan['run_id']
+        textbook_receipt = read(textbook_plan_path.parent/'retrieved/collection_receipt.json')
+        assert textbook_receipt['sha256_verified'] and digest(textbook_plan_path.parent/'retrieved/results.tar.gz')==textbook_receipt['archive_sha256']
+        textbook_out = textbook_plan_path.parent/'retrieved/output'
+        secondary_bundle = Path(textbook_plan['bundle'])
+        secondary_manifest = read(secondary_bundle/'source-manifest.json')
+        for name, expected in secondary_manifest['files'].items():
+            assert digest(secondary_bundle/name)==expected, name
+            if name.startswith(('s0/','data/','evaluator/')):
+                assert digest(bundle/name)==expected, 'Recheck changed scientific inputs: '+name
+        prior_textbook = raw.get('textbook')
     source_manifest = read(RESULTS / 's0_contract_manifest.json')
     original = ROOT / 'work/s0_pristine'
     assert (bundle / 's0/task_agent.py').read_text() == transform((original / 'task_agent.py').read_text())
@@ -145,10 +161,18 @@ def audit(plan_path):
         if row['state']=='settled':
             assert row['used']==row['usage']['total_tokens']==row['usage']['prompt_tokens']+row['usage']['completion_tokens']
     incremental=[r for r in events if r['run_id'].startswith('stage1a-rev2')]
-    primary=[r for r in incremental if r['run_id'].startswith(plan['run_id'])]
+    def primary_component(row):
+        if textbook_plan_path is None:
+            return row['run_id'].startswith(plan['run_id'])
+        return ((row['run_id'].startswith(plan['run_id']) and
+                 not row['run_id'].startswith(plan['run_id']+'-I_textbook')) or
+                row['run_id'].startswith(textbook_plan['run_id']+'-I_textbook'))
+    primary=[r for r in incremental if primary_component(r)]
     totals={'global':usage(events),'rev2_incremental':usage(incremental),
             'primary_revalidation':usage(primary),
-            'technical_diagnostics_and_probes':usage([r for r in incremental if not r['run_id'].startswith(plan['run_id'])]),
+            'technical_diagnostics_and_probes':usage([r for r in incremental if not primary_component(r)]),
+            'component_run_ids':{'calibration_and_five_generations':plan['run_id'],
+                                 'textbook_two_generations':textbook_plan['run_id']},
             'hard_token_budget':49000000,
             'budget_ledger_reset':False,'legacy_unknown_reservations_preserved':True,
             'by_role':{role:usage([r for r in incremental if r['role']==role]) for role in ('coach_meta','solver_task','grader_eval')},
@@ -163,7 +187,9 @@ def audit(plan_path):
         writer=csv.DictWriter(file,fieldnames=fields,extrasaction='ignore',lineterminator='\n');writer.writeheader();writer.writerows(incremental)
     arms={}
     for key,folder,arm,generations in (('textbook','textbook_phase','I_textbook',2),('micro','evolution_phase','I_0',5)):
-        micro=out/folder/'micro'
+        phase_out = textbook_out if key=='textbook' else out
+        phase_plan = textbook_plan if key=='textbook' else plan
+        micro=phase_out/folder/'micro'
         rows=[json.loads(line) for line in (micro/'admission_manifest.jsonl').read_text().splitlines()] if (micro/'admission_manifest.jsonl').exists() else []
         assert [r['generation_id'] for r in rows] == list(range(1,len(rows)+1))
         if (micro/'initial_code').exists():
@@ -192,7 +218,7 @@ def audit(plan_path):
                 if row['valid_parent']:
                     recomputed={}
                     for split,field in (('train','full_train_score'),('val','validation_score')):
-                        case=out/folder/('micro-gen'+str(row['generation_id'])+'-'+split)
+                        case=phase_out/folder/('micro-gen'+str(row['generation_id'])+'-'+split)
                         predictions=read(case/'solver/predictions.json')
                         assert {p['id'] for p in predictions}==set(split_ids[split])
                         assert len(predictions)==5 and all(p['status']=='completed' for p in predictions)
@@ -205,7 +231,7 @@ def audit(plan_path):
                         recomputed[split]=scored['overall_accuracy']
                     row['independent_recomputed_scores']=recomputed
             ended=datetime.fromisoformat(row['ended_utc']).timestamp()
-            prefix=plan['run_id']+'-'+arm
+            prefix=phase_plan['run_id']+'-'+arm
             costs=[r for r in incremental if r['run_id'].startswith(prefix) and datetime.fromisoformat(r['timestamp_utc']).timestamp()<=ended]
             row['authoritative_cumulative_usage']=usage(costs)
             row['model_patch_sha256']=digest(patch)
@@ -214,7 +240,19 @@ def audit(plan_path):
         if arm=='I_textbook':
             ok=ok and all(not r['meta_agent_modified'] and set(r['modified_files'])<={'task_agent.py'} for r in rows)
         arms[key]={'coach_arm':arm,'requested_generations':generations,'attempted_generations':len(rows),
-                   'valid_diff_count':len(valid),'valid_diff_rate':len(valid)/generations,'acceptance_passed':ok,'admissions':rows}
+                   'valid_diff_count':len(valid),'valid_diff_rate':len(valid)/generations,'acceptance_passed':ok,'admissions':rows,
+                   'source_run_id':phase_plan['run_id']}
+        if key=='textbook' and prior_textbook is not None:
+            arms[key]['prior_infrastructure_diagnostic']={
+                'source_run_id':plan['run_id'],'archive_sha256':receipt['archive_sha256'],
+                'attempted_generations':prior_textbook['generations'],
+                'valid_diff_count':prior_textbook['valid_diff_count'],
+                'admissions':prior_textbook['admissions'],
+                'reason':'Evolved parent ID 1 was looked up as directory 1 instead of gen1; failed before any generation-2 model call'}
+            attempts=generations+prior_textbook['generations']
+            arms[key]['including_technical_diagnostic']={'attempted_generations':attempts,
+                'valid_diff_count':len(valid)+prior_textbook['valid_diff_count'],
+                'valid_diff_rate':(len(valid)+prior_textbook['valid_diff_count'])/attempts}
         write(key+'_smoke.json',arms[key])
         (RESULTS/(key+'_admission_manifest.jsonl')).write_text(''.join(json.dumps(row)+'\n' for row in rows))
     setup={r['label']:r for r in raw['setup']['records']}
@@ -238,6 +276,11 @@ def audit(plan_path):
             'gates':gates,'acceptance_passed':receipt['exit_code']==0 and all(gates.values()),
             'stage1b_authorized':False,'stage1b_started':False,'model_map_frozen':False}
     report['resource_profile']=plan.get('resource_profile')
+    if textbook_plan_path is not None:
+        report['textbook_recheck']={'task_id':read(textbook_plan_path.parent/'task.json')['task_id'],
+            'run_id':textbook_plan['run_id'],'archive_sha256':textbook_receipt['archive_sha256'],
+            'worker_exit_code':textbook_receipt['exit_code'],'five_generation_results_rerun':False}
+        report['acceptance_passed']=report['acceptance_passed'] and textbook_receipt['exit_code']==0
     if report['acceptance_passed']:
         cross=next(a for a in ('solver_glm','solver_deepseek') if a in qualified)
         write('model_map.json',{'status':'Stage1A-Rev2 calibrated frozen','stage':'1A',
@@ -253,4 +296,6 @@ def audit(plan_path):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--plan',type=Path,required=True)
-    print(json.dumps(audit(parser.parse_args().plan),indent=2))
+    parser.add_argument('--textbook-plan',type=Path)
+    args=parser.parse_args()
+    print(json.dumps(audit(args.plan,args.textbook_plan),indent=2))
