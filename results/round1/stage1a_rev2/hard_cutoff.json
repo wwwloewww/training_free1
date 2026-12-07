@@ -3,12 +3,12 @@
   "status": "real_provider_http_cutoff",
   "acceptance_passed": true,
   "source_sha256": {
-    "infra/proxy/service.py": "4f9a1c28d1c1b239b656d59ee3428d03ce7ca7207fc0b450e9c6e94351588384",
-    "infra/proxy/streaming.py": "bdf29346246f7ffa527dc6f52e922f6065e400f956bc8d31ffe7e21d8d0bd16c",
+    "infra/proxy/service.py": "f688dd29035cc4a40c6c504a9eead931fc524dbce86689b723b32def8bbd4ab8",
+    "infra/proxy/streaming.py": "704e440a08de48c6461bbddf7eb7bcfc7770da446719f4b65fcdffd49196512f",
     "infra/proxy/ledger.py": "e13351b0521058622f61c040ce7d4aa353aae242ec768b307821858e8e94b0bd",
     "experiments/round1_hyperagents/real_cutoff_test.py": "66da04e65ecab70030c2c46deec3f19ec6ff7ec98a0b57e7897463d95a8675de"
   },
-  "run_id": "cutoff-20261207T132931",
+  "run_id": "cutoff-20261207T142138",
   "model": "qwen3.6-plus-2026-04-02",
   "HARD_TOKEN_BUDGET": 36,
   "budget_rule": "two copies of measured fixed prompt plus provider max_tokens=1, non-thinking",
@@ -30,12 +30,12 @@
   ],
   "ledger": [
     {
-      "request_id": "67c3b063eb4b44048fae59be5fa99d84",
+      "request_id": "8b5177ddb970427f8b2f08ae330df7bf",
       "state": "settled",
       "reserved": 18,
       "used": 18,
-      "timestamp_utc": "2026-12-07T13:29:32.063341+00:00",
-      "run_id": "cutoff-20261207T132931",
+      "timestamp_utc": "2026-12-07T14:21:39.583119+00:00",
+      "run_id": "cutoff-20261207T142138",
       "stage": "1A",
       "seed": 42,
       "role": "solver_task",
@@ -51,7 +51,7 @@
       "reservation_bound_basis": "legacy_conservative_context_bound",
       "duplicate_legacy_text_fields_removed": 0,
       "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
-      "latency_ms": 662,
+      "latency_ms": 769,
       "prompt_tokens": 17,
       "output_tokens": 1,
       "total_tokens": 18,
@@ -64,7 +64,7 @@
         "upstream_stream": true,
         "include_usage": true,
         "stream_chunks": 4,
-        "first_chunk_ms": 0,
+        "first_chunk_ms": 737,
         "stream_done_seen": true,
         "reasoning_content_characters": 0
       },
@@ -75,15 +75,15 @@
         "total_tokens": 18,
         "completion_tokens": 1
       },
-      "timestamp": 1796650172.726675
+      "timestamp": 1796653300.35429
     },
     {
-      "request_id": "ce5b670429aa4b28935aae485143fa9f",
+      "request_id": "37d6099a1e0a4671a7b99000e4d60e19",
       "state": "settled",
       "reserved": 18,
       "used": 18,
-      "timestamp_utc": "2026-12-07T13:29:32.729935+00:00",
-      "run_id": "cutoff-20261207T132931",
+      "timestamp_utc": "2026-12-07T14:21:40.355639+00:00",
+      "run_id": "cutoff-20261207T142138",
       "stage": "1A",
       "seed": 42,
       "role": "solver_task",
@@ -99,7 +99,7 @@
       "reservation_bound_basis": "legacy_conservative_context_bound",
       "duplicate_legacy_text_fields_removed": 0,
       "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
-      "latency_ms": 801,
+      "latency_ms": 851,
       "prompt_tokens": 17,
       "output_tokens": 1,
       "total_tokens": 18,
@@ -112,7 +112,7 @@
         "upstream_stream": true,
         "include_usage": true,
         "stream_chunks": 4,
-        "first_chunk_ms": 0,
+        "first_chunk_ms": 813,
         "stream_done_seen": true,
         "reasoning_content_characters": 0
       },
@@ -123,10 +123,10 @@
         "total_tokens": 18,
         "completion_tokens": 1
       },
-      "timestamp": 1796650173.533576
+      "timestamp": 1796653301.20817
     }
   ],
-  "elapsed_seconds": 1.474,
+  "elapsed_seconds": 1.63,
   "completed_usage_records_saved": 2,
   "retries_after_exhaustion": 0
 }

@@ -80,7 +80,8 @@ def solve(rpc, alias, tag, items):
     try:
         result = container('tf1-'+tag,[('s0','/initial','ro'),(inputs,'/input','ro'),
             (result_dir,'/output','rw'),(case/'proxy','/proxy','ro'),
-            ('solver_runner.py','/runner.py','ro')],['python','/runner.py'],env={
+            ('solver_runner.py','/runner.py','ro'),('sdk_transport.py','/sdk_transport.py','ro')],['python','/runner.py'],
+            timeout=14400,env={
             'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
             'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
             'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/initial')

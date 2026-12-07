@@ -9,6 +9,7 @@ import sys
 import threading
 from solver_runner import Bridge
 from tool_limits import protect
+from sdk_transport import configure_sdk
 
 
 def main():
@@ -24,6 +25,7 @@ def main():
     server=http.server.ThreadingHTTPServer(('127.0.0.1',8080),Bridge)
     threading.Thread(target=server.serve_forever,daemon=True).start()
     sys.path.insert(0,'/workspace')
+    configure_sdk()
     counts={'tool_calls':0,'blocked_tool_calls':0,'max_tool_calls':40}
     try:
         modules=[]

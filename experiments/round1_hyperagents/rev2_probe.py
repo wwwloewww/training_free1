@@ -6,6 +6,7 @@ from infra.proxy.service import Proxy, load_api
 
 POLICY = {model: {'enable_thinking': True, 'description': 'Rev2 fixed thinking enabled',
                  'reservation_tokens':1200000,
+                 'stream_wall_seconds':3600,
                  'reservation_basis':'Official context/input <=1M. Qwen3.6: input991808+reasoning81920+answer16384=1090112. Qwen4/DeepSeek max_tokens caps reasoning+answer. GLM <=200K input plus131072 reasoning/output. 1.2M includes safety margin; no request limits or model parameters changed.'}
           for model in ('qwen4-max', 'qwen3.6-plus-2026-04-02', 'glm-5', 'deepseek-v4-pro')}
 

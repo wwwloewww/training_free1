@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from infra.oss import sign
 
 from experiments.round1_hyperagents.prepare_micro_artifact import SELECTOR_HEADER, SELECTOR_FOOTER
 from experiments.round1_hyperagents.rev2_probe import POLICY
@@ -20,6 +21,7 @@ SHA = '59a68f672dfb92c74aeb7e61535d776fb36e172d'
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run-id', required=True)
+    parser.add_argument('--resume-plan', type=Path)
     args = parser.parse_args()
     subprocess.run([sys.executable, '-m', 'experiments.round1_hyperagents.contract_seed'], check=True)
     plan_path = ROOT / 'work/baseline_plans' / args.run_id / 'plan.json'
@@ -39,6 +41,9 @@ def main():
     shutil.copyfile(SOURCE / 'baseline_worker.py', target / 'baseline_worker.py')
     shutil.copyfile(SOURCE / 'solver_runner.py', target / 'solver_runner.py')
     shutil.copyfile(SOURCE / 'rpc_gateway.py', target / 'rpc_gateway.py')
+    shutil.copyfile(SOURCE / 'sdk_transport.py', target / 'sdk_transport.py')
+    shutil.copyfile(SOURCE / 'baseline_resume.py', target / 'baseline_resume.py')
+    shutil.copyfile(SOURCE / 'sdk_transport_probe.py', target / 'sdk_transport_probe.py')
     meta = subprocess.check_output(['git', '-C', str(ROOT / 'external/HyperAgents'), 'show', SHA + ':meta_agent.py'])
     original = subprocess.check_output(['git', '-C', str(ROOT / 'external/HyperAgents'), 'show', SHA + ':utils/gl_utils.py'], text=True)
     node = next(n for n in ast.parse(original).body if isinstance(n, ast.FunctionDef) and n.name == 'select_parent')
@@ -48,7 +53,7 @@ def main():
         directory.mkdir(exist_ok=True)
         for source in ('micro_driver.py', 'coach_runner.py', 'solver_runner.py', 'rpc_gateway.py',
                        'firewall.py', 'edit_policy.py', 'textbook_coach.py', 'eval_access_watch.py',
-                       'validate_candidate.py', 'tool_limits.py'):
+                       'validate_candidate.py', 'tool_limits.py', 'sdk_transport.py'):
             shutil.copyfile(SOURCE / source, directory / source)
         (directory / 'official_meta_agent.py').write_bytes(meta)
         (directory / 'selector.py').write_text(SELECTOR_HEADER + '\n' + selector + '\n' + SELECTOR_FOOTER)
@@ -62,7 +67,18 @@ def main():
     aliases = {'solver_qwen':'qwen3.6-plus-2026-04-02', 'solver_glm':'glm-5',
                'solver_deepseek':'deepseek-v4-pro', 'solver_cross':'glm-5', 'coach_qwen':'qwen4-max'}
     config.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY, case_concurrency=6,
-                  solver_threads_by_alias={'solver_qwen':16,'solver_glm':4,'solver_deepseek':4})
+                  solver_threads_by_alias={'solver_qwen':16,'solver_glm':8,'solver_deepseek':4})
+    if args.resume_plan:
+        previous = json.loads(args.resume_plan.read_text())
+        receipt = json.loads((args.resume_plan.parent/'retrieved/collection_receipt.json').read_text())
+        assert receipt['sha256_verified'] is True
+        reference = {'source_run_id':previous['run_id'], 'source_task_id':json.loads((args.resume_plan.parent/'task.json').read_text())['task_id'],
+                     'sha256':receipt['archive_sha256']}
+        config['baseline_reference'] = {**reference,'get':sign('GET',previous['results_key'])}
+        plan['baseline_reference'] = reference
+        recovered = args.resume_plan.parent/'recovered_rpc_predictions.json'
+        assert recovered.exists(), 'Prepare verified late-response recovery first'
+        shutil.copyfile(recovered,target/'recovered_rpc_predictions.json')
     private.write_text(json.dumps(config))
     private.chmod(0o600)
     plan.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY,

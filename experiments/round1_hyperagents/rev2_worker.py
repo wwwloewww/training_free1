@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import threading
 
 import baseline_worker as base
 from rpc_gateway import RPC
@@ -18,14 +19,36 @@ LABELS = {'paper_review':{'accept','reject'},
           'imo_grading':{'incorrect','partial','almost','correct'}}
 
 
+def run_micros(summary, progress, rpc):
+    for arm,generations,assets,folder in (
+        ('I_textbook',2,'textbook_assets','textbook_phase'),
+        ('I_0',5,'evolution_assets','evolution_phase')):
+        summary['micro_status']=arm+'_micro_running'
+        progress()
+        spec=importlib.util.spec_from_file_location('rev2_'+arm,base.ROOT/assets/'micro_driver.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        phase=base.OUT/folder;phase.mkdir()
+        def solve(transport,alias,tag,items):return base.solve(transport,alias,arm+'-'+tag,items)
+        config={**base.CONFIG,'run_id':base.CONFIG['run_id']+'-'+arm}
+        summary['textbook' if arm=='I_textbook' else 'micro']=module.run({
+            'rpc':rpc,'solve':solve,'grade':base.grade,'formatter':base.formatter,
+            'container':base.container,'engine':base.engine,'root':base.ROOT,'out':phase,
+            'config':config,'generations':generations,'coach_arm':arm})
+        progress()
+    summary['micro_status']='two_and_five_generations_complete'
+    progress()
+
+
 def main():
     started = time.monotonic()
     summary = {'stage':'1A', 'revision':'Stage1A-Rev2', 'seed':'S0_contract',
                'status':'starting', 'cases':[], 'acceptance_passed':False, 'stage1b_started':False}
     code = 1
+    report_lock=threading.RLock()
     def progress():
-        (base.OUT / 'headroom.json').write_text(json.dumps(summary, indent=2))
-        base.put(base.CONFIG['progress_put'], json.dumps(summary).encode(), 'application/json')
+        with report_lock:
+            (base.OUT / 'headroom.json').write_text(json.dumps(summary, indent=2))
+            base.put(base.CONFIG['progress_put'], json.dumps(summary).encode(), 'application/json')
     try:
         with (base.OUT / 'worker.log').open('w') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
             assert base.CONFIG['revision'] == 'Stage1A-Rev2'
@@ -39,7 +62,17 @@ def main():
             if checks['cpu_image_runtime'].get('fallback') == 'delegated_user_namespace':
                 base.os.environ['TRAININGFREE_ENGINE_USERNS'] = '1'
             summary.update(setup=setup, status='contract_calibration_running')
+            sdk_probe=base.container('tf1-sdk-transport',[
+                (base.ROOT/'sdk_transport_probe.py','/probe.py','ro'),
+                (base.ROOT/'sdk_transport.py','/sdk_transport.py','ro')],['python','/probe.py'],timeout=120)
+            assert sdk_probe.get('exit_code')==0,'Actual Linux SDK transport conformance failed'
+            summary['sdk_transport_probe']=sdk_probe
             rpc = RPC(base.CONFIG)
+            reference = None
+            if base.CONFIG.get('baseline_reference'):
+                from baseline_resume import load_reference
+                reference = load_reference(base.ROOT,base.CONFIG)
+                summary['baseline_reference']={k:v for k,v in base.CONFIG['baseline_reference'].items() if k!='get'}
             base.put(base.CONFIG['status_put'], b'{"terminal":false,"phase":"rev2_calibration"}', 'application/json')
             progress()
             def evaluate(alias, domain, split):
@@ -48,11 +81,24 @@ def main():
                     rows = list(csv.DictReader(file))
                 assert len(rows) == 50
                 items = [{'id':r[formatter.QUESTION_ID], 'inputs':formatter.format_input_dict(r)} for r in rows]
-                execution, predictions, case = base.solve(rpc, alias, domain + '-' + alias, items)
+                from baseline_resume import retained_predictions
+                retained=retained_predictions(reference,alias,domain)
+                assert set(retained)<={r['id'] for r in items}
+                missing=[r for r in items if r['id'] not in retained]
+                if missing:
+                    execution,fresh,case=base.solve(rpc,alias,domain+'-'+alias,missing)
+                else:
+                    execution,fresh={'exit_code':0,'kind':'verified_completed_answers_replayed'},[]
+                    case=base.OUT/(domain+'-'+alias);case.mkdir();(case/'solver').mkdir()
+                fresh={r['id']:r for r in fresh}
+                predictions=[retained.get(r['id'],fresh.get(r['id'],
+                    {'id':r['id'],'status':'infrastructure_error','error_type':'MissingResult'})) for r in items]
+                (case/'solver/predictions.json').write_text(json.dumps(predictions))
                 complete = len(predictions) == 50 and all(p['status'] == 'completed' for p in predictions)
                 result = {'alias':alias, 'model':base.CONFIG['aliases'][alias], 'domain':domain,
                           'n_requested':50, 'n_completed':sum(p['status']=='completed' for p in predictions),
                           'artifact_subdir':case.name, 'headroom_passed':False,
+                          'retained_completed_answers':len(retained),'new_samples_requested':len(missing),
                           'status':'infrastructure_incomplete', 'thinking_enabled':True}
                 if complete and execution.get('exit_code') == 0:
                     report = base.grade(domain, rows, predictions, case)
@@ -66,13 +112,20 @@ def main():
                 return result
             concurrency = base.CONFIG.get('case_concurrency',2)
             assert type(concurrency) is int and 1 <= concurrency <= 6
-            with ThreadPoolExecutor(max_workers=concurrency) as pool:
+            with ThreadPoolExecutor(max_workers=concurrency) as pool, ThreadPoolExecutor(max_workers=1) as micro_pool:
+                already_qualified_qwen=reference is not None and len([
+                    r for r in reference['cases'] if r['alias']=='solver_qwen' and r.get('headroom_passed')])==2
+                micro_future=micro_pool.submit(run_micros,summary,progress,rpc) if already_qualified_qwen else None
+                summary['micro_overlapped_with_remaining_cross_calibration']=already_qualified_qwen
                 futures = [pool.submit(evaluate, alias, domain, split)
                     for alias in ('solver_qwen','solver_glm','solver_deepseek')
                     for domain, split in (('paper_review','source_val'),('imo_grading','val'))]
                 for future in as_completed(futures):
                     summary['cases'].append(future.result())
                     progress()
+                if micro_future is None:
+                    micro_future=micro_pool.submit(run_micros,summary,progress,rpc)
+                micro_future.result()
             summary['qualified_aliases'] = [alias for alias in ('solver_qwen','solver_glm','solver_deepseek')
                 if len([r for r in summary['cases'] if r['alias'] == alias]) == 2 and
                 all(r['headroom_passed'] for r in summary['cases'] if r['alias'] == alias)]
@@ -82,24 +135,6 @@ def main():
             # diagnostics when calibration fails; map freezing is a final gate.
             summary['micro_solver_alias'] = 'solver_qwen'
             progress()
-            for arm, generations, assets, folder in (
-                ('I_textbook',2,'textbook_assets','textbook_phase'),
-                ('I_0',5,'evolution_assets','evolution_phase')):
-                summary['status'] = arm + '_micro_running'
-                progress()
-                spec = importlib.util.spec_from_file_location('rev2_' + arm, base.ROOT / assets / 'micro_driver.py')
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                phase = base.OUT / folder
-                phase.mkdir()
-                def solve(transport, alias, tag, items):
-                    return base.solve(transport, alias, arm + '-' + tag, items)
-                config = {**base.CONFIG, 'run_id':base.CONFIG['run_id'] + '-' + arm}
-                summary['textbook' if arm == 'I_textbook' else 'micro'] = module.run({
-                    'rpc':rpc, 'solve':solve, 'grade':base.grade, 'formatter':base.formatter,
-                    'container':base.container, 'engine':base.engine, 'root':base.ROOT,
-                    'out':phase, 'config':config, 'generations':generations, 'coach_arm':arm})
-                progress()
             summary['acceptance_passed'] = summary['headroom_passed'] and summary['textbook']['acceptance_passed'] and summary['micro']['acceptance_passed']
             summary['status'] = 'rev2_experiments_complete'
             code = 0

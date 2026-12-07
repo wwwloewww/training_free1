@@ -45,7 +45,7 @@ def main():
     plan=json.loads(args.plan.read_text())
     target=args.plan.parent/('micro-artifact-'+args.revision); target.mkdir(exist_ok=False)
     for name in ('micro_driver.py','coach_runner.py','solver_runner.py','rpc_gateway.py','firewall.py',
-                 'eval_access_watch.py','validate_candidate.py','tool_limits.py'):
+                 'eval_access_watch.py','validate_candidate.py','tool_limits.py','sdk_transport.py','edit_policy.py','textbook_coach.py'):
         shutil.copyfile(SOURCE/name,target/name)
     meta=subprocess.check_output(['git','-C',str(ROOT/'external/HyperAgents'),'show',SHA+':meta_agent.py'])
     (target/'official_meta_agent.py').write_bytes(meta)

@@ -10,6 +10,7 @@ import resource
 import socket
 import sys
 import threading
+from sdk_transport import configure_sdk
 
 
 class Bridge(http.server.BaseHTTPRequestHandler):
@@ -20,9 +21,9 @@ class Bridge(http.server.BaseHTTPRequestHandler):
         size = int(self.headers.get('Content-Length','0'))
         body = self.rfile.read(size)
         sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
-        sock.settimeout(1530)
+        sock.settimeout(4830)
         sock.connect('/proxy/gateway.sock')
-        connection = http.client.HTTPConnection('localhost',timeout=1530)
+        connection = http.client.HTTPConnection('localhost',timeout=4830)
         connection.sock = sock
         connection.request('POST',self.path,body,{'Content-Type':'application/json'})
         response = connection.getresponse()
@@ -49,6 +50,7 @@ def main():
     server = http.server.ThreadingHTTPServer(('127.0.0.1',8080),Bridge)
     threading.Thread(target=server.serve_forever,daemon=True).start()
     sys.path.insert(0,'/initial')
+    configure_sdk()
     from task_agent import TaskAgent
     Path('/output/logs').mkdir(parents=True,exist_ok=True)
     def solve(item):

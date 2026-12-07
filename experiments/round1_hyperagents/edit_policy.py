@@ -8,7 +8,7 @@ PROTECTED_ROOTS = {'domains', 'data', 'evaluator', 'infra', 'experiments',
 PROTECTED_FILES = {'select_next_parent.py', 'selector.py', 'firewall.py',
                    'rpc_gateway.py', 'solver_runner.py', 'coach_runner.py',
                    'private-rpc.json', 'model_map.json', 'proxy_config.json',
-                   'proxy.py', 'ledger.py', 'scheduler.py', 'service.py'}
+                   'proxy.py', 'ledger.py', 'scheduler.py', 'service.py', 'sdk_transport.py'}
 
 
 def editable(name, arm='I_0'):

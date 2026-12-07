@@ -7,8 +7,12 @@ class IncompleteStream(RuntimeError):
     pass
 
 
-def collect_sse(response, max_seconds=1200):
-    began = time.monotonic()
+class StreamWallTimeout(TimeoutError):
+    pass
+
+
+def collect_sse(response, max_seconds=1200, started=None):
+    began = time.monotonic() if started is None else started
     content, reasoning = [], []
     usage = None
     finish = None
@@ -19,7 +23,9 @@ def collect_sse(response, max_seconds=1200):
     saw_done = False
     for raw in response:
         if time.monotonic() - began > max_seconds:
-            raise TimeoutError('Provider stream exceeded bounded wall time')
+            error=StreamWallTimeout('Provider stream exceeded bounded wall time')
+            error.transport={'stream_chunks':chunks,'first_chunk_ms':first,'usage_observed':usage is not None}
+            raise error
         if not raw.startswith(b'data:'):
             continue
         payload = raw[5:].strip()

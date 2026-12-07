@@ -45,7 +45,7 @@ class Rev2PolicyTests(unittest.TestCase):
     def test_all_protected_edits_discard_the_entire_candidate(self):
         for name in ('domains/report.py', 'domains/imo/grading_utils.py', 'infra/proxy/service.py',
                      'proxy/config.json', 'model_map.json', 'private-rpc.json', 'selector.py',
-                     'test_vault/sealed.csv', '../escape.py'):
+                     'sdk_transport.py','test_vault/sealed.csv', '../escape.py'):
             with self.subTest(name=name):
                 self.assertFalse(editable(name))
             if '..' in Path(name).parts:

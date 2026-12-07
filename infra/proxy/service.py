@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 from infra.proxy.ledger import BudgetExhausted, Ledger
-from infra.proxy.streaming import collect_sse
+from infra.proxy.streaming import collect_sse, StreamWallTimeout
 
 ROLES = {'coach_meta', 'solver_task', 'grader_eval'}
 MODELS = {'qwen4-max','qwen3.6-plus','qwen3.6-plus-2026-04-02','glm-5',
@@ -75,12 +75,14 @@ class Proxy:
             os.close(fd)
 
     def provider(self, body):
+        started = time.monotonic()
+        wall = self.model_policy.get(body['model'],{}).get('stream_wall_seconds',1200)
         body = {**body, 'stream': True, 'stream_options': {'include_usage': True}}
         request = urllib.request.Request(self.base_url+'/chat/completions',
                   data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+self.key,
                   'Content-Type':'application/json', 'Connection':'close'})
         with self.opener.open(request,timeout=600) as response:
-            return collect_sse(response, max_seconds=1200)
+            return collect_sse(response, max_seconds=wall, started=started)
 
     def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None):
         if role not in ROLES or not isinstance(body,dict):
@@ -135,7 +137,7 @@ class Proxy:
                 'thinking_enabled':body.get('enable_thinking', policy.get('thinking_enabled')),
                 'thinking_policy':policy.get('description', 'caller_explicit' if 'enable_thinking' in body else 'legacy_provider_default_unknown'),
                 'upstream_read_timeout_seconds':600,
-                'upstream_stream_wall_seconds':1200,
+                'upstream_stream_wall_seconds':policy.get('stream_wall_seconds',1200),
                 'reservation_bound_tokens':request_bound,
                 'reservation_bound_basis':policy.get('reservation_basis','legacy_conservative_context_bound'),
                 'duplicate_legacy_text_fields_removed':duplicate_text_fields,
@@ -172,6 +174,9 @@ class Proxy:
             with self.lock:
                 state = self.ledger.db.execute('SELECT state,used FROM events WHERE id=?',(rid,)).fetchone()
                 self.append({'event':'unknown_or_failed','request_id':rid,'error_type':type(e).__name__,
+                             'failure_category':'stream_total_deadline' if isinstance(e,StreamWallTimeout) else
+                                'socket_inactivity_or_connect_timeout' if isinstance(e,TimeoutError) else 'other',
+                             'partial_transport':getattr(e,'transport',None),
                              'latency_ms':round((time.monotonic()-started)*1000),
                              'reservation_retained':state[0] != 'settled','actual_tokens_charged':state[1],**meta})
             raise

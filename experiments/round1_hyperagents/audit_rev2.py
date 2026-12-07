@@ -76,10 +76,27 @@ def audit(plan_path):
         original_bytes = subprocess.check_output(['git','-C',str(ROOT/'external/HyperAgents'),'show',source_manifest['upstream_commit']+':'+path])
         assert (bundle/'evaluator'/path).read_bytes() == original_bytes
     cases = []
+    previous_output=None
+    previous_cases={}
+    if plan.get('baseline_reference'):
+        old_plan=ROOT/'work/baseline_plans'/plan['baseline_reference']['source_run_id']
+        old_receipt=read(old_plan/'retrieved/collection_receipt.json')
+        assert old_receipt['sha256_verified'] and old_receipt['archive_sha256']==plan['baseline_reference']['sha256']
+        assert digest(old_plan/'retrieved/results.tar.gz')==old_receipt['archive_sha256']
+        previous_output=old_plan/'retrieved/output'
+        previous_cases={(r['alias'],r['domain']):r for r in read(previous_output/'headroom.json')['cases']}
     for case in raw['cases']:
         result = dict(case)
         folder = out / case['artifact_subdir']
         predictions = read(folder / 'solver/predictions.json')
+        if previous_output is not None:
+            previous=previous_cases[(case['alias'],case['domain'])]
+            old_path=previous_output/previous['artifact_subdir']/'solver/predictions.json'
+            old_predictions=read(old_path) if old_path.exists() else []
+            present={p['id']:p for p in predictions}
+            for old in old_predictions:
+                if old['status']=='completed':
+                    assert present[old['id']]['status']=='completed' and present[old['id']]['prediction']==old['prediction'], 'A completed answer was replaced'
         complete = len(predictions) == 50 and len({p['id'] for p in predictions}) == 50 and all(p['status']=='completed' for p in predictions)
         split = 'source_val' if case['domain'] == 'paper_review' else 'val'
         expected_ids = set(split_manifest['domains'][case['domain']]['splits'][split]['ids'])

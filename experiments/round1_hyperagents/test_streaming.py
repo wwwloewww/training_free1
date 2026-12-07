@@ -8,7 +8,7 @@ import itertools
 from unittest.mock import patch
 import unittest
 from infra.proxy.service import Proxy
-from infra.proxy.streaming import IncompleteStream, collect_sse
+from infra.proxy.streaming import IncompleteStream, StreamWallTimeout, collect_sse
 
 
 def stream(*events):
@@ -16,6 +16,13 @@ def stream(*events):
 
 
 class StreamingTests(unittest.TestCase):
+    def test_total_deadline_is_distinguishable_from_socket_idle_timeout(self):
+        payload=stream({'choices':[{'delta':{'content':'partial'},'finish_reason':None}]})
+        with patch('infra.proxy.streaming.time.monotonic',return_value=601):
+            with self.assertRaises(StreamWallTimeout) as caught:
+                collect_sse(payload,max_seconds=600,started=0)
+        self.assertFalse(caught.exception.transport['usage_observed'])
+
     def test_active_stream_can_exceed_read_idle_timeout_without_losing_usage(self):
         payload=stream({'model':'glm-5','choices':[{'delta':{'content':'OK'},'finish_reason':'stop'}]},
             {'choices':[],'usage':{'prompt_tokens':10,'completion_tokens':5,'total_tokens':15}})

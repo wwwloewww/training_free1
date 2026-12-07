@@ -171,7 +171,8 @@ def run(ctx):
                 try:
                     execution=ctx['container']('tf1-'+tag,[(code,'/initial','ro'),(inputs,'/input','ro'),
                         (result_dir,'/output','rw'),(case/'proxy','/proxy','ro'),
-                        (root/'solver_runner.py','/runner.py','ro')],['python','/runner.py'],timeout=1800,
+                        (root/'solver_runner.py','/runner.py','ro'),
+                        (ASSET/'sdk_transport.py','/sdk_transport.py','ro')],['python','/runner.py'],timeout=5400,
                         env={'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
                              'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
                              'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/initial')
@@ -233,7 +234,7 @@ def run(ctx):
             execution=ctx['container']('tf1-coach-'+str(generation),[(workspace,'/workspace','rw'),
                 (root/'evaluator/domains','/workspace/domains','ro'),(history,'/eval_history','ro'),
                 (stage/'proxy','/proxy','ro'),(inputs,'/input','ro'),(output,'/output','rw'),
-                (ASSET,'/runner','ro')],['python','/runner/coach_runner.py'],timeout=2400,
+                (ASSET,'/runner','ro')],['python','/runner/coach_runner.py'],timeout=5400,
                 env={'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
                      'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
                      'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/workspace')
