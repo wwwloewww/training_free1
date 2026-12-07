@@ -1,0 +1,20 @@
+{
+  "task_id": "01a25094736ba2f058bd5f0648bd9426",
+  "requested_cpu": 12,
+  "requested_memory_mb": 24576,
+  "platform_cpu": 4,
+  "platform_memory_mb": 8192,
+  "cause": "Packaged cluster.json overrides worker_cpu/worker_memory CLI flags",
+  "operator_stopped": true,
+  "paid_model_requests": 0,
+  "coordinator_exited": true,
+  "new_package_cluster": {
+    "worker": {
+      "cpu": 1200,
+      "gpu": 0,
+      "memory": 24576
+    }
+  },
+  "contract_seed_changed": false,
+  "classification": "resource_submission_diagnostic_no_model_evaluation"
+}

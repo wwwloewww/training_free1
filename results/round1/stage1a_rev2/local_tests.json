@@ -5,7 +5,7 @@
   "passed": true,
   "failures": 0,
   "errors": 0,
-  "elapsed_seconds": 3.778,
+  "elapsed_seconds": 3.784,
   "test_names": [
     "test_budget.BudgetTests.test_budget_cannot_reset_on_resume",
     "test_budget.BudgetTests.test_concurrent_exact_limit_and_restart",
@@ -63,7 +63,7 @@
     "experiments/round1_hyperagents/package_cpu_dependencies.py": "9f6cee7eb4603ba3839a5c988a7962e1cbcf30d08b0401ad3d56e207f8e5df93",
     "experiments/round1_hyperagents/prepare_baseline_bundle.py": "8436d635745c4586bd012ab9911043de754734cf4cec8e76658814cbd4f14c2c",
     "experiments/round1_hyperagents/prepare_micro_artifact.py": "2f3f26186a44a65684edaa62071ead29622ac16cfb4c610fe56513b75fcba5bd",
-    "experiments/round1_hyperagents/prepare_rev2_bundle.py": "e046e5116fde7ecfcbe0b3f1115e5c815246aadaf9b2e6ea1cb92f982c079926",
+    "experiments/round1_hyperagents/prepare_rev2_bundle.py": "08417bd2bbbe28bbd4e504c14059f97c3d8f4cfae9fa044f7340f0a5856b0d79",
     "experiments/round1_hyperagents/prepare_rootless_bundle.py": "4326c34df10398a41fd25391b2d5cec7000769ab944f4ae71d93554f83fd7e64",
     "experiments/round1_hyperagents/prepare_splits.py": "42f142ec78ad59065a5020a42debff07480ea031725cffe9e756f9a88f7ce631",
     "experiments/round1_hyperagents/real_cutoff_test.py": "66da04e65ecab70030c2c46deec3f19ec6ff7ec98a0b57e7897463d95a8675de",
@@ -91,5 +91,5 @@
     "infra/proxy/service.py": "d2ca127aca8885a7f981a9547687e99a4f6423a668dd2daab09959f2caf30861",
     "infra/proxy/streaming.py": "f731304202db0444dafad78b5aa939436125fe448a07934bde202373b4444ab5"
   },
-  "timestamp_utc": "2026-12-07T12:55:58.928364+00:00"
+  "timestamp_utc": "2026-12-07T13:00:45.894826+00:00"
 }

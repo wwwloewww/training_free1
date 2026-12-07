@@ -30,6 +30,8 @@ def main():
                         '--run-id', args.run_id, '--slots', '1024'], check=True)
     plan = json.loads(plan_path.read_text())
     target = Path(plan['bundle'])
+    # Nebula prioritizes the packaged cluster file over worker_* CLI flags.
+    (target/'cluster.json').write_text(json.dumps({'worker':{'cpu':1200,'gpu':0,'memory':24576}}))
     shutil.rmtree(target / 's0')
     shutil.copytree(ROOT / CONTRACT_DIRECTORY, target / 's0')
     shutil.copyfile(ROOT / 'results/round1/stage1a_rev2/s0_contract_manifest.json', target / 's0-manifest.json')
