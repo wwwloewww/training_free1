@@ -13,8 +13,10 @@ class PolicyTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.proxy = Proxy('http://unused.invalid','unit-test-only',root=Path(self.tmp.name)/'global')
         self.calls = 0
+        self.forwarded = []
         def provider(body):
             self.calls += 1
+            self.forwarded.append(body)
             return {'model':body['model'],'choices':[{'message':{'content':'OK'},'finish_reason':'stop'}],
                     'usage':{'prompt_tokens':100,'completion_tokens':10,'total_tokens':110,
                              'prompt_tokens_details':{'cached_tokens':20}}}
@@ -61,4 +63,21 @@ class PolicyTests(unittest.TestCase):
 
     def test_unmapped_model_is_rejected_before_provider(self):
         self.assertEqual(self.request({**self.body(),'model':'https://example.com'})[0],400)
+        self.assertEqual(self.calls,0)
+
+    def test_identical_upstream_legacy_text_is_normalized(self):
+        body = self.body()
+        body['messages'][0]['text'] = body['messages'][0]['content']
+        self.assertEqual(self.request(body)[0],200)
+        self.assertNotIn('text',self.forwarded[0]['messages'][0])
+        self.assertEqual(self.forwarded[0]['messages'][0]['content'],'unit fixture')
+        self.assertIn('text',body['messages'][0])
+        row = self.proxy.ledger.export()[0]
+        self.assertEqual(row['duplicate_legacy_text_fields_removed'],1)
+        self.assertNotEqual(row['request_sha256'],row['normalized_request_sha256'])
+
+    def test_conflicting_legacy_text_is_rejected_before_provider(self):
+        body = self.body()
+        body['messages'][0]['text'] = 'conflicting content'
+        self.assertEqual(self.request(body)[0],400)
         self.assertEqual(self.calls,0)

@@ -77,16 +77,28 @@ class Proxy:
     def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None):
         if role not in ROLES or not isinstance(body,dict):
             raise ValueError('Invalid role/request')
+        incoming_sha256 = hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
         allowed = {'model','messages','max_tokens','max_completion_tokens','temperature','stream','n','enable_thinking'}
         if set(body)-allowed or body.get('stream',False) or body.get('n',1) != 1:
             raise ValueError('Unsupported or network-enabled API field')
         if not isinstance(body.get('messages'),list) or not 1 <= len(body['messages']) <= 128:
             raise ValueError('Invalid message count')
+        messages = []
+        duplicate_text_fields = 0
         for msg in body['messages']:
+            if 'text' in msg:
+                # Untouched upstream conversion preserves a redundant text key.
+                # Accept only exact duplicates; never resolve conflicting text.
+                if not isinstance(msg.get('text'),str) or msg.get('content') != msg['text']:
+                    raise ValueError('Conflicting legacy text/content')
+                msg = {k:v for k,v in msg.items() if k != 'text'}
+                duplicate_text_fields += 1
             if set(msg)-{'role','content','name'} or not isinstance(msg.get('content'),str):
                 raise ValueError('Only plain-text messages are allowed')
             if msg.get('role') not in ('system','user','assistant','tool'):
                 raise ValueError('Invalid message role')
+            messages.append(msg)
+        body = {**body,'messages':messages}
         original_model = body['model']
         mapped = self.model_map.get(original_model)
         if mapped not in MODELS:
@@ -101,7 +113,9 @@ class Proxy:
         meta = {'timestamp_utc':datetime.now(timezone.utc).isoformat(), 'run_id':run_id,
                 'stage':'1A','seed':seed,'role':role,'original_model':requested_model or original_model,
                 'routing_alias':original_model,
-                'mapped_model':mapped,'request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
+                'mapped_model':mapped,'request_sha256':incoming_sha256,
+                'duplicate_legacy_text_fields_removed':duplicate_text_fields,
+                'normalized_request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
         with self.lock:
             child_id = child.reserve(child_bound, meta) if child is not None else None
             rid = self.ledger.reserve(2000000, meta)

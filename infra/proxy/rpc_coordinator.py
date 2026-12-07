@@ -80,6 +80,8 @@ def main():
             status,result = 429,{'error':{'code':'hard_token_budget_exhausted'}}
         except urllib.error.HTTPError as e:
             status,result = 502,{'error':{'code':'upstream_http_error','status':e.code}}
+        except ValueError:
+            status,result = 400,{'error':{'code':'proxy_policy_rejected'}}
         except Exception as e:
             status,result = 502,{'error':{'code':type(e).__name__}}
         envelope = {'status':status,'payload':result}

@@ -26,7 +26,7 @@ def main():
     target.parent.mkdir(parents=True,exist_ok=True)
     shutil.copytree(ROOT/'work/rootless_bundle',target)
     target.chmod(0o700)
-    for name in ('baseline_worker.py','rpc_gateway.py','solver_runner.py'):
+    for name in ('baseline_worker.py','micro_only_worker.py','rpc_gateway.py','solver_runner.py'):
         shutil.copyfile(SOURCE/name,target/name)
     shutil.copytree(ROOT/'work/s0_pristine',target/'s0')
     shutil.copyfile(ROOT/'results/round1/stage1a_smoke/s0_source_manifest.json',target/'s0-manifest.json')

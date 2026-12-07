@@ -190,10 +190,23 @@ def audit(plan_path):
                  attempted_generations=len(admissions), requested_generations=2,
                  status='complete' if len(admissions) == 2 else 'not_executed_or_incomplete',
                  admissions=admissions, **evidence)
+    if raw.get('prior_micro_diagnostic'):
+        micro['prior_micro_diagnostic'] = raw['prior_micro_diagnostic']
+        micro['calibration_scope'] = 'two complete generations after transport compatibility fix; diagnostic aborts retained separately'
+        prior = raw['prior_micro_diagnostic']
+        attempts = len(admissions) + prior['attempted_generations']
+        micro['including_technical_aborts'] = {'attempted_generations': attempts,
+            'valid_diff_count': diff_count + prior['valid_diff_count'],
+            'valid_diff_rate': (diff_count + prior['valid_diff_count']) / attempts if attempts else None}
+    if raw.get('baseline_reference'):
+        micro['baseline_reference'] = raw['baseline_reference']
     write('micro_smoke', micro)
+    if (output / 'baseline_recovery_history.json').exists():
+        write('baseline_recovery_history', read(output / 'baseline_recovery_history.json'))
     (RESULTS / 'admission_manifest.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in admissions))
     headroom_ok = complete and all(c['headroom_passed'] for c in cases)
     write('headroom', {**evidence, 'cases': cases, 'numeric_headroom_passed': headroom_ok,
+                      'baseline_reference': raw.get('baseline_reference'),
                       'transport_recovery': recovery and {k:v for k,v in recovery.items() if k!='cases'},
                       'micro_smoke_passed': micro_ok, 'acceptance_passed': headroom_ok and micro_ok,
                       'status': 'passed' if headroom_ok and micro_ok else 'failed_or_incomplete',
@@ -214,6 +227,7 @@ def audit(plan_path):
                 split_ok &= not set(data['splits']['source_' + suffix]['ids']) & set(data['splits']['swap_id_' + suffix]['ids'])
     cpu_imo = any(c['domain'] == 'imo_grading' and c['independent_recompute_passed'] for c in cases)
     write('split_freeze', {**evidence, 'acceptance_passed': bool(split_ok and cpu_imo and firewall_ok),
+                          'baseline_reference': raw.get('baseline_reference'),
                           'immutable_id_hash_checks_passed': bool(split_ok),
                           'pure_cpu_imo_evaluator_passed': cpu_imo, 'test_evaluation_performed': False,
                           'split_manifest_sha256': hashlib.sha256((RESULTS / 'split_manifest.json').read_bytes()).hexdigest(),
