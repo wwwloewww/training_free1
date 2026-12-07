@@ -26,6 +26,7 @@ def upload_report():
     if Path('firewall_report.json').exists():
         report['firewall_report'] = json.loads(Path('firewall_report.json').read_text())
     data = json.dumps(report).encode()
+    Path('cpu-setup-report.json').write_bytes(data)
     try:
         request = urllib.request.Request(transfer['report_put'], data=data, method='PUT',
                                          headers={'Content-Type':'application/json'})
@@ -76,12 +77,12 @@ print('STAGE1A_ROOTLESS ' + json.dumps({'label': 'tools', 'uid': os.getuid(),
       'available': {name: bool(shutil.which(name)) for name in
       ('yum', 'dnf', 'apt-get', 'podman', 'buildah', 'newuidmap', 'curl')}}), flush=True)
 if shutil.which('dnf'):
-    run('install_podman', ['dnf', 'install', '-y', 'podman', 'buildah', 'fuse-overlayfs'], 180)
+    run('install_podman', ['dnf', 'install', '-y', 'podman', 'buildah', 'crun', 'fuse-overlayfs'], 180)
 elif shutil.which('yum'):
-    run('install_podman', ['yum', 'install', '-y', 'podman', 'buildah', 'fuse-overlayfs'], 180)
+    run('install_podman', ['yum', 'install', '-y', 'podman', 'buildah', 'crun', 'fuse-overlayfs'], 180)
 elif shutil.which('apt-get'):
     run('apt_update', ['apt-get', 'update'], 120)
-    run('install_podman', ['apt-get', 'install', '-y', 'podman', 'buildah', 'fuse-overlayfs'], 180)
+    run('install_podman', ['apt-get', 'install', '-y', 'podman', 'buildah', 'crun', 'fuse-overlayfs'], 180)
 if shutil.which('podman'):
     run('podman_info', ['podman', '--storage-driver=vfs', 'info', '--format=json'], 30)
     base_image = 'docker.io/library/python:3.12-slim'
@@ -123,7 +124,7 @@ if shutil.which('podman'):
         if built.get('exit_code') == 0:
             run('image_identity', ['podman','--storage-driver=vfs','image','inspect',
                 '--format={{.Id}}','trainingfree1-stage1a-cpu'], 30)
-            runtime = run('cpu_image_runtime', ['podman', '--storage-driver=vfs', 'run',
+            runtime = run('cpu_image_runtime', ['podman', '--storage-driver=vfs', '--runtime=crun', 'run',
                 '--rm', '--network=none', '--read-only', '--cap-drop=ALL',
                 '--security-opt=no-new-privileges', '--cgroups=disabled',
                 'trainingfree1-stage1a-cpu', 'python', '-c',

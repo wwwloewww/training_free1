@@ -36,11 +36,11 @@ def load_api():
 
 
 class Proxy:
-    def __init__(self, base_url, key, model_map=None):
+    def __init__(self, base_url, key, model_map=None, root=None):
         self.base_url, self.key = base_url, key
         self.model_map = model_map or {m:m for m in MODELS}
         self.lock = threading.RLock()
-        root = Path('work/probe')
+        root = Path('work/probe') if root is None else Path(root)
         root.mkdir(parents=True, exist_ok=True)
         # This is the same persisted budget used by the initial real probes.
         self.ledger = Ledger(str(root/'ledger.sqlite'),49000000,check_same_thread=False)
@@ -74,10 +74,10 @@ class Proxy:
         with self.opener.open(request,timeout=540) as response:
             return json.load(response)
 
-    def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None):
+    def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None):
         if role not in ROLES or not isinstance(body,dict):
             raise ValueError('Invalid role/request')
-        allowed = {'model','messages','max_tokens','temperature','stream','n','enable_thinking'}
+        allowed = {'model','messages','max_tokens','max_completion_tokens','temperature','stream','n','enable_thinking'}
         if set(body)-allowed or body.get('stream',False) or body.get('n',1) != 1:
             raise ValueError('Unsupported or network-enabled API field')
         if not isinstance(body.get('messages'),list) or not 1 <= len(body['messages']) <= 128:
@@ -91,13 +91,16 @@ class Proxy:
         mapped = self.model_map.get(original_model)
         if mapped not in MODELS:
             raise ValueError('Unmapped model')
-        output_limit = body.get('max_tokens',16384)
+        if 'max_tokens' in body and 'max_completion_tokens' in body:
+            raise ValueError('Ambiguous output limit')
+        output_limit = body.get('max_tokens',body.get('max_completion_tokens',16384))
         if type(output_limit) is not int or not 0 < output_limit <= 16384:
             raise ValueError('Output limit outside frozen protocol')
         if len(json.dumps(body).encode()) > 2000000:
             raise ValueError('Request too large')
         meta = {'timestamp_utc':datetime.now(timezone.utc).isoformat(), 'run_id':run_id,
-                'stage':'1A','seed':seed,'role':role,'original_model':original_model,
+                'stage':'1A','seed':seed,'role':role,'original_model':requested_model or original_model,
+                'routing_alias':original_model,
                 'mapped_model':mapped,'request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
         with self.lock:
             child_id = child.reserve(child_bound, meta) if child is not None else None
@@ -105,7 +108,10 @@ class Proxy:
             self.append({'event':'reserved','request_id':rid,'reserved_tokens':2000000,**meta})
         started = time.monotonic()
         try:
-            response = self.provider({**body,'model':mapped})
+            forwarded = {**body,'model':mapped}
+            if 'max_completion_tokens' in forwarded:
+                forwarded['max_tokens'] = forwarded.pop('max_completion_tokens')
+            response = self.provider(forwarded)
             usage = response['usage']
             cached = usage.get('prompt_tokens_details',{}).get('cached_tokens')
             details = {'latency_ms':round((time.monotonic()-started)*1000),

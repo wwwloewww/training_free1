@@ -23,7 +23,7 @@ class Health(http.server.BaseHTTPRequestHandler):
 
 
 def main():
-    engine = ['podman', '--storage-driver=vfs']
+    engine = ['podman', '--storage-driver=vfs', '--runtime=crun']
     if os.environ.get('TRAININGFREE_ENGINE_USERNS') == '1':
         engine = [sys.executable, 'userns_exec.py'] + engine
     records = []
@@ -44,7 +44,7 @@ def main():
         server = socketserver.ThreadingUnixStreamServer(str(proxy / 'gateway.sock'), Health)
         (proxy / 'gateway.sock').chmod(0o666)
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = engine + ['run', '--rm', '--network=none', '--read-only', '--cap-drop=ALL',
+        base = engine + ['run', '--rm', '--network=none', '--http-proxy=false', '--read-only', '--cap-drop=ALL',
               '--security-opt=no-new-privileges', '--cgroups=disabled',
               '--tmpfs', '/tmp:rw,noexec,nosuid,size=128m', '--pids-limit=-1']
         def execute(label, extra, command):

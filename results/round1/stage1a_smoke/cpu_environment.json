@@ -3,7 +3,7 @@
   "status": "cpu_environment_diagnostic",
   "acceptance_passed": false,
   "cpu_image_build_and_runtime_passed": false,
-  "report_sha256": "19b89ca0b8f12a234037f3cfc4a81af5856a45c74bc1be82fb5f3bb6611537d5",
+  "report_sha256": "e7736e68c6474721edae25feda342c2e64e9bc55a649be53ada9ff59c33abf30",
   "oss_cli_roundtrip_verified": true,
   "gpu_requested": 0,
   "worker_cpu_requested": 4,
@@ -29,9 +29,60 @@
       "error": null
     },
     "build_cpu_image": {
-      "exit_code": null,
-      "error": "TimeoutExpired"
+      "exit_code": 0,
+      "error": null
+    },
+    "image_identity": {
+      "exit_code": 0,
+      "error": null
+    },
+    "cpu_image_runtime": {
+      "exit_code": 125,
+      "error": null
     }
   },
-  "remaining": "production proxy firewall integration, headroom and micro-smoke"
+  "remaining": "production proxy firewall integration, headroom and micro-smoke",
+  "source_manifest": {
+    "run_id": "cpu-complete-offline-20261207-attempt1",
+    "files": {
+      "rootless.py": {
+        "source": "experiments/round1_hyperagents/nebula_preflight/rootless.py",
+        "sha256": "6770aa311e06497ac4f6cfef1c9b03ce38178a0cea632db92b251a5d8a75be76"
+      },
+      "userns_exec.py": {
+        "source": "experiments/round1_hyperagents/nebula_preflight/userns_exec.py",
+        "sha256": "8887bb3ef73d821db6d0d38ef82d7adbacea79f41addb6eae4e9288b337bb7b0"
+      },
+      "cluster.json": {
+        "source": "experiments/round1_hyperagents/nebula_preflight/cluster.json",
+        "sha256": "13123bc0c6923759629a0f685ae7efc32f9147ab94457c6bf0623712448558ae"
+      },
+      "Dockerfile.cpu": {
+        "source": "experiments/round1_hyperagents/Dockerfile.cpu",
+        "sha256": "842c6915be4a1ef5176e4a6c138497e6521d87c4f9b264a3c6f82a523b0c2e8c"
+      },
+      "Dockerfile.offline": {
+        "source": "experiments/round1_hyperagents/Dockerfile.offline",
+        "sha256": "bcb0d5200e985dc7ee4fe80d90612721618f8a03e82dc867aec18118b97a3372"
+      },
+      "requirements-cpu.txt": {
+        "source": "experiments/round1_hyperagents/requirements-cpu.txt",
+        "sha256": "1b84c1292dd1c8fd18c7d24b46af2ac032fad1e21194970a8e7afd3952b8ee0a"
+      },
+      "container_probe.py": {
+        "source": "experiments/round1_hyperagents/container_probe.py",
+        "sha256": "0fd6c5c7146d5af706a5f346f18b847c7bf721a30157a4802a2c4b6758f7b3bb"
+      },
+      "container_firewall.py": {
+        "source": "experiments/round1_hyperagents/container_firewall.py",
+        "sha256": "d59e378f4ce0c25a2f4080456d65af5e234ef0733064c40057773b38917f898a"
+      },
+      "firewall.py": {
+        "source": "experiments/round1_hyperagents/firewall.py",
+        "sha256": "0394187e0bf760f72732e05d18b75776c180dd35a636371c14a8849860b8e475"
+      }
+    },
+    "base_sha256": "65a893f4d93e2a73efc3f5107815d46383a9fe5da73cb9c8f229836f5c7f21b4",
+    "dependencies_sha256": "70e6c5672ab13095a85959803a23cdb8c3a5b2385191a0ce74c5c1361500474d"
+  }
 }

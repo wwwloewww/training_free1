@@ -1,5 +1,6 @@
 """Real-provider HTTP hard-cutoff test using a tiny, measured request budget."""
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import time
@@ -11,6 +12,8 @@ from infra.proxy.service import Proxy, load_api, serve
 
 def main():
     proxy = Proxy(*load_api())
+    source_hashes = {name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in
+                     ('infra/proxy/service.py','infra/proxy/ledger.py','experiments/round1_hyperagents/real_cutoff_test.py')}
     run_id = 'cutoff-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
     body = {'model':'qwen3.6-plus-2026-04-02','messages':[{'role':'user','content':'Reply with OK only.'}],
             'max_tokens':1,'enable_thinking':False,'temperature':0}
@@ -43,6 +46,7 @@ def main():
         charged = sum(x['total_tokens'] for x in completed)
         passed = terminal == 'hard_token_budget_exhausted' and charged == budget and len(completed) == 2 and steps == 3
         report = {'stage':'1A','status':'real_provider_http_cutoff','acceptance_passed':passed,
+                  'source_sha256':source_hashes,
                   'run_id':run_id,'model':body['model'],'HARD_TOKEN_BUDGET':budget,
                   'budget_rule':'two copies of measured fixed prompt plus provider max_tokens=1, non-thinking',
                   'completed_requests':len(completed),'scheduler_steps':steps,'scheduler_terminal':terminal,
