@@ -2,4 +2,4 @@
 name = "training-free1"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["pandas==2.3.2", "scikit-learn==1.7.2"]
+dependencies = ["pandas==2.3.2", "scikit-learn==1.7.2", "oss2==2.19.1"]

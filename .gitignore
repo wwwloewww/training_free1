@@ -3,6 +3,8 @@
 !.env.example
 .local/
 .venv/
+.ossutil_checkpoint/
+.ossutil_output/
 work/
 external/HyperAgents/
 __pycache__/

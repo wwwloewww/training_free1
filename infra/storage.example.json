@@ -1,0 +1,5 @@
+{
+  "bucket": "example-research-bucket",
+  "endpoint": "https://oss-example-region.aliyuncs.com",
+  "project_prefix": "research/training-free1/"
+}

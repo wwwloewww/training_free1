@@ -1,0 +1,88 @@
+{
+  "stage": "1A",
+  "status": "real_provider_http_cutoff",
+  "acceptance_passed": true,
+  "run_id": "cutoff-20261207T065620",
+  "model": "qwen3.6-plus-2026-04-02",
+  "HARD_TOKEN_BUDGET": 36,
+  "budget_rule": "two copies of measured fixed prompt plus provider max_tokens=1, non-thinking",
+  "completed_requests": 2,
+  "scheduler_steps": 3,
+  "scheduler_terminal": "hard_token_budget_exhausted",
+  "actual_total_tokens": 36,
+  "usage": [
+    {
+      "prompt_tokens": 17,
+      "total_tokens": 18,
+      "completion_tokens": 1
+    },
+    {
+      "prompt_tokens": 17,
+      "total_tokens": 18,
+      "completion_tokens": 1
+    }
+  ],
+  "ledger": [
+    {
+      "request_id": "f6049f732ea84794a8b2a97489c043d7",
+      "state": "settled",
+      "reserved": 18,
+      "used": 18,
+      "timestamp_utc": "2026-12-07T06:56:21.003599+00:00",
+      "run_id": "cutoff-20261207T065620",
+      "stage": "1A",
+      "seed": 42,
+      "role": "solver_task",
+      "original_model": "qwen3.6-plus-2026-04-02",
+      "mapped_model": "qwen3.6-plus-2026-04-02",
+      "request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "latency_ms": 650,
+      "prompt_tokens": 17,
+      "output_tokens": 1,
+      "total_tokens": 18,
+      "cached_tokens": null,
+      "noncached_equivalent_tokens": null,
+      "cache_field": null,
+      "returned_model": "qwen3.6-plus-2026-04-02",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 18,
+        "completion_tokens": 1
+      },
+      "timestamp": 1796626581.654718
+    },
+    {
+      "request_id": "332d71fbca7247da8bb392bbf7e97da7",
+      "state": "settled",
+      "reserved": 18,
+      "used": 18,
+      "timestamp_utc": "2026-12-07T06:56:21.656378+00:00",
+      "run_id": "cutoff-20261207T065620",
+      "stage": "1A",
+      "seed": 42,
+      "role": "solver_task",
+      "original_model": "qwen3.6-plus-2026-04-02",
+      "mapped_model": "qwen3.6-plus-2026-04-02",
+      "request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "latency_ms": 776,
+      "prompt_tokens": 17,
+      "output_tokens": 1,
+      "total_tokens": 18,
+      "cached_tokens": null,
+      "noncached_equivalent_tokens": null,
+      "cache_field": null,
+      "returned_model": "qwen3.6-plus-2026-04-02",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 18,
+        "completion_tokens": 1
+      },
+      "timestamp": 1796626582.433114
+    }
+  ],
+  "elapsed_seconds": 1.432,
+  "completed_usage_records_saved": 2,
+  "retries_after_exhaustion": 0
+}

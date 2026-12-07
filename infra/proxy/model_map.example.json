@@ -1,0 +1,8 @@
+{
+  "status": "template_requires_headroom_selection",
+  "aliases": {
+    "coach_qwen": "qwen4-max",
+    "solver_qwen": "qwen3.6-plus-2026-04-02",
+    "solver_cross": "glm-5"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "stage": "1A",
+  "status": "cpu_environment_diagnostic",
+  "acceptance_passed": false,
+  "cpu_image_build_and_runtime_passed": false,
+  "report_sha256": "19b89ca0b8f12a234037f3cfc4a81af5856a45c74bc1be82fb5f3bb6611537d5",
+  "oss_cli_roundtrip_verified": true,
+  "gpu_requested": 0,
+  "worker_cpu_requested": 4,
+  "checks": {
+    "network_namespace": {
+      "exit_code": 0,
+      "error": null
+    },
+    "mount_namespace": {
+      "exit_code": 0,
+      "error": null
+    },
+    "install_podman": {
+      "exit_code": 0,
+      "error": null
+    },
+    "podman_info": {
+      "exit_code": 0,
+      "error": null
+    },
+    "load_cpu_base": {
+      "exit_code": 0,
+      "error": null
+    },
+    "build_cpu_image": {
+      "exit_code": null,
+      "error": "TimeoutExpired"
+    }
+  },
+  "remaining": "production proxy firewall integration, headroom and micro-smoke"
+}

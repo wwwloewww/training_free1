@@ -1,0 +1,192 @@
+"""Unified text-only Bailian gateway; server-owned role and durable hard budget."""
+from datetime import datetime, timezone
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.request
+from infra.proxy.ledger import BudgetExhausted, Ledger
+
+ROLES = {'coach_meta', 'solver_task', 'grader_eval'}
+MODELS = {'qwen4-max','qwen3.6-plus','qwen3.6-plus-2026-04-02','glm-5',
+          'deepseek-v4-pro','MiniMax-M2.5'}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def load_api():
+    config = json.loads(Path(os.environ['BAILIAN_CONFIG']).read_text())
+    key = os.environ.get('DASHSCOPE_API_KEY')
+    if not key:
+        c = config['credential']
+        p = subprocess.run(['/usr/bin/security','find-generic-password','-s',c['service'],
+                            '-a',c['account'],'-w'],capture_output=True,text=True,timeout=20)
+        if p.returncode:
+            raise RuntimeError('Bailian credential unavailable')
+        key = p.stdout.strip()
+    return config['base_url'].rstrip('/'), key
+
+
+class Proxy:
+    def __init__(self, base_url, key, model_map=None):
+        self.base_url, self.key = base_url, key
+        self.model_map = model_map or {m:m for m in MODELS}
+        self.lock = threading.RLock()
+        root = Path('work/probe')
+        root.mkdir(parents=True, exist_ok=True)
+        # This is the same persisted budget used by the initial real probes.
+        self.ledger = Ledger(str(root/'ledger.sqlite'),49000000,check_same_thread=False)
+        self.audit = root / 'events.jsonl'
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+        known = set()
+        if self.audit.exists():
+            for line in self.audit.read_text().splitlines():
+                event = json.loads(line)
+                if event.get('event') in ('settled','recovered_settlement'):
+                    known.add(event['request_id'])
+        for record in self.ledger.export():
+            if record['state'] == 'settled' and record['request_id'] not in known:
+                self.append({'event':'recovered_settlement', **record})
+
+    def append(self, record):
+        payload = (json.dumps(record,ensure_ascii=False)+'\n').encode()
+        fd = os.open(self.audit,os.O_WRONLY|os.O_CREAT|os.O_APPEND,0o600)
+        try:
+            view = memoryview(payload)
+            while view:
+                view = view[os.write(fd,view):]
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+    def provider(self, body):
+        request = urllib.request.Request(self.base_url+'/chat/completions',
+                  data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+self.key,
+                  'Content-Type':'application/json'})
+        with self.opener.open(request,timeout=540) as response:
+            return json.load(response)
+
+    def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None):
+        if role not in ROLES or not isinstance(body,dict):
+            raise ValueError('Invalid role/request')
+        allowed = {'model','messages','max_tokens','temperature','stream','n','enable_thinking'}
+        if set(body)-allowed or body.get('stream',False) or body.get('n',1) != 1:
+            raise ValueError('Unsupported or network-enabled API field')
+        if not isinstance(body.get('messages'),list) or not 1 <= len(body['messages']) <= 128:
+            raise ValueError('Invalid message count')
+        for msg in body['messages']:
+            if set(msg)-{'role','content','name'} or not isinstance(msg.get('content'),str):
+                raise ValueError('Only plain-text messages are allowed')
+            if msg.get('role') not in ('system','user','assistant','tool'):
+                raise ValueError('Invalid message role')
+        original_model = body['model']
+        mapped = self.model_map.get(original_model)
+        if mapped not in MODELS:
+            raise ValueError('Unmapped model')
+        output_limit = body.get('max_tokens',16384)
+        if type(output_limit) is not int or not 0 < output_limit <= 16384:
+            raise ValueError('Output limit outside frozen protocol')
+        if len(json.dumps(body).encode()) > 2000000:
+            raise ValueError('Request too large')
+        meta = {'timestamp_utc':datetime.now(timezone.utc).isoformat(), 'run_id':run_id,
+                'stage':'1A','seed':seed,'role':role,'original_model':original_model,
+                'mapped_model':mapped,'request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
+        with self.lock:
+            child_id = child.reserve(child_bound, meta) if child is not None else None
+            rid = self.ledger.reserve(2000000, meta)
+            self.append({'event':'reserved','request_id':rid,'reserved_tokens':2000000,**meta})
+        started = time.monotonic()
+        try:
+            response = self.provider({**body,'model':mapped})
+            usage = response['usage']
+            cached = usage.get('prompt_tokens_details',{}).get('cached_tokens')
+            details = {'latency_ms':round((time.monotonic()-started)*1000),
+                       'prompt_tokens':usage['prompt_tokens'],'output_tokens':usage['completion_tokens'],
+                       'total_tokens':usage['total_tokens'],'cached_tokens':cached,
+                       'noncached_equivalent_tokens':None if cached is None else usage['total_tokens']-cached,
+                       'cache_field':None if cached is None else 'usage.prompt_tokens_details.cached_tokens',
+                       'returned_model':response.get('model'),'finish_reason':response['choices'][0].get('finish_reason')}
+            with self.lock:
+                self.ledger.settle(rid,usage,details)
+                if child is not None:
+                    child.settle(child_id,usage,details)
+                self.append({'event':'settled','request_id':rid,**meta,**details})
+            return response
+        except BaseException as e:
+            with self.lock:
+                state = self.ledger.db.execute('SELECT state,used FROM events WHERE id=?',(rid,)).fetchone()
+                self.append({'event':'unknown_or_failed','request_id':rid,'error_type':type(e).__name__,
+                             'reservation_retained':state[0] != 'settled','actual_tokens_charged':state[1],**meta})
+            raise
+
+
+def serve(proxy, role, run_id, child=None, child_bound=None, port=0):
+    class Gateway(http.server.BaseHTTPRequestHandler):
+        def log_message(self,*args):
+            pass
+
+        def do_POST(self):
+            try:
+                if self.path != '/v1/chat/completions':
+                    raise ValueError('Invalid route')
+                length = int(self.headers.get('Content-Length','0'))
+                if not 0 < length <= 2000000:
+                    raise ValueError('Invalid request length')
+                result = proxy.dispatch(json.loads(self.rfile.read(length)),role,run_id,
+                                        child=child,child_bound=child_bound)
+                status = 200
+            except BudgetExhausted:
+                status,result = 429,{'error':{'code':'hard_token_budget_exhausted','message':'No further request was dispatched'}}
+            except urllib.error.HTTPError as e:
+                status,result = 502,{'error':{'code':'upstream_http_error','status':e.code}}
+            except Exception as e:
+                status,result = 400,{'error':{'code':type(e).__name__}}
+            data = json.dumps(result).encode()
+            self.send_response(status)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+    server = http.server.ThreadingHTTPServer(('127.0.0.1',port),Gateway)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    return server
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--role',choices=sorted(ROLES),required=True)
+    parser.add_argument('--run-id',required=True)
+    parser.add_argument('--model-map',type=Path,required=True)
+    parser.add_argument('--port',type=int,default=8080)
+    args = parser.parse_args()
+    if not args.run_id.replace('-','').replace('_','').isalnum():
+        raise ValueError('Invalid run ID')
+    budget = int(os.environ['HARD_TOKEN_BUDGET'])
+    if not 0 < budget <= 49000000:
+        raise ValueError('Stage 1A run budget outside global budget')
+    proxy = Proxy(*load_api(),model_map=json.loads(args.model_map.read_text())['aliases'])
+    root = Path('work/proxy-runs') / args.run_id
+    root.mkdir(parents=True,exist_ok=True)
+    child = Ledger(str(root/'ledger.sqlite'),budget,check_same_thread=False)
+    server = serve(proxy,args.role,args.run_id,child,2000000,args.port)
+    print(json.dumps({'status':'listening','role':args.role,'run_id':args.run_id,
+                      'bind':'127.0.0.1','port':server.server_port,'HARD_TOKEN_BUDGET':budget}),flush=True)
+    try:
+        threading.Event().wait()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

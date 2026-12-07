@@ -3,7 +3,7 @@
   "acceptance_passed": false,
   "date": "2026-12-07",
   "python": "3.12.16",
-  "tests_run": 8,
+  "tests_run": 10,
   "failures": 0,
   "errors": 0,
   "tests": [
@@ -14,7 +14,9 @@
     "test_probe_is_not_acceptance",
     "test_allowlisted_task_edit_is_kept",
     "test_evaluator_tamper_discards_entire_candidate",
-    "test_symlink_escape_is_rejected_without_following_it"
+    "test_symlink_escape_is_rejected_without_following_it",
+    "test_evolution_data_has_no_test_files_and_hashes_match",
+    "test_frozen_sizes_and_disjoint_ids"
   ],
   "remaining": [
     "real container vault/network penetration test",

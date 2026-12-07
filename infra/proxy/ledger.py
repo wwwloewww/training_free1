@@ -10,8 +10,8 @@ class BudgetExhausted(Exception):
 
 
 class Ledger:
-    def __init__(self, path, budget):
-        self.db = sqlite3.connect(path, timeout=30, isolation_level=None)
+    def __init__(self, path, budget, check_same_thread=True):
+        self.db = sqlite3.connect(path, timeout=30, isolation_level=None, check_same_thread=check_same_thread)
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.execute('PRAGMA synchronous=FULL')
         self.db.execute('CREATE TABLE IF NOT EXISTS settings (budget INTEGER NOT NULL)')
@@ -39,7 +39,7 @@ class Ledger:
             self.db.execute('ROLLBACK')
             raise
 
-    def settle(self, rid, usage):
+    def settle(self, rid, usage, details=None):
         prompt, output = usage['prompt_tokens'], usage['completion_tokens']
         total = usage['total_tokens']
         if any(type(x) is not int or x < 0 for x in (prompt, output, total)) or total != prompt + output:
@@ -48,6 +48,7 @@ class Ledger:
         if state != 'pending' or total > reserved:
             raise ValueError('Usage bound violated; halt run and audit')
         record = json.loads(metadata)
+        record.update(details or {})
         record.update(usage=usage, timestamp=time.time())
         self.db.execute('UPDATE events SET state="settled",used=?,metadata=? WHERE id=?', (total, json.dumps(record), rid))
 
