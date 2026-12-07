@@ -26,7 +26,7 @@ class Rev2PolicyTests(unittest.TestCase):
                 root = Path(directory)
                 initial = snapshot(root)
                 dest = root / name
-                dest.parent.mkdir(parents=True)
+                dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text('candidate')
                 self.assertTrue(enforce(root, initial, {name} if editable(name) else set())['accepted'])
 
