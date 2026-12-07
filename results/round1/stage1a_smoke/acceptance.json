@@ -1,0 +1,27 @@
+{
+  "stage": "1A",
+  "acceptance_passed": false,
+  "checks": {
+    "bailian_probe": {
+      "passed": false,
+      "reason": "probe_passed_calibration_not_accepted"
+    },
+    "firewall": {
+      "passed": true,
+      "reason": "actual_negatives_and_production_wire"
+    },
+    "hard_cutoff": {
+      "passed": true,
+      "reason": "real_provider_http_cutoff"
+    },
+    "headroom": {
+      "passed": false,
+      "reason": "failed_or_incomplete"
+    },
+    "split_freeze": {
+      "passed": true,
+      "reason": "passed"
+    }
+  },
+  "stage1b_authorized": false
+}

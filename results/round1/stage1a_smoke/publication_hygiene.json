@@ -1,0 +1,12 @@
+{
+  "stage": "1A",
+  "status": "local_lightweight_archive_only",
+  "files_checked": 85,
+  "violations": [],
+  "max_file_bytes": 1048576,
+  "historical_commits_checked": 9,
+  "historical_file_versions_checked": 507,
+  "historical_violations": 0,
+  "github_push_performed": false,
+  "reason": "Stage1A scientific acceptance failed"
+}

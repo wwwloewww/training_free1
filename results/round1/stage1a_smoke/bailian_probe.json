@@ -1,5 +1,5 @@
 {
-  "status": "probe_only_not_stage1a_acceptance",
+  "status": "probe_passed_calibration_not_accepted",
   "available_models": [
     "qwen4-35b-a3b",
     "glm-5.4",
@@ -855,5 +855,7 @@
       "timestamp": 1796623317.869547
     }
   ],
-  "budget": 49000000
+  "budget": 49000000,
+  "acceptance_passed": false,
+  "model_map_frozen": false
 }

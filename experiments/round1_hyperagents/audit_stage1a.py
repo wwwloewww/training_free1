@@ -130,6 +130,8 @@ def audit(plan_path):
             record['label_compatible_predictions'] = sum(
                 str(p['prediction']).strip().lower() in labels for p in predictions)
             record['prediction_types'] = dict(Counter(type(p['prediction']).__name__ for p in predictions))
+            record['none_like_predictions'] = sum(
+                str(p['prediction']).strip().lower() in ('none','null','nan','') for p in predictions)
         record['headroom_passed'] = (record['independent_recompute_passed'] and
                                     0.35 <= record['accuracy'] <= 0.70)
         cases.append(record)
@@ -145,10 +147,11 @@ def audit(plan_path):
     assert {r['request_id'] for r in initial_probe['ledger']} <= {r['request_id'] for r in events}
     fields = ('request_id', 'run_id', 'stage', 'seed', 'role', 'state', 'mapped_model',
               'original_model', 'timestamp_utc', 'settled_epoch', 'request_sha256',
+              'normalized_request_sha256', 'duplicate_legacy_text_fields_removed',
               'prompt_tokens', 'cached_tokens', 'output_tokens', 'total_tokens',
               'charged_upper_bound', 'latency_ms', 'finish_reason')
     with (RESULTS / 'request_ledger.csv').open('w', newline='') as file:
-        writer = csv.DictWriter(file, fieldnames=fields)
+        writer = csv.DictWriter(file, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         for row in events:
             usage = row.get('usage', {})
@@ -192,6 +195,7 @@ def audit(plan_path):
                  admissions=admissions, **evidence)
     if raw.get('prior_micro_diagnostic'):
         micro['prior_micro_diagnostic'] = raw['prior_micro_diagnostic']
+        micro['diagnostic_admission_manifest_file'] = 'diagnostic_admission_manifest.jsonl'
         micro['calibration_scope'] = 'two complete generations after transport compatibility fix; diagnostic aborts retained separately'
         prior = raw['prior_micro_diagnostic']
         attempts = len(admissions) + prior['attempted_generations']

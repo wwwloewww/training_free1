@@ -1,12 +1,21 @@
 {
+  "task_id": "01a2500a9264682b36e997e649baa4f9",
+  "run_id": "stage1a-micro-20261207-v5",
+  "archive_sha256": "beb9ea2905a0c43cf91e492f360ccce6b7c3adebd3bda31df347822a9efe0e18",
+  "worker_exit_code": 0,
   "stage": "1A",
-  "status": "cpu_environment_diagnostic",
-  "acceptance_passed": false,
-  "cpu_image_build_and_runtime_passed": false,
-  "report_sha256": "e7736e68c6474721edae25feda342c2e64e9bc55a649be53ada9ff59c33abf30",
-  "oss_cli_roundtrip_verified": true,
+  "status": "cpu_image_runtime_verified",
+  "acceptance_passed": true,
+  "cpu_image_build_and_runtime_passed": true,
   "gpu_requested": 0,
   "worker_cpu_requested": 4,
+  "worker_memory_mb": 8192,
+  "runtime": "crun",
+  "inner_image_cuda_or_torch": false,
+  "active_dockerfile_source": "experiments/round1_hyperagents/Dockerfile.offline",
+  "active_dockerfile_sha256": "bcb0d5200e985dc7ee4fe80d90612721618f8a03e82dc867aec18118b97a3372",
+  "container_uid": 10001,
+  "image_id": "ee6ae70fdbd21ec899a0e0e4f5e88a9f384ecc71a3c616f10d2ee57762cee0ee",
   "checks": {
     "network_namespace": {
       "exit_code": 0,
@@ -37,52 +46,52 @@
       "error": null
     },
     "cpu_image_runtime": {
-      "exit_code": 125,
+      "exit_code": 0,
+      "error": null
+    },
+    "container_firewall": {
+      "exit_code": 0,
       "error": null
     }
   },
-  "remaining": "production proxy firewall integration, headroom and micro-smoke",
-  "source_manifest": {
-    "run_id": "cpu-complete-offline-20261207-attempt1",
-    "files": {
-      "rootless.py": {
-        "source": "experiments/round1_hyperagents/nebula_preflight/rootless.py",
-        "sha256": "6770aa311e06497ac4f6cfef1c9b03ce38178a0cea632db92b251a5d8a75be76"
-      },
-      "userns_exec.py": {
-        "source": "experiments/round1_hyperagents/nebula_preflight/userns_exec.py",
-        "sha256": "8887bb3ef73d821db6d0d38ef82d7adbacea79f41addb6eae4e9288b337bb7b0"
-      },
-      "cluster.json": {
-        "source": "experiments/round1_hyperagents/nebula_preflight/cluster.json",
-        "sha256": "13123bc0c6923759629a0f685ae7efc32f9147ab94457c6bf0623712448558ae"
-      },
-      "Dockerfile.cpu": {
-        "source": "experiments/round1_hyperagents/Dockerfile.cpu",
-        "sha256": "842c6915be4a1ef5176e4a6c138497e6521d87c4f9b264a3c6f82a523b0c2e8c"
-      },
-      "Dockerfile.offline": {
-        "source": "experiments/round1_hyperagents/Dockerfile.offline",
-        "sha256": "bcb0d5200e985dc7ee4fe80d90612721618f8a03e82dc867aec18118b97a3372"
-      },
-      "requirements-cpu.txt": {
-        "source": "experiments/round1_hyperagents/requirements-cpu.txt",
-        "sha256": "1b84c1292dd1c8fd18c7d24b46af2ac032fad1e21194970a8e7afd3952b8ee0a"
-      },
-      "container_probe.py": {
-        "source": "experiments/round1_hyperagents/container_probe.py",
-        "sha256": "0fd6c5c7146d5af706a5f346f18b847c7bf721a30157a4802a2c4b6758f7b3bb"
-      },
-      "container_firewall.py": {
-        "source": "experiments/round1_hyperagents/container_firewall.py",
-        "sha256": "d59e378f4ce0c25a2f4080456d65af5e234ef0733064c40057773b38917f898a"
-      },
-      "firewall.py": {
-        "source": "experiments/round1_hyperagents/firewall.py",
-        "sha256": "0394187e0bf760f72732e05d18b75776c180dd35a636371c14a8849860b8e475"
-      }
-    },
-    "base_sha256": "65a893f4d93e2a73efc3f5107815d46383a9fe5da73cb9c8f229836f5c7f21b4",
-    "dependencies_sha256": "70e6c5672ab13095a85959803a23cdb8c3a5b2385191a0ce74c5c1361500474d"
+  "source_sha256": {
+    "Dockerfile.cpu": "842c6915be4a1ef5176e4a6c138497e6521d87c4f9b264a3c6f82a523b0c2e8c",
+    "Dockerfile.offline": "bcb0d5200e985dc7ee4fe80d90612721618f8a03e82dc867aec18118b97a3372",
+    "baseline_worker.py": "5b5fceaf752b55db8fb06323d4f4250927c3b4690cea5c422e68036e85eb8c61",
+    "cluster.json": "13123bc0c6923759629a0f685ae7efc32f9147ab94457c6bf0623712448558ae",
+    "container_firewall.py": "a6f59a1f48d21b49f5a106c52529e5f5f723b6c6eab0e584194606e590a0b00a",
+    "container_probe.py": "0fd6c5c7146d5af706a5f346f18b847c7bf721a30157a4802a2c4b6758f7b3bb",
+    "containers-stage1a.conf": "8e54bf67bf606fac19a44ec47ffab0be604943da69de175f93c3183f6d45e1bb",
+    "data/imo_grading/train.csv": "b9fde082ac71974ebc922dcfe2df1aa5183ec9fce9ce8f3939f901f04852c53d",
+    "data/imo_grading/val.csv": "9db81376b07c47b1929df92f99ec2affe6469852be60a508a3a6c26d9854d251",
+    "data/paper_review/source_train.csv": "bf1f93fb5f0216cee0bd6d685feb4c08487ec932c85c5d9d7fedcbd42fc4d8f0",
+    "data/paper_review/source_val.csv": "2afb90dac5ed0d94ca714fd30eb4e0d89eaa33515ca22af4c453ae608befed36",
+    "evaluator/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "evaluator/domains/paper_review/utils.py": "bd00625f82ff2c0c29ccaa4eab1594e1b70e727070994eac2cdcea870e771c54",
+    "evaluator/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "firewall.py": "125d91e3ec44bfdf4c5aff8fc18771de820624a29c15fda90235df2c04818fc4",
+    "micro_only_worker.py": "536be5bcbe43668f59d94171f2b6bd3bca5622b8177cdbfa1bc1f5487b8aec62",
+    "requirements-cpu.txt": "1b84c1292dd1c8fd18c7d24b46af2ac032fad1e21194970a8e7afd3952b8ee0a",
+    "rootless.py": "88e34f02557587cc735126ee428488fd009b041e0a7e2dea3cafddd1dbffbf76",
+    "rpc_gateway.py": "081adafdcdace25f2f72271022459bacc230ae8c86dd1c8a29a8d3f6d608e172",
+    "s0/agent/base_agent.py": "d748a08c4031d526279a7a6ad3a8cbf40200ee344f5895ac75ae8789a0c39a08",
+    "s0/agent/llm.py": "9456a5c78d670f34d077e3e9e7ef179426be59c333e53ae8aac9d05daefbfe07",
+    "s0/agent/llm_withtools.py": "b9af3daea510ac547bed843ef155ff8ba6b893777c548b2b8fab533c5209f98f",
+    "s0/agent/tools/__init__.py": "f9a3c8fe77f91258cc1ec5883a7f2afd6eed6605676bbe6ccdd5843d5348616f",
+    "s0/agent/tools/bash.py": "055f014099eebd587e3ad3f7c3effe2e98e5fa696965d20e79e54d6e96938d1e",
+    "s0/agent/tools/edit.py": "607f96ad2ce0ec409e33da639ee5c4e53ed6cf5e12bbb4d39dc2458ae8ef810a",
+    "s0/task_agent.py": "6893e337edd074bba0525fb114863219a9db2e0f0800a9e54b458468207aa129",
+    "s0/utils/common.py": "1b8afe910447d0f45ff5d63642f717db9ce86b1e28207ba001c586855d57cc13",
+    "s0/utils/constants.py": "874804521143dd84e3a8309425679756c72b3d1e70224a6baa753cd22fe13589",
+    "s0/utils/docker_utils.py": "c3d4ca76560ac31e5a71174253d0a0d67081b4947c015732a8a319160bcc228f",
+    "s0/utils/domain_utils.py": "045568977d37d8e596970fc78e15593c1a66e48a5fd05d7e37493b64a2d2759a",
+    "s0/utils/git_utils.py": "a9cfddd3ee383d7ffbff2eea2302472d29da8aaf30dbb51dfa9f7d1ccf7cbeb8",
+    "s0/utils/gl_utils.py": "4dca429a1d70b14460a03852c0da4de160dd92b0a05f855126d4ea4990ea1364",
+    "s0/utils/run_ensemble.py": "0aaf53747f0b36f29d57e53562a30457aa04f8b7761e42ec783ea9301f86a963",
+    "s0/utils/run_select_next_parent.py": "6ecc26a9e4a75c7d32492b5cbdac2d9b28a6919043357fd1f1d4d1ee544a0bfb",
+    "s0/utils/thread_logger.py": "1c26950a6479bf7bfc2638d7621b66c1266e3d8797e97be6e7fe5d4e86183bea",
+    "s0-manifest.json": "9b3e63a0773cead08a34f4a92141ec330bc61c540282bfed1daffc5bedf2cd54",
+    "solver_runner.py": "1f2a56c866ea57110044aead1278a3afb501a9cd69abe2f7d0b02f730e64a579",
+    "userns_exec.py": "8887bb3ef73d821db6d0d38ef82d7adbacea79f41addb6eae4e9288b337bb7b0"
   }
 }

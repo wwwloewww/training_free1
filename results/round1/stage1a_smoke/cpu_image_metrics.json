@@ -1,0 +1,15 @@
+{
+  "task_id": "01a2500a9264682b36e997e649baa4f9",
+  "run_id": "stage1a-micro-20261207-v5",
+  "archive_sha256": "beb9ea2905a0c43cf91e492f360ccce6b7c3adebd3bda31df347822a9efe0e18",
+  "worker_exit_code": 0,
+  "stage": "1A",
+  "image_size_bytes": 520515130,
+  "sequential_startup_seconds": [
+    4.022,
+    4.271,
+    4.566
+  ],
+  "startup_scope": "sandbox start, python exit and cleanup; no API calls",
+  "gpu_requested": 0
+}

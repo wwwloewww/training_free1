@@ -1,0 +1,36 @@
+{
+  "stage": "1A",
+  "status": "failed_acceptance_stopped",
+  "upstream_commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d",
+  "calibration_task_id": "01a24fa51771c3c69e4d1e5547ab939a",
+  "calibration_archive_sha256": "1d7269d553cc13fcb50f53ef93c18cdc08a7c0df934edea801149f1e100a3fc4",
+  "micro_task_id": "01a2500a9264682b36e997e649baa4f9",
+  "micro_archive_sha256": "beb9ea2905a0c43cf91e492f360ccce6b7c3adebd3bda31df347822a9efe0e18",
+  "micro_driver_sha256": "ba2b0bfa3e47fc50092aea19d5098aaecc1882c1f8833a90fd692da2dbb08fa3",
+  "archives_oss_cli_sha256_verified": true,
+  "task_status": "success",
+  "application_status": "FINISHED",
+  "gpu_hours": 0,
+  "coordinator_exited": true,
+  "seed": 42,
+  "patches": [
+    {
+      "generation_id": 1,
+      "path": "patches/generation_1/model_patch.diff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "generation_id": 2,
+      "path": "patches/generation_2/model_patch.diff",
+      "sha256": "3d47d71956374d273daa2e5df1b46571ede4ad18e9811d4184930cd5534a400c",
+      "bytes": 21510
+    }
+  ],
+  "test_evaluation_performed": false,
+  "github_push_performed": false,
+  "stage1b_started": false,
+  "execution_code_commit": "e6e022d10502b5acc39fdc6afcf0a22798109c1e",
+  "audit_source_sha256": "477a1fd1fe817a9bc23ce58d7c8f966a74685a1006fbf934187080bb96133b26",
+  "collector_source_sha256": "cfaebcc216c25c93b1ef432a6ae2d64f049c0126b873f2dd07afe1ce20cde7b6"
+}

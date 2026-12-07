@@ -1,0 +1,18 @@
+{
+  "task_id": "01a2500a9264682b36e997e649baa4f9",
+  "run_id": "stage1a-micro-20261207-v5",
+  "archive_sha256": "beb9ea2905a0c43cf91e492f360ccce6b7c3adebd3bda31df347822a9efe0e18",
+  "worker_exit_code": 0,
+  "stage": "1A",
+  "acceptance_passed": true,
+  "baseline_reference": {
+    "sha256": "1d7269d553cc13fcb50f53ef93c18cdc08a7c0df934edea801149f1e100a3fc4",
+    "task_id": "01a24fa51771c3c69e4d1e5547ab939a",
+    "source_run_id": "stage1a-calibration-20261207-v4"
+  },
+  "immutable_id_hash_checks_passed": true,
+  "pure_cpu_imo_evaluator_passed": true,
+  "test_evaluation_performed": false,
+  "split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "status": "passed"
+}

@@ -1,0 +1,3 @@
+generation_id,parent_id,git_apply_check_passed,syntax_and_import_smoke_passed,firewall_violation,valid_parent,full_train_score,validation_score,cumulative_tokens,cache_hit_rate,wall_seconds
+1,initial,False,False,True,False,,,2352058,,738.215
+2,initial,True,True,False,True,0.0,0.0,3572122,,1024.79

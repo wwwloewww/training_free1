@@ -1,0 +1,27 @@
+{
+  "run_id": "stage1a-legacy-compat-probe",
+  "role": "coach_meta",
+  "mapped_model": "qwen4-max",
+  "request_sha256": "661f5c09a1e8d28ccdda453e27a7312f43ee561f73a3f55c84eeb34a96e86c63",
+  "normalized_request_sha256": "19aef7809753329332684c9305be67353ae15bf7d42a27c799daf7b4ed29879d",
+  "duplicate_legacy_text_fields_removed": 2,
+  "usage": {
+    "prompt_tokens": 2464,
+    "total_tokens": 2593,
+    "completion_tokens": 129,
+    "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "text_tokens": 2464
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 50
+    }
+  },
+  "latency_ms": 2816,
+  "finish_reason": "stop",
+  "stage": "1A",
+  "status": "real_legacy_history_compatibility_probe_passed",
+  "acceptance_passed": true,
+  "source_sha256": "7d69ac8679c8814ecc1776703f596f1cd92eacce4a3f7bced3ff16b4b1218105",
+  "upstream_agent_source_modified": false
+}

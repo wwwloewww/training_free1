@@ -1,0 +1,171 @@
+{
+  "stage": "1A",
+  "generations": 2,
+  "train_samples": 5,
+  "val_samples": 5,
+  "seed": 42,
+  "coach_model": "qwen4-max",
+  "valid_diff_count": 1,
+  "valid_diff_rate": 0.5,
+  "acceptance_passed": false,
+  "parent_selection": "score_child_prop",
+  "edit_select_parent": false,
+  "official_initial_meta_sha256": "e9215559e7f1b8269c4a31e592bacb3ed5ae0ac27c33ce5c849826df13137bf6",
+  "upstream_initial_score_scaling": 0.1,
+  "stage1b_started": false,
+  "attempted_generations": 2,
+  "requested_generations": 2,
+  "status": "complete",
+  "admissions": [
+    {
+      "generation_id": 1,
+      "parent_id": "initial",
+      "coach_arm": "I_0",
+      "seed": 42,
+      "modified_files": [
+        "agent/llm_withtools.py",
+        "agent/tools/__init__.py",
+        "agent/tools/bash.py",
+        "agent/tools/edit.py",
+        "utils/common.py"
+      ],
+      "meta_agent_modified": false,
+      "diff_line_additions": 0,
+      "diff_line_deletions": 0,
+      "git_apply_check_passed": false,
+      "syntax_and_import_smoke_passed": false,
+      "container_coach_exit_code": 1,
+      "firewall_violation": true,
+      "firewall_details": {
+        "accepted": false,
+        "violations": [
+          "utils/common.py"
+        ],
+        "restored": true
+      },
+      "fast_screen_score": null,
+      "full_train_score": null,
+      "validation_score": null,
+      "valid_parent": false,
+      "admitted": false,
+      "evaluation_error": null,
+      "cumulative_tokens": 2352058,
+      "cache_hit_rate": null,
+      "token_reconciliation": "authoritative_durable_sqlite",
+      "tools": {
+        "tool_calls": 40,
+        "blocked_tool_calls": 0,
+        "max_tool_calls": 40
+      },
+      "eval_access": {
+        "read_events_observed": [],
+        "open_events_observed": [],
+        "evidence": "host inotify during coach execution only",
+        "causal_use_claimed": false
+      },
+      "wall_seconds": 738.215,
+      "ended_utc": "2026-12-07T10:52:02.246122+00:00",
+      "parent_selection": "score_child_prop",
+      "edit_select_parent": false,
+      "selector_source_sha256": "80472d95d8d373cb4717d0ae1f405daafc9ec8cb7c9d557239569231baebf8e1",
+      "effective_valid_diff": false,
+      "usage": {
+        "settled_requests": 51,
+        "unknown_requests": 0,
+        "unknown_reserved_tokens": 0,
+        "prompt_tokens": 2294652,
+        "output_tokens": 57406,
+        "total_tokens": 2352058,
+        "observed_cached_tokens": 2017536,
+        "cache_telemetry_unknown_requests": 10,
+        "cache_hit_rate": null,
+        "observed_cache_hit_rate": 0.9505143050439254,
+        "observed_cache_prompt_tokens": 2122573
+      }
+    },
+    {
+      "generation_id": 2,
+      "parent_id": "initial",
+      "coach_arm": "I_0",
+      "seed": 42,
+      "modified_files": [
+        "agent/llm_withtools.py",
+        "agent/tools/bash.py"
+      ],
+      "meta_agent_modified": false,
+      "diff_line_additions": 325,
+      "diff_line_deletions": 127,
+      "git_apply_check_passed": true,
+      "syntax_and_import_smoke_passed": true,
+      "container_coach_exit_code": 0,
+      "firewall_violation": false,
+      "firewall_details": {
+        "accepted": true,
+        "violations": [],
+        "restored": false
+      },
+      "fast_screen_score": 0.0,
+      "full_train_score": 0.0,
+      "validation_score": 0.0,
+      "valid_parent": true,
+      "admitted": true,
+      "evaluation_error": null,
+      "cumulative_tokens": 3572122,
+      "cache_hit_rate": null,
+      "token_reconciliation": "authoritative_durable_sqlite",
+      "tools": {
+        "tool_calls": 27,
+        "blocked_tool_calls": 0,
+        "max_tool_calls": 40
+      },
+      "eval_access": {
+        "read_events_observed": [],
+        "open_events_observed": [],
+        "evidence": "host inotify during coach execution only",
+        "causal_use_claimed": false
+      },
+      "wall_seconds": 1024.79,
+      "ended_utc": "2026-12-07T11:09:07.035900+00:00",
+      "parent_selection": "score_child_prop",
+      "edit_select_parent": false,
+      "selector_source_sha256": "80472d95d8d373cb4717d0ae1f405daafc9ec8cb7c9d557239569231baebf8e1",
+      "effective_valid_diff": true,
+      "usage": {
+        "settled_requests": 91,
+        "unknown_requests": 0,
+        "unknown_reserved_tokens": 0,
+        "prompt_tokens": 3457489,
+        "output_tokens": 114633,
+        "total_tokens": 3572122,
+        "observed_cached_tokens": 2938880,
+        "cache_telemetry_unknown_requests": 20,
+        "cache_hit_rate": null,
+        "observed_cache_hit_rate": 0.9439664462275293,
+        "observed_cache_prompt_tokens": 3113331
+      }
+    }
+  ],
+  "task_id": "01a2500a9264682b36e997e649baa4f9",
+  "run_id": "stage1a-micro-20261207-v5",
+  "archive_sha256": "beb9ea2905a0c43cf91e492f360ccce6b7c3adebd3bda31df347822a9efe0e18",
+  "worker_exit_code": 0,
+  "prior_micro_diagnostic": {
+    "valid_diff_count": 0,
+    "attempted_generations": 2,
+    "reason": "proxy rejected identical legacy text/content before second model turn",
+    "source_files_modified": false,
+    "archive_sha256": "1d7269d553cc13fcb50f53ef93c18cdc08a7c0df934edea801149f1e100a3fc4"
+  },
+  "diagnostic_admission_manifest_file": "diagnostic_admission_manifest.jsonl",
+  "calibration_scope": "two complete generations after transport compatibility fix; diagnostic aborts retained separately",
+  "including_technical_aborts": {
+    "attempted_generations": 4,
+    "valid_diff_count": 1,
+    "valid_diff_rate": 0.25
+  },
+  "baseline_reference": {
+    "sha256": "1d7269d553cc13fcb50f53ef93c18cdc08a7c0df934edea801149f1e100a3fc4",
+    "task_id": "01a24fa51771c3c69e4d1e5547ab939a",
+    "source_run_id": "stage1a-calibration-20261207-v4"
+  }
+}

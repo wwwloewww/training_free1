@@ -1,0 +1,5 @@
+model,domain,n_requested,n_completed,correct,accuracy,normalized_mae,label_compatible_predictions,none_like_predictions
+qwen3.6-plus-2026-04-02,paper_review,50,50,0,0.0,,0,17
+qwen3.6-plus-2026-04-02,imo_grading,50,50,0,0.0,1.0,0,17
+glm-5,paper_review,50,50,0,0.0,,0,0
+glm-5,imo_grading,50,50,0,0.0,1.0,0,4

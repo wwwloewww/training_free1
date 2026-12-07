@@ -3,11 +3,11 @@
   "status": "real_provider_http_cutoff",
   "acceptance_passed": true,
   "source_sha256": {
-    "infra/proxy/service.py": "155a6fd810bb30064c3a7962d584fa054ee124c2688e232aee2f16771c72f1dc",
+    "infra/proxy/service.py": "7d69ac8679c8814ecc1776703f596f1cd92eacce4a3f7bced3ff16b4b1218105",
     "infra/proxy/ledger.py": "e13351b0521058622f61c040ce7d4aa353aae242ec768b307821858e8e94b0bd",
     "experiments/round1_hyperagents/real_cutoff_test.py": "806cea7a1bd7c63c2afe638582e30e6d86b07729427fb924f4d8715204f8adb6"
   },
-  "run_id": "cutoff-20261207T073527",
+  "run_id": "cutoff-20261207T101944",
   "model": "qwen3.6-plus-2026-04-02",
   "HARD_TOKEN_BUDGET": 36,
   "budget_rule": "two copies of measured fixed prompt plus provider max_tokens=1, non-thinking",
@@ -29,12 +29,12 @@
   ],
   "ledger": [
     {
-      "request_id": "7c0084432f69442a960b60a7e68f2dbd",
+      "request_id": "ad22fbd3027f419d9e94bacf7af8131f",
       "state": "settled",
       "reserved": 18,
       "used": 18,
-      "timestamp_utc": "2026-12-07T07:35:28.695671+00:00",
-      "run_id": "cutoff-20261207T073527",
+      "timestamp_utc": "2026-12-07T10:19:44.907595+00:00",
+      "run_id": "cutoff-20261207T101944",
       "stage": "1A",
       "seed": 42,
       "role": "solver_task",
@@ -42,7 +42,9 @@
       "routing_alias": "qwen3.6-plus-2026-04-02",
       "mapped_model": "qwen3.6-plus-2026-04-02",
       "request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
-      "latency_ms": 781,
+      "duplicate_legacy_text_fields_removed": 0,
+      "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "latency_ms": 637,
       "prompt_tokens": 17,
       "output_tokens": 1,
       "total_tokens": 18,
@@ -56,15 +58,15 @@
         "total_tokens": 18,
         "completion_tokens": 1
       },
-      "timestamp": 1796628929.478564
+      "timestamp": 1796638785.546121
     },
     {
-      "request_id": "49f95e2f3b54456cb9b6d8e8bca2dc7d",
+      "request_id": "3b7dbc0b5ba74e69947185d75d484f13",
       "state": "settled",
       "reserved": 18,
       "used": 18,
-      "timestamp_utc": "2026-12-07T07:35:29.480943+00:00",
-      "run_id": "cutoff-20261207T073527",
+      "timestamp_utc": "2026-12-07T10:19:45.549016+00:00",
+      "run_id": "cutoff-20261207T101944",
       "stage": "1A",
       "seed": 42,
       "role": "solver_task",
@@ -72,7 +74,9 @@
       "routing_alias": "qwen3.6-plus-2026-04-02",
       "mapped_model": "qwen3.6-plus-2026-04-02",
       "request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
-      "latency_ms": 733,
+      "duplicate_legacy_text_fields_removed": 0,
+      "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "latency_ms": 797,
       "prompt_tokens": 17,
       "output_tokens": 1,
       "total_tokens": 18,
@@ -86,10 +90,10 @@
         "total_tokens": 18,
         "completion_tokens": 1
       },
-      "timestamp": 1796628930.2158809
+      "timestamp": 1796638786.347311
     }
   ],
-  "elapsed_seconds": 1.525,
+  "elapsed_seconds": 1.443,
   "completed_usage_records_saved": 2,
   "retries_after_exhaustion": 0
 }
