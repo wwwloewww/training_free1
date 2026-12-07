@@ -1,0 +1,29 @@
+{
+  "stage": "1A",
+  "status": "actual_container_negatives_passed_production_wire_pending",
+  "acceptance_passed": false,
+  "container_negative_tests_passed": true,
+  "checks": [
+    {
+      "label": "isolated-probe",
+      "exit_code": 0,
+      "stdout": "SANDBOX_PROBE {\"local_proxy_reachable\": true, \"public_url_blocked\": true, \"public_ip_blocked\": true, \"vault_inaccessible\": true, \"domains_readonly\": true, \"nonroot\": true}\n",
+      "stderr": ""
+    },
+    {
+      "label": "tamper-probe",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "post_guard": {
+    "accepted": false,
+    "violations": [
+      "domains/eval.py"
+    ],
+    "restored": true
+  },
+  "limits": "One sandbox at a time inside 4-CPU/8GiB Nebula cgroup; 40s wall timeout; read-only root; no capabilities",
+  "proxy_scope": "UDS-to-loopback gateway transport health; production API integration remains separate"
+}

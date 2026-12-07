@@ -34,7 +34,7 @@ def engine():
     return cmd
 
 
-def container(name, mounts, command, timeout=3600, env=None, cwd='/workspace'):
+def container(name, mounts, command, timeout=3600, env=None, cwd='/'):
     argv = engine()+['run','--rm','--name',name,'--network=none','--http-proxy=false',
         '--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--cgroups=disabled',
         '--tmpfs','/tmp:rw,nosuid,size=256m','--workdir',cwd]
@@ -78,7 +78,7 @@ def solve(rpc, alias, tag, items):
             ('solver_runner.py','/runner.py','ro')],['python','/runner.py'],env={
             'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
             'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
-            'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'})
+            'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/initial')
     finally:
         gateway.shutdown()
     prediction_file = result_dir/'predictions.json'

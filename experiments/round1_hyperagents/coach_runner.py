@@ -1,5 +1,4 @@
 """Trusted coach entry: unchanged MetaAgent source, common safety tool limit."""
-import functools
 import http.server
 import importlib
 import json
@@ -9,6 +8,7 @@ import resource
 import sys
 import threading
 from solver_runner import Bridge
+from tool_limits import protect
 
 
 def main():
@@ -25,18 +25,13 @@ def main():
     sys.path.insert(0,'/workspace')
     counts={'tool_calls':0,'blocked_tool_calls':0,'max_tool_calls':40}
     try:
+        modules=[]
         for path in Path('/workspace/agent/tools').glob('*.py'):
             if path.name=='__init__.py':
                 continue
             module=importlib.import_module('agent.tools.'+path.stem)
-            original=module.tool_function
-            def bounded(*args,_original=original,**kwargs):
-                if counts['tool_calls']>=40:
-                    counts['blocked_tool_calls']+=1
-                    raise SystemExit('hard_tool_call_limit_exhausted')
-                counts['tool_calls']+=1
-                return _original(*args,**kwargs)
-            module.tool_function=functools.wraps(original)(bounded)
+            modules.append(module)
+        protect(modules,counts,40)
         from meta_agent import MetaAgent
         agent=MetaAgent(model='openai/coach_qwen',chat_history_file='/output/meta.md')
         agent.forward(repo_path='/workspace',eval_path='/eval_history',iterations_left=config['iterations_left'])

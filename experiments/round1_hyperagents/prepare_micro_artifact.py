@@ -39,11 +39,13 @@ Path(sys.argv[2]).write_text(json.dumps({'parent_id':parent,'rng_state':rng.gets
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--plan',type=Path,required=True); args=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--plan',type=Path,required=True)
+    p.add_argument('--revision',default='r1'); args=p.parse_args()
+    if not args.revision.replace('-','').isalnum(): raise ValueError('Invalid revision')
     plan=json.loads(args.plan.read_text())
-    target=args.plan.parent/'micro-artifact'; target.mkdir(exist_ok=False)
+    target=args.plan.parent/('micro-artifact-'+args.revision); target.mkdir(exist_ok=False)
     for name in ('micro_driver.py','coach_runner.py','solver_runner.py','rpc_gateway.py','firewall.py',
-                 'eval_access_watch.py','validate_candidate.py'):
+                 'eval_access_watch.py','validate_candidate.py','tool_limits.py'):
         shutil.copyfile(SOURCE/name,target/name)
     meta=subprocess.check_output(['git','-C',str(ROOT/'external/HyperAgents'),'show',SHA+':meta_agent.py'])
     (target/'official_meta_agent.py').write_bytes(meta)
@@ -56,7 +58,7 @@ def main():
               'selector_function_sha256':hashlib.sha256(selector.encode()).hexdigest(),
               'files':{file.name:hashlib.sha256(file.read_bytes()).hexdigest() for file in target.iterdir()}}
     (target/'manifest.json').write_text(json.dumps(manifest,indent=2))
-    archive=args.plan.parent/'micro-driver.tar.gz'
+    archive=args.plan.parent/('micro-driver-'+args.revision+'.tar.gz')
     with tarfile.open(archive,'w:gz') as tar:
         for file in sorted(target.iterdir()): tar.add(file,arcname=file.name)
     digest=hashlib.sha256(archive.read_bytes()).hexdigest()

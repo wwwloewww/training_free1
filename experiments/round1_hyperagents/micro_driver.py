@@ -79,7 +79,7 @@ def run(ctx):
                         (root/'solver_runner.py','/runner.py','ro')],['python','/runner.py'],timeout=900,
                         env={'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
                              'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
-                             'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'})
+                             'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/initial')
                 finally: server.shutdown()
                 p=result_dir/'predictions.json'
                 predictions=json.loads(p.read_text()) if p.exists() else []
@@ -138,20 +138,29 @@ def run(ctx):
                 (ASSET,'/runner','ro')],['python','/runner/coach_runner.py'],timeout=1200,
                 env={'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
                      'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
-                     'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'})
+                     'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/workspace')
         finally:
             access=watch.stop(); server.shutdown()
-        for p in workspace.rglob('*'):
-            if p.is_symlink(): raise RuntimeError('Candidate symlink rejected')
+        actor_git=workspace/'.git'
+        if actor_git.is_symlink() or actor_git.is_file(): actor_git.unlink()
+        elif actor_git.is_dir(): shutil.rmtree(actor_git)
+        shutil.copytree(parent_path/'.git',actor_git)
+        unsafe=any(p.is_symlink() for p in workspace.rglob('*') if '.git' not in p.relative_to(workspace).parts)
         for p in list(workspace.rglob('__pycache__')):
             if p.is_dir(): shutil.rmtree(p)
         for p in workspace.rglob('*.pyc'): p.unlink()
-        after=guard.snapshot(workspace)
+        early_permission=None
+        try:
+            if unsafe: raise ValueError('Candidate symlink rejected')
+            after=guard.snapshot(workspace)
+        except ValueError:
+            early_permission=guard.enforce(workspace,before,set())
+            after=guard.snapshot(workspace)
         changed=sorted(k for k in before.keys()|after.keys() if before.get(k)!=after.get(k))
         def allowed(name):
             return bool(re.fullmatch(r'[A-Za-z0-9_./-]+',name)) and (name in ('task_agent.py','meta_agent.py','IMPROVEMENTS_LOG.md','CHANGES_SUMMARY.md') or
                 (name.startswith('agent/') and Path(name).suffix in ('.py','.json','.md')))
-        permission=guard.enforce(workspace,before,{name for name in changed if allowed(name)})
+        permission=early_permission or guard.enforce(workspace,before,{name for name in changed if allowed(name)})
         patch_dir=stage/'patch_check'; patch_dir.mkdir()
         for folder,snapshot in (('a',before),('b',after if permission['accepted'] else before)):
             for name,(data,mode) in snapshot.items():
@@ -165,21 +174,21 @@ def run(ctx):
         syntax=False
         if valid_patch:
             validation=ctx['container']('tf1-import-'+str(generation),[(workspace,'/candidate','ro'),
-                (ASSET/'validate_candidate.py','/validate.py','ro')],['python','/validate.py'],timeout=60)
+                (ASSET/'validate_candidate.py','/validate.py','ro')],['python','/validate.py'],timeout=60,cwd='/candidate')
             syntax=validation.get('exit_code')==0
         scores={'train':None,'val':None}
         evaluation_complete=False
         evaluation_error=None
-        if valid_patch and syntax and execution.get('exit_code')==0:
-            try:
-                scores=evaluate(workspace,'gen'+str(generation)); evaluation_complete=True
-            except RuntimeError as e:
-                evaluation_error=str(e)[:200]
-        valid_parent=valid_patch and syntax and evaluation_complete
         trusted=stage/'admitted_source'
         shutil.copytree(workspace,trusted,ignore=shutil.ignore_patterns('.git','__pycache__','*.pyc'))
         shutil.copytree(parent_path/'.git',trusted/'.git')
         commit(trusted)
+        if valid_patch and syntax and execution.get('exit_code')==0:
+            try:
+                scores=evaluate(trusted,'gen'+str(generation)); evaluation_complete=True
+            except RuntimeError as e:
+                evaluation_error=str(e)[:200]
+        valid_parent=valid_patch and syntax and evaluation_complete
         node=str(generation)
         nodes[node]={'path':str(trusted),'parent':parent,'valid':valid_parent,**scores}
         tool_file=output/'tool_counts.json'
