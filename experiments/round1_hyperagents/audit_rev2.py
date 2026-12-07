@@ -63,7 +63,11 @@ def audit(plan_path, textbook_plan_path=None):
     if textbook_plan_path is not None:
         textbook_plan = read(textbook_plan_path)
         assert textbook_plan['stage1b_authorized'] is False and textbook_plan['micro_arms']==['I_textbook']
-        assert textbook_plan['baseline_reference']['source_run_id']==plan['run_id']
+        allowed_references={plan['run_id']:receipt['archive_sha256']}
+        if plan.get('baseline_reference'):
+            allowed_references[plan['baseline_reference']['source_run_id']]=plan['baseline_reference']['sha256']
+        reference=textbook_plan['baseline_reference']
+        assert allowed_references.get(reference['source_run_id'])==reference['sha256']
         textbook_receipt = read(textbook_plan_path.parent/'retrieved/collection_receipt.json')
         assert textbook_receipt['sha256_verified'] and digest(textbook_plan_path.parent/'retrieved/results.tar.gz')==textbook_receipt['archive_sha256']
         textbook_out = textbook_plan_path.parent/'retrieved/output'

@@ -121,8 +121,12 @@ def main():
                     r for r in reference['cases'] if r['alias']=='solver_qwen' and r.get('headroom_passed')])==2
                 micro_future=micro_pool.submit(run_micros,summary,progress,rpc) if already_qualified_qwen else None
                 summary['micro_overlapped_with_remaining_cross_calibration']=already_qualified_qwen
+                textbook_only=base.CONFIG.get('micro_arms')==['I_textbook']
+                if textbook_only:
+                    assert already_qualified_qwen, 'A fixed-coach recheck requires verified Qwen calibration'
+                    summary['calibration_not_repeated']=True
                 futures = [pool.submit(evaluate, alias, domain, split)
-                    for alias in ('solver_qwen','solver_glm','solver_deepseek')
+                    for alias in (() if textbook_only else ('solver_qwen','solver_glm','solver_deepseek'))
                     for domain, split in (('paper_review','source_val'),('imo_grading','val'))]
                 for future in as_completed(futures):
                     summary['cases'].append(future.result())

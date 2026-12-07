@@ -99,7 +99,7 @@ def main():
                          not p.name.startswith('private-') and p.name != 'source-manifest.json'}}
     (target / 'source-manifest.json').write_text(json.dumps(manifest, indent=2))
     print(json.dumps({'plan':str(plan_path), 'bundle':str(target), 'stage':'1A', 'revision':'Rev2',
-                      'solver_candidates':3, 'baseline_predictions_requested':300,
+                      'solver_candidates':3, 'baseline_predictions_requested':0 if args.textbook_only else 300,
                       'textbook_generations':2, 'micro_generations':plan['micro_generations'], 'gpu':0}))
 
 
