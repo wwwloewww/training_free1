@@ -39,8 +39,16 @@ def recover_baseline(ctx):
         path=old_case/'solver/predictions.json'
         previous=json.loads(path.read_text()) if path.exists() else []
         complete={p['id']:p for p in previous if p['status']=='completed'}
+        previous_by_id={p['id']:p for p in previous}
+        transport_errors={'APIConnectionError','APITimeoutError','Timeout','TimeoutError',
+                          'InternalServerError','ServiceUnavailableError','RateLimitError',
+                          'ConnectionError','ReadTimeout','RemoteDisconnected','APIError'}
+        eligible={r[formatter.QUESTION_ID] for r in rows
+                  if r[formatter.QUESTION_ID] not in previous_by_id or
+                  previous_by_id[r[formatter.QUESTION_ID]].get('error_type') in transport_errors}
         for retry in (1,2):
-            missing=[r for r in rows if r[formatter.QUESTION_ID] not in complete]
+            missing=[r for r in rows if r[formatter.QUESTION_ID] not in complete
+                     and r[formatter.QUESTION_ID] in eligible]
             for batch in range(0,len(missing),2):
                 selected=missing[batch:batch+2]
                 items=[{'id':r[formatter.QUESTION_ID],'inputs':formatter.format_input_dict(r)} for r in selected]
@@ -55,7 +63,10 @@ def recover_baseline(ctx):
                 if ctx['rpc'].exhausted.is_set():
                     raise RuntimeError('Hard budget exhausted during bounded transport recovery')
             if len(complete)==50: break
-        record={**old,'n_completed':len(complete),'recovery_attempts_bounded':2}
+        blocked={p['id']:p.get('error_type') for p in previous
+                 if p['status']!='completed' and p['id'] not in eligible}
+        record={**old,'n_completed':len(complete),'recovery_attempts_bounded':2,
+                'nontransport_errors_not_retried':blocked}
         if len(complete)==50:
             case=ctx['out']/('recovered-'+domain+'-'+alias)
             case.mkdir();(case/'solver').mkdir()
@@ -87,6 +98,19 @@ def load(name,filename):
 
 
 def run(ctx):
+    image_size=subprocess.run(ctx['engine']()+['image','inspect','--format','{{.Size}}',
+        'trainingfree1-stage1a-cpu'],capture_output=True,text=True,timeout=30)
+    assert image_size.returncode==0 and int(image_size.stdout.strip())>0
+    starts=[]
+    for repeat in range(3):
+        began=time.monotonic()
+        probe=ctx['container']('tf1-startup-'+str(repeat),[],['python','-c','pass'],timeout=30)
+        assert probe.get('exit_code')==0,'CPU startup measurement failed'
+        starts.append(round(time.monotonic()-began,3))
+    (ctx['out']/'cpu_image_metrics.json').write_text(json.dumps({
+        'image_size_bytes':int(image_size.stdout.strip()),'sequential_startup_seconds':starts,
+        'startup_scope':'sandbox start, python exit and cleanup; no API calls',
+        'gpu_requested':0},indent=2))
     recover_baseline(ctx)
     guard=load('micro_guard','firewall.py')
     gateway=load('micro_gateway','rpc_gateway.py')

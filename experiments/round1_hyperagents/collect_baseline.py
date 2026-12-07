@@ -26,7 +26,10 @@ def collect(plan_path):
     if status.get('terminal') is not True:
         progress_path = destination / 'progress.json'
         download(plan['progress_object'], progress_path)
-        return {'terminal': False, 'progress': json.loads(progress_path.read_text())}
+        progress = json.loads(progress_path.read_text())
+        return {'terminal': False, 'status': progress.get('status'),
+                'cases': progress.get('cases', []),
+                'headroom_numeric_passed': progress.get('headroom_numeric_passed')}
     archive_path = destination / 'results.tar.gz'
     download(plan['results_object'], archive_path)
     actual = hashlib.sha256(archive_path.read_bytes()).hexdigest()

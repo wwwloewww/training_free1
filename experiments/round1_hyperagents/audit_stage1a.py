@@ -1,5 +1,7 @@
 """Recompute compact Stage1A evidence from a hash-verified CPU archive."""
 import argparse
+import csv
+from collections import Counter
 from datetime import datetime
 import hashlib
 import json
@@ -64,6 +66,7 @@ def audit(plan_path):
                 'worker_exit_code': receipt['exit_code'], 'stage': '1A'}
 
     setup = {r['label']: r for r in raw['setup']['records']}
+    assert raw['setup']['active_dockerfile_sha256'] == manifest['Dockerfile.offline']
     environment_ok = all(setup.get(k, {}).get('exit_code') == 0 for k in
                          ('build_cpu_image', 'cpu_image_runtime', 'container_firewall'))
     write('cpu_environment', {**evidence, 'status': 'cpu_image_runtime_verified',
@@ -71,10 +74,17 @@ def audit(plan_path):
           'cpu_image_build_and_runtime_passed': environment_ok,
           'gpu_requested': 0, 'worker_cpu_requested': 4, 'worker_memory_mb': 8192,
           'runtime': 'crun', 'inner_image_cuda_or_torch': False,
+          'active_dockerfile_source': 'experiments/round1_hyperagents/Dockerfile.offline',
+          'active_dockerfile_sha256': raw['setup']['active_dockerfile_sha256'],
           'container_uid': 10001, 'image_id': setup['image_identity']['stdout_tail'].strip(),
           'checks': {k: {'exit_code': v.get('exit_code'), 'error': v.get('error')}
                      for k, v in setup.items()},
           'source_sha256': manifest})
+    metrics_path = output / 'cpu_image_metrics.json'
+    if metrics_path.exists():
+        metrics = read(metrics_path)
+        assert metrics['image_size_bytes'] > 0 and len(metrics['sequential_startup_seconds']) == 3
+        write('cpu_image_metrics', {**evidence, **metrics})
     line = next(x for x in setup['container_firewall']['stdout_tail'].splitlines()
                 if x.startswith('STAGE1A_FIREWALL '))
     negative = json.loads(line[len('STAGE1A_FIREWALL '):])
@@ -116,6 +126,10 @@ def audit(plan_path):
             if case['domain'] == 'imo_grading':
                 assert abs(recomputed['normalized_mean_absolute_error'] - case['normalized_mae']) < 1e-12
             record['independent_recompute_passed'] = True
+            labels = set(recomputed['label_distribution']['ground_truth'])
+            record['label_compatible_predictions'] = sum(
+                str(p['prediction']).strip().lower() in labels for p in predictions)
+            record['prediction_types'] = dict(Counter(type(p['prediction']).__name__ for p in predictions))
         record['headroom_passed'] = (record['independent_recompute_passed'] and
                                     0.35 <= record['accuracy'] <= 0.70)
         cases.append(record)
@@ -125,7 +139,27 @@ def audit(plan_path):
     db = sqlite3.connect('file:' + str(ROOT / 'work/probe/ledger.sqlite') + '?mode=ro', uri=True)
     events = [dict(request_id=r[0], state=r[1], reserved=r[2], used=r[3], **json.loads(r[4]))
               for r in db.execute('SELECT * FROM events ORDER BY rowid')]
+    assert db.execute('SELECT budget FROM settings').fetchone()[0] == 49000000
     db.close()
+    initial_probe = read(RESULTS / 'bailian_probe.json')
+    assert {r['request_id'] for r in initial_probe['ledger']} <= {r['request_id'] for r in events}
+    fields = ('request_id', 'run_id', 'stage', 'seed', 'role', 'state', 'mapped_model',
+              'original_model', 'timestamp_utc', 'settled_epoch', 'request_sha256',
+              'prompt_tokens', 'cached_tokens', 'output_tokens', 'total_tokens',
+              'charged_upper_bound', 'latency_ms', 'finish_reason')
+    with (RESULTS / 'request_ledger.csv').open('w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        for row in events:
+            usage = row.get('usage', {})
+            cached = row.get('cached_tokens', usage.get('prompt_tokens_details', {}).get('cached_tokens'))
+            writer.writerow({**{k: row.get(k) for k in fields},
+                'mapped_model': row.get('mapped_model', row.get('model')),
+                'original_model': row.get('original_model', row.get('model')),
+                'settled_epoch': row.get('timestamp'), 'prompt_tokens': usage.get('prompt_tokens'),
+                'cached_tokens': cached, 'output_tokens': usage.get('completion_tokens'),
+                'total_tokens': row['used'],
+                'charged_upper_bound': row['used'] if row['state'] == 'settled' else row['reserved']})
     micro_events = [r for r in events if r['run_id'].startswith(plan['run_id'] + '-micro')]
     admissions = []
     micro = dict(raw.get('micro', {}))
@@ -187,7 +221,8 @@ def audit(plan_path):
     total = usage_summary(events)
     total.update(stage='1A', hard_token_budget=49000000, budget_ledger_reset=False,
                  by_role={role: usage_summary([r for r in events if r['role'] == role])
-                          for role in sorted({r['role'] for r in events})},
+                          for role in ('coach_meta', 'solver_task', 'grader_eval')},
+                 grader_mode='deterministic frozen official scorer; no LLM requests',
                  by_run={run: usage_summary([r for r in events if r['run_id'] == run])
                          for run in sorted({r['run_id'] for r in events})})
     assert total['total_tokens'] + total['unknown_reserved_tokens'] <= 49000000
