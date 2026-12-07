@@ -7,7 +7,7 @@ class IncompleteStream(RuntimeError):
     pass
 
 
-def collect_sse(response, max_seconds=600):
+def collect_sse(response, max_seconds=1200):
     began = time.monotonic()
     content, reasoning = [], []
     usage = None

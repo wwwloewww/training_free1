@@ -80,7 +80,7 @@ class Proxy:
                   data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+self.key,
                   'Content-Type':'application/json', 'Connection':'close'})
         with self.opener.open(request,timeout=600) as response:
-            return collect_sse(response, max_seconds=600)
+            return collect_sse(response, max_seconds=1200)
 
     def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None):
         if role not in ROLES or not isinstance(body,dict):
@@ -135,6 +135,7 @@ class Proxy:
                 'thinking_enabled':body.get('enable_thinking', policy.get('thinking_enabled')),
                 'thinking_policy':policy.get('description', 'caller_explicit' if 'enable_thinking' in body else 'legacy_provider_default_unknown'),
                 'upstream_read_timeout_seconds':600,
+                'upstream_stream_wall_seconds':1200,
                 'reservation_bound_tokens':request_bound,
                 'reservation_bound_basis':policy.get('reservation_basis','legacy_conservative_context_bound'),
                 'duplicate_legacy_text_fields_removed':duplicate_text_fields,

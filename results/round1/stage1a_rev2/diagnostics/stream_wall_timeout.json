@@ -1,0 +1,26 @@
+{
+  "transition_utc": "2026-12-07T13:31:06.299030+00:00",
+  "old_coordinator_pid": 97305,
+  "old_process_exited": true,
+  "old_idle_read_seconds": 600,
+  "old_stream_wall_seconds": 600,
+  "new_idle_read_seconds": 600,
+  "new_stream_wall_seconds": 1200,
+  "stage1b_started": false,
+  "same_plan_ledger_and_response_cache": true,
+  "sample_resampling": false,
+  "unknown_reservations_retained": [
+    {
+      "request_id": "a1bfe3f5a27d4cf8a74ba85b28f798a7",
+      "reserved_tokens": 1200000
+    },
+    {
+      "request_id": "0c0f7d61b08b449f8d5786b646fc2ecb",
+      "reserved_tokens": 1200000
+    },
+    {
+      "request_id": "9d87f2c3ce6e4b6d825e67df56a48502",
+      "reserved_tokens": 1200000
+    }
+  ]
+}

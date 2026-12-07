@@ -21,3 +21,5 @@
 用户进一步确认已验证Qwen支持数十路并发：契约v2采用Qwen每条件16线程（两域共32路），其他家族每条件4线程，代理最多32路，按可用账本容量自动下调（提交前剩余约29.7M，起始可完整资助24路）。只对已核验的四个模型把新请求预留从2M收紧到1.2M：Qwen3.6最大输入991808+最大思维链81920+原有回答上限16384=1090112；Qwen4与DeepSeek的max_tokens已覆盖思考+回答，输入不超过1M；GLM-5为200K上下文且原生输出上限131072。1.2M保留余量。原五笔2M未知预留不改；没有改变原始TaskAgent发出的16384输出参数。若新演化代码省略输出长度，代理显式兑现其既有16384默认上限。
 
 上界依据：https://help.aliyun.com/zh/model-studio/qwen3-6-plus 、https://help.aliyun.com/zh/model-studio/qwen4-max 、https://help.aliyun.com/zh/model-studio/deepseek-v4-pro 、https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions （max_tokens语义）及 https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/model-card-zai-glm-5.html （GLM-5原生200K上下文）。完整请求按实际usage结算；单次若突破预留仍会强制失败并保留审计，不能释放未知预留来增加并发。
+
+活跃流式总时限修正：v3的GLM IMO出现长推理，初始实现把600秒同时作为空闲读超时和SSE总墙钟时限。已平滑切换为读超时600秒、总墙钟1200秒（仍低于远端RPC1500秒/桥1530秒），输入、模型思考/输出参数及已完成答案不改。切换前已有3条GLM请求在约600秒截止，新增3×1.2M=3.6M未知预留，必须保留在同一总账本并计入完整Rev2汇总；不得称本轮零中断。独立记录修复后窗口的稳定性，同时完整展示修复前损失，不用窗口统计替换总账。

@@ -4,6 +4,8 @@ from pathlib import Path
 import tempfile
 import http.server
 import threading
+import itertools
+from unittest.mock import patch
 import unittest
 from infra.proxy.service import Proxy
 from infra.proxy.streaming import IncompleteStream, collect_sse
@@ -14,6 +16,12 @@ def stream(*events):
 
 
 class StreamingTests(unittest.TestCase):
+    def test_active_stream_can_exceed_read_idle_timeout_without_losing_usage(self):
+        payload=stream({'model':'glm-5','choices':[{'delta':{'content':'OK'},'finish_reason':'stop'}]},
+            {'choices':[],'usage':{'prompt_tokens':10,'completion_tokens':5,'total_tokens':15}})
+        with patch('infra.proxy.streaming.time.monotonic',side_effect=itertools.chain([0],itertools.repeat(601))):
+            self.assertEqual(collect_sse(payload)['usage']['total_tokens'],15)
+
     def test_real_http_provider_requests_stream_usage_and_settles_reasoning(self):
         received = []
         class Provider(http.server.BaseHTTPRequestHandler):
