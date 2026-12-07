@@ -20,9 +20,9 @@ class Bridge(http.server.BaseHTTPRequestHandler):
         size = int(self.headers.get('Content-Length','0'))
         body = self.rfile.read(size)
         sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
-        sock.settimeout(620)
+        sock.settimeout(930)
         sock.connect('/proxy/gateway.sock')
-        connection = http.client.HTTPConnection('localhost',timeout=620)
+        connection = http.client.HTTPConnection('localhost',timeout=930)
         connection.sock = sock
         connection.request('POST',self.path,body,{'Content-Type':'application/json'})
         response = connection.getresponse()

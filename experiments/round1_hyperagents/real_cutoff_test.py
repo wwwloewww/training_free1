@@ -10,10 +10,10 @@ from infra.proxy.ledger import Ledger
 from infra.proxy.service import Proxy, load_api, serve
 
 
-def main():
+def main(output=Path('results/round1/stage1a_smoke/hard_cutoff.json')):
     proxy = Proxy(*load_api())
     source_hashes = {name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in
-                     ('infra/proxy/service.py','infra/proxy/ledger.py','experiments/round1_hyperagents/real_cutoff_test.py')}
+                     ('infra/proxy/service.py','infra/proxy/streaming.py','infra/proxy/ledger.py','experiments/round1_hyperagents/real_cutoff_test.py')}
     run_id = 'cutoff-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
     body = {'model':'qwen3.6-plus-2026-04-02','messages':[{'role':'user','content':'Reply with OK only.'}],
             'max_tokens':1,'enable_thinking':False,'temperature':0}
@@ -53,7 +53,7 @@ def main():
                   'actual_total_tokens':charged,'usage':completed,'ledger':child.export(),
                   'elapsed_seconds':round(time.monotonic()-started,3),
                   'completed_usage_records_saved':len(completed), 'retries_after_exhaustion':0}
-        Path('results/round1/stage1a_smoke/hard_cutoff.json').write_text(json.dumps(report,indent=2))
+        output.write_text(json.dumps(report,indent=2))
         print(json.dumps({k:v for k,v in report.items() if k not in ('ledger','usage')}))
         if not passed:
             raise SystemExit(1)
@@ -62,4 +62,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, default=Path('results/round1/stage1a_smoke/hard_cutoff.json'))
+    main(parser.parse_args().output)

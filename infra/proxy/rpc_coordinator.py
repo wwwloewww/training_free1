@@ -27,7 +27,7 @@ def main():
     if not prefix.startswith(PREFIX):
         raise ValueError('RPC prefix outside this project')
     store = bucket()
-    proxy = Proxy(*load_api(),model_map=plan['aliases'])
+    proxy = Proxy(*load_api(),model_map=plan['aliases'],model_policy=plan.get('model_policy'))
     root = args.plan.parent / 'coordinator'
     root.mkdir(parents=True,exist_ok=True)
     (root/'pid').write_text(str(os.getpid()))

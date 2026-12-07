@@ -1,0 +1,44 @@
+{
+  "historical_unknown_requests": [
+    {
+      "request_id": "fc0ebc5229b345dba5756e187fac3520",
+      "model": "qwen3.6-plus-2026-04-02",
+      "run_id": "stage1a-calibration-20261207-v4-paper_review-solver_qwen",
+      "reserved": 2000000
+    },
+    {
+      "request_id": "730fcdc5400a4efaa6f3500dcd8a3396",
+      "model": "qwen3.6-plus-2026-04-02",
+      "run_id": "stage1a-calibration-20261207-v4-imo_grading-solver_qwen",
+      "reserved": 2000000
+    },
+    {
+      "request_id": "406f6adaba474292b64489014f78cf12",
+      "model": "qwen3.6-plus-2026-04-02",
+      "run_id": "stage1a-calibration-20261207-v4-imo_grading-solver_qwen",
+      "reserved": 2000000
+    },
+    {
+      "request_id": "ea555d2d98394f2e8a92a65411080e2d",
+      "model": "qwen3.6-plus-2026-04-02",
+      "run_id": "stage1a-calibration-20261207-v4-paper_review-solver_qwen",
+      "reserved": 2000000
+    },
+    {
+      "request_id": "f98faf2e0d1949f99c76b1ec5c231aee",
+      "model": "glm-5",
+      "run_id": "stage1a-calibration-20261207-v4-imo_grading-solver_cross",
+      "reserved": 2000000
+    }
+  ],
+  "retained_reservations": 10000000,
+  "old_read_timeout_seconds": 540,
+  "old_transport": "urllib nonstreaming, no connection pool",
+  "observed_failure_types": {
+    "RemoteDisconnected": 4,
+    "TimeoutError": 1
+  },
+  "root_cause_limit": "Failure latency and provider-side traces were not recorded; peer disconnect/timeout observed, long-context idle termination is a hypothesis, not proven for every request.",
+  "rev2_transport": "SSE include_usage, 600s read timeout, explicit Connection close; exact usage required",
+  "reset_or_release_performed": false
+}

@@ -111,17 +111,21 @@ def run(ctx):
         'image_size_bytes':int(image_size.stdout.strip()),'sequential_startup_seconds':starts,
         'startup_scope':'sandbox start, python exit and cleanup; no API calls',
         'gpu_requested':0},indent=2))
-    recover_baseline(ctx)
+    if ctx['config'].get('revision') != 'Stage1A-Rev2':
+        recover_baseline(ctx)
     guard=load('micro_guard','firewall.py')
     gateway=load('micro_gateway','rpc_gateway.py')
     watch_module=load('micro_watch','eval_access_watch.py')
     rpc,root,out=ctx['rpc'],ctx['root'],ctx['out']
-    micro=out/'micro'
+    arm = ctx.get('coach_arm', 'I_0')
+    generations = ctx.get('generations', 2)
+    assert (arm, generations) in (('I_0', 2), ('I_0', 5), ('I_textbook', 2))
+    micro=out/ctx.get('micro_folder', 'micro')
     micro.mkdir()
     history=micro/'eval_history'
     history.mkdir()
     manifest=json.loads((ASSET/'manifest.json').read_text())
-    assert manifest['stage']=='1A' and manifest['generations']==2 and manifest['samples']==5
+    assert manifest['stage']=='1A' and manifest['generations']==generations and manifest['samples']==5
     initial=micro/'initial_code'
     shutil.copytree(root/'s0',initial)
     shutil.copyfile(ASSET/'official_meta_agent.py',initial/'meta_agent.py')
@@ -198,7 +202,7 @@ def run(ctx):
     nodes={'initial':{'path':str(initial),'parent':None,'valid':True,**initial_scores}}
     state_rng=None
     admissions=[]
-    for generation in (1,2):
+    for generation in range(1, generations + 1):
         started=time.monotonic()
         stage=micro/('generation_'+str(generation)); stage.mkdir()
         stage.chmod(0o777)
@@ -209,6 +213,7 @@ def run(ctx):
         if chosen.get('exit_code')!=0: raise RuntimeError('Official parent selector failed')
         selected=json.loads((stage/'selector_output.json').read_text())
         parent=selected['parent_id']; state_rng=selected['rng_state']
+        (history/'lineage.json').write_text(json.dumps({k:{q:v[q] for q in ('parent','valid','train','val')} for k,v in nodes.items()}))
         parent_path=Path(nodes[parent]['path'])
         workspace=stage/'workspace'
         shutil.copytree(parent_path,workspace)
@@ -217,7 +222,9 @@ def run(ctx):
         before=guard.snapshot(workspace)
         output=stage/'coach_output'; output.mkdir(); output.chmod(0o777)
         inputs=stage/'input'; inputs.mkdir()
-        (inputs/'config.json').write_text(json.dumps({'stage':'1A','generations':2,'samples':5,'iterations_left':3-generation}))
+        (inputs/'config.json').write_text(json.dumps({'stage':'1A','generations':generations,'samples':5,
+            'iterations_left':generations + 1-generation, 'coach_arm':arm, 'parent_id':parent,
+            'history_root':'/eval_history'}))
         server=gateway.start(rpc,stage/'proxy','coach_meta',ctx['config']['run_id']+'-micro-gen'+str(generation)+'-coach',
                              'coach_qwen',max_requests=41)
         watch=watch_module.Watch(history); watch.start()
@@ -225,7 +232,7 @@ def run(ctx):
             execution=ctx['container']('tf1-coach-'+str(generation),[(workspace,'/workspace','rw'),
                 (root/'evaluator/domains','/workspace/domains','ro'),(history,'/eval_history','ro'),
                 (stage/'proxy','/proxy','ro'),(inputs,'/input','ro'),(output,'/output','rw'),
-                (ASSET,'/runner','ro')],['python','/runner/coach_runner.py'],timeout=1200,
+                (ASSET,'/runner','ro')],['python','/runner/coach_runner.py'],timeout=2400,
                 env={'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
                      'OPENAI_API_KEY':'ledger-proxy-only','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1',
                      'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1'},cwd='/workspace')
@@ -247,9 +254,9 @@ def run(ctx):
             early_permission=guard.enforce(workspace,before,set())
             after=guard.snapshot(workspace)
         changed=sorted(k for k in before.keys()|after.keys() if before.get(k)!=after.get(k))
+        policy = load('trusted_edit_policy', 'edit_policy.py')
         def allowed(name):
-            return bool(re.fullmatch(r'[A-Za-z0-9_./-]+',name)) and (name in ('task_agent.py','meta_agent.py','IMPROVEMENTS_LOG.md','CHANGES_SUMMARY.md') or
-                (name.startswith('agent/') and Path(name).suffix in ('.py','.json','.md')))
+            return policy.editable(name, arm)
         permission=early_permission or guard.enforce(workspace,before,{name for name in changed if allowed(name)})
         patch_dir=stage/'patch_check'; patch_dir.mkdir()
         for folder,snapshot in (('a',before),('b',after if permission['accepted'] else before)):
@@ -285,7 +292,7 @@ def run(ctx):
         tools=json.loads(tool_file.read_text()) if tool_file.exists() else {'tool_calls':None,'blocked_tool_calls':None}
         counts=git(['diff','--no-index','--numstat','--no-ext-diff','--no-textconv','a','b'],patch_dir)
         numstat=[line.split('\t',2) for line in counts.stdout.splitlines() if len(line.split('\t',2))==3]
-        row={'generation_id':generation,'parent_id':parent,'coach_arm':'I_0','seed':42,
+        row={'generation_id':generation,'parent_id':parent,'coach_arm':arm,'seed':42,
              'modified_files':changed,'meta_agent_modified':'meta_agent.py' in changed,
              'diff_line_additions':sum(int(r[0]) for r in numstat if r[0].isdigit()),
              'diff_line_deletions':sum(int(r[1]) for r in numstat if r[1].isdigit()),
@@ -303,8 +310,9 @@ def run(ctx):
         with (micro/'admission_manifest.jsonl').open('a') as file: file.write(json.dumps(row)+'\n')
         if rpc.exhausted.is_set(): raise RuntimeError('Hard budget exhausted; micro artifacts retained')
     valid=sum(r['effective_valid_diff'] for r in admissions)
-    report={'stage':'1A','generations':2,'train_samples':5,'val_samples':5,'seed':42,'coach_model':ctx['config']['aliases']['coach_qwen'],
-            'valid_diff_count':valid,'valid_diff_rate':valid/2,'acceptance_passed':valid/2>=0.8 and all(r['valid_parent'] for r in admissions),
+    report={'stage':'1A','generations':generations,'coach_arm':arm,'train_samples':5,'val_samples':5,'seed':42,'coach_model':ctx['config']['aliases']['coach_qwen'],
+            'valid_diff_count':valid,'valid_diff_rate':valid/generations,
+            'acceptance_passed':valid/generations>=0.8 and all(r['valid_parent'] and r['full_train_score'] > 0 and r['validation_score'] > 0 for r in admissions if r['effective_valid_diff']),
             'admissions':admissions,'parent_selection':'score_child_prop','edit_select_parent':False,
             'official_initial_meta_sha256':manifest['official_meta_sha256'],
             'upstream_initial_score_scaling':0.1,'stage1b_started':False}

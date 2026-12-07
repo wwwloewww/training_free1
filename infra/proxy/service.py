@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.request
 from infra.proxy.ledger import BudgetExhausted, Ledger
+from infra.proxy.streaming import collect_sse
 
 ROLES = {'coach_meta', 'solver_task', 'grader_eval'}
 MODELS = {'qwen4-max','qwen3.6-plus','qwen3.6-plus-2026-04-02','glm-5',
@@ -36,9 +37,10 @@ def load_api():
 
 
 class Proxy:
-    def __init__(self, base_url, key, model_map=None, root=None):
+    def __init__(self, base_url, key, model_map=None, root=None, model_policy=None):
         self.base_url, self.key = base_url, key
         self.model_map = model_map or {m:m for m in MODELS}
+        self.model_policy = model_policy or {}
         self.lock = threading.RLock()
         root = Path('work/probe') if root is None else Path(root)
         root.mkdir(parents=True, exist_ok=True)
@@ -68,11 +70,12 @@ class Proxy:
             os.close(fd)
 
     def provider(self, body):
+        body = {**body, 'stream': True, 'stream_options': {'include_usage': True}}
         request = urllib.request.Request(self.base_url+'/chat/completions',
                   data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+self.key,
-                  'Content-Type':'application/json'})
-        with self.opener.open(request,timeout=540) as response:
-            return json.load(response)
+                  'Content-Type':'application/json', 'Connection':'close'})
+        with self.opener.open(request,timeout=600) as response:
+            return collect_sse(response, max_seconds=600)
 
     def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None):
         if role not in ROLES or not isinstance(body,dict):
@@ -103,6 +106,11 @@ class Proxy:
         mapped = self.model_map.get(original_model)
         if mapped not in MODELS:
             raise ValueError('Unmapped model')
+        policy = self.model_policy.get(mapped, {})
+        if 'enable_thinking' in policy:
+            if 'enable_thinking' in body and body['enable_thinking'] != policy['enable_thinking']:
+                raise ValueError('Thinking mode differs from frozen model policy')
+            body = {**body, 'enable_thinking': policy['enable_thinking']}
         if 'max_tokens' in body and 'max_completion_tokens' in body:
             raise ValueError('Ambiguous output limit')
         output_limit = body.get('max_tokens',body.get('max_completion_tokens',16384))
@@ -114,6 +122,9 @@ class Proxy:
                 'stage':'1A','seed':seed,'role':role,'original_model':requested_model or original_model,
                 'routing_alias':original_model,
                 'mapped_model':mapped,'request_sha256':incoming_sha256,
+                'thinking_enabled':body.get('enable_thinking', policy.get('thinking_enabled')),
+                'thinking_policy':policy.get('description', 'caller_explicit' if 'enable_thinking' in body else 'legacy_provider_default_unknown'),
+                'upstream_read_timeout_seconds':600,
                 'duplicate_legacy_text_fields_removed':duplicate_text_fields,
                 'normalized_request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
         with self.lock:
@@ -133,6 +144,9 @@ class Proxy:
                        'total_tokens':usage['total_tokens'],'cached_tokens':cached,
                        'noncached_equivalent_tokens':None if cached is None else usage['total_tokens']-cached,
                        'cache_field':None if cached is None else 'usage.prompt_tokens_details.cached_tokens',
+                       'reasoning_tokens':usage.get('completion_tokens_details',{}).get('reasoning_tokens'),
+                       'reasoning_tokens_field':'usage.completion_tokens_details.reasoning_tokens' if 'reasoning_tokens' in usage.get('completion_tokens_details',{}) else None,
+                       'transport':response.get('_transport'),
                        'returned_model':response.get('model'),'finish_reason':response['choices'][0].get('finish_reason')}
             with self.lock:
                 self.ledger.settle(rid,usage,details)
@@ -144,6 +158,7 @@ class Proxy:
             with self.lock:
                 state = self.ledger.db.execute('SELECT state,used FROM events WHERE id=?',(rid,)).fetchone()
                 self.append({'event':'unknown_or_failed','request_id':rid,'error_type':type(e).__name__,
+                             'latency_ms':round((time.monotonic()-started)*1000),
                              'reservation_retained':state[0] != 'settled','actual_tokens_charged':state[1],**meta})
             raise
 

@@ -1,0 +1,125 @@
+{
+  "stage": "1A",
+  "status": "real_provider_http_cutoff",
+  "acceptance_passed": true,
+  "source_sha256": {
+    "infra/proxy/service.py": "8a83dfdffc5d0e42df92420a636a6e34ba9ee107174fdf02af5eec07ef7f5510",
+    "infra/proxy/ledger.py": "e13351b0521058622f61c040ce7d4aa353aae242ec768b307821858e8e94b0bd",
+    "experiments/round1_hyperagents/real_cutoff_test.py": "7fed27d1103cb2f0618fc598252a272d1263df33919caa6071a38c960bb75d03"
+  },
+  "run_id": "cutoff-20261207T121759",
+  "model": "qwen3.6-plus-2026-04-02",
+  "HARD_TOKEN_BUDGET": 36,
+  "budget_rule": "two copies of measured fixed prompt plus provider max_tokens=1, non-thinking",
+  "completed_requests": 2,
+  "scheduler_steps": 3,
+  "scheduler_terminal": "hard_token_budget_exhausted",
+  "actual_total_tokens": 36,
+  "usage": [
+    {
+      "prompt_tokens": 17,
+      "total_tokens": 18,
+      "completion_tokens": 1
+    },
+    {
+      "prompt_tokens": 17,
+      "total_tokens": 18,
+      "completion_tokens": 1
+    }
+  ],
+  "ledger": [
+    {
+      "request_id": "7ab1e5653e124aa98e31bbc4f901edfa",
+      "state": "settled",
+      "reserved": 18,
+      "used": 18,
+      "timestamp_utc": "2026-12-07T12:18:00.212347+00:00",
+      "run_id": "cutoff-20261207T121759",
+      "stage": "1A",
+      "seed": 42,
+      "role": "solver_task",
+      "original_model": "qwen3.6-plus-2026-04-02",
+      "routing_alias": "qwen3.6-plus-2026-04-02",
+      "mapped_model": "qwen3.6-plus-2026-04-02",
+      "request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "thinking_enabled": false,
+      "thinking_policy": "caller_explicit",
+      "upstream_read_timeout_seconds": 600,
+      "duplicate_legacy_text_fields_removed": 0,
+      "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "latency_ms": 1234,
+      "prompt_tokens": 17,
+      "output_tokens": 1,
+      "total_tokens": 18,
+      "cached_tokens": null,
+      "noncached_equivalent_tokens": null,
+      "cache_field": null,
+      "reasoning_tokens": null,
+      "reasoning_tokens_field": null,
+      "transport": {
+        "upstream_stream": true,
+        "include_usage": true,
+        "stream_chunks": 4,
+        "first_chunk_ms": 0,
+        "stream_done_seen": true,
+        "reasoning_content_characters": 0
+      },
+      "returned_model": "qwen3.6-plus-2026-04-02",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 18,
+        "completion_tokens": 1
+      },
+      "timestamp": 1796645881.44812
+    },
+    {
+      "request_id": "82a39bc92d414c5c8c624c5f72f0ec57",
+      "state": "settled",
+      "reserved": 18,
+      "used": 18,
+      "timestamp_utc": "2026-12-07T12:18:01.449126+00:00",
+      "run_id": "cutoff-20261207T121759",
+      "stage": "1A",
+      "seed": 42,
+      "role": "solver_task",
+      "original_model": "qwen3.6-plus-2026-04-02",
+      "routing_alias": "qwen3.6-plus-2026-04-02",
+      "mapped_model": "qwen3.6-plus-2026-04-02",
+      "request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "thinking_enabled": false,
+      "thinking_policy": "caller_explicit",
+      "upstream_read_timeout_seconds": 600,
+      "duplicate_legacy_text_fields_removed": 0,
+      "normalized_request_sha256": "b310cc202c740e9ae30019fecf9cf7ef5d0973800ca41919a670290c9308cbde",
+      "latency_ms": 797,
+      "prompt_tokens": 17,
+      "output_tokens": 1,
+      "total_tokens": 18,
+      "cached_tokens": null,
+      "noncached_equivalent_tokens": null,
+      "cache_field": null,
+      "reasoning_tokens": null,
+      "reasoning_tokens_field": null,
+      "transport": {
+        "upstream_stream": true,
+        "include_usage": true,
+        "stream_chunks": 4,
+        "first_chunk_ms": 0,
+        "stream_done_seen": true,
+        "reasoning_content_characters": 0
+      },
+      "returned_model": "qwen3.6-plus-2026-04-02",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 18,
+        "completion_tokens": 1
+      },
+      "timestamp": 1796645882.2469618
+    }
+  ],
+  "elapsed_seconds": 2.038,
+  "completed_usage_records_saved": 2,
+  "retries_after_exhaustion": 0
+}

@@ -1,0 +1,76 @@
+"""Package Rev2 with contract-only seed, fixed splits and two bounded smokes."""
+import argparse
+import ast
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from experiments.round1_hyperagents.prepare_micro_artifact import SELECTOR_HEADER, SELECTOR_FOOTER
+from experiments.round1_hyperagents.rev2_probe import POLICY
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / 'experiments/round1_hyperagents'
+SHA = '59a68f672dfb92c74aeb7e61535d776fb36e172d'
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run-id', required=True)
+    args = parser.parse_args()
+    subprocess.run([sys.executable, '-m', 'experiments.round1_hyperagents.contract_seed'], check=True)
+    plan_path = ROOT / 'work/baseline_plans' / args.run_id / 'plan.json'
+    if plan_path.exists():
+        assert not (plan_path.parent / 'task.json').exists(), 'Never refresh a submitted bundle'
+    else:
+        subprocess.run([sys.executable, '-m', 'experiments.round1_hyperagents.prepare_baseline_bundle',
+                        '--run-id', args.run_id, '--slots', '1024'], check=True)
+    plan = json.loads(plan_path.read_text())
+    target = Path(plan['bundle'])
+    shutil.rmtree(target / 's0')
+    shutil.copytree(ROOT / 'work/s0_contract', target / 's0')
+    shutil.copyfile(ROOT / 'results/round1/stage1a_rev2/s0_contract_manifest.json', target / 's0-manifest.json')
+    shutil.copyfile(SOURCE / 'rev2_worker.py', target / 'rev2_worker.py')
+    meta = subprocess.check_output(['git', '-C', str(ROOT / 'external/HyperAgents'), 'show', SHA + ':meta_agent.py'])
+    original = subprocess.check_output(['git', '-C', str(ROOT / 'external/HyperAgents'), 'show', SHA + ':utils/gl_utils.py'], text=True)
+    node = next(n for n in ast.parse(original).body if isinstance(n, ast.FunctionDef) and n.name == 'select_parent')
+    selector = ast.get_source_segment(original, node)
+    for name, generations in (('textbook_assets', 2), ('evolution_assets', 5)):
+        directory = target / name
+        directory.mkdir(exist_ok=True)
+        for source in ('micro_driver.py', 'coach_runner.py', 'solver_runner.py', 'rpc_gateway.py',
+                       'firewall.py', 'edit_policy.py', 'textbook_coach.py', 'eval_access_watch.py',
+                       'validate_candidate.py', 'tool_limits.py'):
+            shutil.copyfile(SOURCE / source, directory / source)
+        (directory / 'official_meta_agent.py').write_bytes(meta)
+        (directory / 'selector.py').write_text(SELECTOR_HEADER + '\n' + selector + '\n' + SELECTOR_FOOTER)
+        manifest = {'stage':'1A', 'revision':'Stage1A-Rev2', 'generations':generations, 'samples':5,
+                    'seed':42, 'official_meta_sha256':hashlib.sha256(meta).hexdigest(),
+                    'selector_function_sha256':hashlib.sha256(selector.encode()).hexdigest(),
+                    'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir() if p.name != 'manifest.json'}}
+        (directory / 'manifest.json').write_text(json.dumps(manifest, indent=2))
+    private = target / 'private-rpc.json'
+    config = json.loads(private.read_text())
+    aliases = {'solver_qwen':'qwen3.6-plus-2026-04-02', 'solver_glm':'glm-5',
+               'solver_deepseek':'deepseek-v4-pro', 'solver_cross':'glm-5', 'coach_qwen':'qwen4-max'}
+    config.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY)
+    private.write_text(json.dumps(config))
+    private.chmod(0o600)
+    plan.update(aliases=aliases, revision='Stage1A-Rev2', model_policy=POLICY,
+                solver_candidates=['solver_qwen', 'solver_glm', 'solver_deepseek'],
+                textbook_generations=2, micro_generations=5)
+    plan_path.write_text(json.dumps(plan, indent=2))
+    manifest = {'run_id':args.run_id, 'revision':'Stage1A-Rev2', 'upstream_commit':SHA,
+                'files':{p.relative_to(target).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                         for p in sorted(target.rglob('*')) if p.is_file() and
+                         not p.name.startswith('private-') and p.name != 'source-manifest.json'}}
+    (target / 'source-manifest.json').write_text(json.dumps(manifest, indent=2))
+    print(json.dumps({'plan':str(plan_path), 'bundle':str(target), 'stage':'1A', 'revision':'Rev2',
+                      'solver_candidates':3, 'baseline_predictions_requested':300,
+                      'textbook_generations':2, 'micro_generations':5, 'gpu':0}))
+
+
+if __name__ == '__main__':
+    main()
