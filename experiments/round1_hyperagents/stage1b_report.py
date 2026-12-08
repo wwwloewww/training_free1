@@ -27,11 +27,14 @@ def main():
             marker='x',s=28,label='screen (10)',color='gray')
         axes[i,0].axhline(.4,color='gray',linestyle=':',linewidth=.7)
         axes[i,0].set(ylim=(0,1),ylabel='Accuracy',title=f'{name}: seed {seed}')
-        for key,label in (('cumulative_solver_tokens','solver'),('cumulative_coach_tokens','coach')):
+        for key,label in (('cumulative_solver_tokens','solver (measured)'),('cumulative_coach_tokens','coach (measured)')):
             complete=[r for r in series if r.get(key)]
             axes[i,1].plot([int(r['generation']) for r in complete],[float(r[key])/1e6 for r in complete],
                 'o-',label=label,linewidth=1.3,markersize=4)
-        axes[i,1].set(ylabel='Cumulative measured tokens (M)',title=f'{name}: role costs')
+        charged=[r for r in series if r.get('charged_upper')]
+        axes[i,1].plot([int(r['generation']) for r in charged],[float(r['charged_upper'])/1e6 for r in charged],
+            '--',color='gray',label='total budget charge (upper)',linewidth=1.2)
+        axes[i,1].set(ylabel='Cumulative tokens (M)',title=f'{name}: role costs')
         for ax in axes[i]:ax.set(xlim=(-.3,15.3),xticks=range(16));ax.grid(alpha=.2);ax.legend(fontsize=8)
     for ax in axes[-1]:ax.set_xlabel('Generation (0 = fresh baseline)')
     fig.tight_layout();fig.savefig(OUT/'learning_curves.png',dpi=220);fig.savefig(OUT/'learning_curves.pdf');plt.close(fig)
@@ -55,21 +58,25 @@ def main():
     lines+=['',f"Stage 1B 已确认用量 **{tokens['confirmed_tokens']:,} Tokens**；未知请求 **{tokens['unknown_requests']}**，"
         f"继续全额保留 **{tokens['unknown_reserved_tokens']:,} Tokens** 作为未知预算上界。"
         '每个独立账本及合计均未超出硬上限。旧 Stage 1A/Rev2 的49M账本与历史记录字节级不变。',
+        '未知表示用量未核销，传输均已结束；逐笔状态和明确替换关系见[unknown_requests.json](unknown_requests.json)，缺失Token字段保持null。',
+        '成本图中两条实线为分角色已确认用量，虚线为已确认用量加未知请求的全额预留，不将预留解释为实测用量。',
         '预算停止以无法保守预留下一请求且无在途结算为准，实测结算量可低于80M；各种子余额与触发请求预留额见Token汇总。',
         f"缓存遥测覆盖率分别为 {', '.join('null' if x is None else f'{x:.1%}' for x in coverage)}；"
         '缺失命中字段继续记null，不估算为0。',
-        f'宿主在 {coach_attempts} 次教练执行窗口中，观测到 {observed_reads} 次读取评测历史文件；'
+        f'宿主监测了 {coach_attempts} 个教练执行窗口，其中 {observed_reads} 个窗口观测到评测历史文件读取；'
         '文件读取不等于模型实际使用信息，不宣称因果机制。官方初始提示没有增加eval_path指引。','',
         '所有实际评测均独立核对冻结ID、原始评分输入、预测字段与准确率。晋升严格复用10题快筛答案，补40训练与50验证；'
         '未运行代数显式标记，不计作模型失败。验证单题详情从未挂载至教练，测试保险库、swap_id与IMO数据未进入任务。','',
-        'I_T按完整source_val最高、并列最早代数选择，且必须有实质元侧修改。仅共享agent/utils改动不入选；'
+        'I_T按完整source_val最高、并列最早代数选择，并按预注册规则检查相对Gen0的累计元侧实质修改。'
+        '可以继承父代已有的元侧修改；累计净变化只有共享agent/utils的候选不入选；'
         '无合格资产的种子保留负结果，不重抽或补跑。每份资产的累计净补丁拆为task_side、meta_side、shared_runtime，'
         '静态归属不明确的辅助文件明确标记。Mac仅复算指标、解析AST与生成文本Diff，未执行actor代码。','',
         '所有通过代码准入的候选共享运行时累计改动另存各种子的shared_changes/，包括未晋升及没有I_T的种子；'
-        '这些补丁不因此获得元资产资格。全部尝试的完整源码与训练轨迹保留在私有归档。','',
+        '这些补丁不因此获得元资产资格。各次尝试的准入源码、回滚记录及原始训练轨迹保留在私有归档。','',
         'Gen0基础设施恢复保留原三个种子和80M账本：106份已成功响应按原请求体SHA及Request ID回放，'
         '原失败调用只允许一次明确ID映射的替换并继续计入每题8次上限。未知部分不填0；涉及的平均Tokens为null，另列已确认下界。','',
-        f"运行代码提交：`{provenance['runtime_commit']}`。全部最终归档与逐代检查点SHA见[provenance.json](provenance.json)；"
+        f"最终协调器及恢复代码提交：`{provenance['runtime_commit']}`。各Native worker的实际运行提交、退出码及恢复包生产端SHA复核见[provenance.json](provenance.json)；"
+        '独立worker恢复不重置其他种子；旧worker因被替代的失败种子退出非零时仍保留其真实状态。全部最终归档与逐代检查点SHA也在其中；'
         '逐代数据见[summary.csv](summary.csv)、[准入及资产清单](audit.json)、[Token账目](token_summary.json)。','',
         '![三种子学习曲线](learning_curves.png)','',
         'Stage 1B 调度与在途请求均已退出。成果推送后停止，等待人工审阅；**未启动 Stage 1C**。']

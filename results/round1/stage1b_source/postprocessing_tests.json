@@ -1,0 +1,16 @@
+{
+  "scope": "Unit and synthetic checks; final scientific-run audit and zero-unknown-usage gate are separate",
+  "passed": true,
+  "tests": 71,
+  "seconds": 5.594,
+  "new_model_generation_calls": 0,
+  "actor_code_executed_on_mac": false,
+  "log_sha256": "1a61ab695f3f17c099b339cb83a39d889c25d4453d85e8a4b0a72f0d4d1221e2",
+  "source_sha256": {
+    "stage1b_audit.py": "24d2cd666a8bf3eb6ee28189d2a90cd3669a85e162ddc903dc69c1098ece5cb9",
+    "stage1b_collect.py": "942c50f6e0144dcd458ab5c0ad1288f714945731329ebf00904b4a957f58cf64",
+    "stage1b_report.py": "bca1e61e7a8bd396858736cd0b2c65178f975209e3605f85f9c0260a9b5265be",
+    "test_stage1b_collect.py": "68dc64341d0dea2e04bfe79ae2cc9d132a0e6bd62649a913285e4881d8ed7bb0",
+    "test_stage1b_audit.py": "fd1ac645575a138a65fdab6322202ed89c9598a820c98372356284e65ac072cc"
+  }
+}
