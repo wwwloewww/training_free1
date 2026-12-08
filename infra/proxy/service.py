@@ -12,6 +12,7 @@ import urllib.error
 import urllib.request
 from infra.proxy.ledger import BudgetExhausted, Ledger
 from infra.proxy.streaming import collect_sse, StreamWallTimeout
+from infra.proxy.request_bounds import request_bound
 
 ROLES = {'coach_meta', 'solver_task', 'grader_eval'}
 MODELS = {'qwen4-max','qwen3.6-plus','qwen3.6-plus-2026-04-02','glm-5',
@@ -37,7 +38,13 @@ def load_api():
 
 
 class Proxy:
-    def __init__(self, base_url, key, model_map=None, root=None, model_policy=None):
+    def __init__(self, base_url, key, model_map=None, root=None, model_policy=None,
+                 budget=49000000, stage='1A'):
+        if (stage,budget) not in (('1A',49000000),('1B',80000000)):
+            raise ValueError('Unsupported stage budget')
+        if stage=='1B' and (root is None or Path(root).resolve()==Path('work/probe').resolve()):
+            raise ValueError('Stage1B requires a separate ledger directory')
+        self.stage=stage
         self.base_url, self.key = base_url, key
         self.model_map = model_map or {m:m for m in MODELS}
         self.model_policy = model_policy or {}
@@ -50,8 +57,14 @@ class Proxy:
         root = Path('work/probe') if root is None else Path(root)
         root.mkdir(parents=True, exist_ok=True)
         # This is the same persisted budget used by the initial real probes.
-        self.ledger = Ledger(str(root/'ledger.sqlite'),49000000,check_same_thread=False)
+        self.ledger = Ledger(str(root/'ledger.sqlite'),budget,check_same_thread=False)
         self.audit = root / 'events.jsonl'
+        self.response_journal=root/'response_journal'
+        self.budget_stop_file=root/'budget_stopped.json'
+        self.budget_stopped=stage=='1B' and self.budget_stop_file.exists()
+        self.infrastructure_stopped=False
+        if stage=='1B':
+            self.response_journal.mkdir(exist_ok=True,mode=0o700)
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
         known = set()
         if self.audit.exists():
@@ -59,6 +72,13 @@ class Proxy:
                 event = json.loads(line)
                 if event.get('event') in ('settled','recovered_settlement'):
                     known.add(event['request_id'])
+        if stage=='1B':
+            for record in self.ledger.export():
+                cached=self.response_journal/(record['request_id']+'.json')
+                if record['state']=='pending' and cached.exists():
+                    value=json.loads(cached.read_text())
+                    self.ledger.settle(record['request_id'],value['response']['usage'],value['details'])
+            self.infrastructure_stopped=any(r['state']=='pending' for r in self.ledger.export())
         for record in self.ledger.export():
             if record['state'] == 'settled' and record['request_id'] not in known:
                 self.append({'event':'recovered_settlement', **record})
@@ -84,7 +104,8 @@ class Proxy:
         with self.opener.open(request,timeout=600) as response:
             return collect_sse(response, max_seconds=wall, started=started)
 
-    def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None):
+    def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None,
+                 context=None):
         if role not in ROLES or not isinstance(body,dict):
             raise ValueError('Invalid role/request')
         incoming_sha256 = hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
@@ -114,8 +135,8 @@ class Proxy:
         if mapped not in MODELS:
             raise ValueError('Unmapped model')
         policy = self.model_policy.get(mapped, {})
-        request_bound = policy.get('reservation_tokens',2000000)
-        if type(request_bound) is not int or not 0 < request_bound <= 2000000:
+        reserved_bound = policy.get('reservation_tokens',2000000)
+        if type(reserved_bound) is not int or not 0 < reserved_bound <= 2000000:
             raise ValueError('Invalid trusted request bound')
         if 'enable_thinking' in policy:
             if 'enable_thinking' in body and body['enable_thinking'] != policy['enable_thinking']:
@@ -128,24 +149,44 @@ class Proxy:
             raise ValueError('Output limit outside frozen protocol')
         if 'max_tokens' not in body and 'max_completion_tokens' not in body:
             body = {**body, 'max_tokens':output_limit}
-        if len(json.dumps(body).encode()) > 2000000:
+        if len(json.dumps(body).encode()) > (8000000 if self.stage=='1B' else 2000000):
             raise ValueError('Request too large')
+        requested_temperature=body.get('temperature')
+        if 'temperature' in policy:
+            body={**body,'temperature':policy['temperature']}
+        reserved_bound=request_bound(body,mapped,policy)
+        if type(reserved_bound) is not int or not 0<reserved_bound<=2000000:
+            raise ValueError('Invalid dynamic reservation')
         meta = {'timestamp_utc':datetime.now(timezone.utc).isoformat(), 'run_id':run_id,
-                'stage':'1A','seed':seed,'role':role,'original_model':requested_model or original_model,
+                'stage':self.stage,'seed':seed,'role':role,'original_model':requested_model or original_model,
                 'routing_alias':original_model,
                 'mapped_model':mapped,'request_sha256':incoming_sha256,
                 'thinking_enabled':body.get('enable_thinking', policy.get('thinking_enabled')),
                 'thinking_policy':policy.get('description', 'caller_explicit' if 'enable_thinking' in body else 'legacy_provider_default_unknown'),
                 'upstream_read_timeout_seconds':600,
                 'upstream_stream_wall_seconds':policy.get('stream_wall_seconds',1200),
-                'reservation_bound_tokens':request_bound,
+                'reservation_bound_tokens':reserved_bound,
                 'reservation_bound_basis':policy.get('reservation_basis','legacy_conservative_context_bound'),
                 'duplicate_legacy_text_fields_removed':duplicate_text_fields,
                 'normalized_request_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()}
+        if 'temperature' in policy:
+            meta.update(temperature=body['temperature'],requested_temperature=requested_temperature)
+        if context is not None:
+            if set(context)-{'generation_id','split','question_id','rpc_slot'}:
+                raise ValueError('Invalid trusted context')
+            meta.update(context)
         with self.lock:
+            if self.stage=='1B' and self.budget_stopped:raise BudgetExhausted('hard_token_budget_exhausted')
+            if self.stage=='1B' and self.infrastructure_stopped:raise RuntimeError('seed_infrastructure_stopped')
             child_id = child.reserve(child_bound, meta) if child is not None else None
-            rid = self.ledger.reserve(request_bound, meta)
-            self.append({'event':'reserved','request_id':rid,'reserved_tokens':request_bound,**meta})
+            try:rid = self.ledger.reserve(reserved_bound, meta)
+            except BudgetExhausted:
+                if self.stage=='1B' and not self.active_reservations:
+                    self.budget_stopped=True
+                    self.budget_stop_file.write_text(json.dumps({'reason':'hard_token_budget_exhausted',
+                        'next_request_bound':reserved_bound,'budget':self.ledger.budget}))
+                raise
+            self.append({'event':'reserved','request_id':rid,'reserved_tokens':reserved_bound,**meta})
             self.active_reservations.add(rid)
         started = time.monotonic()
         try:
@@ -164,6 +205,14 @@ class Proxy:
                        'reasoning_tokens_field':'usage.completion_tokens_details.reasoning_tokens' if 'reasoning_tokens' in usage.get('completion_tokens_details',{}) else None,
                        'transport':response.get('_transport'),
                        'returned_model':response.get('model'),'finish_reason':response['choices'][0].get('finish_reason')}
+            if self.stage=='1B':
+                path=self.response_journal/(rid+'.json')
+                temp=path.with_suffix('.tmp')
+                fd=os.open(temp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+                with os.fdopen(fd,'w') as file:
+                    json.dump({'response':response,'details':details},file)
+                    file.flush();os.fsync(file.fileno())
+                temp.replace(path)
             with self.lock:
                 self.ledger.settle(rid,usage,details)
                 if child is not None:
@@ -173,6 +222,8 @@ class Proxy:
         except BaseException as e:
             with self.lock:
                 state = self.ledger.db.execute('SELECT state,used FROM events WHERE id=?',(rid,)).fetchone()
+                if self.stage=='1B' and state[0]!='settled' and isinstance(e,Exception):
+                    self.infrastructure_stopped=True
                 self.append({'event':'unknown_or_failed','request_id':rid,'error_type':type(e).__name__,
                              'failure_category':'stream_total_deadline' if isinstance(e,StreamWallTimeout) else
                                 'socket_inactivity_or_connect_timeout' if isinstance(e,TimeoutError) else 'other',

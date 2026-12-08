@@ -9,6 +9,10 @@ PROTECTED_FILES = {'select_next_parent.py', 'selector.py', 'firewall.py',
                    'rpc_gateway.py', 'solver_runner.py', 'coach_runner.py',
                    'private-rpc.json', 'model_map.json', 'proxy_config.json',
                    'proxy.py', 'ledger.py', 'scheduler.py', 'service.py', 'sdk_transport.py'}
+PROTECTED_FILES.update({'stage1b_rpc.py','stage1b_worker.py','stage1b_driver.py',
+                        'stage1b_coach_runner.py','question_runner.py','stage1b_coordinator.py',
+                        'request_bounds.py','sandbox_limits.py','stage1b_runtime.py',
+                        'stage1b_assets.py','stage1b_rules.py','stage1b_container_selftest.py'})
 
 
 def editable(name, arm='I_0'):

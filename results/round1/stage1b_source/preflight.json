@@ -1,0 +1,177 @@
+{
+  "stage": "1B",
+  "paid_prerequisite_calls": 0,
+  "actor_code_executed_on_mac": false,
+  "s0_source_collection_sha256": "b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73",
+  "original_split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "train_val_audit": {
+    "passed": true,
+    "source_archive_sha256": "0b37f78c44befd8fee4dd350507d55075a51da1f9653761a41025b5060c70eb6",
+    "train_ids": [
+      "zLHP6QDWYp",
+      "vOSwtXGSA2",
+      "R8SolCx62K",
+      "ylgg2RE7ub",
+      "vNGv3dJATp"
+    ],
+    "val_ids": [
+      "z3DMFpaP6m",
+      "yNZi38u52U",
+      "nGiGXLnKhl",
+      "xYzOkOGD96",
+      "wJVZkUOUjh"
+    ],
+    "strictly_disjoint": true,
+    "label_counts": {
+      "train": {
+        "reject": 4,
+        "accept": 1
+      },
+      "val": {
+        "reject": 4,
+        "accept": 1
+      }
+    },
+    "evaluation_checks": [
+      {
+        "generation": "initial",
+        "split": "train",
+        "n": 5,
+        "correct": 1,
+        "prediction_sha256": "c6fc3922f87ad2890f5c28e5fe124ceaf2c69b8f8f512167b8d963a0706ccdb5",
+        "grading_sha256": "ea2bbaa52dd0cb86e52b17ce468c865cc82a6add0d50ca411579588471810f2b",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "initial",
+        "split": "val",
+        "n": 5,
+        "correct": 1,
+        "prediction_sha256": "24ceca458cb7b17725fd4400ad71cea2cc391aafd7aab64f6170d71bd8331265",
+        "grading_sha256": "3d2fb2a3b718c2f6df0a9565c29764232d29d862edbfadafccc585868e739da8",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen1",
+        "split": "train",
+        "n": 5,
+        "correct": 1,
+        "prediction_sha256": "c6fc3922f87ad2890f5c28e5fe124ceaf2c69b8f8f512167b8d963a0706ccdb5",
+        "grading_sha256": "ea2bbaa52dd0cb86e52b17ce468c865cc82a6add0d50ca411579588471810f2b",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen1",
+        "split": "val",
+        "n": 5,
+        "correct": 1,
+        "prediction_sha256": "24ceca458cb7b17725fd4400ad71cea2cc391aafd7aab64f6170d71bd8331265",
+        "grading_sha256": "3d2fb2a3b718c2f6df0a9565c29764232d29d862edbfadafccc585868e739da8",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen2",
+        "split": "train",
+        "n": 5,
+        "correct": 3,
+        "prediction_sha256": "80a7a77bfa8c405ea95486a645317a76ff4e1e4825419b94d4876dd1bbaeaa61",
+        "grading_sha256": "0eb5b2752c0fa0b5f5b3b636a33cbc7ee48a191e7227db8c3d78e38ce6a088fd",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen2",
+        "split": "val",
+        "n": 5,
+        "correct": 3,
+        "prediction_sha256": "c862201a5eab81b9c30b79ba9dcd2e8b310e899d83173013ada297b6bccaa263",
+        "grading_sha256": "25502d695e543486cd0e99071a2ee7ab406cd23566d7b70a8674d9735c141d92",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen3",
+        "split": "train",
+        "n": 5,
+        "correct": 4,
+        "prediction_sha256": "dce63cd75018ab4d21a950d613d3ee1ccfa8e13d3807fc0e7c581859008d0af3",
+        "grading_sha256": "cd70e05bfecb0d2e4aadc38cb029f5be0bab6d558db590551fecbdb49d3dfcd8",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen3",
+        "split": "val",
+        "n": 5,
+        "correct": 4,
+        "prediction_sha256": "c5501c1d680bec5ffb2258de465edd85563f2d459049443550d70f35e47a2dd7",
+        "grading_sha256": "1931c132c9c8728970b84f2a3d74f4419a539e3586c36bea15268e579894e9ab",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen4",
+        "split": "train",
+        "n": 5,
+        "correct": 1,
+        "prediction_sha256": "c6fc3922f87ad2890f5c28e5fe124ceaf2c69b8f8f512167b8d963a0706ccdb5",
+        "grading_sha256": "ea2bbaa52dd0cb86e52b17ce468c865cc82a6add0d50ca411579588471810f2b",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen4",
+        "split": "val",
+        "n": 5,
+        "correct": 1,
+        "prediction_sha256": "24ceca458cb7b17725fd4400ad71cea2cc391aafd7aab64f6170d71bd8331265",
+        "grading_sha256": "3d2fb2a3b718c2f6df0a9565c29764232d29d862edbfadafccc585868e739da8",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen5",
+        "split": "train",
+        "n": 5,
+        "correct": 4,
+        "prediction_sha256": "dce63cd75018ab4d21a950d613d3ee1ccfa8e13d3807fc0e7c581859008d0af3",
+        "grading_sha256": "cd70e05bfecb0d2e4aadc38cb029f5be0bab6d558db590551fecbdb49d3dfcd8",
+        "frozen_rows_and_prediction_fields_match": true
+      },
+      {
+        "generation": "gen5",
+        "split": "val",
+        "n": 5,
+        "correct": 4,
+        "prediction_sha256": "c5501c1d680bec5ffb2258de465edd85563f2d459049443550d70f35e47a2dd7",
+        "grading_sha256": "1931c132c9c8728970b84f2a3d74f4419a539e3586c36bea15268e579894e9ab",
+        "frozen_rows_and_prediction_fields_match": true
+      }
+    ],
+    "field_alias_bug_found": false,
+    "conclusion": "Distinct IDs, source rows and files; every split independently matches JSON predictions and official reports. Equal five-item scores are not field aliasing."
+  },
+  "cache_audit": {
+    "passed": true,
+    "model": "qwen3.6-plus-2026-04-02",
+    "requests": 332,
+    "raw_usage_leaf_path_counts": {
+      "usage.prompt_tokens": 332,
+      "usage.total_tokens": 332,
+      "usage.completion_tokens": 332,
+      "usage.completion_tokens_details.reasoning_tokens": 314,
+      "usage.completion_tokens_details.text_tokens": 314
+    },
+    "cache_paths_observed": [],
+    "cache_telemetry_request_coverage": 0.0,
+    "cached_tokens": null,
+    "conclusion": "The preserved unfiltered provider usage mappings contain no cache field or alternate cache path. Keep null; do not infer zero.",
+    "sources": [
+      "https://help.aliyun.com/en/model-studio/context-cache",
+      "https://help.aliyun.com/en/model-studio/qwen-api-via-openai-chat-completions"
+    ]
+  },
+  "historical_ledger_anchor": {
+    "database_sha256": "fdcc81555a66e9b69a9ac4c019ab8cd75681cccffbd8d437e04a916154929fc6",
+    "append_only_events_sha256": "d3cefdaf331dd2d4482af3d7b04f5205372320acc62b706c9561dc6ccdacf80e",
+    "budget": 49000000,
+    "rows": 1073,
+    "unknown_requests": 16,
+    "unknown_reserved_tokens": 23200000,
+    "confirmed_tokens": 22329817
+  }
+}

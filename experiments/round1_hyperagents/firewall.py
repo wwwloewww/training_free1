@@ -19,6 +19,8 @@ def snapshot(root):
             if size > 1048576 or total_bytes > 20*1048576 or len(result) >= 5000:
                 raise ValueError('Candidate source size limit exceeded: ' + name)
             result[name] = (p.read_bytes(), p.stat().st_mode & 0o777)
+        elif not p.is_dir():
+            raise ValueError('Special files forbidden in agent tree: '+name)
     return result
 
 

@@ -1,0 +1,19 @@
+{
+  "status": "Stage1B source-only mapping frozen by manual approval",
+  "stage": "1B",
+  "aliases": {
+    "coach_qwen": "qwen4-max",
+    "solver_qwen": "qwen3.6-plus-2026-04-02"
+  },
+  "roles": {
+    "coach_meta": "coach_qwen",
+    "solver_task": "solver_qwen",
+    "grader_eval": "local frozen official scorer, no LLM"
+  },
+  "enable_thinking": true,
+  "temperature": 0,
+  "seed_source_collection_sha256": "b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73",
+  "original_split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "cross_family_mapping_status": "deferred until Stage1B review",
+  "stage1c_authorized": false
+}

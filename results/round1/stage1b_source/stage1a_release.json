@@ -1,0 +1,22 @@
+{
+  "stage1a_manual_approval": true,
+  "approved_on": "2026-12-08",
+  "authorization_sha256": "ebe96777dfd6593ba8afe97aad0d4dafe597908e7f99c9fcd1d9159d64bc8c4f",
+  "historical_unknown_usage_waived_for_acceptance": true,
+  "rev2_unknown_requests": 11,
+  "rev2_unknown_reserved_tokens": 13200000,
+  "historical_records_modified": false,
+  "historical_ledger_anchor": {
+    "database_sha256": "fdcc81555a66e9b69a9ac4c019ab8cd75681cccffbd8d437e04a916154929fc6",
+    "append_only_events_sha256": "d3cefdaf331dd2d4482af3d7b04f5205372320acc62b706c9561dc6ccdacf80e",
+    "budget": 49000000,
+    "rows": 1073,
+    "unknown_requests": 16,
+    "unknown_reserved_tokens": 23200000,
+    "confirmed_tokens": 22329817
+  },
+  "primary_revalidation_exact_requests": 238,
+  "post_transport_fix_exact_requests": 266,
+  "stage1b_authorized": true,
+  "stage1c_authorized": false
+}

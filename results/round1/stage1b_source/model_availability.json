@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-08T04:01:34.233679+00:00",
+  "operation": "GET /models",
+  "authentication_valid": true,
+  "required_models_present": [
+    "qwen3.6-plus-2026-04-02",
+    "qwen4-max"
+  ],
+  "model_generation_calls": 0,
+  "generated_tokens": 0,
+  "credentials_logged": false
+}

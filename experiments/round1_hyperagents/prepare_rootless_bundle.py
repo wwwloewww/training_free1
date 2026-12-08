@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'experiments/round1_hyperagents'
 parser = argparse.ArgumentParser()
 parser.add_argument('--run-id', required=True)
+parser.add_argument('--stage',choices=['1A','1B'],default='1A')
 args = parser.parse_args()
 if not args.run_id.replace('-', '').isalnum():
     raise ValueError('Invalid run ID')
@@ -34,7 +35,7 @@ identity = ROOT / 'work/cpu_base/identity.json'
 if identity.exists():
     record = json.loads(identity.read_text())
     key = PREFIX + 'assets/' + record['archive_sha256'] + '/python312-amd64.oci.tar'
-    run_key = PREFIX + 'stage1a/' + args.run_id + '/'
+    run_key = PREFIX + ('stage1b/' if args.stage=='1B' else 'stage1a/') + args.run_id + '/'
     transfer = {'base_get': sign('GET', key), 'base_sha256':record['archive_sha256'],
                 'config_digest':record['config_digest'],
                 'report_put':sign('PUT', run_key + 'worker_report.json', 'application/json')}
