@@ -1,0 +1,972 @@
+diff --git a/agent/base_agent.py b/agent/base_agent.py
+index e3ff137..397cbd4 100644
+--- a/agent/base_agent.py
++++ b/agent/base_agent.py
+@@ -1,3 +1,4 @@
++import os
+ from abc import ABC, abstractmethod
+ from agent.llm import OPENAI_MODEL
+ from utils.thread_logger import ThreadLoggerManager
+@@ -15,9 +16,14 @@ class AgentSystem(ABC):
+         self.logger_manager = ThreadLoggerManager(log_file=chat_history_file)
+         self.log = self.logger_manager.log
+ 
+-        # Clear the log file
+-        with open(chat_history_file, 'w') as f:
+-            f.write('')
++        # Start from an empty log file, creating parent directories if needed.
++        # Only truncate when the file is not already in use by another agent,
++        # otherwise concurrent agents would erase each other's history.
++        log_dir = os.path.dirname(os.path.abspath(chat_history_file))
++        os.makedirs(log_dir, exist_ok=True)
++        if not ThreadLoggerManager.is_in_use(chat_history_file):
++            with open(chat_history_file, 'w') as f:
++                f.write('')
+ 
+     @abstractmethod
+     def forward(self, *args, **kwargs):
+diff --git a/agent/llm_withtools.py b/agent/llm_withtools.py
+index b25741e..b711c98 100644
+--- a/agent/llm_withtools.py
++++ b/agent/llm_withtools.py
+@@ -64,27 +64,46 @@ def check_for_tool_uses(response):
+     Checks if the response contains one or more tool calls in json code blocks.
+     Returns a list of tool use dictionaries.
+     """
+-    pattern = r'<json>\s*(\{.*?\})\s*</json>'
+-    matches = re.findall(pattern, response, re.DOTALL)
++    patterns = [
++        r'<json>\s*(\{.*?\})\s*</json>',
++        r'```json\s*(\{.*?\})\s*```',
++    ]
+     tool_uses = []
+-
+-    for match in matches:
+-        try:
+-            tool_use = json.loads(match)
++    seen = set()
++
++    for pattern in patterns:
++        for match in re.findall(pattern, response, re.DOTALL):
++            if match in seen:
++                continue  # Skip blocks already collected via another pattern
++            seen.add(match)
++            try:
++                tool_use = json.loads(match)
++            except json.JSONDecodeError:
++                continue  # Skip malformed JSON blocks
++            if not isinstance(tool_use, dict):
++                continue
+             if 'tool_name' not in tool_use or 'tool_input' not in tool_use:
+                 continue  # Skip invalid tool use
+             tool_uses.append(tool_use)
+-        except json.JSONDecodeError:
+-            continue  # Skip malformed JSON blocks
+ 
+     return tool_uses if tool_uses else None
+ 
+ def process_tool_call(tools_dict, tool_name, tool_input):
+     try:
+-        if tool_name in tools_dict:
+-            return tools_dict[tool_name]['function'](**tool_input)
+-        else:
+-            return f"Error: Tool '{tool_name}' not found"
++        if tool_name not in tools_dict:
++            available = ', '.join(sorted(tools_dict)) or 'none'
++            return f"Error: Tool '{tool_name}' not found. Available tools: {available}"
++        # Models sometimes emit the arguments as a JSON string instead of an object
++        if isinstance(tool_input, str):
++            try:
++                tool_input = json.loads(tool_input)
++            except json.JSONDecodeError:
++                return f"Error executing tool '{tool_name}': `tool_input` is not a valid JSON object"
++        if tool_input is None:
++            tool_input = {}
++        if not isinstance(tool_input, dict):
++            return f"Error executing tool '{tool_name}': `tool_input` must be a JSON object"
++        return tools_dict[tool_name]['function'](**tool_input)
+     except Exception as e:
+         return f"Error executing tool '{tool_name}': {str(e)}"
+ 
+@@ -139,13 +158,17 @@ def chat_with_agent(
+                     tool_input = tool_use['tool_input']
+                     tool_output = process_tool_call(tools_dict, tool_name, tool_input)
+                     num_tool_calls += 1
+-                    tool_msg = f'''<json>
+-    {{
+-        "tool_name": "{tool_name}",
+-        "tool_input": {tool_input},
+-        "tool_output": "{tool_output}"
+-    }}
+-    </json>'''.strip()
++                    # Serialize with json.dumps so quotes/newlines in the output
++                    # cannot break the JSON structure shown back to the model.
++                    tool_msg = '<json>\n' + json.dumps(
++                        {
++                            'tool_name': tool_name,
++                            'tool_input': tool_input,
++                            'tool_output': tool_output if isinstance(tool_output, str) else str(tool_output),
++                        },
++                        indent=4,
++                        ensure_ascii=False,
++                    ) + '\n</json>'
+                     logging(f"Tool output: {repr(tool_msg)}")
+                     tool_msgs.append(tool_msg)
+ 
+diff --git a/agent/tools/__init__.py b/agent/tools/__init__.py
+index 986e9c3..d2ebe59 100644
+--- a/agent/tools/__init__.py
++++ b/agent/tools/__init__.py
+@@ -1,12 +1,34 @@
+ from pathlib import Path
+ import importlib
+ 
++
+ def load_tools(logging=print, names=[]):
++    """Load tool modules from this directory.
++
++    Args:
++        logging: Callable used to report progress/errors.
++        names: Which tools to load. An empty list/None loads nothing, the string
++            'all' loads every tool, and a list of names loads the matching ones.
++            Tools are matched by their advertised name (``tool_info()['name']``)
++            as well as by their module filename, so e.g. both 'editor' and
++            'edit' select the editing tool.
++
++    Returns:
++        A list of dicts with 'info', 'function' and 'name' keys.
++    """
+     tools_dir = Path(__file__).parent
+     tools = []
+ 
++    if names is None:
++        names = []
++    load_all = isinstance(names, str) and names == 'all'
++    if isinstance(names, str):
++        requested = set() if load_all else {names}
++    else:
++        requested = set(names)
++
+     # Get all Python files in the tools directory (excluding __init__.py)
+-    tool_files = [f for f in tools_dir.glob("*.py") if f.stem != "__init__"]
++    tool_files = sorted(f for f in tools_dir.glob("*.py") if f.stem != "__init__")
+ 
+     for tool_file in tool_files:
+         # Import the module
+@@ -15,16 +37,18 @@ def load_tools(logging=print, names=[]):
+             module = importlib.import_module(module_name)
+ 
+             # Check if module has required functions
+-            if hasattr(module, 'tool_info') and hasattr(module, 'tool_function'):
+-                tool_name = tool_file.stem
+-                if names and (names == 'all' or tool_name in names):
+-                    tools.append({
+-                        'info': module.tool_info(),
+-                        'function': module.tool_function,
+-                        'name': tool_name,
+-                    })
+-            else:
++            if not (hasattr(module, 'tool_info') and hasattr(module, 'tool_function')):
+                 raise Exception(f"Tool module {module_name} does not have required functions.")
++
++            info = module.tool_info()
++            tool_name = info.get('name') or tool_file.stem
++            aliases = {tool_name, tool_file.stem}
++            if load_all or (requested & aliases):
++                tools.append({
++                    'info': info,
++                    'function': module.tool_function,
++                    'name': tool_name,
++                })
+         except Exception as e:
+             # Log the error and raise it
+             logging(f"Failed to import {module_name}: {e}")
+diff --git a/agent/tools/bash.py b/agent/tools/bash.py
+index 54ae6c2..3cf7e3c 100644
+--- a/agent/tools/bash.py
++++ b/agent/tools/bash.py
+@@ -1,5 +1,25 @@
++"""Bash tool: execute commands in a persistent bash shell.
++
++The shell is created once and reused across tool calls so that state (working
++directory, environment variables, shell functions, ...) persists, as advertised
++in the tool description.  A single tool call is bounded by a timeout; when it
++expires the offending process group is killed and the session is restarted so
++that later calls keep working.
++"""
++
+ import asyncio
++import atexit
+ import os
++import select
++import signal
++import subprocess
++import threading
++import time
++import uuid
++
++DEFAULT_TIMEOUT = float(os.environ.get("BASH_TOOL_TIMEOUT", "120"))  # seconds
++MAX_OUTPUT_CHARS = 20000
++
+ 
+ def tool_info():
+     return {
+@@ -24,142 +44,216 @@ def tool_info():
+         }
+     }
+ 
++
++def maybe_truncate(content, max_length=MAX_OUTPUT_CHARS):
++    """Keep the head and tail of very long outputs so they fit in the context."""
++    if not content or len(content) <= max_length:
++        return content
++    half = max_length // 2
++    return content[:half] + "\n<response clipped>\n" + content[-half:]
++
++
++def filter_error(error):
++    """Drop shell job-control noise that is irrelevant to the agent."""
++    if not error:
++        return ""
++    noise = (
++        "Inappropriate ioctl for device",
++        "no job control in this shell",
++        "cannot set terminal process group",
++    )
++    filtered_lines = []
++    skip = 0
++    for line in error.splitlines():
++        if skip > 0:
++            skip -= 1
++            continue
++        if "Inappropriate ioctl for device" in line:
++            # The warning is followed by two lines of shell boilerplate.
++            skip = 2
++            continue
++        if any(marker in line for marker in noise):
++            continue
++        filtered_lines.append(line)
++    return '\n'.join(filtered_lines).strip()
++
++
+ class BashSession:
+-    """A session of a bash shell."""
+-    def __init__(self):
+-        self._started = False
++    """A long-lived bash shell that can run many commands."""
++
++    def __init__(self, timeout=DEFAULT_TIMEOUT):
+         self._process = None
+         self._timed_out = False
+-        self._timeout = 120.0  # seconds
+-        self._sentinel = "<<exit>>"
+-        self._output_delay = 0.2  # seconds
++        self._timeout = timeout
++        self._sentinel = "__bash_tool_done_{}__".format(uuid.uuid4().hex)
++        self._lock = threading.RLock()
++
++    @property
++    def _started(self):
++        return self._process is not None and self._process.poll() is None
+ 
+-    async def start(self):
++    def start(self):
+         if self._started:
+             return
+-        self._process = await asyncio.create_subprocess_shell(
+-            "/bin/bash -i",
+-            preexec_fn=os.setsid,
+-            stdin=asyncio.subprocess.PIPE,
+-            stdout=asyncio.subprocess.PIPE,
+-            stderr=asyncio.subprocess.PIPE,
+-            env=os.environ.copy()  # Ensures inheritance of the current environment
++        self.stop()
++        env = os.environ.copy()
++        env["PS1"] = ""
++        env.setdefault("TERM", "dumb")
++        self._process = subprocess.Popen(
++            ["/bin/bash", "--noprofile", "--norc"],
++            stdin=subprocess.PIPE,
++            stdout=subprocess.PIPE,
++            stderr=subprocess.PIPE,
++            bufsize=0,
++            env=env,
++            start_new_session=True,  # own process group, so timeouts can kill children
+         )
+-        self._started = True
++        self._timed_out = False
+ 
+     def stop(self):
+-        if not self._started:
++        process, self._process = self._process, None
++        if process is None:
+             return
+-        if self._process.returncode is None:
+-            self._process.terminate()
+-        self._process = None
+-        self._started = False
+-
+-    async def run(self, command):
+-        if not self._started:
+-            raise ValueError("Session has not started.")
+-        if self._process.returncode is not None:
+-            raise ValueError(f"Bash has exited with returncode {self._process.returncode}")
+-        if self._timed_out:
+-            raise ValueError(
+-                f"Timed out: bash has not returned in {self._timeout} seconds and must be restarted."
+-            )
+-        
+-        # Send command
+-        self._process.stdin.write(
+-            command.encode() + f"; echo '{self._sentinel}'\n".encode()
+-        )
+-        await self._process.stdin.drain()
+-
+-        # Read output until sentinel
+         try:
+-            output = ''
+-            start_time = asyncio.get_event_loop().time()
+-            
+-            while True:
+-                if asyncio.get_event_loop().time() - start_time > self._timeout:
+-                    self._timed_out = True
+-                    raise ValueError(
+-                        f"Timed out: bash has not returned in {self._timeout} seconds and must be restarted."
+-                    )
+-                
+-                await asyncio.sleep(self._output_delay)
+-                # Read from the internal buffer
+-                stdout_data = self._process.stdout._buffer.decode(errors='ignore')
+-                stderr_data = self._process.stderr._buffer.decode(errors='ignore')
+-                
+-                if self._sentinel in stdout_data:
+-                    output = stdout_data[: stdout_data.index(self._sentinel)]
+-                    break
+-
+-            # Clear buffers
+-            self._process.stdout._buffer.clear()
+-            self._process.stderr._buffer.clear()
+-
+-            output = output.strip()
+-            error = stderr_data.strip()
+-
+-            return output, error
+-
+-        except Exception as e:
++            if process.poll() is None:
++                os.killpg(os.getpgid(process.pid), signal.SIGKILL)
++        except OSError:
++            pass
++        for stream in (process.stdin, process.stdout, process.stderr):
++            try:
++                if stream is not None:
++                    stream.close()
++            except OSError:
++                pass
++        try:
++            process.wait(timeout=5)
++        except Exception:
++            pass
++
++    def run(self, command):
++        """Run a command, returning (stdout, stderr)."""
++        with self._lock:
++            self.start()
++            process = self._process
++            payload = "{}\nprintf '\\n{} %s\\n' \"$?\"\n".format(command, self._sentinel)
++            try:
++                process.stdin.write(payload.encode())
++                process.stdin.flush()
++            except OSError as e:
++                self.stop()
++                return "", "The bash session died ({}); it will be restarted on the next call.".format(e)
++            return self._read_output(process)
++
++    def _read_output(self, process):
++        out_fd = process.stdout.fileno()
++        err_fd = process.stderr.fileno()
++        buffers = {out_fd: bytearray(), err_fd: bytearray()}
++        open_fds = [out_fd, err_fd]
++        sentinel = self._sentinel.encode()
++        deadline = time.monotonic() + self._timeout
++        timed_out = False
++
++        while open_fds:
++            if sentinel in buffers[out_fd]:
++                break
++            remaining = deadline - time.monotonic()
++            if remaining <= 0:
++                timed_out = True
++                break
++            try:
++                ready, _, _ = select.select(open_fds, [], [], min(remaining, 0.5))
++            except (OSError, ValueError):
++                break
++            for fd in ready:
++                try:
++                    chunk = os.read(fd, 65536)
++                except OSError:
++                    chunk = b""
++                if chunk:
++                    buffers[fd].extend(chunk)
++                else:
++                    open_fds.remove(fd)
++
++        output = buffers[out_fd].decode("utf-8", errors="replace")
++        error = buffers[err_fd].decode("utf-8", errors="replace")
++
++        if timed_out:
+             self._timed_out = True
+-            raise ValueError(str(e))
++            self.stop()  # kill the stuck command and start fresh next time
++            partial = output.split(self._sentinel)[0].strip()
++            message = (
++                "Timed out: bash has not returned in {} seconds. "
++                "The session was restarted, so state from previous calls is gone."
++            ).format(self._timeout)
++            error = "{}\n{}".format(error.strip(), message).strip()
++            return partial, filter_error(error)
+ 
+-def filter_error(error):
+-    # Filter out errors that we do not want to see
+-    filtered_lines = []
+-    i = 0
+-    error_lines = error.splitlines()
+-    while i < len(error_lines):
+-        line = error_lines[i]
++        if self._sentinel in output:
++            output, _, status = output.partition(self._sentinel)
++            status_line = status.split("\n", 1)[0].strip()
++            try:
++                exit_code = int(status_line)
++            except ValueError:
++                exit_code = 0
++            if exit_code != 0:
++                error = "Exit code: {}\n{}".format(exit_code, error.strip()).strip()
++        else:
++            # The shell itself exited (e.g. `exit`) or its pipes closed.
++            self.stop()
++            error = "{}\nThe bash shell exited; a new session will start on the next call.".format(error.strip()).strip()
+ 
+-        # Skip the next lines if ioctl error, add relevant lines
+-        if "Inappropriate ioctl for device" in line:
+-            i += 3
+-            if '<<exit>>' in error_lines[i]:
+-                i += 1
+-            while i < len(error_lines) - 1:
+-                filtered_lines.append(error_lines[i])
+-                i += 1
+-            i += 1
+-            continue
++        return output.strip(), filter_error(error)
+ 
+-        filtered_lines.append(line)
+-        i += 1
+-    return '\n'.join(filtered_lines).strip()
+ 
+-async def tool_function_call(command):
+-    """Execute a command in the bash shell."""
++_SESSION = None
++_SESSION_LOCK = threading.Lock()
++
++
++def get_session():
++    """Return the process-wide bash session, creating it on first use."""
++    global _SESSION
++    with _SESSION_LOCK:
++        if _SESSION is None:
++            _SESSION = BashSession()
++        return _SESSION
++
++
++def reset_session():
++    """Tear down the current session (used on errors and at interpreter exit)."""
++    global _SESSION
++    with _SESSION_LOCK:
++        session, _SESSION = _SESSION, None
++    if session is not None:
++        session.stop()
++
++
++atexit.register(reset_session)
++
++
++def tool_function(command):
++    if not isinstance(command, str) or not command.strip():
++        return "Error: parameter `command` must be a non-empty string."
+     try:
+-        bash_session = BashSession()
+-
+-        if not bash_session._started:
+-            await bash_session.start()
+-
+-        output, error = await bash_session.run(command)
+-        error = filter_error(error)
+-        result = ""
+-        if output:
+-            result += output
+-        if error:
+-            result += "\nError:\n" + error
+-        return result.strip()
++        output, error = get_session().run(command)
+     except Exception as e:
+-        return f"Error: {str(e)}"
++        reset_session()
++        return "Error: {}".format(e)
++    result = output
++    if error:
++        result += "\nError:\n" + error
++    return maybe_truncate(result.strip())
++
++
++async def tool_function_call(command):
++    """Async wrapper kept for backwards compatibility."""
++    return await asyncio.to_thread(tool_function, command)
+ 
+-def tool_function(command):
+-    return asyncio.run(tool_function_call(command))
+ 
+ if __name__ == "__main__":
+     # Example usage
+     import sys
+ 
+-    # Check if the script is called with arguments
+     if len(sys.argv) < 2:
+         print("Usage: python bash.py '<command>'")
+     else:
+-        # Extract the command from the command-line arguments
+-        input_command = ' '.join(sys.argv[1:])
+-        # Run the tool_function asynchronously
+-        result = tool_function(input_command)
+-        print(result)
++        print(tool_function(' '.join(sys.argv[1:])))
+diff --git a/agent/tools/edit.py b/agent/tools/edit.py
+index b44c54c..8a5dd7d 100644
+--- a/agent/tools/edit.py
++++ b/agent/tools/edit.py
+@@ -1,5 +1,9 @@
++"""Editor tool: view, create and edit files with undo support."""
++
++import os
++import threading
+ from pathlib import Path
+-import subprocess
++
+ 
+ def tool_info():
+     return {
+@@ -54,227 +58,293 @@ def tool_info():
+         }
+     }
+ 
++
+ class FileHistory:
+-    def __init__(self):
++    """Thread-safe undo history for the files touched by this tool."""
++
++    # Recorded when a file did not exist before an edit (i.e. it was created).
++    ABSENT = object()
++
++    def __init__(self, max_entries=50):
+         self._history = {}
+-    
++        self._max_entries = max_entries
++        self._lock = threading.RLock()
++
+     def add(self, path, content):
+-        if path not in self._history:
+-            self._history[path] = []
+-        self._history[path].append(content)
+-    
++        with self._lock:
++            entries = self._history.setdefault(str(path), [])
++            entries.append(content)
++            if self._max_entries > 0 and len(entries) > self._max_entries:
++                del entries[:-self._max_entries]
++
+     def undo(self, path):
+-        if path in self._history and self._history[path]:
+-            return self._history[path].pop()
+-        return None
++        """Return the previous content, FileHistory.ABSENT, or None if no history."""
++        with self._lock:
++            entries = self._history.get(str(path))
++            if entries:
++                return entries.pop()
++            return None
++
++    def clear(self, path=None):
++        with self._lock:
++            if path is None:
++                self._history.clear()
++            else:
++                self._history.pop(str(path), None)
++
+ 
+ # Global history instance
+ file_history = FileHistory()
+ 
++# Serializes read-modify-write cycles so concurrent agents cannot interleave.
++_FILE_LOCK = threading.RLock()
++
++
+ def maybe_truncate(content: str, max_length: int = 10000) -> str:
+     """Truncate long content and add marker."""
+-    if len(content) > max_length:
+-        return content[:max_length // 2] + "\n<response clipped>\n" + content[-max_length // 2:]
+-    return content
++    if not content or len(content) <= max_length:
++        return content
++    return content[:max_length // 2] + "\n<response clipped>\n" + content[-max_length // 2:]
++
+ 
+ def validate_path(path: str, command: str):
+     """Validate file path and command combination."""
++    if not isinstance(path, str) or not path.strip():
++        raise ValueError("Parameter `path` must be a non-empty string.")
++
+     path_obj = Path(path)
+-    
++
+     # Check if it's an absolute path
+     if not path_obj.is_absolute():
+-        suggested_path = Path("") / path
++        suggested_path = Path.cwd() / path
+         raise ValueError(f"The path {path} is not an absolute path, it should start with '/'. Maybe you meant {suggested_path}?")
+-    
++
++    if command == "create":
++        if path_obj.is_dir():
++            raise ValueError(f"The path {path} is a directory and only the `view` command can be used on directories")
++        if path_obj.exists():
++            raise ValueError(f"File already exists at: {path}. Cannot overwrite files using command `create`.")
++        return path_obj
++
+     # Check existence for non-create commands
+-    if not path_obj.exists() and command != "create":
++    if not path_obj.exists():
+         raise ValueError(f"The path {path} does not exist. Please provide a valid path.")
+-    
+-    # Check if file already exists for create command
+-    if command == "create" and path_obj.exists():
+-        raise ValueError(f"File already exists at: {path}. Cannot overwrite files using command `create`.")
+-    
++
+     # Check if it's a directory
+     if path_obj.is_dir() and command != "view":
+         raise ValueError(f"The path {path} is a directory and only the `view` command can be used on directories")
+-    
++
+     return path_obj
+ 
++
+ def format_output(content: str, path: str, init_line: int = 1) -> str:
+-    """Format output with line numbers."""
+-    content = maybe_truncate(content)
++    """Format output with line numbers (numbering survives truncation)."""
+     content = content.expandtabs()
+     numbered_lines = [
+         f"{i + init_line:6}\t{line}"
+         for i, line in enumerate(content.split("\n"))
+     ]
+-    return f"Here's the result of running `cat -n` on {path}:\n" + "\n".join(numbered_lines) + "\n"
++    body = maybe_truncate("\n".join(numbered_lines))
++    return f"Here's the result of running `cat -n` on {path}:\n" + body + "\n"
++
+ 
+ def tool_function(command, path, file_text=None, view_range=None, old_str=None, new_str=None, insert_line=None):
+     """Main tool function that handles different file operations."""
+     try:
+-        path_obj = validate_path(path, command)
+-        
+-        if command == "view":
+-            return view_file(path_obj, view_range)
+-            
+-        elif command == "create":
+-            if not file_text:
+-                raise ValueError("Parameter `file_text` is required for command: create")
+-            write_file(path_obj, file_text)
+-            file_history.add(str(path_obj), file_text)
+-            return f"File created successfully at: {path}"
+-            
+-        elif command == "str_replace":
+-            if not old_str:
+-                raise ValueError("Parameter `old_str` is required for str_replace command")
+-            return replace_text(path_obj, old_str, new_str)
+-            
+-        elif command == "insert":
+-            if insert_line is None:
+-                raise ValueError("Parameter `insert_line` is required for insert command")
+-            if new_str is None:
+-                raise ValueError("Parameter `new_str` is required for insert command")
+-            return insert_text(path_obj, insert_line, new_str)
+-            
+-        elif command == "undo_edit":
+-            return undo_last_edit(path_obj)
+-            
+-        else:
+-            raise ValueError(f"Unknown command: {command}")
+-            
++        with _FILE_LOCK:
++            path_obj = validate_path(path, command)
++
++            if command == "view":
++                return view_file(path_obj, view_range)
++
++            elif command == "create":
++                if file_text is None:
++                    raise ValueError("Parameter `file_text` is required for command: create")
++                # Remember that the file did not exist, so `undo_edit` removes it.
++                file_history.add(str(path_obj), FileHistory.ABSENT)
++                write_file(path_obj, file_text)
++                return f"File created successfully at: {path}"
++
++            elif command == "str_replace":
++                if not old_str:
++                    raise ValueError("Parameter `old_str` is required for str_replace command")
++                return replace_text(path_obj, old_str, new_str if new_str is not None else "")
++
++            elif command == "insert":
++                if insert_line is None:
++                    raise ValueError("Parameter `insert_line` is required for insert command")
++                if not isinstance(insert_line, int) or isinstance(insert_line, bool):
++                    raise ValueError("Parameter `insert_line` must be an integer.")
++                if new_str is None:
++                    raise ValueError("Parameter `new_str` is required for insert command")
++                return insert_text(path_obj, insert_line, new_str)
++
++            elif command == "undo_edit":
++                return undo_last_edit(path_obj)
++
++            else:
++                raise ValueError(f"Unknown command: {command}")
++
+     except Exception as e:
+         return f"Error: {str(e)}"
+ 
+-def read_file(path: Path) -> str:
++
++def read_file(path: Path, errors: str = "strict") -> str:
+     """Read and return file contents."""
+     try:
+-        return path.read_text()
++        return path.read_text(encoding="utf-8", errors=errors)
+     except Exception as e:
+         raise ValueError(f"Failed to read file: {e}")
+ 
++
+ def write_file(path: Path, content: str):
+-    """Write content to file."""
++    """Write content to file, creating parent directories when needed."""
+     try:
+-        path.write_text(content)
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text(content, encoding="utf-8")
+     except Exception as e:
+         raise ValueError(f"Failed to write file: {e}")
+ 
++
++def list_directory(path: Path) -> str:
++    """List non-hidden entries up to 2 levels deep, in a stable order."""
++    entries = [str(path)]
++    for root, dirs, files in os.walk(path):
++        depth = len(Path(root).relative_to(path).parts)
++        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
++        visible_files = sorted(f for f in files if not f.startswith("."))
++        if depth >= 2:
++            dirs[:] = []  # do not descend any further
++            continue
++        entries.extend(str(Path(root) / d) for d in dirs)
++        entries.extend(str(Path(root) / f) for f in visible_files)
++    return "\n".join(entries)
++
++
+ def view_file(path: Path, view_range=None) -> str:
+     """View file or directory contents."""
+     if path.is_dir():
+         if view_range:
+             raise ValueError("The `view_range` parameter is not allowed when `path` points to a directory.")
+-        
+         try:
+-            # Use find command to list files and directories up to 2 levels deep
+-            result = subprocess.run(
+-                ['find', str(path), '-maxdepth', '2', '-not', '-path', '*/\\.*'],
+-                capture_output=True,
+-                text=True
+-            )
+-            if result.stderr:
+-                return f"Error listing directory: {result.stderr}"
+-            return f"Here's the files and directories up to 2 levels deep in {path}, excluding hidden items:\n{maybe_truncate(result.stdout, max_length=5000)}"
++            listing = list_directory(path)
+         except Exception as e:
+             raise ValueError(f"Failed to list directory: {e}")
+-    
+-    content = read_file(path)
+-    
++        return (f"Here's the files and directories up to 2 levels deep in {path}, "
++                f"excluding hidden items:\n{maybe_truncate(listing, max_length=5000)}")
++
++    content = read_file(path, errors="replace")
++
+     if view_range:
+-        if len(view_range) != 2 or not all(isinstance(i, int) for i in view_range):
++        if len(view_range) != 2 or not all(isinstance(i, int) and not isinstance(i, bool) for i in view_range):
+             raise ValueError("Invalid `view_range`. It should be a list of two integers.")
+-            
++
+         lines = content.split("\n")
+         n_lines = len(lines)
+         start, end = view_range
+-        
++
+         if start < 1 or start > n_lines:
+             raise ValueError(f"Invalid `view_range`: {view_range}. First element should be within range [1, {n_lines}]")
+-            
++
+         if end != -1:
+             if end > n_lines:
+                 raise ValueError(f"Invalid `view_range`: {view_range}. Second element should not exceed {n_lines}")
+             if end < start:
+                 raise ValueError(f"Invalid `view_range`: {view_range}. Second element should be larger or equal to first")
+-                
+-        content = "\n".join(lines[start-1:end if end != -1 else None])
++
++        content = "\n".join(lines[start - 1:end if end != -1 else None])
+         return format_output(content, str(path), start)
+-    
++
+     return format_output(content, str(path))
+ 
++
+ def replace_text(path: Path, old_str: str, new_str: str) -> str:
+     """Replace text in file."""
+     content = read_file(path).expandtabs()
+     old_str = old_str.expandtabs()
+     new_str = new_str.expandtabs() if new_str is not None else ""
+-    
++
+     # Check for exact match and uniqueness
+     occurrences = content.count(old_str)
+     if occurrences == 0:
+         raise ValueError(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}")
+     if occurrences > 1:
+-        lines = [idx + 1 for idx, line in enumerate(content.split("\n")) if old_str in line]
++        lines = []
++        idx = content.find(old_str)
++        while idx != -1:
++            lines.append(content.count("\n", 0, idx) + 1)
++            idx = content.find(old_str, idx + 1)
+         raise ValueError(f"No replacement was performed. Multiple occurrences of old_str `{old_str}` in lines {lines}. Please ensure it is unique")
+-    
++
+     # Save to history and perform replacement
+-    file_history.add(str(path), content)
+     new_content = content.replace(old_str, new_str)
+     write_file(path, new_content)
+-    
++    file_history.add(str(path), content)
++
+     # Create snippet of edited section
+     replacement_line = content.split(old_str)[0].count("\n")
+     start_line = max(0, replacement_line - 4)
+     end_line = replacement_line + 4 + new_str.count("\n")
+     snippet = "\n".join(new_content.split("\n")[start_line:end_line + 1])
+-    
+-    return (f"The file {path} has been edited. " + 
++
++    return (f"The file {path} has been edited. " +
+             format_output(snippet, f"a snippet of {path}", start_line + 1) +
+             "Review the changes and make sure they are as expected. Edit the file again if necessary.")
+ 
++
+ def insert_text(path: Path, insert_line: int, new_str: str) -> str:
+     """Insert text after specific line number."""
+     content = read_file(path).expandtabs()
+     new_str = new_str.expandtabs()
+     lines = content.split("\n")
+     n_lines = len(lines)
+-    
++
+     if insert_line < 0 or insert_line > n_lines:
+         raise ValueError(f"Invalid `insert_line` parameter: {insert_line}. Should be within range [0, {n_lines}]")
+-    
+-    # Save to history
+-    file_history.add(str(path), content)
+-    
++
+     # Insert the new text
+     new_str_lines = new_str.split("\n")
+     new_lines = lines[:insert_line] + new_str_lines + lines[insert_line:]
+-    
+-    # Create snippet
++
++    # Write new content and save the previous state for `undo_edit`
++    write_file(path, "\n".join(new_lines))
++    file_history.add(str(path), content)
++
++    # Create snippet with the line numbers of the edited file
++    start_idx = max(0, insert_line - 4)
+     snippet_lines = (
+-        lines[max(0, insert_line - 4):insert_line] +
++        lines[start_idx:insert_line] +
+         new_str_lines +
+         lines[insert_line:insert_line + 4]
+     )
+ 
+-    # Write new content
+-    write_file(path, "\n".join(new_lines))
+-
+     return (f"The file {path} has been edited. " +
+-            format_output("\n".join(snippet_lines), "a snippet of the edited file", max(1, insert_line - 4 + 1)) +
++            format_output("\n".join(snippet_lines), "a snippet of the edited file", start_idx + 1) +
+             "Review the changes and make sure they are as expected (correct indentation, no duplicate lines, etc). Edit the file again if necessary.")
+ 
++
+ def undo_last_edit(path: Path) -> str:
+     """Undo last edit operation."""
+     previous_content = file_history.undo(str(path))
+     if previous_content is None:
+         return f"No edit history found for {path}."
+ 
++    if previous_content is FileHistory.ABSENT:
++        # The file was created by this tool; undoing means removing it again.
++        try:
++            path.unlink()
++        except FileNotFoundError:
++            pass
++        except Exception as e:
++            raise ValueError(f"Failed to undo file creation: {e}")
++        return f"Last edit to {path} undone successfully. The file was removed because it did not exist before the edit."
++
+     write_file(path, previous_content)
+     return f"Last edit to {path} undone successfully. {format_output(previous_content, str(path))}"
+ 
++
+ if __name__ == "__main__":
+     # Example usage
+-    import os
+     filepath = os.path.join(os.getcwd(), "README.md")
+     result = tool_function("view", filepath, view_range=[1, -1])
+     print(result)
+diff --git a/utils/thread_logger.py b/utils/thread_logger.py
+index 517911c..5a54914 100644
+--- a/utils/thread_logger.py
++++ b/utils/thread_logger.py
+@@ -10,7 +10,16 @@ class ThreadLoggerManager:
+     def __init__(self, log_file='./chat_history.md', level=logging.INFO):
+         self.log_file = log_file
+         self.level = level
+-        os.makedirs(os.path.dirname(log_file), exist_ok=True)
++        # `log_file` may be a bare filename, in which case dirname() is ''
++        log_dir = os.path.dirname(os.path.abspath(log_file))
++        os.makedirs(log_dir, exist_ok=True)
++
++    @classmethod
++    def is_in_use(cls, log_file):
++        """True if some logger already writes to `log_file`."""
++        target = os.path.abspath(log_file)
++        with cls._lock:
++            return any(os.path.abspath(path) == target for _, path in cls._loggers)
+ 
+     def get_logger(self):
+         """

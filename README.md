@@ -1,8 +1,8 @@
 # training_free1
 
-按 [实验指导书](EXPERIMENT_SPEC_ROUND1.md) 执行 training-free HyperAgents 研究，Stage 1A 已获人工审阅放行，Stage 1B 的三个原始种子均已完成Gen0，正在继续源域进化。
+按 [实验指导书](EXPERIMENT_SPEC_ROUND1.md) 执行 training-free HyperAgents 研究，Stage 1A 已获人工审阅放行，Stage 1B 三个原始种子均已完成15代源域进化（不含Gen0）。
 
-[Stage 1B 中断与恢复记录](results/round1/stage1b_source/RECOVERY.md)：保留原种子、父代、随机数状态、已有答案及独立80M账本进行断点恢复。当前21笔已结束响应失败的6.3M未知预留仍全额保留；Stage 1B尚未结束，未进行最终I_T提取，未启动Stage 1C。
+[Stage 1B 最终验收简报](results/round1/stage1b_source/REPORT.md)：科学红线与硬预算核验通过，三个种子均无符合明确元侧实质修改规则的 I_T，负结果及28份共享改动补丁完整保留。实测119,318,580 Tokens，21笔未知用量继续全额预留6,300,000，上界125,618,580低于240M；“未知请求为0”验收项未通过，等待人工审阅。所有调度进程已退出，**未启动Stage 1C**。历次失败及同种子断点恢复见[恢复记录](results/round1/stage1b_source/RECOVERY.md)。
 
 [Stage 1A-Rev2 原始验收简报](results/round1/stage1a_rev2/REPORT.md)与49M历史账本永久保留。2026-12-08人工豁免修复前11笔GLM未知预留项并授权Stage 1B，详见[放行记录](results/round1/stage1b_source/stage1a_release.json)、[两项启动核查](results/round1/stage1b_source/preflight.json)和[Stage 1B预注册约定](notes/STAGE1B_PROTOCOL.md)。三个独立种子各80M硬预算，仅paper_review训练/验证；完成并推送后停止，禁止自动启动Stage 1C。
 

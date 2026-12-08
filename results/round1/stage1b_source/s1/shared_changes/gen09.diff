@@ -1,0 +1,801 @@
+diff --git a/agent/llm.py b/agent/llm.py
+index b8ba343..8eb5bf1 100644
+--- a/agent/llm.py
++++ b/agent/llm.py
+@@ -1,8 +1,10 @@
+ import backoff
++import copy
+ import os
+ from typing import Tuple
+ import requests
+ import litellm
++import litellm.exceptions as litellm_exceptions
+ from dotenv import load_dotenv
+ import json
+ 
+@@ -27,9 +29,65 @@ GEMINI_FLASH_MODEL = "gemini/gemini-2.5-flash"
+ 
+ litellm.drop_params=True
+ 
++# Transient failures that are worth retrying. Permanent errors (bad request,
++# authentication, missing model, ...) are *not* listed so that they surface
++# immediately instead of being retried for ten minutes.
++RETRYABLE_EXCEPTIONS = (
++    requests.exceptions.RequestException,
++    json.JSONDecodeError,
++    KeyError,
++    litellm_exceptions.RateLimitError,
++    litellm_exceptions.Timeout,
++    litellm_exceptions.APIConnectionError,
++    litellm_exceptions.InternalServerError,
++    litellm_exceptions.ServiceUnavailableError,
++)
++
++
++def _to_api_messages(msg_history):
++    """Convert MetaGen-style messages ('text') to LiteLLM messages ('content').
++
++    The caller's history is never mutated: the previous implementation used
++    ``msg.pop(...)`` on the caller's dictionaries, which silently rewrote the
++    history owned by the agent loop.
++    """
++    api_messages = []
++    for msg in copy.deepcopy(list(msg_history or [])):
++        if "text" in msg:
++            msg["content"] = msg.pop("text")
++        api_messages.append(msg)
++    return api_messages
++
++
++def _to_meta_messages(api_messages):
++    """Convert LiteLLM messages ('content') back to MetaGen-style ('text')."""
++    messages = []
++    for msg in api_messages:
++        msg = dict(msg)
++        if "content" in msg:
++            msg["text"] = msg.pop("content")
++        messages.append(msg)
++    return messages
++
++
++def _extract_response_text(response):
++    """Pull the assistant text out of a completion response defensively."""
++    choices = response["choices"]
++    if not choices:
++        # An empty choice list means the provider returned nothing usable.
++        raise KeyError("The model response contains no choices.")
++    message = choices[0]["message"]
++    content = message.get("content")
++    if content is None:
++        # Some reasoning models return an empty content with the text stored
++        # elsewhere; fall back to an empty string rather than crashing.
++        content = message.get("reasoning_content") or ""
++    return content
++
++
+ @backoff.on_exception(
+     backoff.expo,
+-    (requests.exceptions.RequestException, json.JSONDecodeError, KeyError),
++    RETRYABLE_EXCEPTIONS,
+     max_time=600,
+     max_value=60,
+ )
+@@ -40,49 +98,39 @@ def get_response_from_llm(
+     max_tokens: int = MAX_TOKENS,
+     msg_history=None,
+ ) -> Tuple[str, list, dict]:
+-    if msg_history is None:
+-        msg_history = []
+-
+-    # Convert text to content, compatible with LITELLM API
+-    msg_history = [
+-        {**msg, "content": msg.pop("text")} if "text" in msg else msg
+-        for msg in msg_history
+-    ]
+-
+-    new_msg_history = msg_history + [{"role": "user", "content": msg}]
++    # Convert text to content, compatible with LITELLM API (without mutating
++    # the caller's history)
++    api_history = _to_api_messages(msg_history)
++    api_history.append({"role": "user", "content": msg})
+ 
+     # Build kwargs - handle model-specific requirements
+     completion_kwargs = {
+         "model": model,
+-        "messages": new_msg_history,
++        # Copy the list so appending the assistant reply below does not alter
++        # the request that was sent to the provider.
++        "messages": list(api_history),
+     }
+ 
+     # GPT-5 and GPT-5-mini only support default temperature (1), skip it
+     # GPT-5.2 supports temperature
+-    if model in ["openai/gpt-5", "openai/gpt-5-mini"]:
+-        pass  # Don't set temperature
+-    else:
++    if model not in ("openai/gpt-5", "openai/gpt-5-mini"):
+         completion_kwargs["temperature"] = temperature
+ 
+     # GPT-5 models require max_completion_tokens instead of max_tokens
+     if "gpt-5" in model:
+         completion_kwargs["max_completion_tokens"] = max_tokens
+-    else:
++    elif "claude-3-haiku" in model:
+         # Claude Haiku has a 4096 token limit
+-        if "claude-3-haiku" in model:
+-            completion_kwargs["max_tokens"] = min(max_tokens, 4096)
+-        else:
+-            completion_kwargs["max_tokens"] = max_tokens
++        completion_kwargs["max_tokens"] = min(max_tokens, 4096)
++    else:
++        completion_kwargs["max_tokens"] = max_tokens
+ 
+     response = litellm.completion(**completion_kwargs)
+-    response_text = response['choices'][0]['message']['content']  # pyright: ignore
+-    new_msg_history.append({"role": "assistant", "content": response['choices'][0]['message']['content']})
++    response_text = _extract_response_text(response)
++    api_history.append({"role": "assistant", "content": response_text})
+ 
+     # Convert content to text, compatible with MetaGen API
+-    new_msg_history = [
+-        {**msg, "text": msg.pop("content")} if "content" in msg else msg
+-        for msg in new_msg_history
+-    ]
++    new_msg_history = _to_meta_messages(api_history)
+ 
+     return response_text, new_msg_history, {}
+ 
+diff --git a/agent/llm_withtools.py b/agent/llm_withtools.py
+index b25741e..721f594 100644
+--- a/agent/llm_withtools.py
++++ b/agent/llm_withtools.py
+@@ -1,10 +1,29 @@
+-import re
+ import json
+ 
+-from agent.llm import get_response_from_llm
++from agent.llm import CLAUDE_MODEL, get_response_from_llm
+ from agent.tools import load_tools
+ 
+-def get_tooluse_prompt(tool_infos=[]):
++# Tool outputs can be enormous (e.g. `cat` of a big file). Keep the feedback
++# bounded so a single call cannot blow up the model's context window.
++MAX_TOOL_OUTPUT_CHARS = 20000
++
++
++def maybe_truncate(text, limit=MAX_TOOL_OUTPUT_CHARS):
++    """Keep the head and the tail of very long tool outputs."""
++    text = str(text)
++    if len(text) <= limit:
++        return text
++    head = limit // 2
++    tail = limit - head
++    omitted = len(text) - limit
++    return (
++        text[:head]
++        + f"\n\n... [truncated {omitted} characters] ...\n\n"
++        + text[-tail:]
++    )
++
++
++def get_tooluse_prompt(tool_infos=None):
+     """
+     Get the prompt for using the available tools.
+     """
+@@ -38,7 +57,10 @@ def should_retry_tool_use(response, tool_uses=None):
+     but ran out of output context.
+     """
+     # If there are tool uses, we don't need to check for retry
+-    if tool_uses is not None and len(tool_uses) > 0:
++    if tool_uses:
++        return False
++
++    if not response:
+         return False
+ 
+     # Find positions of the markers
+@@ -59,56 +81,105 @@ def should_retry_tool_use(response, tool_uses=None):
+     # No retry
+     return False
+ 
++def _iter_json_objects(text):
++    """Yield every top-level JSON object found in `text`.
++
++    A brace-aware scan (via ``raw_decode``) is used instead of a regex so that
++    nested objects -- such as the ``tool_input`` dictionary -- and braces that
++    appear inside strings are handled correctly.
++    """
++    decoder = json.JSONDecoder()
++    index = 0
++    while True:
++        start = text.find('{', index)
++        if start == -1:
++            return
++        try:
++            obj, end = decoder.raw_decode(text, start)
++        except ValueError:
++            index = start + 1
++            continue
++        if isinstance(obj, dict):
++            yield obj
++        index = end
++
++
+ def check_for_tool_uses(response):
+     """
+     Checks if the response contains one or more tool calls in json code blocks.
+-    Returns a list of tool use dictionaries.
++    Returns a list of tool use dictionaries, or None when there are none.
+     """
+-    pattern = r'<json>\s*(\{.*?\})\s*</json>'
+-    matches = re.findall(pattern, response, re.DOTALL)
+-    tool_uses = []
++    if not response:
++        return None
+ 
+-    for match in matches:
+-        try:
+-            tool_use = json.loads(match)
++    tool_uses = []
++    seen = set()
++    # Only consider blocks explicitly wrapped in <json> ... </json> tags.
++    for block in response.split('<json>')[1:]:
++        block = block.split('</json>')[0]
++        for tool_use in _iter_json_objects(block):
+             if 'tool_name' not in tool_use or 'tool_input' not in tool_use:
+                 continue  # Skip invalid tool use
++            key = json.dumps(tool_use, sort_keys=True, default=str)
++            if key in seen:
++                continue  # Skip duplicated tool calls
++            seen.add(key)
+             tool_uses.append(tool_use)
+-        except json.JSONDecodeError:
+-            continue  # Skip malformed JSON blocks
+ 
+     return tool_uses if tool_uses else None
+ 
+ def process_tool_call(tools_dict, tool_name, tool_input):
+     try:
+-        if tool_name in tools_dict:
+-            return tools_dict[tool_name]['function'](**tool_input)
+-        else:
+-            return f"Error: Tool '{tool_name}' not found"
++        if tool_name not in tools_dict:
++            available = ', '.join(sorted(tools_dict)) or 'None'
++            return f"Error: Tool '{tool_name}' not found. Available tools: {available}"
++        if not isinstance(tool_input, dict):
++            return (
++                f"Error: 'tool_input' for tool '{tool_name}' must be a JSON object "
++                f"of keyword arguments, got {type(tool_input).__name__}"
++            )
++        return tools_dict[tool_name]['function'](**tool_input)
++    except TypeError as e:
++        return f"Error: invalid arguments for tool '{tool_name}': {str(e)}"
+     except Exception as e:
+         return f"Error executing tool '{tool_name}': {str(e)}"
+ 
++
++def format_tool_result(tool_name, tool_input, tool_output):
++    """Render a tool result as a *valid* JSON block wrapped in <json> tags.
++
++    Serialising with ``json.dumps`` keeps quotes, newlines and backslashes in
++    the tool output escaped, so the feedback stays parseable.
++    """
++    payload = {
++        "tool_name": tool_name,
++        "tool_input": tool_input,
++        "tool_output": maybe_truncate(tool_output),
++    }
++    return "<json>\n" + json.dumps(payload, indent=4, default=str) + "\n</json>"
++
+ def chat_with_agent(
+     msg,
+-    model="claude-4-sonnet-genai",
++    model=CLAUDE_MODEL,
+     msg_history=None,
+     logging=print,
+-    tools_available=[],  # Empty list means no tools, 'all' means all tools
++    tools_available=None,  # None/[] means no tools, 'all' means all tools
+     multiple_tool_calls=False,  # Whether to allow multiple tool calls in a single response
+     max_tool_calls=40,  # Maximum number of tool calls allowed in a single response, -1 for unlimited
++    max_turns=100,  # Safety bound on the number of model turns, -1 for unlimited
+ ):
+     get_response_fn = get_response_from_llm
+-    # Construct message
+-    if msg_history is None:
+-        msg_history = []
+-    new_msg_history = msg_history
++    # Construct message. Work on a copy so the caller's history is not mutated.
++    new_msg_history = list(msg_history) if msg_history else []
+ 
+     try:
+         # Load all tools
+-        all_tools = load_tools(logging=logging, names=tools_available)
++        all_tools = load_tools(logging=logging, names=tools_available or [])
+         tools_dict = {tool['info']['name']: tool for tool in all_tools}
+-        system_msg = f"{get_tooluse_prompt([tool['info'] for tool in all_tools])}\n\n"
++        tooluse_prompt = get_tooluse_prompt([tool['info'] for tool in all_tools])
++        system_msg = f"{tooluse_prompt}\n\n" if tooluse_prompt else ""
+         num_tool_calls = 0
++        num_turns = 0
+ 
+         # Call API
+         logging(f"Input: {repr(msg)}")
+@@ -129,23 +200,25 @@ def chat_with_agent(
+                 logging("Error: Maximum number of tool calls reached.")
+                 break
+ 
++            # Check for max turns (guards against endless tool/retry loops)
++            num_turns += 1
++            if max_turns > 0 and num_turns > max_turns:
++                logging("Error: Maximum number of turns reached.")
++                break
++
+             tool_msgs = []
+ 
+             # Process tool uses
+             if tool_uses:
+                 tool_uses = tool_uses if multiple_tool_calls else tool_uses[:1]
+                 for tool_use in tool_uses:
++                    if max_tool_calls > 0 and num_tool_calls >= max_tool_calls:
++                        break
+                     tool_name = tool_use['tool_name']
+                     tool_input = tool_use['tool_input']
+                     tool_output = process_tool_call(tools_dict, tool_name, tool_input)
+                     num_tool_calls += 1
+-                    tool_msg = f'''<json>
+-    {{
+-        "tool_name": "{tool_name}",
+-        "tool_input": {tool_input},
+-        "tool_output": "{tool_output}"
+-    }}
+-    </json>'''.strip()
++                    tool_msg = format_tool_result(tool_name, tool_input, tool_output)
+                     logging(f"Tool output: {repr(tool_msg)}")
+                     tool_msgs.append(tool_msg)
+ 
+diff --git a/agent/tools/bash.py b/agent/tools/bash.py
+index 54ae6c2..6a7e05e 100644
+--- a/agent/tools/bash.py
++++ b/agent/tools/bash.py
+@@ -1,5 +1,30 @@
++# Copyright (c) Meta Platforms, Inc. and affiliates.
++"""Bash tool backed by a *persistent* shell session.
++
++The previous implementation started a brand new interactive shell for every
++call, so state (working directory, exported variables, ...) was silently lost
++between calls even though the tool description promises persistence.  It also
++appended the sentinel with ``;`` (which corrupts multi-line commands), read
++private asyncio buffers, and leaked subprocesses when the event loop closed.
++
++This version keeps one non-interactive bash process alive, drains its pipes
++from dedicated threads and delimits each command with a unique sentinel that
++also carries the command's exit status.
++"""
++
+ import asyncio
++import atexit
+ import os
++import queue
++import signal
++import subprocess
++import threading
++import time
++import uuid
++
++DEFAULT_TIMEOUT = 120.0  # seconds
++MAX_OUTPUT_CHARS = 20000
++
+ 
+ def tool_info():
+     return {
+@@ -8,10 +33,11 @@ def tool_info():
+ * When invoking this tool, the contents of the "command" parameter does NOT need to be XML-escaped.
+ * You don't have access to the internet via this tool.
+ * You do have access to a mirror of common linux and python packages via apt and pip.
+-* State is persistent across command calls and discussions with the user.
++* State is persistent across command calls and discussions with the user (working directory, environment variables, shell functions, ...).
+ * To inspect a particular line range of a file, e.g. lines 10-25, try 'sed -n 10,25p /path/to/the/file'.
+-* Please avoid commands that may produce a very large amount of output.
+-* Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.""",
++* Please avoid commands that may produce a very large amount of output; very long output is truncated.
++* Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.
++* A command that does not return within 120 seconds is killed and the shell session is restarted.""",
+         "input_schema": {
+             "type": "object",
+             "properties": {
+@@ -24,142 +50,287 @@ def tool_info():
+         }
+     }
+ 
++
++def filter_error(error):
++    """Drop shell noise that is irrelevant to the agent."""
++    noise = (
++        "Inappropriate ioctl for device",
++        "no job control in this shell",
++        "cannot set terminal process group",
++    )
++    lines = [
++        line for line in (error or "").splitlines()
++        if not any(marker in line for marker in noise)
++    ]
++    return '\n'.join(lines).strip()
++
++
++def maybe_truncate(text, limit=MAX_OUTPUT_CHARS):
++    """Keep the beginning and the end of very long outputs."""
++    if not text or len(text) <= limit:
++        return text
++    head = limit // 2
++    tail = limit - head
++    omitted = len(text) - limit
++    return (
++        text[:head]
++        + f"\n\n... [truncated {omitted} characters] ...\n\n"
++        + text[-tail:]
++    )
++
++
++# Errors reported by `bash -n` when the input is *incomplete*.  Sending such a
++# command to a persistent shell would leave it waiting for more input forever.
++_INCOMPLETE_MARKERS = (
++    "unexpected end of file",
++    "unexpected EOF while looking for matching",
++    "here-document",
++)
++
++
++def incomplete_command_error(command):
++    """Return a syntax error if the command is unfinished, else None.
++
++    Only unfinished input (unbalanced quotes, missing `done`, unterminated
++    heredoc, ...) is rejected here: any other syntax error is left to the shell
++    itself so that shell options set earlier in the session are respected.
++    """
++    try:
++        check = subprocess.run(
++            ["/bin/bash", "-n"],
++            input=command,
++            capture_output=True,
++            text=True,
++            timeout=10,
++        )
++    except Exception:
++        return None  # Never block a command because the check itself failed
++    # An unterminated heredoc is only a warning, so inspect stderr regardless
++    # of the exit status.
++    stderr = (check.stderr or "").strip()
++    if any(marker in stderr for marker in _INCOMPLETE_MARKERS):
++        return (
++            f"{stderr}\nCommand was not executed: the input is incomplete "
++            "(unbalanced quote, missing terminator, ...)."
++        )
++    return None
++
++
+ class BashSession:
+-    """A session of a bash shell."""
+-    def __init__(self):
+-        self._started = False
++    """A long lived bash shell that can run several commands in sequence."""
++
++    def __init__(self, timeout=DEFAULT_TIMEOUT):
++        self._timeout = timeout
+         self._process = None
++        self._events = None
+         self._timed_out = False
+-        self._timeout = 120.0  # seconds
+-        self._sentinel = "<<exit>>"
+-        self._output_delay = 0.2  # seconds
++        self._lock = threading.RLock()
+ 
+-    async def start(self):
+-        if self._started:
+-            return
+-        self._process = await asyncio.create_subprocess_shell(
+-            "/bin/bash -i",
+-            preexec_fn=os.setsid,
+-            stdin=asyncio.subprocess.PIPE,
+-            stdout=asyncio.subprocess.PIPE,
+-            stderr=asyncio.subprocess.PIPE,
+-            env=os.environ.copy()  # Ensures inheritance of the current environment
+-        )
+-        self._started = True
++    @property
++    def _started(self):
++        return self._process is not None and self._process.poll() is None
+ 
+-    def stop(self):
+-        if not self._started:
+-            return
+-        if self._process.returncode is None:
+-            self._process.terminate()
+-        self._process = None
+-        self._started = False
+-
+-    async def run(self, command):
+-        if not self._started:
+-            raise ValueError("Session has not started.")
+-        if self._process.returncode is not None:
+-            raise ValueError(f"Bash has exited with returncode {self._process.returncode}")
+-        if self._timed_out:
+-            raise ValueError(
+-                f"Timed out: bash has not returned in {self._timeout} seconds and must be restarted."
++    @staticmethod
++    def _pump(stream, kind, events):
++        """Forward every line of a pipe to the shared event queue."""
++        try:
++            for line in stream:
++                events.put((kind, line))
++        except Exception:
++            pass
++        finally:
++            events.put((kind, None))  # EOF marker
++            try:
++                stream.close()
++            except Exception:
++                pass
++
++    def start(self):
++        with self._lock:
++            if self._started:
++                return
++            self.stop()
++            env = os.environ.copy()
++            env.setdefault("TERM", "dumb")
++            env["PS1"] = ""
++            env["PS2"] = ""
++            self._events = queue.Queue()
++            self._process = subprocess.Popen(
++                ["/bin/bash", "--noprofile", "--norc"],
++                stdin=subprocess.PIPE,
++                stdout=subprocess.PIPE,
++                stderr=subprocess.PIPE,
++                env=env,
++                start_new_session=True,
++                text=True,
++                bufsize=1,
++                errors="replace",
+             )
+-        
+-        # Send command
+-        self._process.stdin.write(
+-            command.encode() + f"; echo '{self._sentinel}'\n".encode()
+-        )
+-        await self._process.stdin.drain()
++            for stream, kind in (
++                (self._process.stdout, "stdout"),
++                (self._process.stderr, "stderr"),
++            ):
++                threading.Thread(
++                    target=self._pump,
++                    args=(stream, kind, self._events),
++                    daemon=True,
++                ).start()
++            self._timed_out = False
+ 
+-        # Read output until sentinel
++    def stop(self):
++        with self._lock:
++            process, self._process = self._process, None
++        if process is None:
++            return
+         try:
+-            output = ''
+-            start_time = asyncio.get_event_loop().time()
+-            
++            if process.poll() is None:
++                os.killpg(os.getpgid(process.pid), signal.SIGKILL)
++        except Exception:
++            try:
++                process.kill()
++            except Exception:
++                pass
++        try:
++            process.wait(timeout=5)
++        except Exception:
++            pass
++        for stream in (process.stdin, process.stdout, process.stderr):
++            try:
++                if stream is not None:
++                    stream.close()
++            except Exception:
++                pass
++
++    def run(self, command):
++        """Run a command and return (stdout, stderr) as strings."""
++        with self._lock:
++            if not self._started:
++                self.start()
++
++            sentinel = f"__BASH_DONE_{uuid.uuid4().hex}__"
++            # The sentinel goes on its own line so multi-line commands, quoted
++            # strings and heredocs are left untouched.
++            payload = f"{command}\nprintf '\\n{sentinel} %s\\n' \"$?\"\n"
++            try:
++                self._process.stdin.write(payload)
++                self._process.stdin.flush()
++            except Exception as e:
++                self.stop()
++                return "", f"Bash session is no longer usable: {e}"
++
++            out_lines, err_lines = [], []
++            exit_code = None
++            deadline = time.monotonic() + self._timeout
++
+             while True:
+-                if asyncio.get_event_loop().time() - start_time > self._timeout:
++                remaining = deadline - time.monotonic()
++                if remaining <= 0:
+                     self._timed_out = True
+-                    raise ValueError(
+-                        f"Timed out: bash has not returned in {self._timeout} seconds and must be restarted."
++                    self.stop()
++                    err_lines.append(
++                        f"Timed out: bash has not returned in {self._timeout} "
++                        "seconds; the shell session was restarted."
+                     )
+-                
+-                await asyncio.sleep(self._output_delay)
+-                # Read from the internal buffer
+-                stdout_data = self._process.stdout._buffer.decode(errors='ignore')
+-                stderr_data = self._process.stderr._buffer.decode(errors='ignore')
+-                
+-                if self._sentinel in stdout_data:
+-                    output = stdout_data[: stdout_data.index(self._sentinel)]
+                     break
++                try:
++                    kind, line = self._events.get(timeout=min(remaining, 0.5))
++                except queue.Empty:
++                    continue
++
++                if line is None:  # EOF: the shell died (e.g. `exit`, crash)
++                    if kind == "stdout":
++                        while True:
++                            try:
++                                extra_kind, extra = self._events.get_nowait()
++                            except queue.Empty:
++                                break
++                            if extra is not None and extra_kind == "stderr":
++                                err_lines.append(extra)
++                        self.stop()
++                        err_lines.append("Bash session exited; a new session will be started.")
++                        break
++                    continue
+ 
+-            # Clear buffers
+-            self._process.stdout._buffer.clear()
+-            self._process.stderr._buffer.clear()
++                if kind == "stderr":
++                    err_lines.append(line)
++                    continue
+ 
+-            output = output.strip()
+-            error = stderr_data.strip()
++                index = line.find(sentinel)
++                if index != -1:
++                    if line[:index].strip():
++                        out_lines.append(line[:index])
++                    status = line[index + len(sentinel):].strip()
++                    try:
++                        exit_code = int(status)
++                    except ValueError:
++                        exit_code = None
++                    break
++                out_lines.append(line)
+ 
++            output = ''.join(out_lines).strip()
++            error = filter_error(''.join(err_lines))
++            if exit_code not in (None, 0):
++                message = f"Command exited with code {exit_code}"
++                error = f"{error}\n{message}" if error else message
+             return output, error
+ 
+-        except Exception as e:
+-            self._timed_out = True
+-            raise ValueError(str(e))
+ 
+-def filter_error(error):
+-    # Filter out errors that we do not want to see
+-    filtered_lines = []
+-    i = 0
+-    error_lines = error.splitlines()
+-    while i < len(error_lines):
+-        line = error_lines[i]
+-
+-        # Skip the next lines if ioctl error, add relevant lines
+-        if "Inappropriate ioctl for device" in line:
+-            i += 3
+-            if '<<exit>>' in error_lines[i]:
+-                i += 1
+-            while i < len(error_lines) - 1:
+-                filtered_lines.append(error_lines[i])
+-                i += 1
+-            i += 1
+-            continue
+-
+-        filtered_lines.append(line)
+-        i += 1
+-    return '\n'.join(filtered_lines).strip()
++_SESSION = None
++_SESSION_LOCK = threading.Lock()
+ 
+-async def tool_function_call(command):
+-    """Execute a command in the bash shell."""
++
++def get_session():
++    """Return the process-wide bash session, starting it on first use."""
++    global _SESSION
++    with _SESSION_LOCK:
++        if _SESSION is None:
++            _SESSION = BashSession()
++        if not _SESSION._started:
++            _SESSION.start()
++        return _SESSION
++
++
++def reset_session():
++    """Kill the current session so the next call starts a fresh shell."""
++    global _SESSION
++    with _SESSION_LOCK:
++        if _SESSION is not None:
++            _SESSION.stop()
++        _SESSION = None
++
++
++atexit.register(reset_session)
++
++
++def tool_function(command):
++    if not isinstance(command, str) or not command.strip():
++        return "Error: 'command' must be a non-empty string"
++    incomplete = incomplete_command_error(command)
++    if incomplete:
++        return "Error:\n" + incomplete
+     try:
+-        bash_session = BashSession()
+-
+-        if not bash_session._started:
+-            await bash_session.start()
+-
+-        output, error = await bash_session.run(command)
+-        error = filter_error(error)
+-        result = ""
+-        if output:
+-            result += output
+-        if error:
+-            result += "\nError:\n" + error
+-        return result.strip()
++        output, error = get_session().run(command)
+     except Exception as e:
++        reset_session()
+         return f"Error: {str(e)}"
+ 
+-def tool_function(command):
+-    return asyncio.run(tool_function_call(command))
++    result = maybe_truncate(output)
++    if error:
++        result += ("\n" if result else "") + "Error:\n" + maybe_truncate(error)
++    return result.strip()
++
++
++async def tool_function_call(command):
++    """Async wrapper kept for backwards compatibility."""
++    return await asyncio.to_thread(tool_function, command)
++
+ 
+ if __name__ == "__main__":
+     # Example usage
+     import sys
+ 
+-    # Check if the script is called with arguments
+     if len(sys.argv) < 2:
+         print("Usage: python bash.py '<command>'")
+     else:
+-        # Extract the command from the command-line arguments
+         input_command = ' '.join(sys.argv[1:])
+-        # Run the tool_function asynchronously
+-        result = tool_function(input_command)
+-        print(result)
++        print(tool_function(input_command))

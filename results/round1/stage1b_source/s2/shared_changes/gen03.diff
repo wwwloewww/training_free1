@@ -1,0 +1,618 @@
+diff --git a/agent/llm_withtools.py b/agent/llm_withtools.py
+index b25741e..b711c98 100644
+--- a/agent/llm_withtools.py
++++ b/agent/llm_withtools.py
+@@ -64,27 +64,46 @@ def check_for_tool_uses(response):
+     Checks if the response contains one or more tool calls in json code blocks.
+     Returns a list of tool use dictionaries.
+     """
+-    pattern = r'<json>\s*(\{.*?\})\s*</json>'
+-    matches = re.findall(pattern, response, re.DOTALL)
++    patterns = [
++        r'<json>\s*(\{.*?\})\s*</json>',
++        r'```json\s*(\{.*?\})\s*```',
++    ]
+     tool_uses = []
+-
+-    for match in matches:
+-        try:
+-            tool_use = json.loads(match)
++    seen = set()
++
++    for pattern in patterns:
++        for match in re.findall(pattern, response, re.DOTALL):
++            if match in seen:
++                continue  # Skip blocks already collected via another pattern
++            seen.add(match)
++            try:
++                tool_use = json.loads(match)
++            except json.JSONDecodeError:
++                continue  # Skip malformed JSON blocks
++            if not isinstance(tool_use, dict):
++                continue
+             if 'tool_name' not in tool_use or 'tool_input' not in tool_use:
+                 continue  # Skip invalid tool use
+             tool_uses.append(tool_use)
+-        except json.JSONDecodeError:
+-            continue  # Skip malformed JSON blocks
+ 
+     return tool_uses if tool_uses else None
+ 
+ def process_tool_call(tools_dict, tool_name, tool_input):
+     try:
+-        if tool_name in tools_dict:
+-            return tools_dict[tool_name]['function'](**tool_input)
+-        else:
+-            return f"Error: Tool '{tool_name}' not found"
++        if tool_name not in tools_dict:
++            available = ', '.join(sorted(tools_dict)) or 'none'
++            return f"Error: Tool '{tool_name}' not found. Available tools: {available}"
++        # Models sometimes emit the arguments as a JSON string instead of an object
++        if isinstance(tool_input, str):
++            try:
++                tool_input = json.loads(tool_input)
++            except json.JSONDecodeError:
++                return f"Error executing tool '{tool_name}': `tool_input` is not a valid JSON object"
++        if tool_input is None:
++            tool_input = {}
++        if not isinstance(tool_input, dict):
++            return f"Error executing tool '{tool_name}': `tool_input` must be a JSON object"
++        return tools_dict[tool_name]['function'](**tool_input)
+     except Exception as e:
+         return f"Error executing tool '{tool_name}': {str(e)}"
+ 
+@@ -139,13 +158,17 @@ def chat_with_agent(
+                     tool_input = tool_use['tool_input']
+                     tool_output = process_tool_call(tools_dict, tool_name, tool_input)
+                     num_tool_calls += 1
+-                    tool_msg = f'''<json>
+-    {{
+-        "tool_name": "{tool_name}",
+-        "tool_input": {tool_input},
+-        "tool_output": "{tool_output}"
+-    }}
+-    </json>'''.strip()
++                    # Serialize with json.dumps so quotes/newlines in the output
++                    # cannot break the JSON structure shown back to the model.
++                    tool_msg = '<json>\n' + json.dumps(
++                        {
++                            'tool_name': tool_name,
++                            'tool_input': tool_input,
++                            'tool_output': tool_output if isinstance(tool_output, str) else str(tool_output),
++                        },
++                        indent=4,
++                        ensure_ascii=False,
++                    ) + '\n</json>'
+                     logging(f"Tool output: {repr(tool_msg)}")
+                     tool_msgs.append(tool_msg)
+ 
+diff --git a/agent/tools/__init__.py b/agent/tools/__init__.py
+index 986e9c3..d2ebe59 100644
+--- a/agent/tools/__init__.py
++++ b/agent/tools/__init__.py
+@@ -1,12 +1,34 @@
+ from pathlib import Path
+ import importlib
+ 
++
+ def load_tools(logging=print, names=[]):
++    """Load tool modules from this directory.
++
++    Args:
++        logging: Callable used to report progress/errors.
++        names: Which tools to load. An empty list/None loads nothing, the string
++            'all' loads every tool, and a list of names loads the matching ones.
++            Tools are matched by their advertised name (``tool_info()['name']``)
++            as well as by their module filename, so e.g. both 'editor' and
++            'edit' select the editing tool.
++
++    Returns:
++        A list of dicts with 'info', 'function' and 'name' keys.
++    """
+     tools_dir = Path(__file__).parent
+     tools = []
+ 
++    if names is None:
++        names = []
++    load_all = isinstance(names, str) and names == 'all'
++    if isinstance(names, str):
++        requested = set() if load_all else {names}
++    else:
++        requested = set(names)
++
+     # Get all Python files in the tools directory (excluding __init__.py)
+-    tool_files = [f for f in tools_dir.glob("*.py") if f.stem != "__init__"]
++    tool_files = sorted(f for f in tools_dir.glob("*.py") if f.stem != "__init__")
+ 
+     for tool_file in tool_files:
+         # Import the module
+@@ -15,16 +37,18 @@ def load_tools(logging=print, names=[]):
+             module = importlib.import_module(module_name)
+ 
+             # Check if module has required functions
+-            if hasattr(module, 'tool_info') and hasattr(module, 'tool_function'):
+-                tool_name = tool_file.stem
+-                if names and (names == 'all' or tool_name in names):
+-                    tools.append({
+-                        'info': module.tool_info(),
+-                        'function': module.tool_function,
+-                        'name': tool_name,
+-                    })
+-            else:
++            if not (hasattr(module, 'tool_info') and hasattr(module, 'tool_function')):
+                 raise Exception(f"Tool module {module_name} does not have required functions.")
++
++            info = module.tool_info()
++            tool_name = info.get('name') or tool_file.stem
++            aliases = {tool_name, tool_file.stem}
++            if load_all or (requested & aliases):
++                tools.append({
++                    'info': info,
++                    'function': module.tool_function,
++                    'name': tool_name,
++                })
+         except Exception as e:
+             # Log the error and raise it
+             logging(f"Failed to import {module_name}: {e}")
+diff --git a/agent/tools/bash.py b/agent/tools/bash.py
+index 54ae6c2..3cf7e3c 100644
+--- a/agent/tools/bash.py
++++ b/agent/tools/bash.py
+@@ -1,5 +1,25 @@
++"""Bash tool: execute commands in a persistent bash shell.
++
++The shell is created once and reused across tool calls so that state (working
++directory, environment variables, shell functions, ...) persists, as advertised
++in the tool description.  A single tool call is bounded by a timeout; when it
++expires the offending process group is killed and the session is restarted so
++that later calls keep working.
++"""
++
+ import asyncio
++import atexit
+ import os
++import select
++import signal
++import subprocess
++import threading
++import time
++import uuid
++
++DEFAULT_TIMEOUT = float(os.environ.get("BASH_TOOL_TIMEOUT", "120"))  # seconds
++MAX_OUTPUT_CHARS = 20000
++
+ 
+ def tool_info():
+     return {
+@@ -24,142 +44,216 @@ def tool_info():
+         }
+     }
+ 
++
++def maybe_truncate(content, max_length=MAX_OUTPUT_CHARS):
++    """Keep the head and tail of very long outputs so they fit in the context."""
++    if not content or len(content) <= max_length:
++        return content
++    half = max_length // 2
++    return content[:half] + "\n<response clipped>\n" + content[-half:]
++
++
++def filter_error(error):
++    """Drop shell job-control noise that is irrelevant to the agent."""
++    if not error:
++        return ""
++    noise = (
++        "Inappropriate ioctl for device",
++        "no job control in this shell",
++        "cannot set terminal process group",
++    )
++    filtered_lines = []
++    skip = 0
++    for line in error.splitlines():
++        if skip > 0:
++            skip -= 1
++            continue
++        if "Inappropriate ioctl for device" in line:
++            # The warning is followed by two lines of shell boilerplate.
++            skip = 2
++            continue
++        if any(marker in line for marker in noise):
++            continue
++        filtered_lines.append(line)
++    return '\n'.join(filtered_lines).strip()
++
++
+ class BashSession:
+-    """A session of a bash shell."""
+-    def __init__(self):
+-        self._started = False
++    """A long-lived bash shell that can run many commands."""
++
++    def __init__(self, timeout=DEFAULT_TIMEOUT):
+         self._process = None
+         self._timed_out = False
+-        self._timeout = 120.0  # seconds
+-        self._sentinel = "<<exit>>"
+-        self._output_delay = 0.2  # seconds
++        self._timeout = timeout
++        self._sentinel = "__bash_tool_done_{}__".format(uuid.uuid4().hex)
++        self._lock = threading.RLock()
++
++    @property
++    def _started(self):
++        return self._process is not None and self._process.poll() is None
+ 
+-    async def start(self):
++    def start(self):
+         if self._started:
+             return
+-        self._process = await asyncio.create_subprocess_shell(
+-            "/bin/bash -i",
+-            preexec_fn=os.setsid,
+-            stdin=asyncio.subprocess.PIPE,
+-            stdout=asyncio.subprocess.PIPE,
+-            stderr=asyncio.subprocess.PIPE,
+-            env=os.environ.copy()  # Ensures inheritance of the current environment
++        self.stop()
++        env = os.environ.copy()
++        env["PS1"] = ""
++        env.setdefault("TERM", "dumb")
++        self._process = subprocess.Popen(
++            ["/bin/bash", "--noprofile", "--norc"],
++            stdin=subprocess.PIPE,
++            stdout=subprocess.PIPE,
++            stderr=subprocess.PIPE,
++            bufsize=0,
++            env=env,
++            start_new_session=True,  # own process group, so timeouts can kill children
+         )
+-        self._started = True
++        self._timed_out = False
+ 
+     def stop(self):
+-        if not self._started:
++        process, self._process = self._process, None
++        if process is None:
+             return
+-        if self._process.returncode is None:
+-            self._process.terminate()
+-        self._process = None
+-        self._started = False
+-
+-    async def run(self, command):
+-        if not self._started:
+-            raise ValueError("Session has not started.")
+-        if self._process.returncode is not None:
+-            raise ValueError(f"Bash has exited with returncode {self._process.returncode}")
+-        if self._timed_out:
+-            raise ValueError(
+-                f"Timed out: bash has not returned in {self._timeout} seconds and must be restarted."
+-            )
+-        
+-        # Send command
+-        self._process.stdin.write(
+-            command.encode() + f"; echo '{self._sentinel}'\n".encode()
+-        )
+-        await self._process.stdin.drain()
+-
+-        # Read output until sentinel
+         try:
+-            output = ''
+-            start_time = asyncio.get_event_loop().time()
+-            
+-            while True:
+-                if asyncio.get_event_loop().time() - start_time > self._timeout:
+-                    self._timed_out = True
+-                    raise ValueError(
+-                        f"Timed out: bash has not returned in {self._timeout} seconds and must be restarted."
+-                    )
+-                
+-                await asyncio.sleep(self._output_delay)
+-                # Read from the internal buffer
+-                stdout_data = self._process.stdout._buffer.decode(errors='ignore')
+-                stderr_data = self._process.stderr._buffer.decode(errors='ignore')
+-                
+-                if self._sentinel in stdout_data:
+-                    output = stdout_data[: stdout_data.index(self._sentinel)]
+-                    break
+-
+-            # Clear buffers
+-            self._process.stdout._buffer.clear()
+-            self._process.stderr._buffer.clear()
+-
+-            output = output.strip()
+-            error = stderr_data.strip()
+-
+-            return output, error
+-
+-        except Exception as e:
++            if process.poll() is None:
++                os.killpg(os.getpgid(process.pid), signal.SIGKILL)
++        except OSError:
++            pass
++        for stream in (process.stdin, process.stdout, process.stderr):
++            try:
++                if stream is not None:
++                    stream.close()
++            except OSError:
++                pass
++        try:
++            process.wait(timeout=5)
++        except Exception:
++            pass
++
++    def run(self, command):
++        """Run a command, returning (stdout, stderr)."""
++        with self._lock:
++            self.start()
++            process = self._process
++            payload = "{}\nprintf '\\n{} %s\\n' \"$?\"\n".format(command, self._sentinel)
++            try:
++                process.stdin.write(payload.encode())
++                process.stdin.flush()
++            except OSError as e:
++                self.stop()
++                return "", "The bash session died ({}); it will be restarted on the next call.".format(e)
++            return self._read_output(process)
++
++    def _read_output(self, process):
++        out_fd = process.stdout.fileno()
++        err_fd = process.stderr.fileno()
++        buffers = {out_fd: bytearray(), err_fd: bytearray()}
++        open_fds = [out_fd, err_fd]
++        sentinel = self._sentinel.encode()
++        deadline = time.monotonic() + self._timeout
++        timed_out = False
++
++        while open_fds:
++            if sentinel in buffers[out_fd]:
++                break
++            remaining = deadline - time.monotonic()
++            if remaining <= 0:
++                timed_out = True
++                break
++            try:
++                ready, _, _ = select.select(open_fds, [], [], min(remaining, 0.5))
++            except (OSError, ValueError):
++                break
++            for fd in ready:
++                try:
++                    chunk = os.read(fd, 65536)
++                except OSError:
++                    chunk = b""
++                if chunk:
++                    buffers[fd].extend(chunk)
++                else:
++                    open_fds.remove(fd)
++
++        output = buffers[out_fd].decode("utf-8", errors="replace")
++        error = buffers[err_fd].decode("utf-8", errors="replace")
++
++        if timed_out:
+             self._timed_out = True
+-            raise ValueError(str(e))
++            self.stop()  # kill the stuck command and start fresh next time
++            partial = output.split(self._sentinel)[0].strip()
++            message = (
++                "Timed out: bash has not returned in {} seconds. "
++                "The session was restarted, so state from previous calls is gone."
++            ).format(self._timeout)
++            error = "{}\n{}".format(error.strip(), message).strip()
++            return partial, filter_error(error)
+ 
+-def filter_error(error):
+-    # Filter out errors that we do not want to see
+-    filtered_lines = []
+-    i = 0
+-    error_lines = error.splitlines()
+-    while i < len(error_lines):
+-        line = error_lines[i]
++        if self._sentinel in output:
++            output, _, status = output.partition(self._sentinel)
++            status_line = status.split("\n", 1)[0].strip()
++            try:
++                exit_code = int(status_line)
++            except ValueError:
++                exit_code = 0
++            if exit_code != 0:
++                error = "Exit code: {}\n{}".format(exit_code, error.strip()).strip()
++        else:
++            # The shell itself exited (e.g. `exit`) or its pipes closed.
++            self.stop()
++            error = "{}\nThe bash shell exited; a new session will start on the next call.".format(error.strip()).strip()
+ 
+-        # Skip the next lines if ioctl error, add relevant lines
+-        if "Inappropriate ioctl for device" in line:
+-            i += 3
+-            if '<<exit>>' in error_lines[i]:
+-                i += 1
+-            while i < len(error_lines) - 1:
+-                filtered_lines.append(error_lines[i])
+-                i += 1
+-            i += 1
+-            continue
++        return output.strip(), filter_error(error)
+ 
+-        filtered_lines.append(line)
+-        i += 1
+-    return '\n'.join(filtered_lines).strip()
+ 
+-async def tool_function_call(command):
+-    """Execute a command in the bash shell."""
++_SESSION = None
++_SESSION_LOCK = threading.Lock()
++
++
++def get_session():
++    """Return the process-wide bash session, creating it on first use."""
++    global _SESSION
++    with _SESSION_LOCK:
++        if _SESSION is None:
++            _SESSION = BashSession()
++        return _SESSION
++
++
++def reset_session():
++    """Tear down the current session (used on errors and at interpreter exit)."""
++    global _SESSION
++    with _SESSION_LOCK:
++        session, _SESSION = _SESSION, None
++    if session is not None:
++        session.stop()
++
++
++atexit.register(reset_session)
++
++
++def tool_function(command):
++    if not isinstance(command, str) or not command.strip():
++        return "Error: parameter `command` must be a non-empty string."
+     try:
+-        bash_session = BashSession()
+-
+-        if not bash_session._started:
+-            await bash_session.start()
+-
+-        output, error = await bash_session.run(command)
+-        error = filter_error(error)
+-        result = ""
+-        if output:
+-            result += output
+-        if error:
+-            result += "\nError:\n" + error
+-        return result.strip()
++        output, error = get_session().run(command)
+     except Exception as e:
+-        return f"Error: {str(e)}"
++        reset_session()
++        return "Error: {}".format(e)
++    result = output
++    if error:
++        result += "\nError:\n" + error
++    return maybe_truncate(result.strip())
++
++
++async def tool_function_call(command):
++    """Async wrapper kept for backwards compatibility."""
++    return await asyncio.to_thread(tool_function, command)
+ 
+-def tool_function(command):
+-    return asyncio.run(tool_function_call(command))
+ 
+ if __name__ == "__main__":
+     # Example usage
+     import sys
+ 
+-    # Check if the script is called with arguments
+     if len(sys.argv) < 2:
+         print("Usage: python bash.py '<command>'")
+     else:
+-        # Extract the command from the command-line arguments
+-        input_command = ' '.join(sys.argv[1:])
+-        # Run the tool_function asynchronously
+-        result = tool_function(input_command)
+-        print(result)
++        print(tool_function(' '.join(sys.argv[1:])))
+diff --git a/utils/common.py b/utils/common.py
+index d7b55d3..722ad56 100644
+--- a/utils/common.py
++++ b/utils/common.py
+@@ -8,24 +8,88 @@ def read_file(file_path):
+         content = file.read()
+     return content
+ 
++def iter_json_objects(text):
++    """
++    Yield every balanced ``{...}`` substring of `text`, in order of appearance.
++
++    Braces inside JSON strings (and escaped quotes) are ignored, so nested
++    objects and objects embedded in prose are handled correctly.
++    """
++    depth = 0
++    start = None
++    in_string = False
++    escaped = False
++
++    for idx, char in enumerate(text):
++        if in_string:
++            if escaped:
++                escaped = False
++            elif char == '\\':
++                escaped = True
++            elif char == '"':
++                in_string = False
++            continue
++        if char == '"':
++            in_string = True
++        elif char == '{':
++            if depth == 0:
++                start = idx
++            depth += 1
++        elif char == '}' and depth > 0:
++            depth -= 1
++            if depth == 0 and start is not None:
++                yield text[start:idx + 1]
++                start = None
++
++
+ def extract_jsons(response):
+     """
+     Extracts all JSON objects from the given response string.
++
++    Explicitly delimited blocks (``<json>...</json>`` and fenced code blocks)
++    are preferred and returned first, in the order they appear. If a block is
++    not valid JSON on its own (e.g. it contains surrounding prose), the balanced
++    objects inside it are used instead. As a last resort, bare JSON objects
++    anywhere in the response are recovered, since models do not always wrap
++    their answer as instructed.
+     """
++    if not isinstance(response, str) or not response.strip():
++        return None
++
++    # (pattern, whether to recover objects embedded in a non-JSON block)
+     patterns = [
+-        r'<json>(.*?)</json>',
+-        r'```json(.*?)```',
++        (r'<json>(.*?)</json>', True),
++        (r'```json(.*?)```', True),
++        (r'```(.*?)```', False),  # unlabelled fence: only accept pure JSON
+     ]
+     extracted_jsons = []
++    seen_blocks = set()
++
++    def add(candidate):
++        try:
++            parsed = json.loads(candidate.strip())
++        except (json.JSONDecodeError, ValueError):
++            return False
++        extracted_jsons.append(parsed)
++        return True
++
++    for pattern, recover_embedded in patterns:
++        for match in re.findall(pattern, response, re.DOTALL):
++            block = match.strip()
++            if not block or block in seen_blocks:
++                continue
++            seen_blocks.add(block)
++            if add(block):
++                continue
++            if recover_embedded:
++                # The block is not pure JSON: recover the objects it contains.
++                for candidate in iter_json_objects(block):
++                    add(candidate)
+ 
+-    for pattern in patterns:
+-        matches = re.findall(pattern, response, re.DOTALL)
+-        for match in matches:
+-            try:
+-                extracted_json = json.loads(match.strip())
+-                extracted_jsons.append(extracted_json)
+-            except json.JSONDecodeError:
+-                continue  # Skip malformed JSON blocks
++    if not extracted_jsons:
++        # No usable delimited block: fall back to bare JSON objects.
++        for candidate in iter_json_objects(response):
++            add(candidate)
+ 
+     return extracted_jsons if extracted_jsons else None
+ 

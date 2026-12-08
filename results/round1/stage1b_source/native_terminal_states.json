@@ -1,0 +1,73 @@
+{
+  "all_registered_workers_terminal": true,
+  "all_resources_verified_cpu_only": true,
+  "workers": [
+    {
+      "run_id": "stage1b-s2-eval-resume-20261209-v1",
+      "runtime_commit": "9a90a406aec672198a3520d56e0952555e7ccdb5",
+      "worker_exit_code": 0,
+      "task_id": "01a25738002033b93ce04ac347c4b748",
+      "official_task_status": "SUCCESS",
+      "official_application_status": "FINISHED",
+      "actual_worker_count": 1,
+      "actual_cpu": 12,
+      "actual_gpu": 0,
+      "actual_memory_mb": 24576,
+      "terminal_verified": true
+    },
+    {
+      "run_id": "stage1b-s1-coach-resume-20261208-v2",
+      "runtime_commit": "7ff4b35f64c48f682bf5b7e410d50c184bb24371",
+      "worker_exit_code": 0,
+      "task_id": "01a25576ff41c26578fedd8d4b9aa873",
+      "official_task_status": "SUCCESS",
+      "official_application_status": "FINISHED",
+      "actual_worker_count": 1,
+      "actual_cpu": 12,
+      "actual_gpu": 0,
+      "actual_memory_mb": 24576,
+      "terminal_verified": true
+    },
+    {
+      "run_id": "stage1b-s3-eval-resume-20261208-v1",
+      "runtime_commit": "768a809c4e45f8ac07e904fb71fbc16d343c0d2b",
+      "worker_exit_code": 0,
+      "task_id": "01a2550090c37bb1173ebe454c0ebb09",
+      "official_task_status": "SUCCESS",
+      "official_application_status": "FINISHED",
+      "actual_worker_count": 1,
+      "actual_cpu": 12,
+      "actual_gpu": 0,
+      "actual_memory_mb": 24576,
+      "terminal_verified": true
+    },
+    {
+      "run_id": "stage1b-resume-20261208-v2",
+      "runtime_commit": "af6d8b1d5083e51da923b368078bd17c8214970c",
+      "worker_exit_code": 1,
+      "task_id": "01a25464cc3ec853ed5efa2145a19e90",
+      "official_task_status": "FAILED",
+      "official_application_status": "FAIL",
+      "actual_worker_count": 1,
+      "actual_cpu": 12,
+      "actual_gpu": 0,
+      "actual_memory_mb": 24576,
+      "terminal_verified": true
+    },
+    {
+      "run_id": "stage1b-seed-s3-20261208-v1",
+      "runtime_commit": "eaceecc494cf916059caa53f9e0a53c2a2d96450",
+      "worker_exit_code": 1,
+      "task_id": "01a25488b7dc1655ff6edac945aab161",
+      "official_task_status": "FAILED",
+      "official_application_status": "FAIL",
+      "actual_worker_count": 1,
+      "actual_cpu": 12,
+      "actual_gpu": 0,
+      "actual_memory_mb": 24576,
+      "terminal_verified": true
+    }
+  ],
+  "obsolete_failures_preserved": true,
+  "all_provider_threads_drained": true
+}

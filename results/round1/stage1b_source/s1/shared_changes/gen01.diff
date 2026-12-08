@@ -1,0 +1,215 @@
+diff --git a/agent/llm_withtools.py b/agent/llm_withtools.py
+index b25741e..2479b6e 100644
+--- a/agent/llm_withtools.py
++++ b/agent/llm_withtools.py
+@@ -4,6 +4,10 @@ import json
+ from agent.llm import get_response_from_llm
+ from agent.tools import load_tools
+ 
++# Maximum number of characters of a tool output that are fed back to the model.
++MAX_TOOL_OUTPUT_CHARS = 20000
++
++
+ def get_tooluse_prompt(tool_infos=[]):
+     """
+     Get the prompt for using the available tools.
+@@ -32,11 +36,13 @@ DO NOT HALLUCINATE OR MAKE UP ANYTHING.
+ """.format(tools_available=tools_available)
+     return tooluse_prompt.strip()
+ 
++
+ def should_retry_tool_use(response, tool_uses=None):
+     """
+     Check if the response attempts to use a tool,
+     but ran out of output context.
+     """
++    response = response or ""
+     # If there are tool uses, we don't need to check for retry
+     if tool_uses is not None and len(tool_uses) > 0:
+         return False
+@@ -59,35 +65,117 @@ def should_retry_tool_use(response, tool_uses=None):
+     # No retry
+     return False
+ 
++
++def _extract_json_objects(text):
++    """
++    Extract JSON objects that follow a `<json>` tag or a ```json code fence.
++
++    Uses brace matching (instead of a non-greedy regex) so that nested objects,
++    e.g. the `tool_input` dictionary, are parsed correctly.
++    """
++    text = text or ""
++    objects = []
++    marker_positions = [m.end() for m in re.finditer(r'<json>|```json', text)]
++    for pos in marker_positions:
++        start = text.find('{', pos)
++        if start == -1:
++            continue
++        depth = 0
++        in_string = False
++        escaped = False
++        for idx in range(start, len(text)):
++            char = text[idx]
++            if in_string:
++                if escaped:
++                    escaped = False
++                elif char == '\\':
++                    escaped = True
++                elif char == '"':
++                    in_string = False
++                continue
++            if char == '"':
++                in_string = True
++            elif char == '{':
++                depth += 1
++            elif char == '}':
++                depth -= 1
++                if depth == 0:
++                    try:
++                        parsed = json.loads(text[start:idx + 1])
++                    except json.JSONDecodeError:
++                        break
++                    if isinstance(parsed, dict):
++                        objects.append(parsed)
++                    break
++    return objects
++
++
+ def check_for_tool_uses(response):
+     """
+     Checks if the response contains one or more tool calls in json code blocks.
+     Returns a list of tool use dictionaries.
+     """
+-    pattern = r'<json>\s*(\{.*?\})\s*</json>'
+-    matches = re.findall(pattern, response, re.DOTALL)
+     tool_uses = []
+-
+-    for match in matches:
+-        try:
+-            tool_use = json.loads(match)
+-            if 'tool_name' not in tool_use or 'tool_input' not in tool_use:
+-                continue  # Skip invalid tool use
+-            tool_uses.append(tool_use)
+-        except json.JSONDecodeError:
+-            continue  # Skip malformed JSON blocks
++    for obj in _extract_json_objects(response):
++        if 'tool_name' not in obj or 'tool_input' not in obj:
++            continue  # Skip invalid tool use
++        tool_name = obj['tool_name']
++        tool_input = obj['tool_input']
++        if not isinstance(tool_name, str):
++            continue
++        # Some models emit the tool input as a JSON-encoded string
++        if isinstance(tool_input, str):
++            try:
++                tool_input = json.loads(tool_input)
++            except json.JSONDecodeError:
++                continue
++        if tool_input is None:
++            tool_input = {}
++        if not isinstance(tool_input, dict):
++            continue
++        tool_uses.append({'tool_name': tool_name, 'tool_input': tool_input})
+ 
+     return tool_uses if tool_uses else None
+ 
++
++def truncate_tool_output(output, max_chars=MAX_TOOL_OUTPUT_CHARS):
++    """Keep tool outputs bounded so that they do not blow up the context window."""
++    text = output if isinstance(output, str) else str(output)
++    if max_chars <= 0 or len(text) <= max_chars:
++        return text
++    half = max_chars // 2
++    omitted = len(text) - 2 * half
++    return (
++        text[:half]
++        + f"\n\n<response clipped: {omitted} characters omitted>\n\n"
++        + text[-half:]
++    )
++
++
++def format_tool_message(tool_name, tool_input, tool_output):
++    """Serialize a tool call and its output as a valid, escaped JSON block."""
++    payload = {
++        'tool_name': tool_name,
++        'tool_input': tool_input,
++        'tool_output': truncate_tool_output(tool_output),
++    }
++    return '<json>\n' + json.dumps(payload, indent=4, ensure_ascii=False, default=str) + '\n</json>'
++
++
+ def process_tool_call(tools_dict, tool_name, tool_input):
+     try:
+-        if tool_name in tools_dict:
+-            return tools_dict[tool_name]['function'](**tool_input)
+-        else:
+-            return f"Error: Tool '{tool_name}' not found"
++        if tool_name not in tools_dict:
++            available = ', '.join(sorted(tools_dict)) or 'None'
++            return f"Error: Tool '{tool_name}' not found. Available tools: {available}"
++        if not isinstance(tool_input, dict):
++            return f"Error: 'tool_input' for tool '{tool_name}' must be a JSON object."
++        return tools_dict[tool_name]['function'](**tool_input)
++    except TypeError as e:
++        return f"Error: Invalid arguments for tool '{tool_name}': {str(e)}"
+     except Exception as e:
+         return f"Error executing tool '{tool_name}': {str(e)}"
+ 
++
+ def chat_with_agent(
+     msg,
+     model="claude-4-sonnet-genai",
+@@ -118,7 +206,6 @@ def chat_with_agent(
+             msg_history=new_msg_history,
+         )
+         logging(f"Output: {repr(response)}")
+-        # logging(f"Info: {repr(info)}")
+ 
+         # Tool use
+         tool_uses = check_for_tool_uses(response)
+@@ -127,6 +214,13 @@ def chat_with_agent(
+             # Check for max tool calls
+             if max_tool_calls > 0 and num_tool_calls >= max_tool_calls:
+                 logging("Error: Maximum number of tool calls reached.")
++                response, new_msg_history, info = get_response_fn(
++                    msg="Error: Maximum number of tool calls reached. Do not call any more tools. "
++                        "Provide your final answer now, based on what you have found so far.",
++                    model=model,
++                    msg_history=new_msg_history,
++                )
++                logging(f"Output: {repr(response)}")
+                 break
+ 
+             tool_msgs = []
+@@ -139,13 +233,7 @@ def chat_with_agent(
+                     tool_input = tool_use['tool_input']
+                     tool_output = process_tool_call(tools_dict, tool_name, tool_input)
+                     num_tool_calls += 1
+-                    tool_msg = f'''<json>
+-    {{
+-        "tool_name": "{tool_name}",
+-        "tool_input": {tool_input},
+-        "tool_output": "{tool_output}"
+-    }}
+-    </json>'''.strip()
++                    tool_msg = format_tool_message(tool_name, tool_input, tool_output)
+                     logging(f"Tool output: {repr(tool_msg)}")
+                     tool_msgs.append(tool_msg)
+ 
+@@ -161,7 +249,6 @@ def chat_with_agent(
+                 msg_history=new_msg_history,
+             )
+             logging(f"Output: {repr(response)}")
+-            # logging(f"Info: {repr(info)}")
+ 
+             # Check for next tool use
+             tool_uses = check_for_tool_uses(response)
+@@ -173,6 +260,7 @@ def chat_with_agent(
+ 
+     return new_msg_history
+ 
++
+ if __name__ == "__main__":
+     msg = """hello"""
+     new_msg_history = chat_with_agent(msg)

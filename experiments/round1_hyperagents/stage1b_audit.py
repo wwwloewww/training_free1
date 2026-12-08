@@ -362,6 +362,8 @@ def audit(plan_path):
         'original_interruption_archives':plan.get('original_archives'),
         'continuation_history':plan.get('continuation_history',[]),
         'native_workers':receipt.get('native_workers'),
+        'native_terminal_verification':({'file':'native_terminal_states.json',
+            'sha256':sha256(PUBLIC/'native_terminal_states.json')} if (PUBLIC/'native_terminal_states.json').exists() else None),
         'worker_bundle_manifests':origin_manifests,
         'recovered_archive_checks':receipt.get('recovered_archive_checks',[]),
         'all_worker_checkpoints':receipt.get('all_worker_checkpoints'),

@@ -72,6 +72,8 @@ def main():
         '可以继承父代已有的元侧修改；累计净变化只有共享agent/utils的候选不入选；'
         '无合格资产的种子保留负结果，不重抽或补跑。每份资产的累计净补丁拆为task_side、meta_side、shared_runtime，'
         '静态归属不明确的辅助文件明确标记。Mac仅复算指标、解析AST与生成文本Diff，未执行actor代码。','',
+        *(['本轮三个种子均无合格 I_T，九个三分Diff文件为空占位；28份有效共享改动独立保留，不作为元教练资产。','']
+          if all(row['selected_generation'] is None for row in audit['seeds'].values()) else []),
         '所有通过代码准入的候选共享运行时累计改动另存各种子的shared_changes/，包括未晋升及没有I_T的种子；'
         '这些补丁不因此获得元资产资格。各次尝试的准入源码、回滚记录及原始训练轨迹保留在私有归档。','',
         'Gen0基础设施恢复保留原三个种子和80M账本：106份已成功响应按原请求体SHA及Request ID回放，'
@@ -84,6 +86,7 @@ def main():
         '其中一个CPU准备任务在模型推理前撤回，官方KILLED状态及零新增调用证明另存，未作为新科学种子。','',
         f"最终恢复worker提交：`{provenance['runtime_commit']}`；协调器提交：`{provenance['coordinator_runtime_commit']}`。各Native worker的实际运行提交、退出码及恢复包生产端SHA复核见[provenance.json](provenance.json)；"
         '独立worker恢复不重置其他种子；旧worker因被替代的失败种子退出非零时仍保留其真实状态。全部最终归档与逐代检查点SHA也在其中；'
+        '平台最终状态及实际CPU12/GPU0资源见[native_terminal_states.json](native_terminal_states.json)。'
         '逐代数据见[summary.csv](summary.csv)、[准入及资产清单](audit.json)、[Token账目](token_summary.json)。','',
         '![三种子学习曲线](learning_curves.png)','',
         'Stage 1B 调度与在途请求均已退出。成果推送后停止，等待人工审阅；**未启动 Stage 1C**。']

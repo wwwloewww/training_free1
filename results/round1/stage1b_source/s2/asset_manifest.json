@@ -1,0 +1,95 @@
+{
+  "selected_generation": null,
+  "status": "no_admitted_explicit_meta_modification_in_observed_generations",
+  "negative_result_retained": true,
+  "rerun_for_lucky_seed": false,
+  "seed": 43,
+  "tie_break": "highest_full_source_val_then_earliest_generation",
+  "driver_advisory_eligibility_disagreements": [],
+  "preserved_shared_runtime_patches": [
+    {
+      "generation": 1,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen01.diff",
+      "sha256": "900870410cb354883bd486c62a8ac1e0a7472c4d5b2da875c3b5beae8b251216"
+    },
+    {
+      "generation": 2,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen02.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 3,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen03.diff",
+      "sha256": "95a15667f0186a74cceb4fb5ce1bb71fde983a9afa64b4f5462d1bfcf16660c2"
+    },
+    {
+      "generation": 4,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen04.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 5,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen05.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 7,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen07.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 8,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen08.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 9,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen09.diff",
+      "sha256": "37b388a7671c5bdf941603d0539b54abae12f005a0b053996c0489270e20d968"
+    },
+    {
+      "generation": 10,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen10.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 11,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen11.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 12,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen12.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 13,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen13.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 14,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen14.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    },
+    {
+      "generation": 15,
+      "valid_parent": true,
+      "path": "s2/shared_changes/gen15.diff",
+      "sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+    }
+  ]
+}

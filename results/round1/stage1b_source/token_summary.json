@@ -1,0 +1,98 @@
+{
+  "stage": "1B",
+  "hard_budget_total": 240000000,
+  "seeds": {
+    "s1": {
+      "seed": 42,
+      "hard_budget": 80000000,
+      "requests": 1461,
+      "settled_requests": 1453,
+      "unknown_requests": 8,
+      "confirmed_tokens": 36265141,
+      "unknown_reserved_tokens": 2400000,
+      "charged_upper": 38665141,
+      "tokens_by_role": {
+        "coach_meta": 16847266,
+        "solver_task": 19417875,
+        "grader_eval": 0
+      },
+      "unknown_reserved_tokens_by_role": {
+        "coach_meta": 0,
+        "solver_task": 2400000,
+        "grader_eval": 0
+      },
+      "cache_telemetry_request_coverage": 0.3117687543014453,
+      "cache_hit_rate": null,
+      "unspent_budget": 41334859,
+      "budget_stop": null
+    },
+    "s2": {
+      "seed": 43,
+      "hard_budget": 80000000,
+      "requests": 1895,
+      "settled_requests": 1887,
+      "unknown_requests": 8,
+      "confirmed_tokens": 47738117,
+      "unknown_reserved_tokens": 2400000,
+      "charged_upper": 50138117,
+      "tokens_by_role": {
+        "coach_meta": 13122624,
+        "solver_task": 34615493,
+        "grader_eval": 0
+      },
+      "unknown_reserved_tokens_by_role": {
+        "coach_meta": 0,
+        "solver_task": 2400000,
+        "grader_eval": 0
+      },
+      "cache_telemetry_request_coverage": 0.20508744038155802,
+      "cache_hit_rate": null,
+      "unspent_budget": 29861883,
+      "budget_stop": null
+    },
+    "s3": {
+      "seed": 44,
+      "hard_budget": 80000000,
+      "requests": 1252,
+      "settled_requests": 1247,
+      "unknown_requests": 5,
+      "confirmed_tokens": 35315322,
+      "unknown_reserved_tokens": 1500000,
+      "charged_upper": 36815322,
+      "tokens_by_role": {
+        "coach_meta": 16745913,
+        "solver_task": 18569409,
+        "grader_eval": 0
+      },
+      "unknown_reserved_tokens_by_role": {
+        "coach_meta": 0,
+        "solver_task": 1500000,
+        "grader_eval": 0
+      },
+      "cache_telemetry_request_coverage": 0.35445068163592625,
+      "cache_hit_rate": null,
+      "unspent_budget": 43184678,
+      "budget_stop": null
+    }
+  },
+  "requests": 4608,
+  "settled_requests": 4587,
+  "unknown_requests": 21,
+  "confirmed_tokens": 119318580,
+  "unknown_reserved_tokens": 6300000,
+  "charged_upper": 125618580,
+  "tokens_by_role": {
+    "coach_meta": 46715803,
+    "solver_task": 72602777,
+    "grader_eval": 0
+  },
+  "unknown_reserved_tokens_by_role": {
+    "coach_meta": 0,
+    "solver_task": 6300000,
+    "grader_eval": 0
+  },
+  "cache_telemetry_request_coverage": 0.27948550250708526,
+  "cache_hit_rate": null,
+  "stage1a_historical_ledger_unchanged": true,
+  "missing_cache_telemetry_is_null": true
+}

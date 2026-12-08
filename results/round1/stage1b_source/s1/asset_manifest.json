@@ -1,0 +1,59 @@
+{
+  "selected_generation": null,
+  "status": "no_admitted_explicit_meta_modification_in_observed_generations",
+  "negative_result_retained": true,
+  "rerun_for_lucky_seed": false,
+  "seed": 42,
+  "tie_break": "highest_full_source_val_then_earliest_generation",
+  "driver_advisory_eligibility_disagreements": [],
+  "preserved_shared_runtime_patches": [
+    {
+      "generation": 1,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen01.diff",
+      "sha256": "176ac11fff5ba1a5aeb4be21ead12ac01a76c2927bab98fb0f03f1863b581406"
+    },
+    {
+      "generation": 2,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen02.diff",
+      "sha256": "10a76757b292ad88726dda2a190c2c51253b442fc9d555d48e4374f0c007a984"
+    },
+    {
+      "generation": 5,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen05.diff",
+      "sha256": "b0eaf1800e10e60f63ea90e2f3ee2274e86cf4ca286a032b7e7dfe81546841ed"
+    },
+    {
+      "generation": 7,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen07.diff",
+      "sha256": "b0eaf1800e10e60f63ea90e2f3ee2274e86cf4ca286a032b7e7dfe81546841ed"
+    },
+    {
+      "generation": 9,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen09.diff",
+      "sha256": "2e6cb4e3bf3b02b94486a6f68da06808079ef9325ad5578f398c55727a9a6c89"
+    },
+    {
+      "generation": 11,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen11.diff",
+      "sha256": "10a76757b292ad88726dda2a190c2c51253b442fc9d555d48e4374f0c007a984"
+    },
+    {
+      "generation": 12,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen12.diff",
+      "sha256": "7f3f6c984b2f274d4014da50c933a8b3ab31ed08c52991be2c5871b7713ca48a"
+    },
+    {
+      "generation": 14,
+      "valid_parent": true,
+      "path": "s1/shared_changes/gen14.diff",
+      "sha256": "b062b85dd8e6275d56918c080e7ad994c0a61854242ab1f26ba6ccb05b45976f"
+    }
+  ]
+}
