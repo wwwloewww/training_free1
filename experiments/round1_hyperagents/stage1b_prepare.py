@@ -38,6 +38,9 @@ def main():
     subprocess.run([sys.executable,'-m','experiments.round1_hyperagents.prepare_rootless_bundle',
                     '--run-id',args.run_id,'--stage','1B'],cwd=ROOT,check=True)
     directory.mkdir(parents=True,exist_ok=True);target=directory/'bundle';shutil.copytree(ROOT/'work/rootless_bundle',target)
+    # rootless.py selects this same offline Dockerfile while building. Freeze
+    # its final bytes now so the post-setup manifest check remains meaningful.
+    shutil.copyfile(target/'Dockerfile.offline',target/'Dockerfile.cpu')
     target.chmod(0o700);runtime=target/'runtime';runtime.mkdir()
     (target/'cluster.json').write_text(json.dumps({'worker':{'cpu':1200,'gpu':0,'memory':24576}}))
     shutil.copytree(ROOT/'work/s0_contract_v2',target/'s0')

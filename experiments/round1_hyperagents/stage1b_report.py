@@ -1,0 +1,71 @@
+"""Render audited aggregate results, never load an actor or a raw trajectory."""
+import csv
+import json
+from pathlib import Path
+import os
+os.environ.setdefault('MPLCONFIGDIR',str(Path.cwd()/'work/matplotlib'))
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'results/round1/stage1b_source'
+
+
+def main():
+    audit=json.loads((OUT/'audit.json').read_text());assert audit['passed']
+    tokens=json.loads((OUT/'token_summary.json').read_text());provenance=json.loads((OUT/'provenance.json').read_text())
+    rows=list(csv.DictReader((OUT/'summary.csv').open(newline='')))
+    fig,axes=plt.subplots(3,2,figsize=(12,10),sharex=True)
+    for i,(name,seed) in enumerate((('s1',42),('s2',43),('s3',44))):
+        series=[row for row in rows if int(row['seed'])==seed]
+        for key,label,style in (('source_train_accuracy','train (50)','o-'),('source_val_accuracy','validation (50)','s-')):
+            x=[int(r['generation']) for r in series if r.get(key)]
+            y=[float(r[key]) for r in series if r.get(key)]
+            axes[i,0].plot(x,y,style,label=label,linewidth=1.3,markersize=4)
+        screen=[r for r in series if r.get('fast_screen_score')]
+        axes[i,0].scatter([int(r['generation']) for r in screen],[float(r['fast_screen_score']) for r in screen],
+            marker='x',s=28,label='screen (10)',color='gray')
+        axes[i,0].axhline(.4,color='gray',linestyle=':',linewidth=.7)
+        axes[i,0].set(ylim=(0,1),ylabel='Accuracy',title=f'{name}: seed {seed}')
+        for key,label in (('cumulative_solver_tokens','solver'),('cumulative_coach_tokens','coach')):
+            complete=[r for r in series if r.get(key)]
+            axes[i,1].plot([int(r['generation']) for r in complete],[float(r[key])/1e6 for r in complete],
+                'o-',label=label,linewidth=1.3,markersize=4)
+        axes[i,1].set(ylabel='Cumulative measured tokens (M)',title=f'{name}: role costs')
+        for ax in axes[i]:ax.set(xlim=(-.3,15.3),xticks=range(16));ax.grid(alpha=.2);ax.legend(fontsize=8)
+    for ax in axes[-1]:ax.set_xlabel('Generation (0 = fresh baseline)')
+    fig.tight_layout();fig.savefig(OUT/'learning_curves.png',dpi=220);fig.savefig(OUT/'learning_curves.pdf');plt.close(fig)
+    lines=['# Stage 1B 源域教练进化验收简报','',
+        '三种子从干净 S0_contract 与官方 I0 独立启动，仅使用 paper_review 的 source_train50 / source_val50。'
+        '固定 Qwen4 教练与 Qwen3.6 解题器、thinking=true、temperature=0、官方 score_child_prop 与初始分数0.1缩放；'
+        '每种子80M硬上限，单题最多8次调用，全局最多32路请求。','',
+        '| 种子 | 结束状态 | 尝试代数 | Gen0 train/val | 全量准入代数 | 提取 I_T 代数/val | 实测 Tokens |',
+        '| --- | --- | ---: | --- | ---: | --- | ---: |']
+    observed_reads=0;coach_attempts=0
+    for name,row in audit['seeds'].items():
+        admissions=json.loads((OUT/name/'admissions.json').read_text())
+        selected=row['selected_generation'];selection='无合格元侧修改' if selected is None else f"{selected} / {row['source_val_accuracy']:.2f}"
+        lines.append(f"| {row['seed']} | {row['status']} | {row['attempted_generations']} | {row['gen0_train']:.2f} / {row['gen0_val']:.2f} | "
+                     f"{sum(bool(r.get('valid_parent')) for r in admissions)} | {selection} | {tokens['seeds'][name]['confirmed_tokens']:,} |")
+        observed_reads+=sum(bool(r.get('eval_access',{}).get('read_events_observed')) for r in admissions)
+        coach_attempts+=sum('eval_access' in r for r in admissions)
+    coverage=[tokens['seeds'][name]['cache_telemetry_request_coverage'] for name in audit['seeds']]
+    lines+=['',f"新增 Stage 1B 实测总用量 **{tokens['confirmed_tokens']:,} Tokens**；未知请求 **{tokens['unknown_requests']}**。"
+        '每个独立账本及合计均未超出硬上限。旧 Stage 1A/Rev2 的49M账本与历史记录字节级不变。',
+        f"缓存遥测覆盖率分别为 {', '.join('null' if x is None else f'{x:.1%}' for x in coverage)}；"
+        '缺失命中字段继续记null，不估算为0。',
+        f'宿主在 {coach_attempts} 次教练执行窗口中，观测到 {observed_reads} 次读取评测历史文件；'
+        '文件读取不等于模型实际使用信息，不宣称因果机制。官方初始提示没有增加eval_path指引。','',
+        '所有实际评测均独立核对冻结ID、原始评分输入、预测字段与准确率。晋升严格复用10题快筛答案，补40训练与50验证；'
+        '未运行代数显式标记，不计作模型失败。验证单题详情从未挂载至教练，测试保险库、swap_id与IMO数据未进入任务。','',
+        'I_T按完整source_val最高、并列最早代数选择，且必须有实质元侧修改。仅共享agent/utils改动不入选；'
+        '无合格资产的种子保留负结果，不重抽或补跑。每份资产的累计净补丁拆为task_side、meta_side、shared_runtime，'
+        '静态归属不明确的辅助文件明确标记。Mac仅复算指标、解析AST与生成文本Diff，未执行actor代码。','',
+        f"运行代码提交：`{provenance['runtime_commit']}`。全部最终归档与逐代检查点SHA见[provenance.json](provenance.json)；"
+        '逐代数据见[summary.csv](summary.csv)、[准入及资产清单](audit.json)、[Token账目](token_summary.json)。','',
+        '![三种子学习曲线](learning_curves.png)','',
+        'Stage 1B 调度与在途请求均已退出。成果推送后停止，等待人工审阅；**未启动 Stage 1C**。']
+    (OUT/'REPORT.md').write_text('\n'.join(lines)+'\n')
+
+
+if __name__=='__main__':main()

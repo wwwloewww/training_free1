@@ -5,6 +5,7 @@ from pathlib import Path
 import socketserver
 import threading
 import time
+import tempfile
 import urllib.error
 import urllib.request
 
@@ -65,8 +66,16 @@ class RPC:
 
 
 def start(rpc,directory,role,run_id,context,alias,max_requests):
-    directory=Path(directory);directory.mkdir(parents=True,exist_ok=True);directory.chmod(0o755)
-    path=directory/'gateway.sock'
+    directory=Path(directory);short=None
+    if len(str(directory/'gateway.sock').encode())>90:
+        # Nebula's package path plus per-item provenance exceeds AF_UNIX's
+        # kernel path limit. Actors still mount only this exact socket folder.
+        directory.parent.mkdir(parents=True,exist_ok=True)
+        short=Path(tempfile.mkdtemp(prefix='tf1b-rpc-',dir='/tmp'))
+        directory.symlink_to(short,target_is_directory=True)
+    else:directory.mkdir(parents=True,exist_ok=True)
+    directory.chmod(0o755)
+    path=(short or directory)/'gateway.sock'
     lock=threading.Lock();idle=threading.Event();idle.set()
     state={'http_requests':0,'blocked_requests':0,'inflight_requests':0,'provider_requests':0,
            'confirmed_tokens':0,'unknown_usage_requests':0,'policy_rejections':0,'transport_errors':0}
@@ -123,6 +132,8 @@ def start(rpc,directory,role,run_id,context,alias,max_requests):
         def server_close(self):
             super().server_close()
             path.unlink(missing_ok=True)
+            if short is not None:
+                directory.unlink(missing_ok=True);short.rmdir()
     server=Server(str(path),Handler);path.chmod(0o666)
     def snapshot():
         with lock:return dict(state)

@@ -1,0 +1,24 @@
+[
+  {
+    "stage": "1B",
+    "run_id": "stage1b-source-20261208-v1",
+    "task_id": "01a253e94b2d7041082790e844a5b891",
+    "status": "zero_cost_selftest_failed_then_native_task_stopped",
+    "reason": "No seed or paid dispatch started. Runtime socket bind exceeded AF_UNIX kernel path limit; use unique short host socket directories with exact read-only actor mounts and cleanup.",
+    "provider_requests_per_seed": {
+      "s1": 0,
+      "s2": 0,
+      "s3": 0
+    },
+    "generated_tokens": 0,
+    "scientific_seed_restarts": 0,
+    "native_terminal": "KILLED after worker terminal failure",
+    "actor_code_executed_on_mac": false,
+    "observed_utc": "2026-12-08T04:38:58.760157+00:00",
+    "actual_failure": "AF_UNIX path too long in Nebula package tree",
+    "additional_prepaid_fix": "Freeze Dockerfile.cpu as the final offline bytes before building its source manifest.",
+    "main_archive_sha256": "8f3786b6590a9a836c35924512ee0e26ff71cc83e939743941b08bd25f94ea1d",
+    "archive_verified_by_oss_cli": true,
+    "coordinator_terminal": "worker_terminal_all_provider_threads_drained"
+  }
+]

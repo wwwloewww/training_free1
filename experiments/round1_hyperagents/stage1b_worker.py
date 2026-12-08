@@ -12,6 +12,7 @@ import time
 import urllib.parse
 import urllib.request
 import re
+import traceback
 
 ROOT=Path.cwd();OUT=ROOT/'output';OUT.mkdir(exist_ok=True)
 CONFIG=json.loads((ROOT/'private-stage1b.json').read_text())
@@ -86,6 +87,8 @@ def main():
         assert list(CONFIG['seeds'])==['s1','s2','s3']
         assert [c['seed'] for c in CONFIG['seeds'].values()]==[42,43,44]
         assert all(c['hard_token_budget']==80000000 for c in CONFIG['seeds'].values())
+        put(CONFIG['status_put'],b'{"terminal":false,"stage":"1B","status":"cpu_setup_running"}')
+        put(CONFIG['progress_put'],json.dumps(summary).encode())
         for name,expected in manifest['files'].items():assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==expected,name
         with (OUT/'setup.log').open('w') as log:
             subprocess.run([sys.executable,'rootless.py'],stdout=log,stderr=log,timeout=1200,check=True)
@@ -93,6 +96,8 @@ def main():
         assert all(checks[n].get('exit_code')==0 for n in ('build_cpu_image','cpu_image_runtime','container_firewall'))
         if checks['cpu_image_runtime'].get('fallback')=='delegated_user_namespace':os.environ['TRAININGFREE_ENGINE_USERNS']='1'
         summary['setup']=setup
+        summary['status']='cpu_container_selftest_running'
+        put(CONFIG['progress_put'],json.dumps(summary).encode())
         sys.path.insert(0,str(ROOT/'runtime'))
         from stage1b_container_selftest import run
         summary['sandbox_selftest']=run(ROOT,CONFIG)
@@ -122,6 +127,7 @@ def main():
     except Exception as error:
         message=re.sub(r'https?://\S+','[redacted URL]',str(error))[:1000]
         summary.update(status='infrastructure_failed',error_type=type(error).__name__,error_message=message)
+        (OUT/'worker_error.txt').write_text(re.sub(r'https?://\S+','[redacted URL]',traceback.format_exc()))
         # Never kill in-flight provider calls by killing the local coordinator.
         # CPU drivers are bounded and retain all question/admission artifacts.
         for proc in processes.values():
@@ -135,6 +141,9 @@ def main():
         # Small main archive contains setup, selftest and combined summaries.
         main_dir=ROOT/'main_artifacts';main_dir.mkdir()
         (main_dir/'stage1b_summary.json').write_text(json.dumps(summary,indent=2))
+        for path in OUT.glob('*'):
+            if path.is_file() and path.name in ('setup.log','worker_error.txt','s1-driver.log','s2-driver.log','s3-driver.log'):
+                (main_dir/path.name).write_bytes(path.read_bytes())
         target=ROOT/'stage1b-main.tar.gz';archive(main_dir,target)
         digest=upload_file(CONFIG['results_put'],target)
         put(CONFIG['status_put'],json.dumps({'terminal':True,'stage':'1B','exit_code':code,

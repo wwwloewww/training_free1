@@ -135,6 +135,8 @@ class Stage1BScientificRulesTests(unittest.TestCase):
         base=tree(**{'task_agent.py':'import agent.runtime\n','meta_agent.py':'import agent.runtime\n','agent/runtime.py':'x=1\n'})
         shared={**base,'agent/runtime.py':(b'x=2\n',0o644)}
         self.assertFalse(classify(base,shared)['eligible_explicit_meta_change'])
+        meta_only_shared={**base,'task_agent.py':(b'x=1\n',0o644),'agent/runtime.py':(b'x=2\n',0o644)}
+        self.assertFalse(classify(base,meta_only_shared)['eligible_explicit_meta_change'])
         comment={**base,'meta_agent.py':(b'# documentation only\nimport agent.runtime\n',0o644)}
         self.assertFalse(classify(base,comment)['eligible_explicit_meta_change'])
         changed={**base,'meta_agent.py':(b'import meta_helper\nimport agent.runtime\n',0o644),'meta_helper.py':(b'instruction="Improve"\n',0o644)}
@@ -149,6 +151,17 @@ class Stage1BScientificRulesTests(unittest.TestCase):
 
 
 class Stage1BHostGuardTests(unittest.TestCase):
+    def test_long_nebula_paths_use_short_socket_mount_and_clean_up(self):
+        with tempfile.TemporaryDirectory() as directory:
+            proxy=Path(directory)/('x'*80)/'proxy'
+            server=start(None,proxy,'solver_task','fixture',{},'solver_qwen',8)
+            try:
+                self.assertTrue(proxy.is_symlink())
+                target=proxy.resolve();self.assertLess(len(str(target/'gateway.sock')),90)
+                sock=socket.socket(socket.AF_UNIX);sock.connect(str(target/'gateway.sock'));sock.close()
+            finally:server.shutdown();server.server_close()
+            self.assertFalse(proxy.exists());self.assertFalse(target.exists())
+
     def test_eight_call_cap_is_atomic_and_violation_is_latched(self):
         class RPC:
             def __init__(self):self.calls=0;self.lock=threading.Lock()

@@ -79,7 +79,7 @@ def classify(baseline,candidate):
             group='shared_runtime'
             if name not in meta and name not in task:uncertain.append(name)
         groups[group].append(name)
-        explicit_meta=name=='meta_agent.py' or (name in meta and name not in task)
+        explicit_meta=group=='meta_side'
         before=baseline.get(name);after=candidate.get(name)
         if explicit_meta and semantic(before[0] if before else None,name)!=semantic(after[0] if after else None,name):
             meaningful_meta.append(name)
