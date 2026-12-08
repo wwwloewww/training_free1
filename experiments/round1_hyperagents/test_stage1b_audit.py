@@ -3,7 +3,7 @@ import unittest
 import tempfile
 from pathlib import Path
 import csv,json
-from experiments.round1_hyperagents.stage1b_audit import explicit_meta_attribution,audit_case
+from experiments.round1_hyperagents.stage1b_audit import explicit_meta_attribution,audit_case,audit_coach
 
 
 class ExtractionTests(unittest.TestCase):
@@ -16,6 +16,27 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(result['groups']['shared_runtime'],['utils/helper.py'])
         self.assertFalse(result['eligible_explicit_meta_change'])
         self.assertTrue(explicit_meta_attribution(base,{**candidate,'meta_agent.py':code('import utils.helper\nx=2\n')})['eligible_explicit_meta_change'])
+
+    def test_coach_continuation_cannot_reset_model_or_tool_caps(self):
+        import hashlib
+        body={'model':'coach_qwen','messages':[{'role':'user','content':'synthetic'}]}
+        digest=hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            stage=Path(directory);(stage/'coach_output').mkdir();(stage/'input').mkdir()
+            def write(path,value):(stage/path).write_text(json.dumps(value))
+            write('coach_output/tool_counts.json',{'tool_calls':40,'max_tool_calls':40,'blocked_tool_calls':0})
+            write('input/coach_request.json',{'body':body})
+            write('coach_output/continuation.json',{'first_body_sha256':digest,'restored_tool_calls':37,
+                                                   'old_tools_reexecuted':0,'epoch_runtime':True})
+            record={'generation_id':8,'valid_diff':True,'coach_gateway':{'provider_requests':41,'blocked_requests':0,'policy_rejections':0},
+                'coach_continuation':{'old_tools_reexecuted':0,'parent_reselected':False,'original_provider_dispatch':False,
+                    'prior_model_calls':37,'body_sha256':digest,'failed_original_slot':732,'completed_tools':37}}
+            calls=[{'generation_id':8,'role':'coach_meta','state':'settled','rpc_slot':'s1:'+str(i).zfill(5),
+                    'request_sha256':digest} for i in range(41)]
+            self.assertEqual(audit_coach(stage,record,calls)['provider_calls'],41)
+            with self.assertRaises(AssertionError):audit_coach(stage,record,calls+[calls[-1]])
+            calls[37]['request_sha256']='changed'
+            with self.assertRaises(AssertionError):audit_coach(stage,record,calls)
 
     def test_unknown_gen0_usage_stays_null_and_exact_late_audit_can_resolve_it(self):
         source={ident:{'question_id':ident,'paper_text':'Synthetic only','outcome':label}

@@ -100,6 +100,33 @@ def audit_case(case,source,index,ledger_rows,retained_ids=()):
         'grading_sha256':sha256(case/'grading/predictions.csv')}
 
 
+def audit_coach(stage,record,records):
+    calls=[r for r in records if r['generation_id']==record['generation_id'] and r['role']=='coach_meta']
+    assert len(calls)<=41, 'Coach request cap must survive continuation'
+    counts=read(stage/'coach_output/tool_counts.json')
+    assert 0<=counts['tool_calls']<=40 and counts['max_tool_calls']==40
+    if record['valid_diff']:
+        assert counts['blocked_tool_calls']==0
+        assert record['coach_gateway']['provider_requests']==len(calls)
+        assert record['coach_gateway']['blocked_requests']==record['coach_gateway']['policy_rejections']==0
+    restored=record.get('coach_continuation')
+    if not restored:return {'provider_calls':len(calls),'tool_calls':counts['tool_calls'],'resumed':False}
+    assert restored['old_tools_reexecuted']==0 and restored['parent_reselected'] is False
+    assert restored['original_provider_dispatch'] is False
+    prior=restored['prior_model_calls'];assert prior<len(calls)<=41
+    assert all(r['state']=='settled' for r in calls[:prior])
+    assert calls[prior]['request_sha256']==restored['body_sha256']
+    assert not any(r['rpc_slot'].endswith(f":{restored['failed_original_slot']:05d}") for r in calls)
+    body=read(stage/'input/coach_request.json')['body']
+    assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==restored['body_sha256']
+    proof=read(stage/'coach_output/continuation.json')
+    assert proof['first_body_sha256']==restored['body_sha256']
+    assert proof['restored_tool_calls']==restored['completed_tools']<=counts['tool_calls']
+    assert proof['old_tools_reexecuted']==0 and proof['epoch_runtime']
+    return {'provider_calls':len(calls),'tool_calls':counts['tool_calls'],'resumed':True,
+            'old_tools_reexecuted':0,'original_provider_dispatch':False,'first_body_sha256':restored['body_sha256']}
+
+
 def net_diff(baseline,candidate,names):
     if not names:return ''
     with tempfile.TemporaryDirectory(prefix='stage1b-static-diff-') as directory:
@@ -211,7 +238,7 @@ def audit(plan_path):
             'unknown_reserved_tokens':g0cost['unknown_reserved_tokens'],'charged_upper':g0cost['charged_upper'],
             'source_train_n':50,'source_val_n':50,'screen_n':0,
             'wall_seconds':g0_elapsed,'eligible_explicit_meta_change':False})
-        advisory_disagreements=[];shared_generations=[]
+        advisory_disagreements=[];shared_generations=[];coach_audits={}
         expected_nodes={'initial':{'parent':None,'valid':True,'val':g0['source_val']['accuracy']}};expected_rng=None
         for record in admissions:
             generation=record['generation_id'];stage=out/'generations'/str(generation)
@@ -222,6 +249,7 @@ def audit(plan_path):
             assert selector_output['method']=='score_child_prop' and selector_output['edit_select_parent'] is False
             assert selector_output['parent_id']==record['parent_id'] and expected_nodes[record['parent_id']]['valid']
             expected_rng=selector_output['rng_state']
+            coach_audits[str(generation)]=audit_coach(stage,record,records)
             asset=None
             if record['valid_diff']:
                 candidate_tree=snapshot(stage/'admitted_source');asset=explicit_meta_attribution(baseline,candidate_tree)
@@ -290,7 +318,7 @@ def audit(plan_path):
         write(asset_dir/'admissions.json',all_admissions.get(name,[]))
         results[name]={'seed':seed,'attempted_generations':len(admissions),
             'gen0_train':g0['source_train']['accuracy'],'gen0_val':g0['source_val']['accuracy'],
-            **selected_info,'asset_status':selected_info['status'],'status':state['status'],'case_audits':cases}
+            **selected_info,'coach_audits':coach_audits,'asset_status':selected_info['status'],'status':state['status'],'case_audits':cases}
         stop_file=coordinator/name/'proxy/budget_stopped.json'
         if state['status']=='hard_budget_exhausted':
             assert stop_file.exists()
