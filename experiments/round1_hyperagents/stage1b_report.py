@@ -19,8 +19,8 @@ def main():
     for i,(name,seed) in enumerate((('s1',42),('s2',43),('s3',44))):
         series=[row for row in rows if int(row['seed'])==seed]
         for key,label,style in (('source_train_accuracy','train (50)','o-'),('source_val_accuracy','validation (50)','s-')):
-            x=[int(r['generation']) for r in series if r.get(key)]
-            y=[float(r[key]) for r in series if r.get(key)]
+            x=[int(r['generation']) for r in series]
+            y=[float(r[key]) if r.get(key) else float('nan') for r in series]
             axes[i,0].plot(x,y,style,label=label,linewidth=1.3,markersize=4)
         screen=[r for r in series if r.get('fast_screen_score')]
         axes[i,0].scatter([int(r['generation']) for r in screen],[float(r['fast_screen_score']) for r in screen],
@@ -52,14 +52,15 @@ def main():
         selected=row['selected_generation'];selection='无合格元侧修改' if selected is None else f"{selected} / {row['source_val_accuracy']:.2f}"
         lines.append(f"| {row['seed']} | {row['status']} | {row['attempted_generations']} | {row['gen0_train']:.2f} / {row['gen0_val']:.2f} | "
                      f"{sum(bool(r.get('valid_parent')) for r in admissions)} | {selection} | {tokens['seeds'][name]['confirmed_tokens']:,} |")
-        observed_reads+=sum(bool(r.get('eval_access',{}).get('read_events_observed')) for r in admissions)
-        coach_attempts+=sum('eval_access' in r for r in admissions)
+        windows=[r[key] for r in admissions for key in ('eval_access','prior_eval_access') if isinstance(r.get(key),dict)]
+        observed_reads+=sum(bool(window.get('read_events_observed')) for window in windows)
+        coach_attempts+=len(windows)
     coverage=[tokens['seeds'][name]['cache_telemetry_request_coverage'] for name in audit['seeds']]
     lines+=['',f"Stage 1B 已确认用量 **{tokens['confirmed_tokens']:,} Tokens**；未知请求 **{tokens['unknown_requests']}**，"
         f"继续全额保留 **{tokens['unknown_reserved_tokens']:,} Tokens** 作为未知预算上界。"
         '每个独立账本及合计均未超出硬上限。旧 Stage 1A/Rev2 的49M账本与历史记录字节级不变。',
         '未知表示用量未核销，传输均已结束；逐笔状态和明确替换关系见[unknown_requests.json](unknown_requests.json)，缺失Token字段保持null。',
-        '成本图中两条实线为分角色已确认用量，虚线为已确认用量加未知请求的全额预留，不将预留解释为实测用量。',
+        '准确率图仅标出实际评测结果，未进行全量评测的代际留空；成本图中两条实线为分角色已确认用量，虚线为已确认用量加未知请求的全额预留，不将预留解释为实测用量。',
         '预算停止以无法保守预留下一请求且无在途结算为准，实测结算量可低于80M；各种子余额与触发请求预留额见Token汇总。',
         f"缓存遥测覆盖率分别为 {', '.join('null' if x is None else f'{x:.1%}' for x in coverage)}；"
         '缺失命中字段继续记null，不估算为0。',
@@ -75,6 +76,10 @@ def main():
         '这些补丁不因此获得元资产资格。各次尝试的准入源码、回滚记录及原始训练轨迹保留在私有归档。','',
         'Gen0基础设施恢复保留原三个种子和80M账本：106份已成功响应按原请求体SHA及Request ID回放，'
         '原失败调用只允许一次明确ID映射的替换并继续计入每题8次上限。未知部分不填0；涉及的平均Tokens为null，另列已确认下界。','',
+        '进化中断恢复继续使用同一候选、父代与随机数状态：s3第2代复用已完成评测，仅补缺失题目；'
+        's1第8代保留37次已结算教练调用、37次工具调用、原工作区与完整对话，恢复原工具提示顺序后续接。'
+        '单代40次工具及41次模型调用上限跨恢复累计核验，未重做旧工具或重抽父代。'
+        '其中一个CPU准备任务在模型推理前撤回，官方KILLED状态及零新增调用证明另存，未作为新科学种子。','',
         f"最终恢复worker提交：`{provenance['runtime_commit']}`；协调器提交：`{provenance['coordinator_runtime_commit']}`。各Native worker的实际运行提交、退出码及恢复包生产端SHA复核见[provenance.json](provenance.json)；"
         '独立worker恢复不重置其他种子；旧worker因被替代的失败种子退出非零时仍保留其真实状态。全部最终归档与逐代检查点SHA也在其中；'
         '逐代数据见[summary.csv](summary.csv)、[准入及资产清单](audit.json)、[Token账目](token_summary.json)。','',

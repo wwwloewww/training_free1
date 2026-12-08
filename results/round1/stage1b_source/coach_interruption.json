@@ -21,5 +21,66 @@
     "gen8_coach_calls_before_after": 37,
     "reason": "Preserve original system prompt order across subsequent resumed calls; keep existing output files"
   },
-  "v2_native_zero_generation_precheck_pending": true
+  "v2_native_zero_generation_precheck_pending": false,
+  "v2_native_precheck": {
+    "task_id": "01a25576ff41c26578fedd8d4b9aa873",
+    "runtime_commit": "7ff4b35f64c48f682bf5b7e410d50c184bb24371",
+    "passed": true,
+    "real_bailian_calls": 0,
+    "actor_execution_location": "Nebula Linux CPU sandboxes",
+    "max_solver_calls_per_question": 8,
+    "checks": [
+      {
+        "check": "pristine_taskagent_synthetic_rpc",
+        "actor_uid": 10001,
+        "passed": true
+      },
+      {
+        "check": "pristine_taskagent_synthetic_rpc",
+        "actor_uid": 10002,
+        "passed": true
+      },
+      {
+        "check": "pristine_taskagent_synthetic_rpc",
+        "actor_uid": 10003,
+        "passed": true
+      },
+      {
+        "check": "ninth_call_rejected_and_valid_answer_cannot_hide_violation",
+        "passed": true,
+        "synthetic_accepted_calls": 8
+      },
+      {
+        "check": "host_never_follows_actor_output_symlink",
+        "passed": true
+      },
+      {
+        "check": "official_metaagent_synthetic_rpc_and_constructor",
+        "passed": true
+      },
+      {
+        "check": "validation_vault_evaluator_and_host_rpc_are_not_visible_to_actor",
+        "passed": true
+      },
+      {
+        "check": "frozen_grader_counts_failed_actor_answer_in_denominator",
+        "passed": true
+      },
+      {
+        "check": "official_score_child_prop_seed_and_initial_scaling",
+        "passed": true
+      },
+      {
+        "check": "same_epoch_coach_frame_exact_first_body_and_no_tool_reexecution",
+        "passed": true,
+        "body_sha256": "321b355b347cec1951b386168fb4f0bb546447e991254ec94f61f3d96a36a5f3",
+        "system_prompt_sha256": "0bb989ccc98d8a10cf91fc62cb426f17ef4aca2edb205006276cda1a21e19aa2",
+        "subsequent_conversation_verified": true,
+        "real_bailian_calls": 0
+      }
+    ]
+  },
+  "original_coach_conversation_actually_resumed": true,
+  "first_new_request_sha256_verified": true,
+  "first_new_request_reserved_tokens": 503345
 }
