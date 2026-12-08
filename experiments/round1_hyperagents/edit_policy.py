@@ -14,7 +14,7 @@ PROTECTED_FILES.update({'stage1b_rpc.py','stage1b_worker.py','stage1b_driver.py'
                         'request_bounds.py','sandbox_limits.py','stage1b_runtime.py',
                         'stage1b_assets.py','stage1b_rules.py','stage1b_container_selftest.py'})
 PROTECTED_FILES.update({'stage1b_replay_driver.py','rate_gate.py','private-stage1b.json'})
-PROTECTED_FILES.update({'stage1b_reconcile_audit.py','stage1b_resume_prepare.py'})
+PROTECTED_FILES.update({'stage1b_reconcile_audit.py','stage1b_resume_prepare.py','stage1b_seed_resume_prepare.py'})
 
 
 def editable(name, arm='I_0'):

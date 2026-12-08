@@ -187,6 +187,23 @@ class Runtime:
         report=read(dest/'report.json');assert report['total']==len(rows)
         return report
 
+    def reuse_completed_case(self,source,rows,generation,split,tag,previous):
+        if not (previous/'summary.json').exists():return None
+        assert generation==0 and split in ('train','val')
+        context=read(previous/'context.json');ids=[r['question_id'] for r in rows]
+        assert context=={'generation_id':generation,'split':split,'question_ids':ids}
+        expected=firewall.hashes(firewall.snapshot(source))
+        for row in rows:
+            key=hashlib.sha256(row['question_id'].encode()).hexdigest()[:20]
+            item=read(previous/'items'/key/'input/item.json')
+            assert item['source_hashes']==expected,'Completed answers belong to a different source tree'
+            assert item['item']=={'id':row['question_id'],'inputs':self.formatter.format_input_dict(row)}
+        predictions=read(previous/'predictions.json');summary=read(previous/'summary.json')
+        assert [r['id'] for r in predictions]==ids and summary['n']==len(ids)
+        assert all(r['status'] not in ('infrastructure_error','seed_stopped_before_question') for r in predictions)
+        shutil.copytree(previous,self.out/'evaluations'/tag)
+        return summary,predictions
+
     def evaluate(self,source,rows,generation,split,tag):
         case=self.out/'evaluations'/tag;case.mkdir(parents=True)
         write(case/'context.json',{'generation_id':generation,'split':split,'question_ids':[r['question_id'] for r in rows]})

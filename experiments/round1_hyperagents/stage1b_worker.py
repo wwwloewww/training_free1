@@ -79,6 +79,8 @@ def restore_seed(name,record):
 
 
 def main():
+    active_names=CONFIG.get('active_seed_names',list(CONFIG['seeds']))
+    assert active_names and len(active_names)==len(set(active_names)) and set(active_names)<=set(CONFIG['seeds'])
     manifest=json.loads((ROOT/'source-manifest.json').read_text());summary={'stage':'1B','status':'initializing',
         'runtime_commit':manifest['runtime_commit'],
         'mode':'exact_response_replay_selftest' if CONFIG.get('replay_only') else 'source_evolution',
@@ -129,13 +131,13 @@ def main():
             summary['restored_seed_archives']={name:restore_seed(name,record) for name,record in CONFIG['restore_seeds'].items()}
         summary['status']='transport_replay_selftest_running' if CONFIG.get('replay_only') else 'three_seed_evolution_running'
         put(CONFIG['status_put'],b'{"terminal":false,"stage":"1B"}')
-        for name in CONFIG['seeds']:
+        for name in active_names:
             log=(OUT/(name+'-driver.log')).open('w');logs[name]=log
             driver='stage1b_replay_driver.py' if CONFIG.get('replay_only') else 'stage1b_driver.py'
             processes[name]=subprocess.Popen([sys.executable,str(ROOT/'runtime'/driver),
                 '--root',str(ROOT),'--name',name],cwd=ROOT,stdout=log,stderr=log)
         while any(p.poll() is None for p in processes.values()):
-            for name in CONFIG['seeds']:
+            for name in active_names:
                 if processes[name].poll() is None:checkpoint(name)
                 else:seal_seed(name)
                 path=OUT/name/'seed_state.json'
@@ -161,7 +163,7 @@ def main():
         for file in logs.values():file.close()
         summary['finished_utc']=datetime.now(timezone.utc).isoformat()
         (OUT/'stage1b_summary.json').write_text(json.dumps(summary,indent=2))
-        for name in CONFIG['seeds']:
+        for name in active_names:
             seal_seed(name)
         # Small main archive contains setup, selftest and combined summaries.
         main_dir=ROOT/'main_artifacts';main_dir.mkdir()

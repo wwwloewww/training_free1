@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "tests": 69,
+  "seconds": 5.097,
+  "log_sha256": "1b2e43a4b295f59bde36897829d051210bddcbb58adf8f9c65827e7abb508269",
+  "new_check": "A complete Native evaluation is reused without execution only if source hashes, every frozen input, IDs and absence of infrastructure failures match; modified source rejected",
+  "actor_code_executed_on_mac": false
+}

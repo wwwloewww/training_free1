@@ -53,7 +53,7 @@ class RPC:
             with self.lock:
                 with self.audit_path.open('a') as file:file.write(json.dumps(record)+'\n')
             return result
-        replacement=(self.config.get('replacement_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==0 and context.get('split')=='train' else None
+        replacement=(self.config.get('replacement_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==0 and context.get('split') in ('train','val') else None
         if replacement:
             assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==replacement['body_sha256']
             with self.lock:

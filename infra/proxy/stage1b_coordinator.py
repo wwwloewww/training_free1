@@ -91,7 +91,8 @@ class SeedService:
                     rows=self.proxy.ledger.export();original=next(r for r in rows if r['request_id']==replacement)
                     assert not any(r.get('replacement_of')==replacement for r in rows),'Only one bounded replacement is permitted'
                 assert replacement in self.plan.get('replacement_request_ids',[])
-                assert role=='solver_task' and context['generation_id']==0 and context['split']=='train'
+                assert role=='solver_task' and context['generation_id']==0 and context['split'] in ('train','val')
+                assert context['split']==original['split']
                 assert context['question_id']==original['question_id']
                 assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==original['request_sha256']
                 context={**context,'replacement_of':replacement}
@@ -169,10 +170,14 @@ def main():
                         service.advance(key.rsplit('/',1)[-1][:-5])
                     del active[identity]
             (root/'stats.json').write_text(json.dumps(stats,indent=2))
-            if transport(lambda:store.object_exists(plan['status_key'])):
-                status=json.loads(transport(lambda:store.get_object(plan['status_key']).read()))
-                if status.get('terminal'):
-                    break
+            worker_keys=plan.get('worker_status_keys',[plan['status_key']])
+            terminal=[]
+            for status_key in worker_keys:
+                if transport(lambda k=status_key:store.object_exists(k)):
+                    status=json.loads(transport(lambda k=status_key:store.get_object(k).read()))
+                    terminal.append(bool(status.get('terminal')))
+                else:terminal.append(False)
+            if all(terminal):break
             queues=[]
             for service in services:
                 marker=service.prefix+f'requests/{service.cursor:05d}.json' if service.cursor>=0 else ''

@@ -95,6 +95,11 @@ def main():
         temp=out/'seed_state.tmp';write(temp,state);temp.replace(out/'seed_state.json')
     def evaluate(source,rows,generation,split,tag):
         progress(tag)
+        if generation==0 and cfg.get('reuse_complete_gen0_cases'):
+            reused=rt.reuse_completed_case(source,rows,generation,split,tag,backup/'evaluations'/tag)
+            if reused is not None:
+                state.setdefault('reused_completed_cases',[]).append(tag)
+                return reused
         return rt.evaluate(source,rows,generation,split,tag)
     def checkpoint(generation):
         # No actor or provider request is active at this generation boundary.

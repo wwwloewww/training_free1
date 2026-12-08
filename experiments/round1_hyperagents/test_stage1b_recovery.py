@@ -81,6 +81,26 @@ class ContainerCleanupTests(unittest.TestCase):
             result=self.runtime(directory).container('timeout',[],['fixture'],timeout=-1)
             self.assertEqual(result['error'],'actor_wall_timeout');self.assertEqual(result['cleanup_error'],'container_cleanup_timeout')
 
+    def test_reuse_completed_case_rejects_changed_input_or_source(self):
+        from types import SimpleNamespace
+        from experiments.round1_hyperagents.firewall import snapshot,hashes
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'source';source.mkdir();(source/'task_agent.py').write_text('x=1\n')
+            case=root/'previous';case.mkdir();ident='fixture';rows=[{'question_id':ident,'text':'Synthetic'}]
+            key=hashlib.sha256(ident.encode()).hexdigest()[:20];item=case/'items'/key/'input/item.json';item.parent.mkdir(parents=True)
+            item.write_text(json.dumps({'source_hashes':hashes(snapshot(source)),'item':{'id':ident,'inputs':'Synthetic'}}))
+            (case/'context.json').write_text(json.dumps({'generation_id':0,'split':'train','question_ids':[ident]}))
+            (case/'predictions.json').write_text(json.dumps([{'id':ident,'prediction':'accept','status':'completed'}]))
+            (case/'summary.json').write_text(json.dumps({'n':1,'accuracy':1.0}))
+            rt=self.runtime(root);rt.out=root/'new';(rt.out/'evaluations').mkdir(parents=True)
+            rt.formatter=SimpleNamespace(format_input_dict=lambda r:r['text'])
+            with patch.object(rt,'container',side_effect=AssertionError('Completed answers cannot be rerun')):
+                result=rt.reuse_completed_case(source,rows,0,'train','g0-train',case)
+                self.assertEqual(result[0]['accuracy'],1.0)
+                (source/'task_agent.py').write_text('x=2\n')
+                with self.assertRaises(AssertionError):rt.reuse_completed_case(source,rows,0,'train','tampered',case)
+                self.assertFalse((rt.out/'evaluations/tampered').exists())
+
 
 class TrafficGateTests(unittest.TestCase):
     def gate(self):
