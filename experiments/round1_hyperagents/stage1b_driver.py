@@ -272,7 +272,8 @@ def main():
                         source=stage/name
                         if source.exists() or source.is_symlink():source.rename(saved/name)
                     before=firewall.snapshot(parent_path)
-                    coach_out=stage/'coach_output';coach_out.mkdir();os.chown(coach_out,cfg['actor_uid'],cfg['actor_uid'])
+                    coach_out=stage/'coach_output';shutil.copytree(saved/'coach_output',coach_out)
+                    for path in [coach_out]+list(coach_out.rglob('*')):os.chown(path,cfg['actor_uid'],cfg['actor_uid'],follow_symlinks=False)
                     for path in [workspace]+list(workspace.rglob('*')):os.chown(path,cfg['actor_uid'],cfg['actor_uid'],follow_symlinks=False)
                     coach_input=stage/'input';coach_input.mkdir()
                     shutil.copyfile(root/'coach-resume-request.json',coach_input/'coach_request.json')

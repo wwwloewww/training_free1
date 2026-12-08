@@ -120,6 +120,8 @@ def audit_coach(stage,record,records):
     body=read(stage/'input/coach_request.json')['body']
     assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==restored['body_sha256']
     proof=read(stage/'coach_output/continuation.json')
+    from .coach_continuation import original_system_prompt
+    assert proof['system_prompt_sha256']==hashlib.sha256(original_system_prompt(body).encode()).hexdigest()
     assert proof['first_body_sha256']==restored['body_sha256']
     assert proof['restored_tool_calls']==restored['completed_tools']<=counts['tool_calls']
     assert proof['old_tools_reexecuted']==0 and proof['epoch_runtime']

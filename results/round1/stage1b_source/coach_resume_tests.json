@@ -1,21 +1,23 @@
 {
   "scope": "Synthetic recovery regression, not final scientific acceptance",
   "passed": true,
-  "tests": 40,
+  "tests": 42,
   "new_model_generation_calls": 0,
   "actor_code_executed_on_mac": false,
-  "log_sha256": "dbcd0fd8a68b38c71fae7bdcd4999c55de091deb12e1406ba319db4be90bb17e",
+  "log_sha256": "ac70f9bc9ae2470ccbc518370ef28dc4a85a8cc08e7240598fa8a55ac6140aae",
   "checks": [
     "Exact first request and legacy conversation state",
     "Restore actual epoch loop counter without replaying tools",
     "Driver retains parent/RNG/workspace and old interrupted admission",
-    "Existing evaluation continuation, collection and numerical audit regressions"
+    "Existing evaluation continuation, collection and numerical audit regressions",
+    "Original tool prompt order and subsequent SDK history",
+    "Original coach output files and cumulative 40/41 limits preserved"
   ],
   "source_sha256": {
-    "coach_continuation.py": "cdf14b9e68749976d4bd24beb66af7dfd27a77753769d1ec32881e2170227f93",
-    "stage1b_coach_runner.py": "f770bf503418f1ab4441f9810f5a78d24c556ca00b1f53b8a371c6f503e92c7c",
-    "stage1b_container_selftest.py": "e360637c880d766b819db77e1abd9f008a59f20670f2e8b81d17fcbe93a3ba8b",
-    "stage1b_driver.py": "fafcc6b8bd314c9bd87cfafabe3e1f3e24038d4befdb49f47515f83199894955",
+    "coach_continuation.py": "2b4582a7358938d0208acd109f77d232803c7d6b3b8d4a0e43ef95f71c020faa",
+    "stage1b_coach_runner.py": "63763e585f479365995a27d932b8e3d7613e1977fe9c286af3f5ee799a5e110f",
+    "stage1b_container_selftest.py": "e85fdde9139d80f1be1e35aa243258aa92f4a6e3930dabc4f0cd6bdf1f777621",
+    "stage1b_driver.py": "667b2bd79f3d729f81c43ced557acd76d749ab296e6c31c7191ebcaaf90fa0dc",
     "stage1b_prepare.py": "078f92222a50fec5d8dd5d0a9dafd9ea8735e59f8f4fae11f032adbaac555adf",
     "stage1b_rpc.py": "2af75c86df5fe9c558a0dea1b517f992a0263ffe55d1ab649ac7f8e267ef47d8",
     "stage1b_seed_resume_prepare.py": "45ebfaa94f4a82c89849efef6d11eddd89d16c0ba51c75a4c5a0aee173b03c0f"

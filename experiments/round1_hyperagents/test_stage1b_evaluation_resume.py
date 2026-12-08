@@ -37,6 +37,7 @@ class EvaluationResumeTests(unittest.TestCase):
                 (stage/'admitted_source/task_agent.py').write_text('x=3\n')
                 import shutil
                 shutil.copytree(stage/'admitted_source',stage/'workspace')
+                (stage/'coach_output').mkdir();(stage/'coach_output/meta.md').write_text('original log\n')
                 (root/'coach-resume-request.json').write_text('{"body":{}}')
             candidate_hashes=hashes(snapshot(stage/'admitted_source'))
             (out/'eval_history/initial').mkdir(parents=True);(out/'trusted_rpc_calls.jsonl').write_text('')
@@ -99,6 +100,7 @@ class EvaluationResumeTests(unittest.TestCase):
             self.assertEqual(result['admissions'][-1]['parent_id'],'1')
             if coach:
                 self.assertEqual(coach_runs,['coach-resume-2'])
+                self.assertEqual((stage/'coach_output/meta.md').read_text(),'original log\n')
                 self.assertEqual(result['admissions'][-1]['coach_continuation']['old_tools_reexecuted'],0)
                 self.assertFalse(result['admissions'][-1]['coach_continuation']['parent_reselected'])
             else:

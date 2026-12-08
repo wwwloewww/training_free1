@@ -101,7 +101,7 @@ class TaskAgent:
     for name in config.get('active_seed_names',config['seeds']):
         cfg=config['seeds'][name]
         if not cfg.get('resume_coach'):continue
-        from coach_continuation import body_sha
+        from coach_continuation import body_sha,original_system_prompt
         import hashlib
         for folder,key in (('coach-resume-epoch','resume_epoch_hashes'),('coach-resume-workspace','resume_workspace_hashes')):
             files={p.relative_to(root/folder).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
@@ -109,9 +109,19 @@ class TaskAgent:
             assert files==cfg[key]
         fixture=FixtureRPC();original_call=fixture.call
         expected=cfg['coach_continuation']['body_sha256']
+        original_body=json.loads((root/'coach-resume-request.json').read_text())['body']
+        original_prompt=original_system_prompt(original_body)
         def exact_call(body,*args,**kwargs):
-            assert body_sha(body)==expected
-            return original_call(body,*args,**kwargs)
+            if not fixture.calls:assert body_sha(body)==expected
+            else:
+                assert len(fixture.calls)==1
+                assert body['messages'][-1]['role']=='user' and body['messages'][-1]['content'].startswith(original_prompt)
+                normalize=lambda msgs:[{k:m[k] for k in ('role','content')} for m in msgs]
+                assert normalize(body['messages'][:-2])==normalize(original_body['messages'])
+            answer=original_call(body,*args,**kwargs)
+            if len(fixture.calls)==1:
+                answer['payload']['choices'][0]['message']['content']='<json>{"tool_name":"__resume_precheck_missing_tool__","tool_input":{}}</json>'
+            return answer
         fixture.call=exact_call
         target=out/('coach-continuation-'+name);target.mkdir()
         rt=Runtime(root,target,{**cfg,'name':'selftest-continuation-'+name},fixture)
@@ -121,7 +131,7 @@ class TaskAgent:
                                   'coach_continuation':cfg['coach_continuation']})
         output=target/'output';output.mkdir();os.chown(output,cfg['actor_uid'],cfg['actor_uid'])
         gateway=start(fixture,target/'proxy','coach_meta',cfg['run_id']+'-synthetic-resume',
-            {'generation_id':cfg['resume_generation'],'split':'coach','question_id':None},'coach_qwen',1)
+            {'generation_id':cfg['resume_generation'],'split':'coach','question_id':None},'coach_qwen',2)
         try:
             result=rt.container('coach-continuation',[(workspace,'/workspace','rw'),
                 (root/'coach-resume-epoch','/epoch_runtime','ro'),(history,'/eval_history','ro'),
@@ -129,10 +139,11 @@ class TaskAgent:
                 (root/'actor_runtime','/runner','ro')],['python','/runner/stage1b_coach_runner.py'],
                 timeout=120,env=rt.env(),cwd='/workspace')
             assert result['exit_code']==0,result
-            assert len(fixture.calls)==1 and gateway.snapshot()['transport_errors']==0
+            assert len(fixture.calls)==2 and gateway.snapshot()['transport_errors']==0
             assert json.loads((output/'tool_counts.json').read_text())['tool_calls']==cfg['coach_continuation']['completed_tools']
         finally:gateway.shutdown();gateway.server_close()
         checks.append({'check':'same_epoch_coach_frame_exact_first_body_and_no_tool_reexecution',
-            'passed':True,'body_sha256':expected,'real_bailian_calls':0})
+            'passed':True,'body_sha256':expected,'system_prompt_sha256':hashlib.sha256(original_prompt.encode()).hexdigest(),
+            'subsequent_conversation_verified':True,'real_bailian_calls':0})
     return {'passed':True,'real_bailian_calls':0,'actor_execution_location':'Nebula Linux CPU sandboxes',
             'max_solver_calls_per_question':8,'checks':checks}

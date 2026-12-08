@@ -19,7 +19,7 @@ class ExtractionTests(unittest.TestCase):
 
     def test_coach_continuation_cannot_reset_model_or_tool_caps(self):
         import hashlib
-        body={'model':'coach_qwen','messages':[{'role':'user','content':'synthetic'}]}
+        body={'model':'coach_qwen','messages':[{'role':'user','content':'tools\n\nModify any part of the codebase at `/workspace`.'}]}
         digest=hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
         with tempfile.TemporaryDirectory() as directory:
             stage=Path(directory);(stage/'coach_output').mkdir();(stage/'input').mkdir()
@@ -27,7 +27,7 @@ class ExtractionTests(unittest.TestCase):
             write('coach_output/tool_counts.json',{'tool_calls':40,'max_tool_calls':40,'blocked_tool_calls':0})
             write('input/coach_request.json',{'body':body})
             write('coach_output/continuation.json',{'first_body_sha256':digest,'restored_tool_calls':37,
-                                                   'old_tools_reexecuted':0,'epoch_runtime':True})
+                                                   'old_tools_reexecuted':0,'epoch_runtime':True,'system_prompt_sha256':hashlib.sha256(b'tools\n\n').hexdigest()})
             record={'generation_id':8,'valid_diff':True,'coach_gateway':{'provider_requests':41,'blocked_requests':0,'policy_rejections':0},
                 'coach_continuation':{'old_tools_reexecuted':0,'parent_reselected':False,'original_provider_dispatch':False,
                     'prior_model_calls':37,'body_sha256':digest,'failed_original_slot':732,'completed_tools':37}}

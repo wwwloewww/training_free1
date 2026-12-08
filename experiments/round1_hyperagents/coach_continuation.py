@@ -9,7 +9,7 @@ def body_sha(body):
     return hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
 
 
-def restored_function(source,namespace,completed_tools,response_fn):
+def restored_function(source,namespace,completed_tools,response_fn,system_prompt=None):
     """Keep the actual epoch's controller; restore its one local loop counter."""
     assert type(completed_tools) is int and 0<=completed_tools<40
     tree=ast.parse(source)
@@ -18,10 +18,22 @@ def restored_function(source,namespace,completed_tools,response_fn):
         and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='num_tool_calls']
     assert len(assignments)==1 and isinstance(assignments[0].value,ast.Constant) and assignments[0].value.value==0
     assignments[0].value=ast.Constant(completed_tools)
+    if system_prompt is not None:
+        prompts=[n for n in ast.walk(node) if isinstance(n,ast.Assign) and len(n.targets)==1
+            and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='system_msg']
+        assert len(prompts)==1 and isinstance(system_prompt,str)
+        prompts[0].value=ast.Constant(system_prompt)
     scope={**namespace,'get_response_from_llm':response_fn}
     exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),
                  '<trusted-restored-chat-frame>','exec'),scope)
     return scope['chat_with_agent']
+
+
+def original_system_prompt(body):
+    first=body['messages'][0]
+    instruction="Modify any part of the codebase at `/workspace`."
+    assert first['role']=='user' and first['content'].endswith(instruction)
+    return first['content'][:-len(instruction)]
 
 
 def send_exact(body):

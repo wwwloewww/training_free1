@@ -1,7 +1,7 @@
 """Only synthetic controller code runs here; actual agents stay on Native CPU."""
 import json
 import unittest
-from experiments.round1_hyperagents.coach_continuation import body_sha,first_response,restored_function
+from experiments.round1_hyperagents.coach_continuation import body_sha,first_response,restored_function,original_system_prompt
 
 
 class CoachContinuationTests(unittest.TestCase):
@@ -20,6 +20,16 @@ class CoachContinuationTests(unittest.TestCase):
         fn(msg='next',msg_history=history)
         self.assertEqual(len(sent),1);self.assertEqual(len(later),1)
         with self.assertRaises(AssertionError):first_response(body,'wrong',lambda:None,send)
+
+    def test_original_tool_prompt_order_survives_a_different_filesystem_order(self):
+        original="tools in original order\n\n"
+        body={'messages':[{'role':'user','content':original+"Modify any part of the codebase at `/workspace`."}]}
+        self.assertEqual(original_system_prompt(body),original)
+        source='def chat_with_agent():\n    system_msg="different regenerated order"\n    num_tool_calls=0\n    return get_response_from_llm(system_msg,num_tool_calls)\n'
+        calls=[]
+        fn=restored_function(source,{},37,lambda *args:calls.append(args),system_prompt=original_system_prompt(body))
+        fn();self.assertEqual(calls,[(original,37)])
+        with self.assertRaises(AssertionError):original_system_prompt({'messages':[{'role':'user','content':'unexpected'}]})
 
     def test_actual_loop_local_counter_is_restored_and_other_behavior_retained(self):
         source='''def chat_with_agent():

@@ -1,5 +1,6 @@
 """Official/evolved MetaAgent, unchanged prompt; never runs on the Mac."""
 import http.server
+import hashlib
 import importlib
 import json
 import os
@@ -33,17 +34,19 @@ def main():
                  for p in (epoch/'agent/tools').glob('*.py') if p.name!='__init__.py']
         protect(modules,counts,40)
         if resume:
-            from coach_continuation import first_response,restored_function
+            from coach_continuation import first_response,restored_function,original_system_prompt
             import agent.llm_withtools as controller
             source=(epoch/'agent/llm_withtools.py').read_text()
             body=json.loads(Path('/input/coach_request.json').read_text())['body']
             response_fn=first_response(body,resume['body_sha256'],controller.get_response_from_llm)
-            restored=restored_function(source,vars(controller),resume['completed_tools'],response_fn)
+            restored=restored_function(source,vars(controller),resume['completed_tools'],response_fn,
+                system_prompt=original_system_prompt(body))
             # The official MetaAgent forward has no continuation after chat.
             def log(message):
-                with Path('/output/meta-continuation.md').open('a') as file:file.write(str(message)+'\n')
+                with Path('/output/meta.md').open('a') as file:file.write(str(message)+'\n')
             restored('',model='openai/coach_qwen',msg_history=[],logging=log,tools_available='all')
             Path('/output/continuation.json').write_text(json.dumps({'first_body_sha256':resume['body_sha256'],
+                'system_prompt_sha256':hashlib.sha256(original_system_prompt(body).encode()).hexdigest(),
                 'restored_tool_calls':resume['completed_tools'],'old_tools_reexecuted':0,'epoch_runtime':True}))
             return
         from meta_agent import MetaAgent
