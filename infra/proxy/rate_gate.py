@@ -14,6 +14,7 @@ class RateGate:
     def __init__(self,limits,clock=time.time):
         self.limits=limits;self.clock=clock;self.condition=threading.Condition()
         self.entries={};self.stopped=set()
+        self.waiters=defaultdict(list)
         for value in limits.values():
             assert all(type(value[key]) is int and value[key]>0 for key in
                        ('usage_limit','usage_limit_period'))
@@ -28,12 +29,13 @@ class RateGate:
             if row['finished'] is not None and now-row['finished']>=limits['usage_limit_period'] and now-row['started']>=(limits['request_limit_period'] or 0):
                 del self.entries[ident]
 
-    def try_acquire(self,model,upper):
+    def try_acquire(self,model,upper,ticket=None):
         with self.condition:
             self.prune();limits=self.limits[model];now=self.clock()
             if model in self.stopped:raise RateWaitCancelled('Traffic-bound invariant requires review')
             if upper>limits['usage_limit']:
                 raise RateBoundExceedsQuota('A single request upper bound exceeds the verified account traffic window; no dispatch')
+            if self.waiters[model] and self.waiters[model][0]!=ticket:return None
             rows=[r for r in self.entries.values() if r['model']==model]
             requests=sum(now-r['started']<limits['request_limit_period'] for r in rows) if limits['request_limit'] else 0
             amount=sum(r['amount'] for r in rows if r['finished'] is None or now-r['finished']<limits['usage_limit_period'])
@@ -47,12 +49,16 @@ class RateGate:
         # 3600s stream wall, bounded socket tail, and OSS delivery.
         deadline=self.clock()+450
         with self.condition:
-            while True:
-                if stopped():raise RateWaitCancelled('Seed stopped before traffic admission')
-                permit=self.try_acquire(model,upper)
-                if permit:return permit
-                if self.clock()>=deadline:raise RateWaitCancelled('Bounded traffic queue expired without dispatch')
-                self.condition.wait(timeout=.5)
+            ticket=uuid.uuid4().hex;self.waiters[model].append(ticket)
+            try:
+                while True:
+                    if stopped():raise RateWaitCancelled('Seed stopped before traffic admission')
+                    permit=self.try_acquire(model,upper,ticket)
+                    if permit:return permit
+                    if self.clock()>=deadline:raise RateWaitCancelled('Bounded traffic queue expired without dispatch')
+                    self.condition.wait(timeout=.5)
+            finally:
+                self.waiters[model].remove(ticket);self.condition.notify_all()
 
     def finish(self,ident,actual=None,terminal=False):
         with self.condition:

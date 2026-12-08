@@ -75,7 +75,9 @@ def main():
         assert not previous.get('gen0') and not previous['admissions']
         assert cfg['start_slot']>0 and cfg['replay_by_question']
         elapsed_before_resume=previous['elapsed_seconds']
-        backup=out/'pre_resume';backup.mkdir()
+        backup=out/'pre_resume'
+        if backup.exists():backup=backup/('attempt-'+str(cfg['start_slot']))
+        backup.mkdir()
         for name in ('evaluations','seed_state.json'):
             source=out/name
             if source.exists():source.rename(backup/name)

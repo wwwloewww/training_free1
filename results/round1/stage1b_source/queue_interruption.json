@@ -1,0 +1,40 @@
+{
+  "stage": "1B",
+  "runtime_commit": "f6335cf3278281f62771e0e55f87cfcf4893ee49",
+  "native_terminal": "FAILED/FAIL",
+  "failure": "Bounded traffic queue expired before provider dispatch; newer small requests could bypass waiting larger requests",
+  "new_unknown_usage_requests": 0,
+  "retained_unknown_requests": 19,
+  "retained_unknown_reserved_tokens": 5700000,
+  "successful_responses_to_reuse": 253,
+  "confirmed_tokens": 5342152,
+  "archives": {
+    "main": {
+      "sha256": "68998f239e625910733ea8bc73d9cf98ed3a411520e5a6126215b3a76c776dec",
+      "verified": true
+    },
+    "s1": {
+      "sha256": "d97b82ddf6da235e27d5560604c94ab0981cb3b1c515bf2796bd110cd785dafc",
+      "verified": true
+    },
+    "s2": {
+      "sha256": "47910f2798ef6bd8e80253560419badf1372918261a943aba9a80a2c6a76d2bd",
+      "verified": true
+    },
+    "s3": {
+      "sha256": "b43a4a99ebb9cc30d656e36e69aa65c37dc1ce3810334ba8a489ded5c937aede",
+      "verified": true
+    }
+  },
+  "scientific_seeds_reset": false,
+  "model_parameters_changed": false,
+  "sdk_automatic_retries": 0,
+  "fix": "FIFO per model; same bounded queue and v4 transport deadlines",
+  "provider_tokenizer_synthetic_probe": {
+    "http_status": 400,
+    "code": "InvalidParameter",
+    "message": "Model not supported",
+    "model_generation_calls": 0
+  },
+  "user_declined_provider_log_followup": true
+}

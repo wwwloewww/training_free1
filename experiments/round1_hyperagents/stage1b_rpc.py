@@ -36,7 +36,7 @@ class RPC:
             return {'status':502,'payload':{'error':{'code':'seed_infrastructure_stopped'}}}
         if self.exhausted.is_set():
             return {'status':429,'payload':{'error':{'code':'hard_token_budget_exhausted'}}}
-        replay=(self.config.get('replay_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==0 and context.get('split')=='train' else None
+        replay=(self.config.get('replay_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==0 and context.get('split') in ('train','val') else None
         if replay:
             assert role=='solver_task'
             assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==replay['body_sha256']

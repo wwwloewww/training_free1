@@ -51,24 +51,28 @@ def cost(rows):
         'cache_hit_rate':sum(r['cached_tokens'] for r in covered)/prompts if len(covered)==len(settled) and prompts else None}
 
 
-def audit_case(case,source,index,ledger_rows):
+def audit_case(case,source,index,ledger_rows,retained_ids=()):
     context=read(case/'context.json');ids=context['question_ids'];assert len(ids)==len(set(ids))
     assert set(ids)<=set(source)
     predictions=read(case/'predictions.json');assert [p['id'] for p in predictions]==ids
     for prediction in predictions:
         assert prediction['valid_label']==(isinstance(prediction.get('prediction'),str) and prediction['prediction'] in ('accept','reject'))
-        if 'usage' in prediction and context['split']!='train_merged':
+        if 'usage' in prediction:
             assert prediction['usage']['provider_requests']<=8
+            splits={'screen','train'} if context['split']=='train_merged' else {context['split']}
             calls=[r for r in ledger_rows if r.get('generation_id')==context['generation_id'] and
-                r.get('split')==context['split'] and r.get('question_id')==prediction['id']]
+                r.get('split') in splits and r.get('question_id')==prediction['id']]
             assert len(calls)==prediction['usage']['provider_requests']<=8
-            assert sum(r['used'] for r in calls if r['state']=='settled')==prediction['usage']['confirmed_tokens']
+            known=sum(r['used'] for r in calls if r['state']=='settled')
+            observed=prediction['usage']['confirmed_tokens']
+            late=[r for r in calls if r['request_id'] in retained_ids and r.get('settlement_source')=='provider_audit_verified']
+            assert observed==known or observed==known-sum(r['used'] for r in late)
     summary_path=case/'summary.json'
     if not summary_path.exists():return {'complete':False,'n':len(predictions)}
     summary=read(summary_path);assert summary['n']==len(ids)
     # Read exactly the immutable evaluator input; match pinned report.py's
     # strip/lower equality while retaining all N rows including failed outputs.
-    scored=list(csv.DictReader((case/'grading/predictions.csv').open(newline='')))
+    with (case/'grading/predictions.csv').open(newline='') as file:scored=list(csv.DictReader(file))
     assert [r['question_id'] for r in scored]==ids
     for row,prediction in zip(scored,predictions):
         assert all(row[key]==value for key,value in source[row['question_id']].items())
@@ -80,8 +84,16 @@ def audit_case(case,source,index,ledger_rows):
     assert summary['valid_label_rate']==sum(p['valid_label'] for p in predictions)/len(ids)
     if all('usage' in p for p in predictions):
         assert summary['mean_solver_calls_per_task']==sum(p['usage']['provider_requests'] for p in predictions)/len(ids)
-        assert summary['mean_solver_tokens_per_task']==sum(p['usage']['confirmed_tokens'] for p in predictions)/len(ids)
+        raw_unknown=sum(p['usage'].get('prior_unknown_usage_requests',0) for p in predictions)
+        assert summary['mean_solver_tokens_per_task']==(None if raw_unknown else sum(p['usage']['confirmed_tokens'] for p in predictions)/len(ids))
+    splits={'screen','train'} if context['split']=='train_merged' else {context['split']}
+    case_rows=[r for r in ledger_rows if r.get('generation_id')==context['generation_id'] and r.get('split') in splits and r.get('question_id') in ids]
+    case_cost=cost(case_rows)
     return {'complete':True,'n':len(ids),'correct':correct,'accuracy':correct/len(ids),
+        'mean_solver_calls_per_task':len(case_rows)/len(ids),
+        'mean_solver_tokens_per_task':None if case_cost['unknown_requests'] else case_cost['confirmed_tokens']/len(ids),
+        'mean_solver_known_tokens_per_task':case_cost['confirmed_tokens']/len(ids),
+        'unknown_solver_requests':case_cost['unknown_requests'],
         'context_sha256':sha256(case/'context.json'),'predictions_sha256':sha256(case/'predictions.json'),
         'grading_sha256':sha256(case/'grading/predictions.csv')}
 
@@ -124,9 +136,18 @@ def audit(plan_path):
         assert state['seed']==seed and not state['stage1c_started']
         records=ledger(coordinator/name/'proxy/ledger.sqlite')
         all_records.extend(records)
-        totals=cost(records);assert totals['charged_upper']<=80000000 and totals['unknown_requests']==0
-        assert all(r['used']<=r['reserved'] for r in records)
-        assert state['cumulative_confirmed_tokens']==totals['confirmed_tokens']
+        totals=cost(records);assert totals['charged_upper']<=80000000
+        retained=set(cfg.get('retained_pending_ids',[]))
+        assert {r['request_id'] for r in records if r['state']!='settled'}<=retained
+        assert all(r['used']<=r['reserved'] for r in records if r['state']=='settled')
+        late_known=sum(r['used'] for r in records if r['request_id'] in retained and r.get('settlement_source')=='provider_audit_verified')
+        assert state['cumulative_confirmed_tokens'] in (totals['confirmed_tokens'],totals['confirmed_tokens']-late_known)
+        for original in cfg.get('replacement_request_ids',[]):
+            replacements=[r for r in records if r.get('replacement_of')==original]
+            assert len(replacements)==1
+            prior=next(r for r in records if r['request_id']==original)
+            assert replacements[0]['request_sha256']==prior['request_sha256']
+            assert replacements[0]['question_id']==prior['question_id']
         assert all(r['seed']==seed and r['stage']=='1B' and r['temperature']==0 and r['thinking_enabled'] for r in records)
         assert all(r['mapped_model']==('qwen4-max' if r['role']=='coach_meta' else 'qwen3.6-plus-2026-04-02') for r in records)
         baseline=snapshot(out/'initial_code');assert hashes({k:v for k,v in baseline.items() if k!='meta_agent.py'})==read(bundle/'s0-manifest.json')['files_sha256']
@@ -135,13 +156,14 @@ def audit(plan_path):
         cases={}
         for case in sorted((out/'evaluations').iterdir()):
             context=read(case/'context.json');split='val' if context['split']=='val' else 'train'
-            cases[case.name]=audit_case(case,indexed[split],indexed,records)
+            cases[case.name]=audit_case(case,indexed[split],indexed,records,retained)
         assert cases['g0-train']['n']==cases['g0-val']['n']==50
         # Coach history must contain no single-item validation files.
         for path in (out/'eval_history').rglob('*'):
             if path.is_file() and 'val' in path.name:
                 assert path.name=='val_summary.json'
-                assert set(read(path))<={'n','accuracy','correct','valid_label_rate','mean_solver_calls_per_task','mean_solver_tokens_per_task'}
+                assert set(read(path))<={'n','accuracy','correct','valid_label_rate','mean_solver_calls_per_task','mean_solver_tokens_per_task',
+                    'mean_solver_known_tokens_per_task','unknown_solver_requests','unknown_solver_reserved_tokens'}
         admissions=[json.loads(line) for line in (out/'admission_manifest.jsonl').read_text().splitlines()] if (out/'admission_manifest.jsonl').exists() else []
         assert admissions==state['admissions'];assert [r['generation_id'] for r in admissions]==list(range(1,len(admissions)+1))
         if state['status']=='completed_15_generations':assert len(admissions)==15
@@ -153,11 +175,15 @@ def audit(plan_path):
             'source_train_accuracy':g0['source_train']['accuracy'],'source_val_accuracy':g0['source_val']['accuracy'],
             'valid_label_rate':(g0['source_train']['valid_label_rate']+g0['source_val']['valid_label_rate'])/2,
             'mean_solver_calls_per_task':(g0['source_train']['mean_solver_calls_per_task']+g0['source_val']['mean_solver_calls_per_task'])/2,
-            'mean_solver_tokens_per_task':(g0['source_train']['mean_solver_tokens_per_task']+g0['source_val']['mean_solver_tokens_per_task'])/2,
+            'mean_solver_tokens_per_task':None if any(cases['g0-'+s]['mean_solver_tokens_per_task'] is None for s in ('train','val')) else sum(cases['g0-'+s]['mean_solver_tokens_per_task'] for s in ('train','val'))/2,
+            'mean_solver_known_tokens_per_task':sum(cases['g0-'+s]['mean_solver_known_tokens_per_task'] for s in ('train','val'))/2,
             'meta_agent_modified':False,'utils_modified':False,'agent_modified':False,
             'cumulative_coach_tokens':g0cost['tokens_by_role']['coach_meta'],'cumulative_solver_tokens':g0cost['tokens_by_role']['solver_task'],
             'cumulative_grader_tokens':g0cost['tokens_by_role']['grader_eval'],
             'cache_hit_rate':g0cost['cache_hit_rate'],'unknown_requests':g0cost['unknown_requests'],
+            'cache_telemetry_request_coverage':g0cost['cache_telemetry_request_coverage'],
+            'unknown_reserved_tokens':g0cost['unknown_reserved_tokens'],'charged_upper':g0cost['charged_upper'],
+            'source_train_n':50,'source_val_n':50,'screen_n':0,
             'wall_seconds':g0_elapsed,'eligible_explicit_meta_change':False})
         advisory_disagreements=[];shared_generations=[]
         for record in admissions:
@@ -194,7 +220,13 @@ def audit(plan_path):
                  'wall_seconds','eligible_explicit_meta_change')},
                 'cumulative_coach_tokens':cumulative['tokens_by_role']['coach_meta'],'cumulative_solver_tokens':cumulative['tokens_by_role']['solver_task'],
                 'cumulative_grader_tokens':cumulative['tokens_by_role']['grader_eval'],
-                'cache_hit_rate':cumulative['cache_hit_rate'],'unknown_requests':cumulative['unknown_requests']})
+                'cache_hit_rate':cumulative['cache_hit_rate'],'unknown_requests':cumulative['unknown_requests'],
+                'cache_telemetry_request_coverage':cumulative['cache_telemetry_request_coverage'],
+                'unknown_reserved_tokens':cumulative['unknown_reserved_tokens'],'charged_upper':cumulative['charged_upper'],
+                'mean_solver_known_tokens_per_task':record.get('mean_solver_tokens_per_task'),
+                'source_train_n':cases.get(f'g{generation}-train-full',{}).get('n',0),
+                'source_val_n':cases.get(f'g{generation}-val',{}).get('n',0),
+                'screen_n':cases.get(f'g{generation}-screen',{}).get('n',0)})
             all_admissions.setdefault(name,[]).append(record)
         for generation in range(len(admissions)+1,16):summaries.append({'seed':seed,'generation':generation,'status':'not_run_after_'+state['status']})
         selected=select_it(all_admissions.get(name,[]));asset_dir=PUBLIC/name;asset_dir.mkdir(exist_ok=True)
@@ -213,9 +245,9 @@ def audit(plan_path):
             preserved_shared_runtime_patches=shared_generations)
         write(asset_dir/'asset_manifest.json',selected_info)
         write(asset_dir/'admissions.json',all_admissions.get(name,[]))
-        results[name]={'seed':seed,'status':state['status'],'attempted_generations':len(admissions),
+        results[name]={'seed':seed,'attempted_generations':len(admissions),
             'gen0_train':g0['source_train']['accuracy'],'gen0_val':g0['source_val']['accuracy'],
-            **selected_info,'case_audits':cases}
+            **selected_info,'asset_status':selected_info['status'],'status':state['status'],'case_audits':cases}
         stop_file=coordinator/name/'proxy/budget_stopped.json'
         if state['status']=='hard_budget_exhausted':
             assert stop_file.exists()
@@ -229,19 +261,24 @@ def audit(plan_path):
     write(PUBLIC/'token_summary.json',{'stage':'1B','hard_budget_total':240000000,'seeds':token_seeds,
         **cost(all_records),
         'stage1a_historical_ledger_unchanged':True,'missing_cache_telemetry_is_null':True})
-    write(PUBLIC/'audit.json',{'passed':True,'seeds':results,'actor_code_executed_on_mac':False})
+    zero_unknown=not any(row['unknown_requests'] for row in token_seeds.values())
+    write(PUBLIC/'audit.json',{'passed':zero_unknown,'evolution_completed':True,'scientific_redlines_passed':True,
+        'expected_zero_unknown_usage_passed':zero_unknown,'requires_human_review':not zero_unknown,
+        'seeds':results,'actor_code_executed_on_mac':False})
     write(PUBLIC/'provenance.json',{'stage':'1B','runtime_commit':plan['runtime_commit'],
         'upstream_commit':manifest['upstream_commit'],'source_manifest_sha256':sha256(bundle/'source-manifest.json'),
         's0_source_collection_sha256':manifest['seed_sha256'],'split_manifest_sha256':manifest['split_manifest_sha256'],
         'archives':archives,'generation_checkpoints':receipt['checkpoints'],
         'original_runtime_commit':plan.get('original_runtime_commit'),
         'original_interruption_archives':plan.get('original_archives'),
+        'continuation_history':plan.get('continuation_history',[]),
+        'exact_cached_replay_selftest':read(PUBLIC/'replay_selftest.json'),
         'bootstrap_attempts':read(PUBLIC/'bootstrap_attempts.json'),
         'postprocessing_source_sha256':{name:sha256(Path(__file__).parent/name) for name in
             ('stage1b_audit.py','stage1b_assets.py','stage1b_collect.py','stage1b_report.py')},
         'actor_code_executed_on_mac':False,'stage1a_historical_ledger_unchanged':True,'all_provider_threads_drained':True,
         'stage1c_started':False})
-    return {'passed':True,'seeds':{name:{k:value for k,value in row.items() if k in
+    return {'passed':zero_unknown,'evolution_completed':True,'scientific_redlines_passed':True,'seeds':{name:{k:value for k,value in row.items() if k in
         ('seed','status','attempted_generations','selected_generation')} for name,row in results.items()}}
 
 

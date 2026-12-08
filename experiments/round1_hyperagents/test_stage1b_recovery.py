@@ -109,6 +109,22 @@ class TrafficGateTests(unittest.TestCase):
         gate=self.gate()
         with self.assertRaises(RateBoundExceedsQuota):gate.try_acquire('fixture',101)
 
+    def test_older_large_request_cannot_be_starved_by_new_small_requests(self):
+        import threading,time
+        gate=self.gate();active=gate.try_acquire('fixture',50)
+        order=[];large_cancel=threading.Event()
+        def acquire_large():
+            permit=gate.acquire('fixture',100,large_cancel.is_set)
+            order.append('large');gate.finish(permit,actual=0)
+        thread=threading.Thread(target=acquire_large);thread.start()
+        deadline=time.monotonic()+2
+        while not gate.waiters['fixture'] and time.monotonic()<deadline:time.sleep(.001)
+        self.assertTrue(gate.waiters['fixture'])
+        self.assertIsNone(gate.try_acquire('fixture',1))
+        gate.finish(active,actual=0);thread.join(timeout=2)
+        self.assertFalse(thread.is_alive());self.assertEqual(order,['large'])
+        self.assertIsNotNone(gate.try_acquire('fixture',1))
+
 
 class ExactReplayTests(unittest.TestCase):
     def test_exact_response_is_reused_once_and_altered_request_never_dispatches(self):
@@ -143,6 +159,20 @@ class ExactReplayTests(unittest.TestCase):
             with self.assertRaises(AssertionError):rpc.call(body,'solver_task','fixture',context,None)
             saved=json.loads(rpc.audit_path.read_text());self.assertTrue(saved['exact_response_replay'])
             self.assertEqual(saved['accounting']['request_id'],'original')
+
+    def test_validation_response_is_replayed_without_provider_dispatch(self):
+        body={'model':'solver_qwen','messages':[{'role':'user','content':'Synthetic validation'}]}
+        context={'question_id':'validation-fixture','generation_id':0,'split':'val'}
+        envelope={'status':200,'payload':{},'accounting':{'state':'settled','request_id':'original-val','usage':{'total_tokens':3}}}
+        cfg={'seed':42,'slots':[],'start_slot':100,'replay_by_question':{'validation-fixture':{
+            'body_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest(),
+            'get':'https://fixture.invalid/response','request_id':'original-val','original_slot':50}}}
+        with tempfile.TemporaryDirectory() as directory:
+            rpc=RPC(cfg,Path(directory)/'audit.jsonl')
+            with patch.object(rpc.opener,'open',return_value=io.BytesIO(json.dumps(envelope).encode())):
+                self.assertEqual(rpc.call(body,'solver_task','fixture',context,None),envelope)
+            self.assertEqual(rpc.slot,100)
+            self.assertEqual(json.loads(rpc.audit_path.read_text())['split'],'val')
 
     def test_prior_failed_dispatch_consumes_one_of_the_eight_question_calls(self):
         class Fixture:

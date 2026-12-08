@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tests": 68,
+  "seconds": 5.538,
+  "log_sha256": "b0aaf7318093912f53a987866016d22564416a2d563b87e3c6772d7cf69191c0",
+  "regressions": [
+    "FIFO prevents newer small calls starving older large calls",
+    "cached validation response reuses exact original ID and slot",
+    "legacy unknown use stays null; no release of reservations"
+  ],
+  "actor_code_executed_on_mac": false
+}

@@ -127,7 +127,7 @@ class Runtime:
         item={'id':ident,'inputs':self.formatter.format_input_dict(row)}
         write(input_dir/'item.json',{'item':item,'source_hashes':firewall.hashes(firewall.snapshot(source))})
         context={'generation_id':generation,'split':split,'question_id':ident}
-        prior=(self.config.get('prior_failed_accounting') or {}).get(ident,[]) if generation==0 and split=='train' else []
+        prior=(self.config.get('prior_failed_accounting') or {}).get(ident,[]) if generation==0 and split in ('train','val') else []
         assert len(prior)<=8
         gateway=start(self.rpc,folder/'proxy','solver_task',self.config['run_id']+f'-g{generation}-{split}',
                       context,'solver_qwen',8-len(prior),prior_accounting=prior)
@@ -163,7 +163,7 @@ class Runtime:
         elif stats['policy_rejections']:
             result.update(prediction=None,status='actor_request_policy_error')
         result['usage']=stats
-        replay=(self.config.get('replay_by_question') or {}).get(ident) if generation==0 and split=='train' else None
+        replay=(self.config.get('replay_by_question') or {}).get(ident) if generation==0 and split in ('train','val') else None
         if replay and replay.get('has_original_prediction') and result.get('status')=='completed':
             if result.get('prediction')!=replay['original_prediction']:
                 result.update(prediction=None,status='infrastructure_error');self.rpc.failed.set()

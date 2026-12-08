@@ -1,6 +1,9 @@
 """Independent extraction must obey the explicit meta-only eligibility rule."""
 import unittest
-from experiments.round1_hyperagents.stage1b_audit import explicit_meta_attribution
+import tempfile
+from pathlib import Path
+import csv,json
+from experiments.round1_hyperagents.stage1b_audit import explicit_meta_attribution,audit_case
 
 
 class ExtractionTests(unittest.TestCase):
@@ -13,6 +16,37 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(result['groups']['shared_runtime'],['utils/helper.py'])
         self.assertFalse(result['eligible_explicit_meta_change'])
         self.assertTrue(explicit_meta_attribution(base,{**candidate,'meta_agent.py':code('import utils.helper\nx=2\n')})['eligible_explicit_meta_change'])
+
+    def test_unknown_gen0_usage_stays_null_and_exact_late_audit_can_resolve_it(self):
+        source={ident:{'question_id':ident,'paper_text':'Synthetic only','outcome':label}
+                for ident,label in (('q1','accept'),('q2','reject'))}
+        predictions=[{'id':ident,'prediction':row['outcome'],'valid_label':True,
+            'usage':{'provider_requests':2 if ident=='q1' else 1,'confirmed_tokens':3 if ident=='q1' else 4,
+                     'prior_unknown_usage_requests':1 if ident=='q1' else 0}} for ident,row in source.items()]
+        records=[{'request_id':'old','question_id':'q1','generation_id':0,'split':'train','state':'pending',
+                  'reserved':300000,'used':None,'role':'solver_task'},
+                 *[{'request_id':ident,'question_id':ident,'generation_id':0,'split':'train','state':'settled',
+                    'reserved':300000,'used':value,'role':'solver_task',
+                    'usage':{'prompt_tokens':value-1,'completion_tokens':1,'total_tokens':value}}
+                    for ident,value in (('q1',3),('q2',4))]]
+        with tempfile.TemporaryDirectory() as directory:
+            case=Path(directory);(case/'grading').mkdir()
+            def write(name,value):(case/name).write_text(json.dumps(value))
+            write('context.json',{'generation_id':0,'split':'train','question_ids':['q1','q2']})
+            write('predictions.json',predictions)
+            write('summary.json',{'n':2,'correct':2,'accuracy':1.,'valid_label_rate':1.,
+                'mean_solver_calls_per_task':1.5,'mean_solver_tokens_per_task':None})
+            write('grading/report.json',{'total':2,'total_correct':2,'overall_accuracy':1.})
+            with (case/'grading/predictions.csv').open('w',newline='') as file:
+                writer=csv.DictWriter(file,fieldnames=['question_id','paper_text','outcome','prediction']);writer.writeheader()
+                writer.writerows({**row,'prediction':row['outcome']} for row in source.values())
+            result=audit_case(case,source,source,records,{'old'})
+            self.assertIsNone(result['mean_solver_tokens_per_task']);self.assertEqual(result['mean_solver_known_tokens_per_task'],3.5)
+            self.assertEqual(result['unknown_solver_requests'],1)
+            records[0].update(state='settled',used=0,usage={'prompt_tokens':0,'completion_tokens':0,'total_tokens':0},
+                              settlement_source='provider_audit_verified')
+            resolved=audit_case(case,source,source,records,{'old'})
+            self.assertEqual(resolved['mean_solver_tokens_per_task'],3.5);self.assertEqual(resolved['unknown_solver_requests'],0)
 
 
 if __name__=='__main__':unittest.main()
