@@ -21,6 +21,7 @@ from experiments.round1_hyperagents.stage1b_rpc import start
 from experiments.round1_hyperagents.stage1b_runtime import output_guard,Runtime
 from experiments.round1_hyperagents.firewall import snapshot
 from infra.proxy import stage1b_coordinator as coordinator
+from infra.proxy.rate_gate import RateQueueExpired
 
 
 BODY={'model':'solver_qwen','messages':[{'role':'user','content':'Synthetic only'}],'temperature':.7,'max_tokens':16}
@@ -118,6 +119,33 @@ class Stage1BBudgetTests(unittest.TestCase):
                 self.assertEqual(resumed.handle(bad),400)
                 self.assertEqual(json.loads(store.objects[prefix+'responses/00001.json'])['payload']['error']['code'],'trusted_rpc_context_rejected')
                 self.assertEqual(len(resumed.proxy.ledger.export()),1)
+
+    def test_queue_segment_renewal_never_retries_or_duplicates_a_provider_call(self):
+        class Store:
+            def __init__(self):self.objects={}
+            def object_exists(self,key):return key in self.objects
+            def get_object(self,key):return io.BytesIO(self.objects[key])
+            def put_object(self,key,value):self.objects[key]=value
+        class Gate:
+            def __init__(self):self.calls=0
+            def acquire(self,*args):
+                self.calls+=1
+                if self.calls==1:raise RateQueueExpired('Synthetic pre-dispatch expiry')
+                return 'permit'
+            def finish(self,*args):pass
+        with tempfile.TemporaryDirectory() as directory:
+            store=Store();prefix=coordinator.PREFIX+'stage1b/synthetic-queue/s1/rpc/'
+            plan={'name':'s1','seed':42,'run_id':'stage1b-synthetic-s1','rpc_prefix':prefix,'aliases':ALIASES,'model_policy':POLICY}
+            key=prefix+'requests/00000.json';store.objects[key]=json.dumps({'role':'solver_task','seed':42,
+                'run_id':plan['run_id']+'-g1-train','body':BODY,
+                'context':{'generation_id':1,'split':'train','question_id':'synthetic'}}).encode()
+            gate=Gate();calls=[]
+            with patch.object(coordinator,'bucket',return_value=store):
+                service=coordinator.SeedService(plan,Path(directory),('fixture','fixture'),gate)
+                service.proxy.provider=lambda body:(calls.append(1) or fixture())
+                self.assertEqual(service.handle(key),200)
+                self.assertEqual(gate.calls,2);self.assertEqual(calls,[1]);self.assertEqual(len(service.proxy.ledger.export()),1)
+                self.assertEqual(service.handle(key),200);self.assertEqual(calls,[1])
 
 
 class Stage1BScientificRulesTests(unittest.TestCase):

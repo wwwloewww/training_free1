@@ -14,7 +14,7 @@ import oss2
 from infra.oss import bucket, PREFIX
 from infra.proxy.ledger import BudgetExhausted
 from infra.proxy.service import Proxy, load_api
-from infra.proxy.rate_gate import RateGate
+from infra.proxy.rate_gate import RateGate,RateQueueExpired
 
 
 def transport(fn):
@@ -97,12 +97,21 @@ class SeedService:
                 assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==original['request_sha256']
                 context={**context,'replacement_of':replacement}
             context={**context,'rpc_slot':rpc_slot}
+            admission_began=time.monotonic()
             while envelope is None:
                 try:
                     response=self.proxy.dispatch(body,role,payload['run_id'],self.plan['seed'],
                         requested_model=payload.get('requested_model'),context=context)
                     with self.proxy.lock:row=next(r for r in self.proxy.ledger.export() if r.get('rpc_slot')==rpc_slot)
                     envelope={'status':200,'payload':response,'accounting':accounting(self.proxy,row)}
+                except RateQueueExpired:
+                    # No reservation or provider call exists. Renew only the
+                    # admission queue, never an inference or SDK request.
+                    with self.proxy.lock:
+                        assert not any(r.get('rpc_slot')==rpc_slot for r in self.proxy.ledger.export())
+                    if time.monotonic()-admission_began<3600 and not self.proxy.infrastructure_stopped and not self.proxy.budget_stopped:
+                        continue
+                    envelope={'status':502,'payload':{'error':{'code':'pre_dispatch_admission_deadline'}},'accounting':None}
                 except BudgetExhausted:
                     with self.proxy.lock:active=bool(self.proxy.active_reservations)
                     if active:

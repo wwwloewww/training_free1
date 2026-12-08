@@ -8,6 +8,7 @@ from datetime import datetime
 
 class RateBoundExceedsQuota(RuntimeError):pass
 class RateWaitCancelled(RuntimeError):pass
+class RateQueueExpired(RateWaitCancelled):pass
 
 
 class RateGate:
@@ -55,7 +56,7 @@ class RateGate:
                     if stopped():raise RateWaitCancelled('Seed stopped before traffic admission')
                     permit=self.try_acquire(model,upper,ticket)
                     if permit:return permit
-                    if self.clock()>=deadline:raise RateWaitCancelled('Bounded traffic queue expired without dispatch')
+                    if self.clock()>=deadline:raise RateQueueExpired('Bounded traffic queue segment expired without dispatch')
                     self.condition.wait(timeout=.5)
             finally:
                 self.waiters[model].remove(ticket);self.condition.notify_all()
