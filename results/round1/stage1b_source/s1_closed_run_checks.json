@@ -1,0 +1,120 @@
+{
+  "seed": 42,
+  "generations_closed": 15,
+  "cases_independently_audited": 34,
+  "all_scores_and_solver_call_counts_match": true,
+  "all_parent_rng_transitions_match": true,
+  "screen_answers_reused_exactly": true,
+  "all_coach_limits_verified": true,
+  "confirmed_tokens": 36265141,
+  "unknown_requests": 8,
+  "actor_code_executed_on_mac": false,
+  "it_selection_or_extraction_performed": false,
+  "coach_audits": {
+    "1": {
+      "provider_calls": 15,
+      "tool_calls": 13,
+      "resumed": false
+    },
+    "2": {
+      "provider_calls": 29,
+      "tool_calls": 28,
+      "resumed": false
+    },
+    "3": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": false
+    },
+    "4": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": false
+    },
+    "5": {
+      "provider_calls": 17,
+      "tool_calls": 15,
+      "resumed": false
+    },
+    "6": {
+      "provider_calls": 19,
+      "tool_calls": 16,
+      "resumed": false
+    },
+    "7": {
+      "provider_calls": 17,
+      "tool_calls": 15,
+      "resumed": false
+    },
+    "8": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": true,
+      "old_tools_reexecuted": 0,
+      "original_provider_dispatch": false,
+      "first_body_sha256": "321b355b347cec1951b386168fb4f0bb546447e991254ec94f61f3d96a36a5f3",
+      "host_call_cap_correctly_rejected_candidate": true
+    },
+    "9": {
+      "provider_calls": 35,
+      "tool_calls": 32,
+      "resumed": false
+    },
+    "10": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": false
+    },
+    "11": {
+      "provider_calls": 29,
+      "tool_calls": 28,
+      "resumed": false
+    },
+    "12": {
+      "provider_calls": 27,
+      "tool_calls": 26,
+      "resumed": false
+    },
+    "13": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": false
+    },
+    "14": {
+      "provider_calls": 20,
+      "tool_calls": 18,
+      "resumed": false
+    },
+    "15": {
+      "provider_calls": 40,
+      "tool_calls": 31,
+      "resumed": false
+    }
+  },
+  "stage1b_overall_completed": false,
+  "remaining_seeds": [
+    "s2",
+    "s3"
+  ],
+  "native_task_id": "01a25576ff41c26578fedd8d4b9aa873",
+  "native_task_status": "SUCCESS",
+  "native_application_status": "FINISHED",
+  "native_worker_exit_code": 0,
+  "runtime_commit": "7ff4b35f64c48f682bf5b7e410d50c184bb24371",
+  "resources": {
+    "cpu": 12,
+    "gpu": 0,
+    "memory_mb": 24576
+  },
+  "archives": {
+    "main": {
+      "sha256": "07caf45ecccbfd8f56c9abe02e8ccfbb68cbf4388368007e31b10a29e9f4dc85",
+      "verified": true
+    },
+    "s1": {
+      "sha256": "e7cf42623e4f7ee35ed26e73e54a80cdd74a6580d6ef45d351e9a0338355c878",
+      "verified": true
+    }
+  },
+  "audit_source_sha256": "385722c2ed487e97231b67f3a0563a4a4f93166eae41b922bb3f6587e49bbe57"
+}
