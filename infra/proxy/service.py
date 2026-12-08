@@ -12,9 +12,10 @@ import time
 import urllib.error
 import urllib.request
 from infra.proxy.ledger import BudgetExhausted, Ledger
-from infra.proxy.streaming import collect_sse, StreamWallTimeout
+from infra.proxy.streaming import collect_sse, StreamWallTimeout, IncompleteStream
 from infra.proxy.request_bounds import request_bound
 from infra.proxy.rate_gate import RateWaitCancelled
+from infra.proxy.recovery_policy import closed_response_failure
 
 ROLES = {'coach_meta', 'solver_task', 'grader_eval'}
 MODELS = {'qwen4-max','qwen3.6-plus','qwen3.6-plus-2026-04-02','glm-5',
@@ -88,8 +89,7 @@ class Proxy:
             failures={json.loads(line)['request_id']:json.loads(line) for line in self.audit.read_text().splitlines()
                       if json.loads(line).get('event')=='unknown_or_failed'} if self.audit.exists() else {}
             for ident in self.retained_pending_ids:
-                assert ident in all_rows and failures[ident]['error_type']=='HTTPError'
-                assert failures[ident].get('partial_transport') is None
+                assert ident in all_rows and closed_response_failure(failures[ident])
             self.infrastructure_stopped=any(r['state']=='pending' and r['request_id'] not in self.retained_pending_ids
                                             for r in all_rows.values())
         for record in self.ledger.export():
@@ -115,10 +115,19 @@ class Proxy:
         if self.stage=='1B':headers['X-DashScope-Custom-Data']=self.local.request_id
         request = urllib.request.Request(self.base_url+'/chat/completions',
                   data=json.dumps(body).encode(), headers=headers)
-        with self.opener.open(request,timeout=600) as response:
-            value=collect_sse(response,max_seconds=wall,started=started)
-            if self.stage=='1B':value['_provider_request_id']=response.headers.get('x-request-id')
-            return value
+        try:
+            with self.opener.open(request,timeout=600) as response:
+                value=collect_sse(response,max_seconds=wall,started=started)
+                if self.stage=='1B':value['_provider_request_id']=response.headers.get('x-request-id')
+                return value
+        except IncompleteStream as error:
+            # The context is already closed here. Preserve diagnostics only;
+            # incomplete usage remains unknown and its full reservation stays.
+            if self.stage=='1B':
+                error.transport={**(getattr(error,'transport',None) or {}),'response_closed':True,
+                    'upstream_http_status':getattr(response,'status',None),
+                    'provider_request_id':response.headers.get('x-request-id')}
+            raise
 
     def record_http_failure(self,error,rid):
         """Persist the response, never infer usage or erase its reservation."""
@@ -239,9 +248,11 @@ class Proxy:
                 if permit:self.rate_gate.cancel(permit)
                 raise RuntimeError('seed_infrastructure_stopped')
             replacement=meta.get('replacement_of')
-            if replacement and any(r.get('replacement_of')==replacement for r in self.ledger.export()):
-                if permit:self.rate_gate.cancel(permit)
-                raise ValueError('A prior failed request already has its single bounded replacement')
+            if replacement:
+                prior_rows=self.ledger.export();original=next((r for r in prior_rows if r['request_id']==replacement),None)
+                if original is None or original.get('replacement_of') or any(r.get('replacement_of')==replacement for r in prior_rows):
+                    if permit:self.rate_gate.cancel(permit)
+                    raise ValueError('A failed request permits one replacement, never a replacement chain')
             child_id = child.reserve(child_bound, meta) if child is not None else None
             try:rid = self.ledger.reserve(reserved_bound, meta)
             except BudgetExhausted:
@@ -296,7 +307,11 @@ class Proxy:
             if self.stage=='1B' and isinstance(e,urllib.error.HTTPError):
                 try:http_details=self.record_http_failure(e,rid)
                 except Exception as log_error:http_details={'http_failure_recording_error':type(log_error).__name__}
-            if permit and not rate_finished:self.rate_gate.finish(permit,terminal=isinstance(e,urllib.error.HTTPError))
+            if self.stage=='1B' and isinstance(e,IncompleteStream):
+                transport=getattr(e,'transport',None) or {}
+                http_details={'upstream_http_status':transport.get('upstream_http_status'),
+                    'provider_request_id':transport.get('provider_request_id'),'upstream_error_code':transport.get('provider_error_code')}
+            if permit and not rate_finished:self.rate_gate.finish(permit,terminal=isinstance(e,(urllib.error.HTTPError,IncompleteStream)))
             with self.lock:
                 state = self.ledger.db.execute('SELECT state,used FROM events WHERE id=?',(rid,)).fetchone()
                 if self.stage=='1B' and state[0]!='settled' and isinstance(e,Exception):

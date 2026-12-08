@@ -204,7 +204,10 @@ def main():
                 train={'n':50,'accuracy':graded['overall_accuracy'],'correct':graded['total_correct'],
                     'valid_label_rate':sum(p['valid_label'] for p in full_predictions)/50,
                     'mean_solver_calls_per_task':(screened['solver_calls']+rest['solver_calls'])/50,
-                    'mean_solver_tokens_per_task':(screened['solver_tokens']+rest['solver_tokens'])/50,
+                    'mean_solver_tokens_per_task':None if screened.get('unknown_solver_requests',0)+rest.get('unknown_solver_requests',0) else (screened['solver_tokens']+rest['solver_tokens'])/50,
+                    'mean_solver_known_tokens_per_task':(screened['solver_tokens']+rest['solver_tokens'])/50,
+                    'unknown_solver_requests':screened.get('unknown_solver_requests',0)+rest.get('unknown_solver_requests',0),
+                    'unknown_solver_reserved_tokens':screened.get('unknown_solver_reserved_tokens',0)+rest.get('unknown_solver_reserved_tokens',0),
                     'case':full_case.relative_to(out).as_posix(),
                     'source_cases':[Path(screened['case']).name,Path(rest['case']).name]}
                 write(full_case/'summary.json',train)
@@ -214,7 +217,8 @@ def main():
                     source_val_accuracy=val['accuracy'],valid_label_rate=(train['valid_label_rate']+val['valid_label_rate'])/2,
                     source_train=train,source_val=val,
                     mean_solver_calls_per_task=(train['mean_solver_calls_per_task']+val['mean_solver_calls_per_task'])/2,
-                    mean_solver_tokens_per_task=(train['mean_solver_tokens_per_task']+val['mean_solver_tokens_per_task'])/2)
+                    mean_solver_tokens_per_task=None if any(case['mean_solver_tokens_per_task'] is None for case in (train,val)) else (train['mean_solver_tokens_per_task']+val['mean_solver_tokens_per_task'])/2,
+                    mean_solver_known_tokens_per_task=sum(case.get('mean_solver_known_tokens_per_task',case['mean_solver_tokens_per_task']) for case in (train,val))/2)
             else:
                 record.update(status='screen_failed',valid_label_rate=screened['valid_label_rate'],
                     mean_solver_calls_per_task=screened['mean_solver_calls_per_task'],mean_solver_tokens_per_task=screened['mean_solver_tokens_per_task'])

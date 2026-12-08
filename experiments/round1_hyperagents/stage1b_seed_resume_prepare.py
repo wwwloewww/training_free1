@@ -9,6 +9,7 @@ import sys
 import shutil
 import oss2
 from infra.oss import bucket,PREFIX
+from infra.proxy.recovery_policy import closed_response_failure
 from .stage1b_resume_prepare import read,rows
 from .stage1b_collect import sha256
 from .firewall import snapshot,hashes
@@ -46,6 +47,7 @@ def main():
     coordinator=Path(old.get('coordinator_root',args.from_plan.parent/'coordinator'))
     if not args.coordinator_plan:
         lock=(coordinator/'coordinator.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        assert (coordinator/'final.json').exists(), 'Offline recovery requires a fully drained prior coordinator'
     else:
         host_plan=read(args.coordinator_plan);assert Path(host_plan['coordinator_root'])==coordinator
     ledgers={};pending={}
@@ -58,7 +60,7 @@ def main():
                   if r.get('event')=='unknown_or_failed'}
         pending[seed]=[r['request_id'] for r in ledgers[seed] if r['state']=='pending']
         for ident in pending[seed]:
-            assert failures[ident]['error_type']=='HTTPError' and failures[ident].get('partial_transport') is None
+            assert closed_response_failure(failures[ident])
         if seed!=name:assert set(pending[seed])<=set(item.get('retained_pending_ids',[])), 'Another seed also needs explicit recovery'
     active_records=[r for r in ledgers[name] if r['generation_id']==generation and r['role']==('coach_meta' if coach else 'solver_task')]
     assert active_records and all(r['split'] in (('coach',) if coach else ('train','val','screen')) for r in active_records)
@@ -76,7 +78,9 @@ def main():
         stopped=read(coordinator/name/'responses'/f'{failed_slot:05d}.json')
         assert stopped['status']==502 and stopped.get('accounting') is None and stopped['payload']['error']['code']=='RateBoundExceedsQuota'
         assert not any(r['rpc_slot']==name+f':{failed_slot:05d}' for r in ledgers[name])
-    if generation:assert all(r['state']=='settled' for r in active_records), 'This post-coach path supports pre-dispatch failures only'
+    if generation:
+        assert all(r['state']=='settled' or r['request_id'] in pending[name] for r in active_records)
+        assert not coach or all(r['state']=='settled' for r in active_records)
     subprocess.run([sys.executable,'-m','experiments.round1_hyperagents.stage1b_prepare','--run-id',args.run_id],cwd=ROOT,check=True)
     target=ROOT/'work/stage1b'/args.run_id;plan=read(target/'plan.json');bundle=Path(plan['bundle'])
     private=read(bundle/'private-stage1b.json');store=bucket()
@@ -115,7 +119,7 @@ def main():
                     prior.setdefault(ident,[]).append({'request_id':row['request_id'],'state':row['state'],
                         'reserved':row['reserved'],'usage':row.get('usage')})
                     if ident not in positive_ids:
-                        assert row['request_id'] not in mapped
+                        assert row['request_id'] not in mapped and not row.get('replacement_of'), 'No replacement chains'
                         replacement[ident]={'request_id':row['request_id'],'body_sha256':row['request_sha256']}
             cfg.update(resume_gen0=generation==0,resume_evolution=generation>0,resume_generation=generation,
                 replay_generation=generation,reuse_complete_gen0_cases=generation==0,start_slot=start,replay_by_question=replay,
@@ -147,6 +151,7 @@ def main():
     origins[name]=str((target/'plan.json').resolve())
     plan.update(mode='single_seed_coach_continuation' if coach else 'single_seed_evaluation_continuation' if generation else 'single_seed_gen0_continuation',active_seed_names=[name],seeds=plans,
         coordinator_root=str(coordinator.resolve()),rate_limits=old['rate_limits'],
+        serialize_oversized_traffic_bounds=current.get('serialize_oversized_traffic_bounds',False),
         worker_status_keys=list(dict.fromkeys([*current.get('worker_status_keys',[current['status_key']]),plan['status_key']])),
         seed_result_origins=origins,parent_worker_plan=str(args.from_plan.resolve()),
         prior_seed_archive={'name':name,'sha256':sha256(args.seed_archive),'producer_sha_check_pending':not producer_checked},
@@ -157,6 +162,7 @@ def main():
     if args.coordinator_plan:
         assert set(plan['worker_status_keys'])==set(host_plan['worker_status_keys'])
         plan['coordinator_runtime_commit']=host_plan['coordinator_runtime_commit']
+        plan['serialize_oversized_traffic_bounds']=host_plan.get('serialize_oversized_traffic_bounds',False)
     assert rows(coordinator/name/'proxy/ledger.sqlite')==ledgers[name], 'Stopped seed ledger changed during preparation'
     (target/'plan.json').write_text(json.dumps(plan,indent=2)+'\n')
     print(json.dumps({'prepared':True,'active_seeds':[name],'replayed_or_reused_responses':len(replay),

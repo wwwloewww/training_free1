@@ -1,0 +1,25 @@
+{
+  "scope": "Unit/synthetic recovery checks, separate from scientific acceptance",
+  "passed": true,
+  "tests": 64,
+  "seconds": 5.039,
+  "new_bailian_calls": 0,
+  "actor_code_executed_on_mac": false,
+  "log_sha256": "7d4705929c0790871781bf7de0d6c58fb3f2bc4058e2a89fdc19a6c39edbd9a1",
+  "source_sha256": {
+    "infra/proxy/recovery_policy.py": "9bdb281b855b0db33adf704afc54ee9ed55f63e20d7a60b61c7b794fa2da07b3",
+    "infra/proxy/service.py": "4c2b737eaf259de7a958b4ef788de745e2d01b4b4891dda98924a0049c026cb5",
+    "infra/proxy/stage1b_coordinator.py": "45ce11c7e62613fc6a518ae10e9f9c9478a048fdaa188a0a262ac335bd1f80ea",
+    "infra/proxy/streaming.py": "4e59cb7f291bd224da0ccc18b0c21575f7718a9a441e08fbacdb4910d7bf26c2",
+    "experiments/round1_hyperagents/stage1b_driver.py": "260a44e7b5be2f1288ecd7f28361289acc551289c2675b6f4c58a149363aec4b",
+    "experiments/round1_hyperagents/stage1b_seed_resume_prepare.py": "9c43a9ac7dd03d1e8fd117ec46335b131bce3c832d5b7076eb21b41d15f0cb17",
+    "experiments/round1_hyperagents/stage1b_audit.py": "635f13fa5fcb7ca24f7a8b33d90b7214948862a620bb8f3848d3c42a54affa8a"
+  },
+  "checks": [
+    "Closed SSE response retains full unknown reservation and provider diagnostics",
+    "Exactly one context/body/generation-bound replacement; replacement chains forbidden",
+    "Unknown generation mean tokens stays null; confirmed lower bound separate",
+    "Prior candidate, parent, RNG and completed results preserved without coach reexecution",
+    "Existing host budget, transport, evaluator and source isolation regressions"
+  ]
+}

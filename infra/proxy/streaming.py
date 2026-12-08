@@ -1,5 +1,6 @@
 """Read provider SSE inside the trusted proxy; require exact final usage."""
 import json
+import re
 import time
 
 
@@ -21,6 +22,15 @@ def collect_sse(response, max_seconds=1200, started=None):
     chunks = 0
     first = None
     saw_done = False
+    def incomplete(message,provider_error=None):
+        error=IncompleteStream(message)
+        code=provider_error.get('code') if isinstance(provider_error,dict) else None
+        error.transport={'stream_chunks':chunks,'first_chunk_ms':first,'usage_observed':usage is not None,
+            'finish_observed':finish is not None,'stream_done_seen':saw_done,'failure_reason':message,
+            'partial_content_characters':sum(map(len,content)),
+            'partial_reasoning_characters':sum(map(len,reasoning)),
+            'provider_error_code':code if isinstance(code,str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',code) else None}
+        return error
     for raw in response:
         if time.monotonic() - began > max_seconds:
             error=StreamWallTimeout('Provider stream exceeded bounded wall time')
@@ -36,7 +46,7 @@ def collect_sse(response, max_seconds=1200, started=None):
             continue
         event = json.loads(payload)
         if event.get('error'):
-            raise IncompleteStream('Provider returned an error in SSE')
+            raise incomplete('Provider returned an error in SSE',event['error'])
         chunks += 1
         if first is None:
             first = round((time.monotonic() - began) * 1000)
@@ -46,10 +56,10 @@ def collect_sse(response, max_seconds=1200, started=None):
             usage = event['usage']
         for choice in event.get('choices', []):
             if choice.get('index', 0) != 0:
-                raise IncompleteStream('Unexpected multiple completions')
+                raise incomplete('Unexpected multiple completions')
             delta = choice.get('delta', {})
             if delta.get('tool_calls') or delta.get('function_call'):
-                raise IncompleteStream('Native tools are outside the text-only protocol')
+                raise incomplete('Native tools are outside the text-only protocol')
             if delta.get('content'):
                 content.append(delta['content'])
             if delta.get('reasoning_content'):
@@ -57,7 +67,7 @@ def collect_sse(response, max_seconds=1200, started=None):
             if choice.get('finish_reason') is not None:
                 finish = choice['finish_reason']
     if usage is None or finish is None:
-        raise IncompleteStream('Missing exact final usage or completion marker')
+        raise incomplete('Missing exact final usage or completion marker')
     # Some providers close immediately after the usage packet without DONE.
     # Usage + finish are authoritative; DONE is separate transport telemetry.
     return {'id': identity, 'object': 'chat.completion', 'model': model,

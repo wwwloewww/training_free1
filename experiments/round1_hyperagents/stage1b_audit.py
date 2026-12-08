@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import tarfile
 from .stage1b_assets import classify
+from infra.proxy.recovery_policy import closed_response_failure
 from .stage1b_rules import balanced_screen,select_it,screen_passed
 from .firewall import snapshot,hashes
 from .stage1b_collect import sha256
@@ -192,10 +193,10 @@ def audit(plan_path):
         for row in records:
             if row['state']=='settled':continue
             failure=failures[row['request_id']]
-            assert failure['error_type']=='HTTPError' and failure.get('partial_transport') is None
+            assert closed_response_failure(failure)
             unknown_manifest.append({**{key:row[key] for key in
                 ('request_id','seed','generation_id','split','question_id','role','mapped_model','request_sha256','timestamp_utc')},
-                'transport_attempt_closed':True,'usage_state':'unresolved','reserved_tokens':row['reserved'],
+                'transport_attempt_closed':True,'transport_failure_type':failure['error_type'],'usage_state':'unresolved','reserved_tokens':row['reserved'],
                 'prompt_tokens':None,'completion_tokens':None,'total_tokens':None,'cached_tokens':None,
                 'http_status':failure.get('upstream_http_status'),'provider_request_id':failure.get('provider_request_id'),
                 'latency_ms':failure.get('latency_ms'),
@@ -307,7 +308,7 @@ def audit(plan_path):
                 'cache_hit_rate':cumulative['cache_hit_rate'],'unknown_requests':cumulative['unknown_requests'],
                 'cache_telemetry_request_coverage':cumulative['cache_telemetry_request_coverage'],
                 'unknown_reserved_tokens':cumulative['unknown_reserved_tokens'],'charged_upper':cumulative['charged_upper'],
-                'mean_solver_known_tokens_per_task':record.get('mean_solver_tokens_per_task'),
+                'mean_solver_known_tokens_per_task':record.get('mean_solver_known_tokens_per_task',record.get('mean_solver_tokens_per_task')),
                 'source_train_n':cases.get(f'g{generation}-train-full',{}).get('n',0),
                 'source_val_n':cases.get(f'g{generation}-val',{}).get('n',0),
                 'screen_n':cases.get(f'g{generation}-screen',{}).get('n',0)})

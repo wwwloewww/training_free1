@@ -20,7 +20,10 @@ class EvaluationResumeTests(unittest.TestCase):
     def test_interrupted_coach_continues_once_with_same_parent_rng_and_prior_workspace(self):
         self.run_resume_case(coach=True)
 
-    def run_resume_case(self,coach=False):
+    def test_post_coach_unknown_usage_propagates_null_but_preserves_known_lower_bound(self):
+        self.run_resume_case(unknown=True)
+
+    def run_resume_case(self,coach=False,unknown=False):
         modules={name:importlib.import_module('experiments.round1_hyperagents.'+name) for name in
                  ('firewall','edit_policy','eval_access_watch','stage1b_assets','stage1b_rules','stage1b_rpc','stage1b_runtime')}
         spec=importlib.util.spec_from_file_location('synthetic_resume_driver',Path(__file__).with_name('stage1b_driver.py'))
@@ -80,7 +83,8 @@ class EvaluationResumeTests(unittest.TestCase):
                     (out/'evaluations'/tag).mkdir(parents=True,exist_ok=True)
                     if split=='val':rpc.exhausted.set()
                     return ({'n':len(rows),'accuracy':.5,'correct':len(rows)//2,'valid_label_rate':1,
-                        'mean_solver_calls_per_task':1,'mean_solver_tokens_per_task':1,'solver_calls':len(rows),
+                        'mean_solver_calls_per_task':1,'mean_solver_tokens_per_task':None if unknown and split=='val' else 1,
+                        'mean_solver_known_tokens_per_task':1,'unknown_solver_requests':1 if unknown and split=='val' else 0,'solver_calls':len(rows),
                         'solver_tokens':len(rows),'case':'evaluations/'+tag},
                         [{'id':r['question_id'],'prediction':'accept','valid_label':True} for r in rows])
                 def grade(self,*args):return {'overall_accuracy':.5,'total_correct':25}
@@ -97,6 +101,9 @@ class EvaluationResumeTests(unittest.TestCase):
                 self.assertEqual(status,0,json.loads((out/'seed_state.json').read_text()).get('error_message'))
             result=json.loads((out/'seed_state.json').read_text())
             self.assertEqual(len(result['admissions']),2)
+            if unknown:
+                self.assertIsNone(result['admissions'][-1]['mean_solver_tokens_per_task'])
+                self.assertEqual(result['admissions'][-1]['mean_solver_known_tokens_per_task'],1)
             self.assertEqual(result['admissions'][-1]['parent_id'],'1')
             if coach:
                 self.assertEqual(coach_runs,['coach-resume-2'])

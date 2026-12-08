@@ -15,6 +15,7 @@ from infra.oss import bucket, PREFIX
 from infra.proxy.ledger import BudgetExhausted
 from infra.proxy.service import Proxy, load_api
 from infra.proxy.rate_gate import RateGate,RateQueueExpired
+from infra.proxy.recovery_policy import closed_response_failure
 
 
 def transport(fn):
@@ -91,7 +92,8 @@ class SeedService:
                     rows=self.proxy.ledger.export();original=next(r for r in rows if r['request_id']==replacement)
                     assert not any(r.get('replacement_of')==replacement for r in rows),'Only one bounded replacement is permitted'
                 assert replacement in self.plan.get('replacement_request_ids',[])
-                assert role=='solver_task' and context['generation_id']==0 and context['split'] in ('train','val')
+                assert not original.get('replacement_of'), 'Replacement chains are forbidden'
+                assert role=='solver_task' and context['generation_id']==original['generation_id'] and context['split'] in ('train','val','screen')
                 assert context['split']==original['split']
                 assert context['question_id']==original['question_id']
                 assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==original['request_sha256']
@@ -160,7 +162,7 @@ def main():
             for line in service.proxy.audit.read_text().splitlines() if service.proxy.audit.exists() else []:
                 event=json.loads(line)
                 if event.get('event')=='unknown_or_failed' and event['request_id'] in service.proxy.retained_pending_ids:
-                    assert event['error_type']=='HTTPError';closed[event['request_id']]=event
+                    assert closed_response_failure(event);closed[event['request_id']]=event
         gate.recover([row for service in services for row in service.proxy.ledger.export()],closed)
     store=bucket();active={};stats={'processed_rpc_slots':0,'provider_errors':0,'budget_rejections':0}
     deadline=time.monotonic()+args.timeout

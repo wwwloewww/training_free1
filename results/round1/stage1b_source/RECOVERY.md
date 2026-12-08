@@ -43,3 +43,5 @@ s1第8代恢复已封存并从OSS CLI回读核验检查点SHA；原Gen0–7准�
 2026-12-09：s1原始种子42完成全部15代，官方CPU任务SUCCESS/FINISHED、worker退出0；最终main/seed归档均经OSS CLI回读验SHA。34个实际评测case独立复算全部分数与单题调用数，15代父代/RNG连续性、10题答案复用及教练累计上限核对一致。确认36,265,141 Tokens，原8笔未知2.4M仍全额保留。该核验不提取I_T；s2/s3继续原种子运行，总验收仍未完成。见[s1封存检查](s1_closed_run_checks.json)。
 
 2026-12-09：s3原始种子44完成全部15代，官方CPU任务SUCCESS/FINISHED、worker退出0；main/seed最终归档经OSS CLI回读验证SHA。26个真实评测case的分数及调用数、15代父代/RNG连续性、快筛答案复用与教练上限独立核对一致。确认35,315,322 Tokens，原5笔未知1.5M仍全额保留；仍未提取I_T，仅s2继续运行。见[s3封存检查](s3_closed_run_checks.json)。
+
+2026-12-09：最后运行的s2在第14代验证出现IncompleteStream，未收到可精确结算的完整响应，新增300k未知预留；现共21笔、6.3M。原CPU任务FAILED/FAIL、所有原协调器线程已结束，四份最终归档SHA已回读，s1/s3恢复包生产端SHA均再次一致。保留第14代原候选、父代11、RNG、28次教练调用、10快筛+40训练及19个已完成验证结果，仅补余31个验证题，失败原请求允许一次相同请求体的新编号替换且继续计入8次上限，禁止替换链。SDK重试0、v4时间界、80M独立账本均不变；未知Token均值保留null并另列已确认下界。64项合成检查通过，Native恢复尚待实测。[中断回执](s2_stream_interruption.json) · [合成检查](stream_recovery_tests.json)。
