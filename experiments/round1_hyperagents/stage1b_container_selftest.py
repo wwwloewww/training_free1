@@ -98,5 +98,41 @@ class TaskAgent:
         ['python','/selector.py','/state/input.json','/state/output.json'],uid=0)
     assert selected['exit_code']==0 and json.loads((selector/'output.json').read_text())['parent_id']=='1',selected
     checks.append({'check':'official_score_child_prop_seed_and_initial_scaling','passed':True})
+    for name in config.get('active_seed_names',config['seeds']):
+        cfg=config['seeds'][name]
+        if not cfg.get('resume_coach'):continue
+        from coach_continuation import body_sha
+        import hashlib
+        for folder,key in (('coach-resume-epoch','resume_epoch_hashes'),('coach-resume-workspace','resume_workspace_hashes')):
+            files={p.relative_to(root/folder).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in (root/folder).rglob('*') if p.is_file()}
+            assert files==cfg[key]
+        fixture=FixtureRPC();original_call=fixture.call
+        expected=cfg['coach_continuation']['body_sha256']
+        def exact_call(body,*args,**kwargs):
+            assert body_sha(body)==expected
+            return original_call(body,*args,**kwargs)
+        fixture.call=exact_call
+        target=out/('coach-continuation-'+name);target.mkdir()
+        rt=Runtime(root,target,{**cfg,'name':'selftest-continuation-'+name},fixture)
+        workspace=target/'workspace';shutil.copytree(root/'coach-resume-workspace',workspace)
+        inputs=target/'input';inputs.mkdir();shutil.copyfile(root/'coach-resume-request.json',inputs/'coach_request.json')
+        write(inputs/'config.json',{'stage':'1B','iterations_left':16-cfg['resume_generation'],
+                                  'coach_continuation':cfg['coach_continuation']})
+        output=target/'output';output.mkdir();os.chown(output,cfg['actor_uid'],cfg['actor_uid'])
+        gateway=start(fixture,target/'proxy','coach_meta',cfg['run_id']+'-synthetic-resume',
+            {'generation_id':cfg['resume_generation'],'split':'coach','question_id':None},'coach_qwen',1)
+        try:
+            result=rt.container('coach-continuation',[(workspace,'/workspace','rw'),
+                (root/'coach-resume-epoch','/epoch_runtime','ro'),(history,'/eval_history','ro'),
+                (target/'proxy','/proxy','ro'),(inputs,'/input','ro'),(output,'/output','rw'),
+                (root/'actor_runtime','/runner','ro')],['python','/runner/stage1b_coach_runner.py'],
+                timeout=120,env=rt.env(),cwd='/workspace')
+            assert result['exit_code']==0,result
+            assert len(fixture.calls)==1 and gateway.snapshot()['transport_errors']==0
+            assert json.loads((output/'tool_counts.json').read_text())['tool_calls']==cfg['coach_continuation']['completed_tools']
+        finally:gateway.shutdown();gateway.server_close()
+        checks.append({'check':'same_epoch_coach_frame_exact_first_body_and_no_tool_reexecution',
+            'passed':True,'body_sha256':expected,'real_bailian_calls':0})
     return {'passed':True,'real_bailian_calls':0,'actor_execution_location':'Nebula Linux CPU sandboxes',
             'max_solver_calls_per_question':8,'checks':checks}

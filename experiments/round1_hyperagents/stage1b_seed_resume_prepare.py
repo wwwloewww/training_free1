@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 import oss2
 from infra.oss import bucket,PREFIX
 from .stage1b_resume_prepare import read,rows
@@ -23,7 +24,11 @@ def main():
     parser.add_argument('--seed-archive',type=Path,required=True)
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--coordinator-plan',type=Path)
+    parser.add_argument('--current-plan',type=Path)
+    parser.add_argument('--coach-request',type=Path)
     args=parser.parse_args();old=read(args.from_plan);name=args.seed
+    current=read(args.current_plan) if args.current_plan else old
+    coach=bool(args.coach_request)
     assert old['stage']=='1B' and not old['stage1c_authorized']
     state=read(args.seed_output/'seed_state.json')
     generation=state['current_generation'];assert state['status']=='infrastructure_failed'
@@ -31,18 +36,20 @@ def main():
     else:
         last=state['admissions'][-1]
         assert last['generation_id']==generation and last['status']=='interrupted_infrastructure_failed'
-        assert last['valid_diff'] and not last['valid_parent'] and last['firewall']['accepted'] and last['syntax_and_import_smoke_passed']
+        assert not last['valid_parent'] and last['firewall']['accepted']
+        if coach:assert not last['valid_diff']
+        else:assert last['valid_diff'] and last['syntax_and_import_smoke_passed']
         assert read(args.seed_output/'generations'/str(generation)/'selector_output.json')['parent_id']==last['parent_id']
     prior_receipt=args.from_plan.parent/'retrieved/collection_receipt.json'
     producer_checked=prior_receipt.exists() and read(prior_receipt).get('archives',{}).get(name,{}).get('sha256')==sha256(args.seed_archive)
-    if generation:assert producer_checked,'Post-coach recovery requires a producer-verified final archive'
+    if generation and not coach:assert producer_checked,'Post-coach recovery requires a producer-verified final archive'
     coordinator=Path(old.get('coordinator_root',args.from_plan.parent/'coordinator'))
     if not args.coordinator_plan:
         lock=(coordinator/'coordinator.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     else:
         host_plan=read(args.coordinator_plan);assert Path(host_plan['coordinator_root'])==coordinator
     ledgers={};pending={}
-    for item in old['seeds']:
+    for item in current['seeds']:
         seed=item['name'];ledgers[seed]=rows(coordinator/seed/'proxy/ledger.sqlite')
         if args.coordinator_plan and seed!=name:
             pending[seed]=item.get('retained_pending_ids',[])
@@ -53,8 +60,22 @@ def main():
         for ident in pending[seed]:
             assert failures[ident]['error_type']=='HTTPError' and failures[ident].get('partial_transport') is None
         if seed!=name:assert set(pending[seed])<=set(item.get('retained_pending_ids',[])), 'Another seed also needs explicit recovery'
-    active_records=[r for r in ledgers[name] if r['generation_id']==generation and r['role']=='solver_task']
-    assert active_records and all(r['split'] in ('train','val','screen') for r in active_records)
+    active_records=[r for r in ledgers[name] if r['generation_id']==generation and r['role']==('coach_meta' if coach else 'solver_task')]
+    assert active_records and all(r['split'] in (('coach',) if coach else ('train','val','screen')) for r in active_records)
+    if coach:
+        request=read(args.coach_request);assert request['context']=={'generation_id':generation,'split':'coach','question_id':None}
+        assert request['seed']==state['seed'] and request['role']=='coach_meta'
+        assert len(active_records)<41 and all(r['state']=='settled' for r in active_records)
+        stage=args.seed_output/'generations'/str(generation);epoch=args.seed_output/'generations'/last['parent_id']/'admitted_source' if last['parent_id']!='initial' else args.seed_output/'initial_code'
+        assert (epoch/'meta_agent.py').read_bytes()==(args.seed_output/'initial_code/meta_agent.py').read_bytes()
+        assert (epoch/'agent/llm.py').read_bytes()==(args.seed_output/'initial_code/agent/llm.py').read_bytes()
+        counts=read(stage/'coach_output/tool_counts.json');assert counts['blocked_tool_calls']==0 and 0<=counts['tool_calls']<40
+        assert hashes(snapshot(stage/'workspace'))==hashes(snapshot(stage/'admitted_source'))
+        # Require durable proof this final attempted slot never reserved/dispatched.
+        failed_slot=json.loads((args.seed_output/'trusted_rpc_calls.jsonl').read_text().splitlines()[-1])['slot']
+        stopped=read(coordinator/name/'responses'/f'{failed_slot:05d}.json')
+        assert stopped['status']==502 and stopped.get('accounting') is None and stopped['payload']['error']['code']=='RateBoundExceedsQuota'
+        assert not any(r['rpc_slot']==name+f':{failed_slot:05d}' for r in ledgers[name])
     if generation:assert all(r['state']=='settled' for r in active_records), 'This post-coach path supports pre-dispatch failures only'
     subprocess.run([sys.executable,'-m','experiments.round1_hyperagents.stage1b_prepare','--run-id',args.run_id],cwd=ROOT,check=True)
     target=ROOT/'work/stage1b'/args.run_id;plan=read(target/'plan.json');bundle=Path(plan['bundle'])
@@ -62,8 +83,12 @@ def main():
     def sign(method,key,kind=None):
         assert key.startswith(PREFIX+'stage1b/') and '..' not in key.split('/')
         return store.sign_url(method,key,7*86400,headers={'Content-Type':kind} if kind else None)
+    if coach:
+        physical=next(i for i in old['seeds'] if i['name']==name)
+        original_request=json.loads(store.get_object(physical['rpc_prefix']+f'requests/{failed_slot:05d}.json').read())
+        assert original_request==request, 'Continuation must use the actual refused OSS request'
     plans=[]
-    for item in old['seeds']:
+    for item in current['seeds']:
         seed=item['name'];cfg={**private['seeds'][seed],**item}
         cfg['retained_pending_ids']=pending[seed]
         if seed==name:
@@ -73,10 +98,10 @@ def main():
             cfg['slots']=[{'put':sign('PUT',prefix+f'requests/{n:05d}.json','application/json'),
                            'get':sign('GET',prefix+f'responses/{n:05d}.json')} for n in range(16384)]
             positives=[r for r in active_records if (coordinator/seed/'proxy/response_journal'/(r['request_id']+'.json')).exists()]
-            assert len(positives)==len({r['question_id'] for r in positives})
+            if not coach:assert len(positives)==len({r['question_id'] for r in positives})
             positive_ids={r['question_id'] for r in positives};replay={};prior={};replacement={}
             mapped={r['replacement_of'] for r in ledgers[seed] if r.get('replacement_of')}
-            for row in active_records:
+            for row in ([] if coach else active_records):
                 ident=row['question_id'];slot=int(row['rpc_slot'].split(':')[1])
                 if row in positives:
                     key=hashlib.sha256(ident.encode()).hexdigest()[:20]
@@ -101,17 +126,28 @@ def main():
                     'archive_sha256':sha256(args.seed_archive),'successful_responses_retained':len(replay),
                     'new_scientific_seed':False,'start_slot':start,'producer_sha_check_pending':not producer_checked,
                     'resumed_generation':generation,'coach_reexecuted':False if generation else None,'parent_reselected':False})
+            if coach:
+                cfg.update(resume_coach=True,resume_workspace_hashes=hashes(snapshot(stage/'workspace')),
+                    resume_epoch_hashes=hashes(snapshot(epoch)),
+                    prior_coach_accounting=[{k:r[k] for k in ('request_id','state','reserved','usage')} for r in active_records],
+                    coach_continuation={'completed_tools':counts['tool_calls'],
+                        'body_sha256':hashlib.sha256(json.dumps(request['body'],sort_keys=True).encode()).hexdigest(),
+                        'failed_original_slot':failed_slot,'original_provider_dispatch':False})
+                shutil.copyfile(args.coach_request,bundle/'coach-resume-request.json')
+                (bundle/'coach-resume-request.json').chmod(0o600)
+                shutil.copytree(epoch,bundle/'coach-resume-epoch',ignore=shutil.ignore_patterns('.git'))
+                shutil.copytree(stage/'workspace',bundle/'coach-resume-workspace',ignore=shutil.ignore_patterns('.git'))
         private['seeds'][seed]=cfg
         plans.append({**{key:cfg[key] for key in item},'retained_pending_ids':pending[seed],
                       'replacement_request_ids':cfg.get('replacement_request_ids',[])})
     private.update(active_seed_names=[name],restore_seeds={name:{'get':sign('GET',old['seed_results_keys'][name]),
         'sha256':sha256(args.seed_archive)}})
     file=bundle/'private-stage1b.json';file.write_text(json.dumps(private));file.chmod(0o600)
-    origins={seed:old.get('seed_result_origins',{}).get(seed,str(args.from_plan.resolve())) for seed in ('s1','s2','s3')}
+    origins={seed:current.get('seed_result_origins',{}).get(seed,str((args.current_plan or args.from_plan).resolve())) for seed in ('s1','s2','s3')}
     origins[name]=str((target/'plan.json').resolve())
-    plan.update(mode='single_seed_evaluation_continuation' if generation else 'single_seed_gen0_continuation',active_seed_names=[name],seeds=plans,
+    plan.update(mode='single_seed_coach_continuation' if coach else 'single_seed_evaluation_continuation' if generation else 'single_seed_gen0_continuation',active_seed_names=[name],seeds=plans,
         coordinator_root=str(coordinator.resolve()),rate_limits=old['rate_limits'],
-        worker_status_keys=list(dict.fromkeys([*old.get('worker_status_keys',[old['status_key']]),plan['status_key']])),
+        worker_status_keys=list(dict.fromkeys([*current.get('worker_status_keys',[current['status_key']]),plan['status_key']])),
         seed_result_origins=origins,parent_worker_plan=str(args.from_plan.resolve()),
         prior_seed_archive={'name':name,'sha256':sha256(args.seed_archive),'producer_sha_check_pending':not producer_checked},
         original_run_id=old.get('original_run_id',old['run_id']),original_runtime_commit=old.get('original_runtime_commit',old['runtime_commit']),

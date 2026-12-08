@@ -49,12 +49,12 @@ def main():
     shutil.copyfile(ROOT/'results/round1/stage1a_rev2/s0_contract_manifest.json',target/'s0-manifest.json')
     assert json.loads((target/'s0-manifest.json').read_text())['source_collection_sha256']==SEED_SHA
     for file in ('stage1b_driver.py','stage1b_runtime.py','stage1b_rpc.py','stage1b_rules.py','stage1b_assets.py',
-                 'stage1b_coach_runner.py','stage1b_container_selftest.py','stage1b_replay_driver.py','question_runner.py','sandbox_limits.py',
+                 'stage1b_coach_runner.py','coach_continuation.py','stage1b_container_selftest.py','stage1b_replay_driver.py','question_runner.py','sandbox_limits.py',
                  'firewall.py','edit_policy.py','eval_access_watch.py','validate_candidate.py','solver_runner.py',
                  'sdk_transport.py','tool_limits.py'):
         shutil.copyfile(SOURCE/file,runtime/file)
     actor_runtime=target/'actor_runtime';actor_runtime.mkdir()
-    for file in ('stage1b_coach_runner.py','question_runner.py','sdk_transport.py','tool_limits.py'):
+    for file in ('stage1b_coach_runner.py','coach_continuation.py','question_runner.py','sdk_transport.py','tool_limits.py'):
         shutil.copyfile(SOURCE/file,actor_runtime/file)
     bridge_text=(SOURCE/'solver_runner.py').read_text()
     bridge_node=next(n for n in ast.parse(bridge_text).body if isinstance(n,ast.ClassDef) and n.name=='Bridge')

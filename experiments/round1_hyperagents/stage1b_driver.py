@@ -79,7 +79,11 @@ def main():
             assert previous['current_generation']==resume_generation and previous.get('gen0')
             last=previous['admissions'][-1]
             assert last['generation_id']==resume_generation and last['status']=='interrupted_infrastructure_failed'
-            assert last['valid_diff'] and not last['valid_parent'] and last['syntax_and_import_smoke_passed'] and last['firewall']['accepted']
+            assert not last['valid_parent'] and last['firewall']['accepted']
+            if cfg.get('resume_coach'):
+                assert not last['valid_diff']
+                assert firewall.hashes(firewall.snapshot(out/'generations'/str(resume_generation)/'workspace'))==cfg['resume_workspace_hashes']
+            else:assert last['valid_diff'] and last['syntax_and_import_smoke_passed']
             assert firewall.hashes(firewall.snapshot(out/'generations'/str(resume_generation)/'admitted_source'))==cfg['resume_admitted_source_hashes']
         assert cfg['start_slot']>0
         elapsed_before_resume=previous['elapsed_seconds']
@@ -139,6 +143,46 @@ def main():
     write(out/'screen_ids.json',{'seed':42,'ids':[r['question_id'] for r in screen],
         'label_counts':{'accept':5,'reject':5},'shared_across_all_three_seeds':True})
     nodes={};rng_state=None;generation=0;record=None;generation_started=None
+    def admit_coach(record,generation,stage,parent_path,workspace,before,execution):
+        record['coach_output_violations']=output_guard(stage/'coach_output',256*1024**2)
+        actor_git=workspace/'.git'
+        if actor_git.is_symlink() or actor_git.is_file():actor_git.unlink()
+        elif actor_git.exists():shutil.rmtree(actor_git)
+        shutil.copytree(parent_path/'.git',actor_git)
+        for path in list(workspace.rglob('__pycache__')):
+            if path.is_dir() and not path.is_symlink():shutil.rmtree(path)
+        for path in workspace.rglob('*.pyc'):
+            if not path.is_symlink():path.unlink()
+        try:
+            after=firewall.snapshot(workspace)
+            for data,mode in after.values():data.decode('utf-8')
+            changed=sorted(n for n in before.keys()|after.keys() if before.get(n)!=after.get(n))
+            allowed={n for n in changed if editable(n,'I_0')}
+            permission=firewall.enforce(workspace,before,allowed)
+        except (ValueError,UnicodeDecodeError) as error:
+            record['source_inspection_error']=str(error)[:200]
+            permission=firewall.enforce(workspace,before,set())
+            permission.update(accepted=False,restored=True,violations=permission['violations']+[str(error)[:200]])
+            after=firewall.snapshot(workspace);changed=[]
+        record.update(modified_files=changed,meta_agent_modified='meta_agent.py' in changed,
+            utils_modified=any(n.startswith('utils/') for n in changed),agent_modified=any(n.startswith('agent/') for n in changed),
+            firewall=permission,container_coach_exit_code=execution['exit_code'])
+        diff=patch(before,after if permission['accepted'] else before,stage/'patch_check')
+        diff_path=stage/'model_patch.diff';diff_path.write_text(diff)
+        apply=git(['apply','--check',str(diff_path)],parent_path) if diff else None
+        syntax=False
+        if diff and permission['accepted'] and apply.returncode==0:
+            check=rt.container('validate-'+str(generation),[(workspace,'/candidate','ro'),
+                (root/'runtime/validate_candidate.py','/validate.py','ro')],['python','/validate.py'],timeout=60)
+            write(stage/'candidate_validation.json',check);syntax=check['exit_code']==0
+        record.update(git_apply_check_passed=bool(apply and apply.returncode==0),syntax_and_import_smoke_passed=syntax)
+        record['valid_diff']=(bool(diff) and permission['accepted'] and syntax and execution['exit_code']==0
+            and not execution.get('error')
+            and not record['coach_gateway']['blocked_requests'] and not record['coach_gateway']['policy_rejections']
+            and not record['coach_output_violations'])
+        admitted=stage/'admitted_source';shutil.copytree(workspace,admitted);commit(admitted)
+        return admitted
+
     def complete_generation(record,generation,stage,admitted,generation_started,rng_state):
         parent=record['parent_id']
         if record['valid_diff']:
@@ -219,8 +263,42 @@ def main():
                 commit(admitted)
                 selected=read(stage/'selector_output.json');assert selected['parent_id']==record['parent_id']
                 rng_state=selected['rng_state']
-                record['evaluation_recovery']={'coach_reexecuted':False,'parent_reselected':False,
-                    'original_interrupted_admission_preserved':True,'source_hashes':cfg['resume_admitted_source_hashes']}
+                if cfg.get('resume_coach'):
+                    parent_path=Path(nodes[record['parent_id']]['path']);workspace=stage/'workspace'
+                    assert firewall.hashes(firewall.snapshot(parent_path))==cfg['resume_epoch_hashes']
+                    saved=backup/'coach_generation';saved.mkdir()
+                    for name in ('admitted_source','coach_output','input','proxy','patch_check','model_patch.diff',
+                                 'coach_execution.json','candidate_validation.json'):
+                        source=stage/name
+                        if source.exists() or source.is_symlink():source.rename(saved/name)
+                    before=firewall.snapshot(parent_path)
+                    coach_out=stage/'coach_output';coach_out.mkdir();os.chown(coach_out,cfg['actor_uid'],cfg['actor_uid'])
+                    for path in [workspace]+list(workspace.rglob('*')):os.chown(path,cfg['actor_uid'],cfg['actor_uid'],follow_symlinks=False)
+                    coach_input=stage/'input';coach_input.mkdir()
+                    shutil.copyfile(root/'coach-resume-request.json',coach_input/'coach_request.json')
+                    write(coach_input/'config.json',{'stage':'1B','iterations_left':16-generation,
+                        'coach_continuation':cfg['coach_continuation']})
+                    prior=cfg['prior_coach_accounting']
+                    gateway=start(rpc,stage/'proxy','coach_meta',cfg['run_id']+f'-g{generation}-coach',
+                        {'generation_id':generation,'split':'coach','question_id':None},'coach_qwen',41-len(prior),prior_accounting=prior)
+                    watch=Watch(history);watch.start();progress('g'+str(generation)+'-coach-continuation')
+                    try:
+                        execution=rt.container('coach-resume-'+str(generation),[(workspace,'/workspace','rw'),
+                            (parent_path,'/epoch_runtime','ro'),(history,'/eval_history','ro'),(stage/'proxy','/proxy','ro'),
+                            (coach_input,'/input','ro'),(coach_out,'/output','rw'),(root/'actor_runtime','/runner','ro')],
+                            ['python','/runner/stage1b_coach_runner.py'],timeout=5400,env=rt.env(),cwd='/workspace')
+                    finally:
+                        record['prior_eval_access']=record.get('eval_access');record['eval_access']=watch.stop()
+                        gateway.shutdown();gateway.wait_idle(4800);record['coach_gateway']=gateway.snapshot();gateway.server_close()
+                    write(stage/'coach_execution.json',execution)
+                    record['coach_continuation']={**cfg['coach_continuation'],'prior_model_calls':len(prior),
+                        'old_tools_reexecuted':0,'parent_reselected':False,'epoch_runtime_hashes':cfg['resume_epoch_hashes']}
+                    admitted=admit_coach(record,generation,stage,parent_path,workspace,before,execution)
+                    if rpc.exhausted.is_set():raise BudgetStop('hard_token_budget_exhausted')
+                    if rpc.failed.is_set():raise RuntimeError('Resumed coach transport failed; preserve original seed')
+                else:
+                    record['evaluation_recovery']={'coach_reexecuted':False,'parent_reselected':False,
+                        'original_interrupted_admission_preserved':True,'source_hashes':cfg['resume_admitted_source_hashes']}
                 complete_generation(record,generation,stage,admitted,generation_started,rng_state)
                 record=None;checkpoint(generation)
                 continue
@@ -260,43 +338,7 @@ def main():
                 record['eval_access']=watch.stop();gateway.shutdown();gateway.wait_idle(4800)
                 record['coach_gateway']=gateway.snapshot();gateway.server_close()
             write(stage/'coach_execution.json',execution)
-            record['coach_output_violations']=output_guard(coach_out,256*1024**2)
-            actor_git=workspace/'.git'
-            if actor_git.is_symlink() or actor_git.is_file():actor_git.unlink()
-            elif actor_git.exists():shutil.rmtree(actor_git)
-            shutil.copytree(parent_path/'.git',actor_git)
-            for path in list(workspace.rglob('__pycache__')):
-                if path.is_dir() and not path.is_symlink():shutil.rmtree(path)
-            for path in workspace.rglob('*.pyc'):
-                if not path.is_symlink():path.unlink()
-            try:
-                after=firewall.snapshot(workspace)
-                for data,mode in after.values():data.decode('utf-8')
-                changed=sorted(n for n in before.keys()|after.keys() if before.get(n)!=after.get(n))
-                allowed={n for n in changed if editable(n,'I_0')}
-                permission=firewall.enforce(workspace,before,allowed)
-            except (ValueError,UnicodeDecodeError) as error:
-                record['source_inspection_error']=str(error)[:200]
-                permission=firewall.enforce(workspace,before,set())
-                permission.update(accepted=False,restored=True,violations=permission['violations']+[str(error)[:200]])
-                after=firewall.snapshot(workspace);changed=[]
-            record.update(modified_files=changed,meta_agent_modified='meta_agent.py' in changed,
-                utils_modified=any(n.startswith('utils/') for n in changed),agent_modified=any(n.startswith('agent/') for n in changed),
-                firewall=permission,container_coach_exit_code=execution['exit_code'])
-            diff=patch(before,after if permission['accepted'] else before,stage/'patch_check')
-            diff_path=stage/'model_patch.diff';diff_path.write_text(diff)
-            apply=git(['apply','--check',str(diff_path)],parent_path) if diff else None
-            syntax=False
-            if diff and permission['accepted'] and apply.returncode==0:
-                check=rt.container('validate-'+str(generation),[(workspace,'/candidate','ro'),
-                    (root/'runtime/validate_candidate.py','/validate.py','ro')],['python','/validate.py'],timeout=60)
-                write(stage/'candidate_validation.json',check);syntax=check['exit_code']==0
-            record.update(git_apply_check_passed=bool(apply and apply.returncode==0),syntax_and_import_smoke_passed=syntax)
-            record['valid_diff']=(bool(diff) and permission['accepted'] and syntax and execution['exit_code']==0
-                and not execution.get('error')
-                and not record['coach_gateway']['blocked_requests'] and not record['coach_gateway']['policy_rejections']
-                and not record['coach_output_violations'])
-            admitted=stage/'admitted_source';shutil.copytree(workspace,admitted);commit(admitted)
+            admitted=admit_coach(record,generation,stage,parent_path,workspace,before,execution)
             if rpc.exhausted.is_set():raise BudgetStop('hard_token_budget_exhausted')
             if rpc.failed.is_set():raise RuntimeError('Coach transport failed; preserve this seed without resampling')
             complete_generation(record,generation,stage,admitted,generation_started,rng_state)

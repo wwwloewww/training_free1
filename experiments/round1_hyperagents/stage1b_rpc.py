@@ -25,6 +25,7 @@ def transport(fn):
 class RPC:
     def __init__(self,config,audit_path):
         self.config=config;self.lock=threading.Lock();self.slot=config.get('start_slot',0)
+        self.coach_continuation_started=False
         self.replayed=set()
         self.replaced=set()
         self.exhausted=threading.Event();self.audit_path=Path(audit_path)
@@ -36,6 +37,12 @@ class RPC:
             return {'status':502,'payload':{'error':{'code':'seed_infrastructure_stopped'}}}
         if self.exhausted.is_set():
             return {'status':429,'payload':{'error':{'code':'hard_token_budget_exhausted'}}}
+        continuation=self.config.get('coach_continuation')
+        if continuation and role=='coach_meta' and context['generation_id']==self.config['resume_generation']:
+            with self.lock:
+                if not self.coach_continuation_started:
+                    assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==continuation['body_sha256']
+                    self.coach_continuation_started=True
         replay=(self.config.get('replay_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==self.config.get('replay_generation',0) and context.get('split') in ('train','val','screen') else None
         if replay:
             assert role=='solver_task'
