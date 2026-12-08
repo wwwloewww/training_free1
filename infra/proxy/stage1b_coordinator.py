@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import threading
+import hashlib
 import time
 import urllib.error
 import oss2
@@ -35,12 +36,13 @@ class SeedService:
         self.prefix=plan['rpc_prefix'];assert self.prefix.startswith(PREFIX+'stage1b/')
         for d in ('claims','responses'):(self.root/d).mkdir(exist_ok=True)
         self.proxy=Proxy(*api,model_map=plan['aliases'],root=self.root/'proxy',
-                         model_policy=plan['model_policy'],budget=80000000,stage='1B',rate_gate=rate_gate)
+                         model_policy=plan['model_policy'],budget=80000000,stage='1B',rate_gate=rate_gate,
+                         retained_pending_ids=plan.get('retained_pending_ids'))
         self.completed=set();self.cursor=-1;self.local=threading.local()
 
     def handle(self,key):
         try:return self._handle(key)
-        except (ValueError,TypeError,KeyError):
+        except (ValueError,TypeError,KeyError,AssertionError,StopIteration):
             slot=key.rsplit('/',1)[-1]
             if not re.fullmatch(r'\d{5}\.json',slot):return 400
             envelope={'status':400,'payload':{'error':{'code':'trusted_rpc_context_rejected'}}}
@@ -83,6 +85,16 @@ class SeedService:
                 raise ValueError('Frozen routing mismatch')
             if set(context)-{'generation_id','split','question_id'} or not 0<=context['generation_id']<=15:
                 raise ValueError('Invalid task context')
+            replacement=payload.get('replacement_of')
+            if replacement:
+                with self.proxy.lock:
+                    rows=self.proxy.ledger.export();original=next(r for r in rows if r['request_id']==replacement)
+                    assert not any(r.get('replacement_of')==replacement for r in rows),'Only one bounded replacement is permitted'
+                assert replacement in self.plan.get('replacement_request_ids',[])
+                assert role=='solver_task' and context['generation_id']==0 and context['split']=='train'
+                assert context['question_id']==original['question_id']
+                assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==original['request_sha256']
+                context={**context,'replacement_of':replacement}
             context={**context,'rpc_slot':rpc_slot}
             while envelope is None:
                 try:
@@ -127,10 +139,19 @@ def main():
     assert root.resolve().is_relative_to(Path('work/stage1b').resolve()) and root.name=='coordinator'
     root.mkdir(exist_ok=True)
     lock=(root/'coordinator.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if (root/'final.json').exists():
+        (root/'final.json').rename(root/('final-before-'+str(time.time_ns())+'.json'))
     (root/'pid').write_text(str(__import__('os').getpid()))
     api=load_api();gate=RateGate(plan['rate_limits']) if plan.get('rate_limits') else None
     services=[SeedService(p,root/p['name'],api,gate) for p in plan['seeds']]
-    if gate:gate.recover([row for service in services for row in service.proxy.ledger.export()])
+    if gate:
+        closed={}
+        for service in services:
+            for line in service.proxy.audit.read_text().splitlines() if service.proxy.audit.exists() else []:
+                event=json.loads(line)
+                if event.get('event')=='unknown_or_failed' and event['request_id'] in service.proxy.retained_pending_ids:
+                    assert event['error_type']=='HTTPError';closed[event['request_id']]=event
+        gate.recover([row for service in services for row in service.proxy.ledger.export()],closed)
     store=bucket();active={};stats={'processed_rpc_slots':0,'provider_errors':0,'budget_rejections':0}
     deadline=time.monotonic()+args.timeout
     print(json.dumps({'stage':'1B','status':'ready','pid':__import__('os').getpid(),

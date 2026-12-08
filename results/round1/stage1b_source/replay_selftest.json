@@ -1,0 +1,81 @@
+{
+  "stage": "1B",
+  "mode": "exact_cached_response_replay_selftest",
+  "passed": true,
+  "runtime_commit": "57d780f52daafaf92552d0eb2876be946d2ff53a",
+  "new_model_generation_calls": 0,
+  "scientific_seed_rerolls": 0,
+  "actor_code_executed_on_mac": false,
+  "seeds": {
+    "s1": {
+      "seed": 42,
+      "status": "replay_passed",
+      "replayed_responses": 35,
+      "original_predictions_compared": 35,
+      "exact_body_hashes_matched": true,
+      "exact_cached_request_ids_matched": true,
+      "model_generation_calls": 0,
+      "elapsed_seconds": 492.386,
+      "median_actor_wall_seconds": 101.939,
+      "max_actor_wall_seconds": 168.411,
+      "original_ledger_counters_after_replay": [
+        43,
+        792835,
+        2400000
+      ]
+    },
+    "s2": {
+      "seed": 43,
+      "status": "replay_passed",
+      "replayed_responses": 36,
+      "original_predictions_compared": 36,
+      "exact_body_hashes_matched": true,
+      "exact_cached_request_ids_matched": true,
+      "model_generation_calls": 0,
+      "elapsed_seconds": 485.284,
+      "median_actor_wall_seconds": 102.928,
+      "max_actor_wall_seconds": 137.17,
+      "original_ledger_counters_after_replay": [
+        43,
+        791835,
+        2100000
+      ]
+    },
+    "s3": {
+      "seed": 44,
+      "status": "replay_passed",
+      "replayed_responses": 35,
+      "original_predictions_compared": 35,
+      "exact_body_hashes_matched": true,
+      "exact_cached_request_ids_matched": true,
+      "model_generation_calls": 0,
+      "elapsed_seconds": 489.622,
+      "median_actor_wall_seconds": 105.339,
+      "max_actor_wall_seconds": 139.971,
+      "original_ledger_counters_after_replay": [
+        39,
+        805161,
+        1200000
+      ]
+    }
+  },
+  "archives": {
+    "main": {
+      "sha256": "06cbec0d531b0c2195c7c19875b1f41c64842b201a10820bc9004b6b8a50c2ab",
+      "verified": true
+    },
+    "s2": {
+      "sha256": "729701c6da9d7b72a8804933f3952d949d8793936db3804f3b5308abea1ab3cf",
+      "verified": true
+    },
+    "s3": {
+      "sha256": "209c8965d1199bdd933341ac68b654cefc2f0d6f333e32db096dcbfc87768c7e",
+      "verified": true
+    },
+    "s1": {
+      "sha256": "9058b76728bb6806e98869586b951de99acfd55b056d688937e948e8568a1b64",
+      "verified": true
+    }
+  },
+  "replayed_responses": 106
+}

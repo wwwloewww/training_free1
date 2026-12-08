@@ -104,8 +104,9 @@ def net_diff(baseline,candidate,names):
 
 def audit(plan_path):
     csv.field_size_limit(32*1024**2);plan=read(plan_path);assert plan['stage']=='1B' and not plan['stage1c_authorized']
+    coordinator=Path(plan.get('coordinator_root',plan_path.parent/'coordinator'))
     receipt=read(plan_path.parent/'retrieved/collection_receipt.json');assert receipt['terminal'] and receipt['exit_code']==0
-    assert (plan_path.parent/'coordinator/final.json').exists(), 'All schedulers must finish before extraction'
+    assert (coordinator/'final.json').exists(), 'All schedulers must finish before extraction'
     release=read(PUBLIC/'stage1a_release.json');anchor=release['historical_ledger_anchor']
     assert sha256(ROOT/'work/probe/ledger.sqlite')==anchor['database_sha256']
     assert sha256(ROOT/'work/probe/events.jsonl')==anchor['append_only_events_sha256']
@@ -121,7 +122,7 @@ def audit(plan_path):
         name=cfg['name'];seed=cfg['seed'];out=plan_path.parent/'retrieved'/name/'output';state=read(out/'seed_state.json')
         assert state['status'] in ('completed_15_generations','hard_budget_exhausted')
         assert state['seed']==seed and not state['stage1c_started']
-        records=ledger(plan_path.parent/'coordinator'/name/'proxy/ledger.sqlite')
+        records=ledger(coordinator/name/'proxy/ledger.sqlite')
         all_records.extend(records)
         totals=cost(records);assert totals['charged_upper']<=80000000 and totals['unknown_requests']==0
         assert all(r['used']<=r['reserved'] for r in records)
@@ -215,7 +216,7 @@ def audit(plan_path):
         results[name]={'seed':seed,'status':state['status'],'attempted_generations':len(admissions),
             'gen0_train':g0['source_train']['accuracy'],'gen0_val':g0['source_val']['accuracy'],
             **selected_info,'case_audits':cases}
-        stop_file=plan_path.parent/'coordinator'/name/'proxy/budget_stopped.json'
+        stop_file=coordinator/name/'proxy/budget_stopped.json'
         if state['status']=='hard_budget_exhausted':
             assert stop_file.exists()
             assert 80000000-totals['charged_upper']<read(stop_file)['next_request_bound']
@@ -233,6 +234,8 @@ def audit(plan_path):
         'upstream_commit':manifest['upstream_commit'],'source_manifest_sha256':sha256(bundle/'source-manifest.json'),
         's0_source_collection_sha256':manifest['seed_sha256'],'split_manifest_sha256':manifest['split_manifest_sha256'],
         'archives':archives,'generation_checkpoints':receipt['checkpoints'],
+        'original_runtime_commit':plan.get('original_runtime_commit'),
+        'original_interruption_archives':plan.get('original_archives'),
         'bootstrap_attempts':read(PUBLIC/'bootstrap_attempts.json'),
         'postprocessing_source_sha256':{name:sha256(Path(__file__).parent/name) for name in
             ('stage1b_audit.py','stage1b_assets.py','stage1b_collect.py','stage1b_report.py')},

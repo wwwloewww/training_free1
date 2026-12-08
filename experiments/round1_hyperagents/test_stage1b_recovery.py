@@ -14,6 +14,11 @@ from experiments.round1_hyperagents.stage1b_runtime import Runtime
 from infra.proxy.rate_gate import RateGate,RateBoundExceedsQuota
 from experiments.round1_hyperagents.stage1b_replay_driver import ReplayRPC
 import hashlib
+import http.client
+import socket
+from concurrent.futures import ThreadPoolExecutor
+from experiments.round1_hyperagents.stage1b_rpc import RPC,start
+from experiments.round1_hyperagents.stage1b_reconcile_audit import canonical_usage,match
 
 
 class HTTPFailureTests(unittest.TestCase):
@@ -34,6 +39,25 @@ class HTTPFailureTests(unittest.TestCase):
             event=json.loads(p.audit.read_text().splitlines()[-1]);self.assertEqual(event['upstream_error_code'],'Throttling.AllocationQuota')
             self.assertEqual(event['upstream_http_status'],429)
             with self.assertRaisesRegex(RuntimeError,'seed_infrastructure_stopped'):p.dispatch(body,'solver_task','fixture')
+
+    def test_closed_failed_request_can_be_replaced_once_while_full_unknown_reservation_remains(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cfg={'solver_qwen':'qwen3.6-plus-2026-04-02'}
+            p=Proxy('fixture','fixture',cfg,Path(directory),POLICY,budget=80000000,stage='1B')
+            error=urllib.error.HTTPError('fixture',429,'fixture',Message(),io.BytesIO(b'{"error":{"code":"fixture"}}'))
+            def fail(body):raise error
+            p.provider=fail;body={'model':'solver_qwen','messages':[{'role':'user','content':'Synthetic'}]}
+            with self.assertRaises(urllib.error.HTTPError):p.dispatch(body,'solver_task','original')
+            ident=p.ledger.export()[0]['request_id'];p.ledger.db.close()
+            recovered=Proxy('fixture','fixture',cfg,Path(directory),POLICY,budget=80000000,stage='1B',retained_pending_ids=[ident])
+            recovered.provider=lambda b:{'model':'fixture','choices':[{'finish_reason':'stop','message':{'role':'assistant','content':'accept'}}],
+                'usage':{'prompt_tokens':2,'completion_tokens':1,'total_tokens':3}}
+            recovered.dispatch(body,'solver_task','replacement',context={'replacement_of':ident})
+            rows=recovered.ledger.export();self.assertEqual(rows[0]['state'],'pending');self.assertIsNone(rows[0]['used'])
+            self.assertEqual(rows[1]['replacement_of'],ident);self.assertEqual(rows[1]['used'],3)
+            self.assertEqual(sum(r['used'] if r['state']=='settled' else r['reserved'] for r in rows),300003)
+            with self.assertRaises(ValueError):recovered.dispatch(body,'solver_task','duplicate',context={'replacement_of':ident})
+            self.assertEqual(len(recovered.ledger.export()),2)
 
 
 class ContainerCleanupTests(unittest.TestCase):
@@ -103,6 +127,66 @@ class ExactReplayTests(unittest.TestCase):
         with patch.object(fresh.opener,'open') as open:
             with self.assertRaises(AssertionError):fresh.call({**body,'temperature':1},'solver_task','fixture',context,None)
             open.assert_not_called();self.assertFalse(fresh.calls)
+
+    def test_continuation_rpc_reuses_original_identity_without_consuming_a_new_slot(self):
+        body={'model':'solver_qwen','messages':[{'role':'user','content':'Synthetic'}]}
+        context={'question_id':'fixture','generation_id':0,'split':'train'}
+        envelope={'status':200,'payload':{},'accounting':{'state':'settled','request_id':'original','usage':{'total_tokens':3}}}
+        cfg={'seed':42,'slots':[],'start_slot':10,'replay_by_question':{'fixture':{
+            'body_sha256':hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest(),
+            'get':'https://fixture.invalid/response','request_id':'original','original_slot':2}}}
+        with tempfile.TemporaryDirectory() as directory:
+            rpc=RPC(cfg,Path(directory)/'audit.jsonl')
+            with patch.object(rpc.opener,'open',return_value=io.BytesIO(json.dumps(envelope).encode())):
+                self.assertEqual(rpc.call(body,'solver_task','fixture',context,None),envelope)
+            self.assertEqual(rpc.slot,10)
+            with self.assertRaises(AssertionError):rpc.call(body,'solver_task','fixture',context,None)
+            saved=json.loads(rpc.audit_path.read_text());self.assertTrue(saved['exact_response_replay'])
+            self.assertEqual(saved['accounting']['request_id'],'original')
+
+    def test_prior_failed_dispatch_consumes_one_of_the_eight_question_calls(self):
+        class Fixture:
+            def __init__(self):self.calls=0;self.lock=__import__('threading').Lock()
+            def call(self,*args):
+                with self.lock:self.calls+=1;ident='fresh-'+str(self.calls)
+                return {'status':200,'payload':{},'accounting':{'state':'settled','request_id':ident,
+                    'usage':{'total_tokens':3}}}
+        with tempfile.TemporaryDirectory() as directory:
+            rpc=Fixture();folder=Path(directory)/'gate'
+            server=start(rpc,folder,'solver_task','fixture',{},'solver_qwen',7,
+                prior_accounting=[{'state':'pending','request_id':'prior-failed','reserved':300000,'usage':None}])
+            def call(i):
+                sock=socket.socket(socket.AF_UNIX);sock.connect(str(folder.resolve()/'gateway.sock'))
+                con=http.client.HTTPConnection('localhost');con.sock=sock
+                con.request('POST','/v1/chat/completions',json.dumps({'model':'solver_qwen','messages':[]}))
+                response=con.getresponse();response.read();status=response.status;con.close();return status
+            try:
+                with ThreadPoolExecutor(max_workers=8) as pool:statuses=list(pool.map(call,range(8)))
+                self.assertEqual(statuses.count(200),7);self.assertEqual(statuses.count(429),1)
+                self.assertEqual(server.snapshot()['provider_requests'],8);self.assertEqual(rpc.calls,7)
+                self.assertEqual(server.snapshot()['prior_unknown_reserved_tokens'],300000)
+                self.assertEqual(server.snapshot()['prior_unknown_usage_requests'],1)
+                self.assertEqual(server.snapshot()['unknown_usage_requests'],0)
+            finally:server.shutdown();server.server_close()
+
+
+class ProviderAuditTests(unittest.TestCase):
+    def test_missing_usage_never_becomes_zero(self):
+        with self.assertRaises(AssertionError):canonical_usage({'usage':{'input_tokens':0,'output_tokens':0}})
+
+    def test_complete_overlapping_all_zero_audit_has_unambiguous_billing(self):
+        unknown=[{'request_id':'c'+str(i),'timestamp_utc':'2026-12-08T05:01:15+00:00',
+                  'mapped_model':'fixture-model'} for i in range(2)]
+        failures={r['request_id']:{'error_type':'HTTPError','partial_transport':None,'latency_ms':4000} for r in unknown}
+        records=[{'request_id':'p'+str(i),'apikey_id':'fixture-key-id','workspace_id':'fixture-space',
+            'status_code':429,'model':'fixture-model','start_time':'2026-12-08 13:01:16',
+            'usage':{'input_tokens':0,'output_tokens':0,'total_tokens':0}} for i in range(2)]
+        decisions=match(unknown,records,failures)
+        self.assertEqual(len(decisions),2)
+        self.assertTrue(all(d['usage']['total_tokens']==0 for d in decisions.values()))
+        self.assertTrue(all(len(d['possible_provider_request_ids'])==2 for d in decisions.values()))
+        records[1]['usage']={'input_tokens':1,'output_tokens':0,'total_tokens':1}
+        with self.assertRaises(AssertionError):match(unknown,records,failures)
 
 
 if __name__=='__main__':unittest.main()

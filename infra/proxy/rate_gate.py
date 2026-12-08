@@ -3,6 +3,7 @@ from collections import defaultdict
 import threading
 import time
 import uuid
+from datetime import datetime
 
 
 class RateBoundExceedsQuota(RuntimeError):pass
@@ -71,7 +72,7 @@ class RateGate:
         with self.condition:
             del self.entries[ident];self.condition.notify_all()
 
-    def recover(self,records):
+    def recover(self,records,closed_http_errors=None):
         with self.condition:
             for row in records:
                 model=row['mapped_model']
@@ -82,6 +83,8 @@ class RateGate:
                     self.entries['ledger-'+row['request_id']]={'model':model,'amount':row['used'],'upper':row['reserved'],
                         'started':stamp,'finished':stamp}
                 else:
+                    closed=(closed_http_errors or {}).get(row['request_id'])
+                    finished=(datetime.fromisoformat(closed['timestamp_utc']).timestamp()+closed['latency_ms']/1000) if closed else None
                     self.entries['ledger-'+row['request_id']]={'model':model,'amount':row['reserved'],'upper':row['reserved'],
-                        'started':self.clock(),'finished':None}
+                        'started':finished if finished is not None else self.clock(),'finished':finished}
             self.prune()

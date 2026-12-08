@@ -127,8 +127,10 @@ class Runtime:
         item={'id':ident,'inputs':self.formatter.format_input_dict(row)}
         write(input_dir/'item.json',{'item':item,'source_hashes':firewall.hashes(firewall.snapshot(source))})
         context={'generation_id':generation,'split':split,'question_id':ident}
+        prior=(self.config.get('prior_failed_accounting') or {}).get(ident,[]) if generation==0 and split=='train' else []
+        assert len(prior)<=8
         gateway=start(self.rpc,folder/'proxy','solver_task',self.config['run_id']+f'-g{generation}-{split}',
-                      context,'solver_qwen',8)
+                      context,'solver_qwen',8-len(prior),prior_accounting=prior)
         execution=None
         try:
             if self.rpc.exhausted.is_set() or self.rpc.failed.is_set():
@@ -161,6 +163,10 @@ class Runtime:
         elif stats['policy_rejections']:
             result.update(prediction=None,status='actor_request_policy_error')
         result['usage']=stats
+        replay=(self.config.get('replay_by_question') or {}).get(ident) if generation==0 and split=='train' else None
+        if replay and replay.get('has_original_prediction') and result.get('status')=='completed':
+            if result.get('prediction')!=replay['original_prediction']:
+                result.update(prediction=None,status='infrastructure_error');self.rpc.failed.set()
         result['valid_label']=isinstance(result.get('prediction'),str) and result['prediction'] in ('accept','reject')
         write(folder/'execution.json',execution);write(folder/'result.json',result)
         return result
@@ -196,16 +202,21 @@ class Runtime:
         report=self.grade(rows,predictions,case)
         n=len(rows);calls=sum(p['usage']['provider_requests'] for p in predictions)
         tokens=sum(p['usage']['confirmed_tokens'] for p in predictions)
+        legacy_unknown=sum(p['usage'].get('prior_unknown_usage_requests',0) for p in predictions)
+        legacy_reserved=sum(p['usage'].get('prior_unknown_reserved_tokens',0) for p in predictions)
         summary={'n':n,'accuracy':report['overall_accuracy'],'correct':report['total_correct'],
             'valid_label_rate':sum(p['valid_label'] for p in predictions)/n,
-            'mean_solver_calls_per_task':calls/n,'mean_solver_tokens_per_task':tokens/n,
+            'mean_solver_calls_per_task':calls/n,'mean_solver_tokens_per_task':None if legacy_unknown else tokens/n,
+            'mean_solver_known_tokens_per_task':tokens/n,'unknown_solver_requests':legacy_unknown,
+            'unknown_solver_reserved_tokens':legacy_reserved,
             'solver_calls':calls,'solver_tokens':tokens,'case':case.relative_to(self.out).as_posix()}
         write(case/'summary.json',summary);return summary,predictions
 
     def publish_history(self,node,train,train_predictions,val,history,source_rows):
         assert {r['question_id'] for r in source_rows}<={r['question_id'] for r in self.rows['train']}
         folder=history/node;folder.mkdir(exist_ok=True)
-        scalar_keys={'n','accuracy','correct','valid_label_rate','mean_solver_calls_per_task','mean_solver_tokens_per_task'}
+        scalar_keys={'n','accuracy','correct','valid_label_rate','mean_solver_calls_per_task','mean_solver_tokens_per_task',
+                     'mean_solver_known_tokens_per_task','unknown_solver_requests','unknown_solver_reserved_tokens'}
         for split,summary in (('train',train),('val',val)):
             write(folder/(split+'_summary.json'),{k:v for k,v in summary.items() if k in scalar_keys})
         indexed={r['question_id']:r for r in source_rows};failed=[];trace_dir=folder/'train_failure_traces';trace_dir.mkdir(exist_ok=True)

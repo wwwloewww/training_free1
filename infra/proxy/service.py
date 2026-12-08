@@ -4,6 +4,7 @@ import hashlib
 import http.server
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import threading
@@ -40,13 +41,15 @@ def load_api():
 
 class Proxy:
     def __init__(self, base_url, key, model_map=None, root=None, model_policy=None,
-                 budget=49000000, stage='1A',rate_gate=None):
+                 budget=49000000, stage='1A',rate_gate=None,retained_pending_ids=None):
         if (stage,budget) not in (('1A',49000000),('1B',80000000)):
             raise ValueError('Unsupported stage budget')
         if stage=='1B' and (root is None or Path(root).resolve()==Path('work/probe').resolve()):
             raise ValueError('Stage1B requires a separate ledger directory')
         self.stage=stage
         self.rate_gate=rate_gate
+        self.retained_pending_ids=set(retained_pending_ids or [])
+        assert not self.retained_pending_ids or stage=='1B'
         self.base_url, self.key = base_url, key
         self.model_map = model_map or {m:m for m in MODELS}
         self.model_policy = model_policy or {}
@@ -81,7 +84,14 @@ class Proxy:
                 if record['state']=='pending' and cached.exists():
                     value=json.loads(cached.read_text())
                     self.ledger.settle(record['request_id'],value['response']['usage'],value['details'])
-            self.infrastructure_stopped=any(r['state']=='pending' for r in self.ledger.export())
+            all_rows={r['request_id']:r for r in self.ledger.export()}
+            failures={json.loads(line)['request_id']:json.loads(line) for line in self.audit.read_text().splitlines()
+                      if json.loads(line).get('event')=='unknown_or_failed'} if self.audit.exists() else {}
+            for ident in self.retained_pending_ids:
+                assert ident in all_rows and failures[ident]['error_type']=='HTTPError'
+                assert failures[ident].get('partial_transport') is None
+            self.infrastructure_stopped=any(r['state']=='pending' and r['request_id'] not in self.retained_pending_ids
+                                            for r in all_rows.values())
         for record in self.ledger.export():
             if record['state'] == 'settled' and record['request_id'] not in known:
                 self.append({'event':'recovered_settlement', **record})
@@ -117,8 +127,19 @@ class Proxy:
                           if error.headers and error.headers.get(key)},'usage':None}
         try:
             body=error.read(512*1024)
-            try:value['body']=json.loads(body)
-            except (ValueError,UnicodeDecodeError):value['body_text']=body.decode(errors='replace')
+            value['body_sha256']=hashlib.sha256(body).hexdigest()
+            def safe_text(text):
+                return re.sub(r'sk-[A-Za-z0-9_-]+','[redacted key]',
+                    re.sub(r'https?://\S+','[redacted URL]',str(text)))[:1024]
+            try:
+                parsed=json.loads(body)
+                if isinstance(parsed,dict):
+                    fields={key:parsed[key] for key in ('request_id','usage') if key in parsed}
+                    source=parsed.get('error') or parsed
+                    if isinstance(source,dict):fields['error']={key:safe_text(source[key]) for key in ('code','type','message') if key in source}
+                    value['body']=fields
+                else:value['body_kind']=type(parsed).__name__
+            except (ValueError,UnicodeDecodeError):value['non_json_body_excerpt']=safe_text(body.decode(errors='replace'))
         except Exception as read_error:value['body_read_error']=type(read_error).__name__
         directory=self.response_journal.parent/'http_failures';directory.mkdir(exist_ok=True,mode=0o700)
         path=directory/(rid+'.json');temp=path.with_suffix('.tmp')
@@ -199,7 +220,7 @@ class Proxy:
         if 'temperature' in policy:
             meta.update(temperature=body['temperature'],requested_temperature=requested_temperature)
         if context is not None:
-            if set(context)-{'generation_id','split','question_id','rpc_slot'}:
+            if set(context)-{'generation_id','split','question_id','rpc_slot','replacement_of'}:
                 raise ValueError('Invalid trusted context')
             meta.update(context)
         permit=None;rate_finished=False
@@ -217,6 +238,10 @@ class Proxy:
             if self.stage=='1B' and self.infrastructure_stopped:
                 if permit:self.rate_gate.cancel(permit)
                 raise RuntimeError('seed_infrastructure_stopped')
+            replacement=meta.get('replacement_of')
+            if replacement and any(r.get('replacement_of')==replacement for r in self.ledger.export()):
+                if permit:self.rate_gate.cancel(permit)
+                raise ValueError('A prior failed request already has its single bounded replacement')
             child_id = child.reserve(child_bound, meta) if child is not None else None
             try:rid = self.ledger.reserve(reserved_bound, meta)
             except BudgetExhausted:

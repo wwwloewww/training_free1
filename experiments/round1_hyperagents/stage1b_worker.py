@@ -59,6 +59,25 @@ def archive(folder,target):
         tar.add(folder,arcname='output',filter=keep)
 
 
+def restore_seed(name,record):
+    target=ROOT/(name+'-original-seed.tar.gz');digest=hashlib.sha256()
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(record['get'],timeout=120) as response,target.open('wb') as file:
+        while block:=response.read(1024**2):digest.update(block);file.write(block)
+    assert digest.hexdigest()==record['sha256'],'Restored seed archive hash mismatch'
+    folder=OUT/name;folder.mkdir()
+    with tarfile.open(target) as tar:
+        members=tar.getmembers();assert len(members)<=300000 and sum(m.size for m in members)<=16*1024**3
+        for member in members:
+            path=Path(member.name)
+            assert not path.is_absolute() and '..' not in path.parts and path.parts[0]=='output'
+            assert member.isfile() or member.isdir()
+        tar.extractall(folder/'restore',filter='data')
+    for path in (folder/'restore/output').iterdir():path.rename(folder/path.name)
+    (folder/'restore/output').rmdir();(folder/'restore').rmdir()
+    return {'sha256':digest.hexdigest(),'restored_files':sum(m.isfile() for m in members)}
+
+
 def main():
     manifest=json.loads((ROOT/'source-manifest.json').read_text());summary={'stage':'1B','status':'initializing',
         'runtime_commit':manifest['runtime_commit'],
@@ -105,6 +124,9 @@ def main():
         # The negative test modifies a separate fixture tree, never the seed.
         for name,expected in manifest['files'].items():
             assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==expected,name
+        if CONFIG.get('restore_seeds'):
+            assert not CONFIG.get('replay_only')
+            summary['restored_seed_archives']={name:restore_seed(name,record) for name,record in CONFIG['restore_seeds'].items()}
         summary['status']='transport_replay_selftest_running' if CONFIG.get('replay_only') else 'three_seed_evolution_running'
         put(CONFIG['status_put'],b'{"terminal":false,"stage":"1B"}')
         for name in CONFIG['seeds']:

@@ -6,6 +6,7 @@ import socketserver
 import threading
 import time
 import tempfile
+import hashlib
 import urllib.error
 import urllib.request
 
@@ -23,7 +24,9 @@ def transport(fn):
 
 class RPC:
     def __init__(self,config,audit_path):
-        self.config=config;self.lock=threading.Lock();self.slot=0
+        self.config=config;self.lock=threading.Lock();self.slot=config.get('start_slot',0)
+        self.replayed=set()
+        self.replaced=set()
         self.exhausted=threading.Event();self.audit_path=Path(audit_path)
         self.failed=threading.Event()
         self.opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -33,12 +36,37 @@ class RPC:
             return {'status':502,'payload':{'error':{'code':'seed_infrastructure_stopped'}}}
         if self.exhausted.is_set():
             return {'status':429,'payload':{'error':{'code':'hard_token_budget_exhausted'}}}
+        replay=(self.config.get('replay_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==0 and context.get('split')=='train' else None
+        if replay:
+            assert role=='solver_task'
+            assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==replay['body_sha256']
+            with self.lock:
+                assert context['question_id'] not in self.replayed,'Successful Gen0 request cannot be resampled'
+                self.replayed.add(context['question_id'])
+            def cached():
+                with self.opener.open(replay['get'],timeout=30) as response:return json.load(response)
+            result=transport(cached)
+            assert result['status']==200 and result['accounting']['state']=='settled'
+            assert result['accounting']['request_id']==replay['request_id']
+            record={'slot':replay['original_slot'],'role':role,'run_id':run_id,**context,
+                    'status':200,'accounting':result['accounting'],'exact_response_replay':True}
+            with self.lock:
+                with self.audit_path.open('a') as file:file.write(json.dumps(record)+'\n')
+            return result
+        replacement=(self.config.get('replacement_by_question') or {}).get(context.get('question_id')) if context.get('generation_id')==0 and context.get('split')=='train' else None
+        if replacement:
+            assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==replacement['body_sha256']
+            with self.lock:
+                assert context['question_id'] not in self.replaced,'Only one explicit failed-request replacement is allowed'
+                self.replaced.add(context['question_id'])
         with self.lock:
             slot=self.slot;self.slot+=1
             if slot>=len(self.config['slots']):raise RuntimeError('Finite RPC slots exhausted')
         cap=self.config['slots'][slot]
-        data=json.dumps({'body':body,'role':role,'run_id':run_id,'seed':self.config['seed'],
-                         'context':context,'requested_model':requested_model}).encode()
+        payload={'body':body,'role':role,'run_id':run_id,'seed':self.config['seed'],
+                 'context':context,'requested_model':requested_model}
+        if replacement:payload['replacement_of']=replacement['request_id']
+        data=json.dumps(payload).encode()
         req=urllib.request.Request(cap['put'],data=data,method='PUT',headers={'Content-Type':'application/json'})
         def upload():
             with self.opener.open(req,timeout=30):pass
@@ -55,6 +83,7 @@ class RPC:
                 if result['status']==400 and result['payload'].get('error',{}).get('code')=='trusted_rpc_context_rejected':self.failed.set()
                 record={'slot':slot,'role':role,'run_id':run_id,**context,
                         'status':result['status'],'accounting':result.get('accounting')}
+                if replacement:record['replacement_of']=replacement['request_id']
                 with self.lock:
                     with self.audit_path.open('a') as file:file.write(json.dumps(record)+'\n')
                 return result
@@ -65,7 +94,7 @@ class RPC:
         self.failed.set();raise TimeoutError('RPC response timeout; this slot must never be redispatched')
 
 
-def start(rpc,directory,role,run_id,context,alias,max_requests):
+def start(rpc,directory,role,run_id,context,alias,max_requests,prior_accounting=None):
     directory=Path(directory);short=None
     if len(str(directory/'gateway.sock').encode())>90:
         # Nebula's package path plus per-item provenance exceeds AF_UNIX's
@@ -78,8 +107,17 @@ def start(rpc,directory,role,run_id,context,alias,max_requests):
     path=(short or directory)/'gateway.sock'
     lock=threading.Lock();idle=threading.Event();idle.set()
     state={'http_requests':0,'blocked_requests':0,'inflight_requests':0,'provider_requests':0,
-           'confirmed_tokens':0,'unknown_usage_requests':0,'policy_rejections':0,'transport_errors':0}
+           'confirmed_tokens':0,'unknown_usage_requests':0,'policy_rejections':0,'transport_errors':0,
+           'prior_unknown_usage_requests':0,'prior_unknown_reserved_tokens':0}
     seen=set()
+    for row in prior_accounting or []:
+        assert row['state'] in ('settled','pending') and row['request_id'] not in seen
+        seen.add(row['request_id']);state['provider_requests']+=1
+        if row['state']=='settled':state['confirmed_tokens']+=row['usage']['total_tokens']
+        else:
+            assert row.get('usage') is None
+            state['prior_unknown_usage_requests']+=1;state['prior_unknown_reserved_tokens']+=row['reserved']
+    assert 0<=max_requests<=8 or role=='coach_meta'
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def do_POST(self):

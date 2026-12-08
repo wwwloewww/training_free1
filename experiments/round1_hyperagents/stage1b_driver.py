@@ -67,14 +67,29 @@ def main():
     cfg=read(root/'private-stage1b.json')['seeds'][args.name]
     out=root/'output'/args.name;out.mkdir(parents=True,exist_ok=True)
     lock=(out/'driver.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    assert not (out/'seed_state.json').exists(), 'Existing seed state must be resumed explicitly, never rerun'
+    elapsed_before_resume=0
+    if (out/'seed_state.json').exists():
+        assert cfg.get('resume_gen0'), 'Existing seed state must be resumed explicitly, never rerun'
+        previous=read(out/'seed_state.json')
+        assert previous['status']=='infrastructure_failed' and previous['current_generation']==0
+        assert not previous.get('gen0') and not previous['admissions']
+        assert cfg['start_slot']>0 and cfg['replay_by_question']
+        elapsed_before_resume=previous['elapsed_seconds']
+        backup=out/'pre_resume';backup.mkdir()
+        for name in ('evaluations','seed_state.json'):
+            source=out/name
+            if source.exists():source.rename(backup/name)
+        write(backup/'resume_provenance.json',cfg['resume_provenance'])
+        with (out/'trusted_rpc_calls.jsonl').open('a') as file:
+            for row in cfg['reconciliation_events']:file.write(json.dumps(row)+'\n')
+    else:assert not cfg.get('resume_gen0'), 'A resume must restore its original seed output first'
     audit=out/'trusted_rpc_calls.jsonl';rpc=RPC(cfg,audit);rt=Runtime(root,out,cfg,rpc)
     state={'stage':'1B','name':args.name,'seed':cfg['seed'],'status':'running','current_generation':0,
            'phase':'initializing','admissions':[],'stage1c_started':False,'max_generations':15}
     started=time.monotonic()
     def progress(phase=None):
         if phase:state['phase']=phase
-        state['elapsed_seconds']=round(time.monotonic()-started,3)
+        state['elapsed_seconds']=round(elapsed_before_resume+time.monotonic()-started,3)
         temp=out/'seed_state.tmp';write(temp,state);temp.replace(out/'seed_state.json')
     def evaluate(source,rows,generation,split,tag):
         progress(tag)
@@ -88,9 +103,18 @@ def main():
             if ack.exists() and read(ack).get('generation')==generation:return
             time.sleep(1)
         raise TimeoutError('Generation archive acknowledgment missing; do not continue spending')
-    history=out/'eval_history';history.mkdir()
-    initial=out/'initial_code';shutil.copytree(root/'s0',initial)
-    shutil.copyfile(root/'official_meta_agent.py',initial/'meta_agent.py');commit(initial)
+    history=out/'eval_history';history.mkdir(exist_ok=bool(cfg.get('resume_gen0')))
+    assert not list(history.iterdir()), 'Gen0-only resume cannot overwrite evolved history'
+    initial=out/'initial_code'
+    if initial.exists():
+        assert cfg.get('resume_gen0')
+        expected=firewall.hashes(firewall.snapshot(root/'s0'))
+        expected['meta_agent.py']=hashlib.sha256((root/'official_meta_agent.py').read_bytes()).hexdigest()
+        assert firewall.hashes(firewall.snapshot(initial))==expected
+    else:
+        shutil.copytree(root/'s0',initial)
+        shutil.copyfile(root/'official_meta_agent.py',initial/'meta_agent.py')
+    commit(initial)
     baseline=firewall.snapshot(initial);screen=balanced_screen(rt.rows['train'])
     write(out/'screen_ids.json',{'seed':42,'ids':[r['question_id'] for r in screen],
         'label_counts':{'accept':5,'reject':5},'shared_across_all_three_seeds':True})
