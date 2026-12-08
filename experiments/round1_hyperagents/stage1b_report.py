@@ -75,7 +75,7 @@ def main():
         '这些补丁不因此获得元资产资格。各次尝试的准入源码、回滚记录及原始训练轨迹保留在私有归档。','',
         'Gen0基础设施恢复保留原三个种子和80M账本：106份已成功响应按原请求体SHA及Request ID回放，'
         '原失败调用只允许一次明确ID映射的替换并继续计入每题8次上限。未知部分不填0；涉及的平均Tokens为null，另列已确认下界。','',
-        f"最终协调器及恢复代码提交：`{provenance['runtime_commit']}`。各Native worker的实际运行提交、退出码及恢复包生产端SHA复核见[provenance.json](provenance.json)；"
+        f"最终恢复worker提交：`{provenance['runtime_commit']}`；协调器提交：`{provenance['coordinator_runtime_commit']}`。各Native worker的实际运行提交、退出码及恢复包生产端SHA复核见[provenance.json](provenance.json)；"
         '独立worker恢复不重置其他种子；旧worker因被替代的失败种子退出非零时仍保留其真实状态。全部最终归档与逐代检查点SHA也在其中；'
         '逐代数据见[summary.csv](summary.csv)、[准入及资产清单](audit.json)、[Token账目](token_summary.json)。','',
         '![三种子学习曲线](learning_curves.png)','',

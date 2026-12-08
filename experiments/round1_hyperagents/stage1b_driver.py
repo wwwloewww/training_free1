@@ -67,24 +67,37 @@ def main():
     cfg=read(root/'private-stage1b.json')['seeds'][args.name]
     out=root/'output'/args.name;out.mkdir(parents=True,exist_ok=True)
     lock=(out/'driver.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    elapsed_before_resume=0
+    elapsed_before_resume=0;resume_generation=cfg.get('resume_generation') if cfg.get('resume_evolution') else None
     if (out/'seed_state.json').exists():
-        assert cfg.get('resume_gen0'), 'Existing seed state must be resumed explicitly, never rerun'
+        assert cfg.get('resume_gen0') or cfg.get('resume_evolution'), 'Existing seed state must be resumed explicitly, never rerun'
         previous=read(out/'seed_state.json')
-        assert previous['status']=='infrastructure_failed' and previous['current_generation']==0
-        assert not previous.get('gen0') and not previous['admissions']
-        assert cfg['start_slot']>0 and cfg['replay_by_question']
+        assert previous['status']=='infrastructure_failed'
+        if resume_generation is None:
+            assert previous['current_generation']==0 and not previous.get('gen0') and not previous['admissions']
+            assert cfg['replay_by_question']
+        else:
+            assert previous['current_generation']==resume_generation and previous.get('gen0')
+            last=previous['admissions'][-1]
+            assert last['generation_id']==resume_generation and last['status']=='interrupted_infrastructure_failed'
+            assert last['valid_diff'] and not last['valid_parent'] and last['syntax_and_import_smoke_passed'] and last['firewall']['accepted']
+            assert firewall.hashes(firewall.snapshot(out/'generations'/str(resume_generation)/'admitted_source'))==cfg['resume_admitted_source_hashes']
+        assert cfg['start_slot']>0
         elapsed_before_resume=previous['elapsed_seconds']
         backup=out/'pre_resume'
         if backup.exists():backup=backup/('attempt-'+str(cfg['start_slot']))
         backup.mkdir()
-        for name in ('evaluations','seed_state.json'):
+        for name in (('evaluations','seed_state.json') if resume_generation is None else ('seed_state.json','admission_manifest.jsonl')):
             source=out/name
             if source.exists():source.rename(backup/name)
+        if resume_generation is not None:
+            (backup/'evaluations').mkdir()
+            for source in (out/'evaluations').glob(f'g{resume_generation}-*'):
+                source.rename(backup/'evaluations'/source.name)
+            cfg['resume_evaluations_dir']=str(backup/'evaluations')
         write(backup/'resume_provenance.json',cfg['resume_provenance'])
         with (out/'trusted_rpc_calls.jsonl').open('a') as file:
             for row in cfg['reconciliation_events']:file.write(json.dumps(row)+'\n')
-    else:assert not cfg.get('resume_gen0'), 'A resume must restore its original seed output first'
+    else:assert not (cfg.get('resume_gen0') or cfg.get('resume_evolution')), 'A resume must restore its original seed output first'
     audit=out/'trusted_rpc_calls.jsonl';rpc=RPC(cfg,audit);rt=Runtime(root,out,cfg,rpc)
     state={'stage':'1B','name':args.name,'seed':cfg['seed'],'status':'running','current_generation':0,
            'phase':'initializing','admissions':[],'stage1c_started':False,'max_generations':15}
@@ -95,12 +108,12 @@ def main():
         temp=out/'seed_state.tmp';write(temp,state);temp.replace(out/'seed_state.json')
     def evaluate(source,rows,generation,split,tag):
         progress(tag)
-        if generation==0 and cfg.get('reuse_complete_gen0_cases'):
+        if (generation==0 and cfg.get('reuse_complete_gen0_cases')) or generation==resume_generation:
             reused=rt.reuse_completed_case(source,rows,generation,split,tag,backup/'evaluations'/tag)
             if reused is not None:
                 state.setdefault('reused_completed_cases',[]).append(tag)
                 return reused
-        return rt.evaluate(source,rows,generation,split,tag)
+        return rt.evaluate(source,rows,generation,split,tag,previous=backup/'evaluations'/tag if generation==resume_generation else None)
     def checkpoint(generation):
         # No actor or provider request is active at this generation boundary.
         write(out/'checkpoint_request.json',{'generation':generation})
@@ -110,11 +123,11 @@ def main():
             if ack.exists() and read(ack).get('generation')==generation:return
             time.sleep(1)
         raise TimeoutError('Generation archive acknowledgment missing; do not continue spending')
-    history=out/'eval_history';history.mkdir(exist_ok=bool(cfg.get('resume_gen0')))
-    assert not list(history.iterdir()), 'Gen0-only resume cannot overwrite evolved history'
+    history=out/'eval_history';history.mkdir(exist_ok=bool(cfg.get('resume_gen0') or cfg.get('resume_evolution')))
+    if resume_generation is None:assert not list(history.iterdir()), 'Gen0-only resume cannot overwrite evolved history'
     initial=out/'initial_code'
     if initial.exists():
-        assert cfg.get('resume_gen0')
+        assert cfg.get('resume_gen0') or cfg.get('resume_evolution')
         expected=firewall.hashes(firewall.snapshot(root/'s0'))
         expected['meta_agent.py']=hashlib.sha256((root/'official_meta_agent.py').read_bytes()).hexdigest()
         assert firewall.hashes(firewall.snapshot(initial))==expected
@@ -126,17 +139,91 @@ def main():
     write(out/'screen_ids.json',{'seed':42,'ids':[r['question_id'] for r in screen],
         'label_counts':{'accept':5,'reject':5},'shared_across_all_three_seeds':True})
     nodes={};rng_state=None;generation=0;record=None;generation_started=None
+    def complete_generation(record,generation,stage,admitted,generation_started,rng_state):
+        parent=record['parent_id']
+        if record['valid_diff']:
+            screened,screen_predictions=evaluate(admitted,screen,generation,'screen',f'g{generation}-screen')
+            record.update(fast_screen_score=screened['accuracy'],screen_valid_label_rate=screened['valid_label_rate'],
+                          promoted=screen_passed(screened),screen=screened)
+            if record['promoted']:
+                screen_ids={r['question_id'] for r in screen}
+                remaining=[r for r in rt.rows['train'] if r['question_id'] not in screen_ids]
+                rest,rest_predictions=evaluate(admitted,remaining,generation,'train',f'g{generation}-train-remaining')
+                full_case=out/'evaluations'/f'g{generation}-train-full';full_case.mkdir()
+                merged={p['id']:p for p in screen_predictions+rest_predictions}
+                assert len(merged)==50
+                full_predictions=[merged[r['question_id']] for r in rt.rows['train']]
+                write(full_case/'predictions.json',full_predictions)
+                write(full_case/'context.json',{'generation_id':generation,'split':'train_merged',
+                    'question_ids':[r['question_id'] for r in rt.rows['train']]})
+                graded=rt.grade(rt.rows['train'],full_predictions,full_case)
+                train={'n':50,'accuracy':graded['overall_accuracy'],'correct':graded['total_correct'],
+                    'valid_label_rate':sum(p['valid_label'] for p in full_predictions)/50,
+                    'mean_solver_calls_per_task':(screened['solver_calls']+rest['solver_calls'])/50,
+                    'mean_solver_tokens_per_task':(screened['solver_tokens']+rest['solver_tokens'])/50,
+                    'case':full_case.relative_to(out).as_posix(),
+                    'source_cases':[Path(screened['case']).name,Path(rest['case']).name]}
+                write(full_case/'summary.json',train)
+                val,_=evaluate(admitted,rt.rows['val'],generation,'val',f'g{generation}-val')
+                rt.publish_history(str(generation),train,full_predictions,val,history,rt.rows['train'])
+                record.update(valid_parent=True,status='admitted',source_train_accuracy=train['accuracy'],
+                    source_val_accuracy=val['accuracy'],valid_label_rate=(train['valid_label_rate']+val['valid_label_rate'])/2,
+                    source_train=train,source_val=val,
+                    mean_solver_calls_per_task=(train['mean_solver_calls_per_task']+val['mean_solver_calls_per_task'])/2,
+                    mean_solver_tokens_per_task=(train['mean_solver_tokens_per_task']+val['mean_solver_tokens_per_task'])/2)
+            else:
+                record.update(status='screen_failed',valid_label_rate=screened['valid_label_rate'],
+                    mean_solver_calls_per_task=screened['mean_solver_calls_per_task'],mean_solver_tokens_per_task=screened['mean_solver_tokens_per_task'])
+                skipped_val={'n':0,'accuracy':None,'correct':None,'valid_label_rate':None,
+                             'mean_solver_calls_per_task':None,'mean_solver_tokens_per_task':None}
+                rt.publish_history(str(generation),screened,screen_predictions,skipped_val,history,screen)
+        else:record['status']='candidate_rejected'
+        asset=classify(baseline,firewall.snapshot(admitted)) if record['valid_parent'] else None
+        record['eligible_explicit_meta_change']=bool(asset and asset['eligible_explicit_meta_change'])
+        record['asset_attribution']=asset
+        nodes[str(generation)]={'path':str(admitted),'parent':parent,'valid':record['valid_parent'],
+            'train':record['source_train_accuracy'],'val':record['source_val_accuracy']}
+        record.update(**local_cost(audit),wall_seconds=round(time.monotonic()-generation_started,3),
+                      ended_utc=datetime.now(timezone.utc).isoformat())
+        state['admissions'].append(record);write(stage/'admission.json',record)
+        with (out/'admission_manifest.jsonl').open('a') as file:file.write(json.dumps(record)+'\n')
+        write(out/'nodes.json',nodes);write(out/'selector_rng_state.json',rng_state);progress('generation_complete')
+
     try:
-        train,predictions=evaluate(initial,rt.rows['train'],0,'train','g0-train')
-        val,_=evaluate(initial,rt.rows['val'],0,'val','g0-val')
-        rt.publish_history('initial',train,predictions,val,history,rt.rows['train'])
-        nodes['initial']={'path':str(initial),'parent':None,'valid':True,'train':train['accuracy'],'val':val['accuracy']}
-        state['gen0']={'source_train':train,'source_val':val,**local_cost(audit)}
-        write(out/'nodes.json',nodes);progress('gen0_complete')
-        checkpoint(0)
-        for generation in range(1,MAX_GENERATIONS+1):
+        if resume_generation is None:
+            train,predictions=evaluate(initial,rt.rows['train'],0,'train','g0-train')
+            val,_=evaluate(initial,rt.rows['val'],0,'val','g0-val')
+            rt.publish_history('initial',train,predictions,val,history,rt.rows['train'])
+            nodes['initial']={'path':str(initial),'parent':None,'valid':True,'train':train['accuracy'],'val':val['accuracy']}
+            state['gen0']={'source_train':train,'source_val':val,**local_cost(audit)}
+            write(out/'nodes.json',nodes);progress('gen0_complete')
+            checkpoint(0)
+        else:
+            state['gen0']=previous['gen0'];state['admissions']=previous['admissions'][:-1]
+            with (out/'admission_manifest.jsonl').open('w') as file:
+                for saved in state['admissions']:file.write(json.dumps(saved)+'\n')
+            nodes=read(out/'nodes.json');rng_state=read(out/'selector_rng_state.json')
+            for ident,node in nodes.items():
+                source=initial if ident=='initial' else out/'generations'/ident/'admitted_source'
+                assert source.is_dir();node['path']=str(source)
+                if source!=initial:commit(source)
+            progress('resuming_existing_candidate_evaluation')
+        for generation in range(resume_generation or 1,MAX_GENERATIONS+1):
             if rpc.exhausted.is_set():raise BudgetStop('hard_token_budget_exhausted')
             generation_started=time.monotonic();state['current_generation']=generation
+            if generation==resume_generation:
+                record=json.loads(json.dumps(previous['admissions'][-1]))
+                generation_started-=record['wall_seconds'];record['status']='resumed_existing_candidate_evaluation'
+                stage=out/'generations'/str(generation);admitted=stage/'admitted_source'
+                assert firewall.hashes(firewall.snapshot(admitted))==cfg['resume_admitted_source_hashes']
+                commit(admitted)
+                selected=read(stage/'selector_output.json');assert selected['parent_id']==record['parent_id']
+                rng_state=selected['rng_state']
+                record['evaluation_recovery']={'coach_reexecuted':False,'parent_reselected':False,
+                    'original_interrupted_admission_preserved':True,'source_hashes':cfg['resume_admitted_source_hashes']}
+                complete_generation(record,generation,stage,admitted,generation_started,rng_state)
+                record=None;checkpoint(generation)
+                continue
             stage=out/'generations'/str(generation);stage.mkdir(parents=True);stage.chmod(0o777)
             record={'generation_id':generation,'seed':cfg['seed'],'parent_id':None,'status':'starting',
                 'valid_diff':False,'valid_parent':False,'source_train_accuracy':None,'source_val_accuracy':None,
@@ -212,53 +299,7 @@ def main():
             admitted=stage/'admitted_source';shutil.copytree(workspace,admitted);commit(admitted)
             if rpc.exhausted.is_set():raise BudgetStop('hard_token_budget_exhausted')
             if rpc.failed.is_set():raise RuntimeError('Coach transport failed; preserve this seed without resampling')
-            if record['valid_diff']:
-                screened,screen_predictions=evaluate(admitted,screen,generation,'screen',f'g{generation}-screen')
-                record.update(fast_screen_score=screened['accuracy'],screen_valid_label_rate=screened['valid_label_rate'],
-                              promoted=screen_passed(screened),screen=screened)
-                if record['promoted']:
-                    screen_ids={r['question_id'] for r in screen}
-                    remaining=[r for r in rt.rows['train'] if r['question_id'] not in screen_ids]
-                    rest,rest_predictions=evaluate(admitted,remaining,generation,'train',f'g{generation}-train-remaining')
-                    full_case=out/'evaluations'/f'g{generation}-train-full';full_case.mkdir()
-                    merged={p['id']:p for p in screen_predictions+rest_predictions}
-                    assert len(merged)==50
-                    full_predictions=[merged[r['question_id']] for r in rt.rows['train']]
-                    write(full_case/'predictions.json',full_predictions)
-                    write(full_case/'context.json',{'generation_id':generation,'split':'train_merged',
-                        'question_ids':[r['question_id'] for r in rt.rows['train']]})
-                    graded=rt.grade(rt.rows['train'],full_predictions,full_case)
-                    train={'n':50,'accuracy':graded['overall_accuracy'],'correct':graded['total_correct'],
-                        'valid_label_rate':sum(p['valid_label'] for p in full_predictions)/50,
-                        'mean_solver_calls_per_task':(screened['solver_calls']+rest['solver_calls'])/50,
-                        'mean_solver_tokens_per_task':(screened['solver_tokens']+rest['solver_tokens'])/50,
-                        'case':full_case.relative_to(out).as_posix(),
-                        'source_cases':[Path(screened['case']).name,Path(rest['case']).name]}
-                    write(full_case/'summary.json',train)
-                    val,_=evaluate(admitted,rt.rows['val'],generation,'val',f'g{generation}-val')
-                    rt.publish_history(str(generation),train,full_predictions,val,history,rt.rows['train'])
-                    record.update(valid_parent=True,status='admitted',source_train_accuracy=train['accuracy'],
-                        source_val_accuracy=val['accuracy'],valid_label_rate=(train['valid_label_rate']+val['valid_label_rate'])/2,
-                        source_train=train,source_val=val,
-                        mean_solver_calls_per_task=(train['mean_solver_calls_per_task']+val['mean_solver_calls_per_task'])/2,
-                        mean_solver_tokens_per_task=(train['mean_solver_tokens_per_task']+val['mean_solver_tokens_per_task'])/2)
-                else:
-                    record.update(status='screen_failed',valid_label_rate=screened['valid_label_rate'],
-                        mean_solver_calls_per_task=screened['mean_solver_calls_per_task'],mean_solver_tokens_per_task=screened['mean_solver_tokens_per_task'])
-                    skipped_val={'n':0,'accuracy':None,'correct':None,'valid_label_rate':None,
-                                 'mean_solver_calls_per_task':None,'mean_solver_tokens_per_task':None}
-                    rt.publish_history(str(generation),screened,screen_predictions,skipped_val,history,screen)
-            else:record['status']='candidate_rejected'
-            asset=classify(baseline,firewall.snapshot(admitted)) if record['valid_parent'] else None
-            record['eligible_explicit_meta_change']=bool(asset and asset['eligible_explicit_meta_change'])
-            record['asset_attribution']=asset
-            nodes[str(generation)]={'path':str(admitted),'parent':parent,'valid':record['valid_parent'],
-                'train':record['source_train_accuracy'],'val':record['source_val_accuracy']}
-            record.update(**local_cost(audit),wall_seconds=round(time.monotonic()-generation_started,3),
-                          ended_utc=datetime.now(timezone.utc).isoformat())
-            state['admissions'].append(record);write(stage/'admission.json',record)
-            with (out/'admission_manifest.jsonl').open('a') as file:file.write(json.dumps(record)+'\n')
-            write(out/'nodes.json',nodes);write(out/'selector_rng_state.json',rng_state);progress('generation_complete')
+            complete_generation(record,generation,stage,admitted,generation_started,rng_state)
             record=None
             checkpoint(generation)
         state['status']='completed_15_generations'
@@ -276,6 +317,7 @@ def main():
         state['selected_generation']=selected['generation_id'] if selected else None
         state['it_status']='explicit_meta_asset_selected' if selected else 'no_admitted_explicit_meta_modification_in_observed_generations'
         state.update(local_cost(audit));progress('seed_finished')
+    lock.close()
     print(json.dumps({'seed':cfg['seed'],'status':state['status'],'attempted_generations':len(state['admissions']),
         'selected_generation':state['selected_generation']}),flush=True)
     return 1 if state['status']=='infrastructure_failed' else 0

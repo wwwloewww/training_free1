@@ -101,6 +101,33 @@ class ContainerCleanupTests(unittest.TestCase):
                 with self.assertRaises(AssertionError):rt.reuse_completed_case(source,rows,0,'train','tampered',case)
                 self.assertFalse((rt.out/'evaluations/tampered').exists())
 
+    def test_partial_evaluation_preserves_completed_answers_and_model_failures(self):
+        from types import SimpleNamespace
+        from experiments.round1_hyperagents.firewall import snapshot,hashes
+        import threading
+        for prior_status in ('completed','actor_process_error'):
+            with self.subTest(prior_status=prior_status),tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);source=root/'source';source.mkdir();(source/'task_agent.py').write_text('x=1\n')
+                previous=root/'previous';previous.mkdir();rows=[{'question_id':i,'text':i} for i in ('old','missing')]
+                (previous/'context.json').write_text(json.dumps({'generation_id':2,'split':'train','question_ids':['old','missing']}))
+                old={'id':'old','status':prior_status,'prediction':'accept' if prior_status=='completed' else None,
+                     'valid_label':prior_status=='completed','usage':{'provider_requests':1,'confirmed_tokens':4}}
+                for ident,result in (('old',old),('missing',{'status':'infrastructure_error'})):
+                    key=hashlib.sha256(ident.encode()).hexdigest()[:20];folder=previous/'items'/key;(folder/'input').mkdir(parents=True)
+                    (folder/'result.json').write_text(json.dumps(result))
+                    (folder/'input/item.json').write_text(json.dumps({'source_hashes':hashes(snapshot(source)),
+                        'item':{'id':ident,'inputs':ident}}))
+                rt=self.runtime(root);rt.out=root/'new';rt.out.mkdir();rt.config={'question_concurrency':2}
+                rt.rpc=SimpleNamespace(exhausted=threading.Event(),failed=threading.Event())
+                rt.formatter=SimpleNamespace(format_input_dict=lambda r:r['text'])
+                fresh={'id':'missing','status':'completed','prediction':'reject','valid_label':True,
+                       'usage':{'provider_requests':1,'confirmed_tokens':6}}
+                with patch.object(rt,'question',return_value=fresh) as question,patch.object(rt,'grade',return_value={'overall_accuracy':.5,'total_correct':1}):
+                    summary,predictions=rt.evaluate(source,rows,2,'train','g2-train-remaining',previous)
+                self.assertEqual(question.call_count,1);self.assertEqual(question.call_args.args[1]['question_id'],'missing')
+                self.assertEqual(predictions[0],old);self.assertEqual(summary['mean_solver_calls_per_task'],1)
+                self.assertEqual(summary['mean_solver_tokens_per_task'],5)
+
 
 class TrafficGateTests(unittest.TestCase):
     def gate(self):

@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import hashlib
+import tarfile
+import io
 from unittest.mock import patch
 from experiments.round1_hyperagents.stage1b_collect import collect
 
@@ -44,6 +47,34 @@ class CompositeCollectionTests(unittest.TestCase):
                 side_effect=lambda p,a:parent if p==old else child):
                 with self.assertRaisesRegex(AssertionError,'producer SHA mismatch'):collect(new)
             self.assertFalse((new.parent/'retrieved/collection_receipt.json').exists())
+
+    def test_completed_checkpoint_history_survives_a_mid_generation_worker_recovery(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'work/stage1b') as directory:
+            old,new=self.fixture(Path(directory))
+            def archive(path):
+                path.parent.mkdir(parents=True,exist_ok=True)
+                with tarfile.open(path,'w:gz') as file:
+                    body=b'{"elapsed_seconds":1}';item=tarfile.TarInfo('output/seed_state.json');item.size=len(body)
+                    file.addfile(item,io.BytesIO(body))
+                return hashlib.sha256(path.read_bytes()).hexdigest()
+            artifacts={name:{'sha256':archive(old.parent/'retrieved'/(name+'-results.tar.gz')),'verified':True} for name in ('s1','s2','s3')}
+            parent={'terminal':True,'exit_code':1,'seeds':{name:{'status':'hard_budget_exhausted'} for name in ('s1','s2')},
+                    'archives':{'main':{'sha256':'main'},**artifacts},'checkpoints':[]}
+            for generation in (0,1):
+                digest=archive(old.parent/'retrieved/checkpoints/s3'/f'gen{generation:02d}.tar.gz')
+                parent['checkpoints'].append({'seed':'s3','generation':generation,'sha256':digest,'verified_by_download':True})
+            digest=archive(new.parent/'retrieved/checkpoints/s3/gen02.tar.gz')
+            child={'terminal':True,'exit_code':0,'seeds':{'s3':{'status':'hard_budget_exhausted'}},
+                'archives':{'main':{'sha256':'new-main'},'s3':{'sha256':'new-s3'}},
+                'checkpoints':[{'seed':'s3','generation':2,'sha256':digest,'verified_by_download':True}]}
+            cfg=json.loads(new.read_text());cfg['prior_seed_archive']['sha256']=artifacts['s3']['sha256'];new.write_text(json.dumps(cfg))
+            with patch('experiments.round1_hyperagents.stage1b_collect._collect_worker',side_effect=lambda p,a:parent if p==old else child):
+                result=collect(new,all_checkpoints=True)
+            points=[r for r in result['checkpoints'] if r['seed']=='s3']
+            self.assertEqual([r['generation'] for r in points],[0,1,2])
+            self.assertEqual([r['producer_run_id'] for r in points],['old','old','new'])
+            self.assertTrue(result['recovered_archive_checks'][0]['producer_sha_verified'])
+            self.assertTrue((new.parent/'retrieved/checkpoints/s3/gen00.tar.gz').exists())
 
 
 if __name__=='__main__':unittest.main()

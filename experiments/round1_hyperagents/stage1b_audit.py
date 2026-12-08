@@ -312,6 +312,7 @@ def audit(plan_path):
         'expected_zero_unknown_usage_passed':zero_unknown,'requires_human_review':not zero_unknown,
         'seeds':results,'actor_code_executed_on_mac':False})
     write(PUBLIC/'provenance.json',{'stage':'1B','runtime_commit':plan['runtime_commit'],
+        'coordinator_runtime_commit':plan.get('coordinator_runtime_commit',plan['runtime_commit']),
         'upstream_commit':manifest['upstream_commit'],'source_manifest_sha256':sha256(bundle/'source-manifest.json'),
         's0_source_collection_sha256':manifest['seed_sha256'],'split_manifest_sha256':manifest['split_manifest_sha256'],
         'archives':archives,'generation_checkpoints':receipt['checkpoints'],

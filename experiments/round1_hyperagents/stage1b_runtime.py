@@ -127,7 +127,7 @@ class Runtime:
         item={'id':ident,'inputs':self.formatter.format_input_dict(row)}
         write(input_dir/'item.json',{'item':item,'source_hashes':firewall.hashes(firewall.snapshot(source))})
         context={'generation_id':generation,'split':split,'question_id':ident}
-        prior=(self.config.get('prior_failed_accounting') or {}).get(ident,[]) if generation==0 and split in ('train','val') else []
+        prior=(self.config.get('prior_failed_accounting') or {}).get(ident,[]) if generation==self.config.get('replay_generation',0) and split in ('train','val','screen') else []
         assert len(prior)<=8
         gateway=start(self.rpc,folder/'proxy','solver_task',self.config['run_id']+f'-g{generation}-{split}',
                       context,'solver_qwen',8-len(prior),prior_accounting=prior)
@@ -163,7 +163,7 @@ class Runtime:
         elif stats['policy_rejections']:
             result.update(prediction=None,status='actor_request_policy_error')
         result['usage']=stats
-        replay=(self.config.get('replay_by_question') or {}).get(ident) if generation==0 and split in ('train','val') else None
+        replay=(self.config.get('replay_by_question') or {}).get(ident) if generation==self.config.get('replay_generation',0) and split in ('train','val','screen') else None
         if replay and replay.get('has_original_prediction') and result.get('status')=='completed':
             if result.get('prediction')!=replay['original_prediction']:
                 result.update(prediction=None,status='infrastructure_error');self.rpc.failed.set()
@@ -189,7 +189,7 @@ class Runtime:
 
     def reuse_completed_case(self,source,rows,generation,split,tag,previous):
         if not (previous/'summary.json').exists():return None
-        assert generation==0 and split in ('train','val')
+        assert 0<=generation<=15 and split in ('train','val','screen')
         context=read(previous/'context.json');ids=[r['question_id'] for r in rows]
         assert context=={'generation_id':generation,'split':split,'question_ids':ids}
         expected=firewall.hashes(firewall.snapshot(source))
@@ -204,12 +204,25 @@ class Runtime:
         shutil.copytree(previous,self.out/'evaluations'/tag)
         return summary,predictions
 
-    def evaluate(self,source,rows,generation,split,tag):
+    def evaluate(self,source,rows,generation,split,tag,previous=None):
         case=self.out/'evaluations'/tag;case.mkdir(parents=True)
         write(case/'context.json',{'generation_id':generation,'split':split,'question_ids':[r['question_id'] for r in rows]})
-        predictions=[]
+        predictions=[];reuse_ids=[]
+        if previous is not None and previous.exists():
+            assert read(previous/'context.json')==read(case/'context.json')
+            expected=firewall.hashes(firewall.snapshot(source))
+            for row in rows:
+                key=hashlib.sha256(row['question_id'].encode()).hexdigest()[:20];folder=previous/'items'/key
+                if not (folder/'result.json').exists():continue
+                result=read(folder/'result.json')
+                if result['status'] in ('infrastructure_error','seed_stopped_before_question'):continue
+                item=read(folder/'input/item.json')
+                assert item['source_hashes']==expected and item['item']=={'id':row['question_id'],'inputs':self.formatter.format_input_dict(row)}
+                assert result['id']==row['question_id'] and result['usage']['provider_requests']<=8
+                shutil.copytree(folder,case/'items'/key);predictions.append(result);reuse_ids.append(row['question_id'])
+            write(case/'reused_results.json',{'ids':reuse_ids,'source_hashes':expected,'new_model_calls_for_reused_items':0})
         with ThreadPoolExecutor(max_workers=self.config.get('question_concurrency',8)) as pool:
-            futures=[pool.submit(self.question,source,row,generation,split,case) for row in rows]
+            futures=[pool.submit(self.question,source,row,generation,split,case) for row in rows if row['question_id'] not in reuse_ids]
             for future in as_completed(futures):predictions.append(future.result())
         predictions=sorted(predictions,key=lambda p:next(i for i,r in enumerate(rows) if r['question_id']==p['id']))
         write(case/'predictions.json',predictions)

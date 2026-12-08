@@ -135,11 +135,19 @@ def collect(plan_path,all_checkpoints=False):
             archive=path.parent/'retrieved'/(name+'-results.tar.gz');target=dest/archive.name
             if not target.exists():shutil.copyfile(archive,target)
             assert sha256(target)==archives[name]['sha256'];unpack(target,dest/name)
-        for row in result['checkpoints']:
-            if row['seed']!=name:continue
-            points.append(row)
-            if all_checkpoints and path!=plan_path:
-                source=path.parent/'retrieved/checkpoints'/name/f"gen{row['generation']:02d}.tar.gz"
+        inherited={}
+        lineage=path
+        while True:
+            for row in workers[lineage]['checkpoints']:
+                if row['seed']==name and row['generation'] not in inherited:
+                    inherited[row['generation']]=(lineage,row)
+            parent=plans[lineage].get('parent_worker_plan')
+            if not parent:break
+            lineage=Path(parent).resolve()
+        for generation,(producer,row) in sorted(inherited.items()):
+            points.append({**row,'producer_run_id':plans[producer]['run_id']})
+            if all_checkpoints and producer!=plan_path:
+                source=producer.parent/'retrieved/checkpoints'/name/f"gen{generation:02d}.tar.gz"
                 target=dest/'checkpoints'/name/source.name;target.parent.mkdir(parents=True,exist_ok=True)
                 if not target.exists():shutil.copyfile(source,target)
                 assert sha256(target)==row['sha256']

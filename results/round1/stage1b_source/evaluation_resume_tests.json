@@ -1,0 +1,26 @@
+{
+  "scope": "Unit/synthetic, separate from final scientific acceptance",
+  "passed": true,
+  "tests": 75,
+  "seconds": 5.142,
+  "new_model_generation_calls": 0,
+  "actor_code_executed_on_mac": false,
+  "log_sha256": "c5cdd39a61374c0f31e91bf706a93565792152c078bd077640f5f281e08e113b",
+  "source_sha256": {
+    "stage1b_driver.py": "fd1958b0196b68200fcef4a08008d1543cecf0d6b7cc80838de30fc1eb77a816",
+    "stage1b_runtime.py": "1d9779165b4b93c92d53a511924060e268c4ede3925b6da8c8848ba18d865c41",
+    "stage1b_rpc.py": "a89aba58fa426896e46eac77edcc2ccde5cec79de8cb6cb833a962adf7a8e27c",
+    "stage1b_seed_resume_prepare.py": "e27aaf643c998a1f308a9d816a842667703dd14eda6029209edd31b14420c3ca",
+    "stage1b_collect.py": "f48ef515415bf194233a9da39d98a72c98bc08d269464e0a915f3456cfb059c3",
+    "stage1b_audit.py": "f0ff58c597fdc83cbf42104bd3b1a91a1cf0258253d4c29f22579ce8ff403045",
+    "stage1b_report.py": "1bdf51121e7d15c5a6ae8a5114dd9d8beb44e6eba80b0bdbea699db907dc3bf9",
+    "test_stage1b_evaluation_resume.py": "589b03889c13797af8bc6028ba63aca9146c8f194c495089a40a937d93623f2e",
+    "test_stage1b_collect.py": "9c7ef1a1dc266f490dcc014f80e12c49a46b723109bb9ca2f7c08f46cede3941"
+  },
+  "new_checks": [
+    "driver keeps original coach/candidate/parent/RNG and original interrupted manifest",
+    "partial evaluation preserves both successful answers and genuine model failures",
+    "ancestor Gen0/Gen1 checkpoints remain verified and available",
+    "pre-dispatch queue renewal results in exactly one provider call"
+  ]
+}

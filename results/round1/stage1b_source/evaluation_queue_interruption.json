@@ -1,0 +1,38 @@
+{
+  "stage": "1B",
+  "seed": 44,
+  "interrupted_generation": 2,
+  "failure": "450s pre-dispatch traffic admission segment expired; no provider reservation or inference existed",
+  "new_unknown_requests": 0,
+  "unknown_requests_retained": 20,
+  "unknown_reserved_tokens_retained": 6000000,
+  "producer_verified_seed_archive_sha256": "b5af415c24a3524d27d02d733374668932a968d01838fadea7f760542b5cd81a",
+  "producer_verified_main_archive_sha256": "35885b78e3ee7c42919fc5b70f1f374694ccbe2727be409800a9053f47f7b8bf",
+  "completed_generations_retained": [
+    0,
+    1
+  ],
+  "screen_answers_retained": 10,
+  "remaining_train_answers_retained": 26,
+  "missing_remaining_train_questions": 14,
+  "coach_reexecuted": false,
+  "parent_reselected": false,
+  "candidate_source_unchanged": true,
+  "previous_interrupted_admission_preserved": true,
+  "admission_segment_seconds": 450,
+  "total_pre_dispatch_queue_bound_seconds": 3600,
+  "transport_unchanged": {
+    "upstream_read_seconds": 600,
+    "stream_wall_seconds": 3600,
+    "rpc_seconds": 4800,
+    "bridge_seconds": 4830,
+    "sdk_seconds": 5100
+  },
+  "sdk_automatic_retries": 0,
+  "provider_automatic_retries": 0,
+  "queue_segment_renewal_has_no_reservation_or_provider_call": true,
+  "coordinator_runtime_commit": "1edda53e54f305d7c18621c924a6bb33d7722e9f",
+  "other_two_seeds_continue_on_original_worker": true,
+  "recovery_status": "implementation_tested_before_submission",
+  "production_validation_pending": true
+}
