@@ -119,14 +119,25 @@ def audit_coach(stage,record,records):
     assert not any(r['rpc_slot'].endswith(f":{restored['failed_original_slot']:05d}") for r in calls)
     body=read(stage/'input/coach_request.json')['body']
     assert hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()==restored['body_sha256']
-    proof=read(stage/'coach_output/continuation.json')
-    from .coach_continuation import original_system_prompt
-    assert proof['system_prompt_sha256']==hashlib.sha256(original_system_prompt(body).encode()).hexdigest()
-    assert proof['first_body_sha256']==restored['body_sha256']
-    assert proof['restored_tool_calls']==restored['completed_tools']<=counts['tool_calls']
-    assert proof['old_tools_reexecuted']==0 and proof['epoch_runtime']
+    proof_path=stage/'coach_output/continuation.json'
+    if proof_path.exists():
+        proof=read(proof_path)
+        from .coach_continuation import original_system_prompt
+        assert proof['system_prompt_sha256']==hashlib.sha256(original_system_prompt(body).encode()).hexdigest()
+        assert proof['first_body_sha256']==restored['body_sha256']
+        assert proof['restored_tool_calls']==restored['completed_tools']<=counts['tool_calls']
+        assert proof['old_tools_reexecuted']==0 and proof['epoch_runtime']
+    else:
+        # An evolved controller can request an extra final answer after its
+        # 40th tool. The fixed host cap rejects request42; never rerun it or
+        # require a successful-return marker from this correctly rejected actor.
+        assert not record['valid_diff'] and record['status']=='candidate_rejected'
+        assert record['container_coach_exit_code']!=0
+        assert record['coach_gateway']['blocked_requests']>=1 and len(calls)==41
+        assert record['coach_gateway']['provider_requests']==41 and counts['tool_calls']<=40
     return {'provider_calls':len(calls),'tool_calls':counts['tool_calls'],'resumed':True,
-            'old_tools_reexecuted':0,'original_provider_dispatch':False,'first_body_sha256':restored['body_sha256']}
+            'old_tools_reexecuted':0,'original_provider_dispatch':False,'first_body_sha256':restored['body_sha256'],
+            'host_call_cap_correctly_rejected_candidate':not proof_path.exists()}
 
 
 def net_diff(baseline,candidate,names):

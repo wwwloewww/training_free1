@@ -82,5 +82,66 @@
   },
   "original_coach_conversation_actually_resumed": true,
   "first_new_request_sha256_verified": true,
-  "first_new_request_reserved_tokens": 503345
+  "first_new_request_reserved_tokens": 503345,
+  "production_generation8_recovery": {
+    "generation": 8,
+    "seed": 42,
+    "checkpoint_sha256": "9df7345078140a346f2fd0e32a4550855ec97d1d7ff8ec5bcfd5e85e48724c80",
+    "original_parent_rng_unchanged": true,
+    "previous_complete_admissions_unchanged": true,
+    "original_workspace_preserved": true,
+    "old37_provider_calls_preserved": true,
+    "old_tool_reexecutions": 0,
+    "generation_status": "candidate_rejected",
+    "valid_diff": false,
+    "container_exit_code": 1,
+    "firewall_accepted": true,
+    "syntax_and_import_smoke_passed": true,
+    "coach": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": true,
+      "old_tools_reexecuted": 0,
+      "original_provider_dispatch": false,
+      "first_body_sha256": "321b355b347cec1951b386168fb4f0bb546447e991254ec94f61f3d96a36a5f3",
+      "host_call_cap_correctly_rejected_candidate": true
+    },
+    "actor_code_executed_on_mac": false,
+    "continuation_requests": [
+      {
+        "request_id": "32aa1733beb14e39aa2b5a1835f64488",
+        "request_sha256": "321b355b347cec1951b386168fb4f0bb546447e991254ec94f61f3d96a36a5f3",
+        "message_count": 75,
+        "original_history_prefix_unchanged": true,
+        "original_system_prompt_order_unchanged": true,
+        "frozen_parameters_unchanged": true
+      },
+      {
+        "request_id": "4705858a20c043e183e49086211f4ded",
+        "request_sha256": "5f8360514f9eca1c31c25e34bc8a470de13a963705d4cf118bf09a7000ae7ac6",
+        "message_count": 77,
+        "original_history_prefix_unchanged": true,
+        "original_system_prompt_order_unchanged": true,
+        "frozen_parameters_unchanged": true
+      },
+      {
+        "request_id": "67970fb945ac49b2a651622da6223f59",
+        "request_sha256": "2de173115ac8ed585bc16d6136425d63d5c6a65dc627a27567acaa104b20ae92",
+        "message_count": 79,
+        "original_history_prefix_unchanged": true,
+        "original_system_prompt_order_unchanged": true,
+        "frozen_parameters_unchanged": true
+      },
+      {
+        "request_id": "e351b7364df34ec587d1a2bd8b65d4e2",
+        "request_sha256": "dea302a8642237176fcf43be5efbaee0135e1192bb6eccc9d9ba6c30080e11d1",
+        "message_count": 81,
+        "original_history_prefix_unchanged": true,
+        "original_system_prompt_order_unchanged": true,
+        "frozen_parameters_unchanged": true
+      }
+    ],
+    "all_four_new_request_bodies_independently_verified": true,
+    "producer_checkpoint_sha_verified": true
+  }
 }

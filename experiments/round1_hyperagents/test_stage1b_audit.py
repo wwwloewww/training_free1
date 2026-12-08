@@ -35,6 +35,12 @@ class ExtractionTests(unittest.TestCase):
                     'request_sha256':digest} for i in range(41)]
             self.assertEqual(audit_coach(stage,record,calls)['provider_calls'],41)
             with self.assertRaises(AssertionError):audit_coach(stage,record,calls+[calls[-1]])
+            record.update(valid_diff=False,status='candidate_rejected',container_coach_exit_code=1)
+            record['coach_gateway']['blocked_requests']=1
+            (stage/'coach_output/continuation.json').unlink()
+            self.assertTrue(audit_coach(stage,record,calls)['host_call_cap_correctly_rejected_candidate'])
+            record['coach_gateway']['blocked_requests']=0
+            with self.assertRaises(AssertionError):audit_coach(stage,record,calls)
             calls[37]['request_sha256']='changed'
             with self.assertRaises(AssertionError):audit_coach(stage,record,calls)
 
