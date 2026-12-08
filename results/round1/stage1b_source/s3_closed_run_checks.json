@@ -1,0 +1,115 @@
+{
+  "seed": 44,
+  "generations_closed": 15,
+  "cases_independently_audited": 26,
+  "all_scores_and_solver_call_counts_match": true,
+  "all_parent_rng_transitions_match": true,
+  "screen_answers_reused_exactly": true,
+  "all_coach_limits_verified": true,
+  "confirmed_tokens": 35315322,
+  "unknown_requests": 5,
+  "actor_code_executed_on_mac": false,
+  "it_selection_or_extraction_performed": false,
+  "coach_audits": {
+    "1": {
+      "provider_calls": 33,
+      "tool_calls": 32,
+      "resumed": false
+    },
+    "2": {
+      "provider_calls": 20,
+      "tool_calls": 19,
+      "resumed": false
+    },
+    "3": {
+      "provider_calls": 28,
+      "tool_calls": 27,
+      "resumed": false
+    },
+    "4": {
+      "provider_calls": 16,
+      "tool_calls": 14,
+      "resumed": false
+    },
+    "5": {
+      "provider_calls": 39,
+      "tool_calls": 26,
+      "resumed": false
+    },
+    "6": {
+      "provider_calls": 34,
+      "tool_calls": 33,
+      "resumed": false
+    },
+    "7": {
+      "provider_calls": 41,
+      "tool_calls": 40,
+      "resumed": false
+    },
+    "8": {
+      "provider_calls": 14,
+      "tool_calls": 13,
+      "resumed": false
+    },
+    "9": {
+      "provider_calls": 27,
+      "tool_calls": 25,
+      "resumed": false
+    },
+    "10": {
+      "provider_calls": 38,
+      "tool_calls": 38,
+      "resumed": false
+    },
+    "11": {
+      "provider_calls": 34,
+      "tool_calls": 30,
+      "resumed": false
+    },
+    "12": {
+      "provider_calls": 31,
+      "tool_calls": 29,
+      "resumed": false
+    },
+    "13": {
+      "provider_calls": 9,
+      "tool_calls": 8,
+      "resumed": false
+    },
+    "14": {
+      "provider_calls": 39,
+      "tool_calls": 38,
+      "resumed": false
+    },
+    "15": {
+      "provider_calls": 39,
+      "tool_calls": 37,
+      "resumed": false
+    }
+  },
+  "stage1b_overall_completed": false,
+  "remaining_seeds": [
+    "s2"
+  ],
+  "native_task_id": "01a2550090c37bb1173ebe454c0ebb09",
+  "native_task_status": "SUCCESS",
+  "native_application_status": "FINISHED",
+  "native_worker_exit_code": 0,
+  "runtime_commit": "768a809c4e45f8ac07e904fb71fbc16d343c0d2b",
+  "resources": {
+    "cpu": 12,
+    "gpu": 0,
+    "memory_mb": 24576
+  },
+  "archives": {
+    "main": {
+      "sha256": "804862d6adb8010367d70a058f0812fcdb484e653c1be1575adee41cacf8f059",
+      "verified": true
+    },
+    "s3": {
+      "sha256": "9995a664e52ed1e7025fbfe3b7b416dd9d3399602add778456dad22402b75b4b",
+      "verified": true
+    }
+  },
+  "audit_source_sha256": "385722c2ed487e97231b67f3a0563a4a4f93166eae41b922bb3f6587e49bbe57"
+}
