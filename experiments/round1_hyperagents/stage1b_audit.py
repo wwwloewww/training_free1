@@ -368,6 +368,7 @@ def audit(plan_path):
         'exact_cached_replay_selftest':read(PUBLIC/'replay_selftest.json'),
         'bootstrap_attempts':read(PUBLIC/'bootstrap_attempts.json'),
         'coach_continuation_recovery':read(PUBLIC/'coach_interruption.json'),
+        'stream_failure_recovery':read(PUBLIC/'s2_stream_interruption.json'),
         'postprocessing_source_sha256':{name:sha256(Path(__file__).parent/name) for name in
             ('stage1b_audit.py','stage1b_assets.py','stage1b_collect.py','stage1b_report.py')},
         'actor_code_executed_on_mac':False,'stage1a_historical_ledger_unchanged':True,'all_provider_threads_drained':True,

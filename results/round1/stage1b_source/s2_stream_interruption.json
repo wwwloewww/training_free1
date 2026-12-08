@@ -22,8 +22,88 @@
   "original_coach_calls_not_reexecuted": 28,
   "remaining_validation_questions": 31,
   "bounded_explicit_replacement_count": 1,
-  "replacement_dispatched": false,
+  "replacement_dispatched": true,
   "all_closed_unknown_requests": 21,
   "all_unknown_reserved_tokens": 6300000,
-  "stage1c_started": false
+  "stage1c_started": false,
+  "recovery_task_id": "01a25738002033b93ce04ac347c4b748",
+  "recovery_runtime_commit": "9a90a406aec672198a3520d56e0952555e7ccdb5",
+  "native_precheck": {
+    "passed": true,
+    "real_bailian_calls": 0,
+    "actor_execution_location": "Nebula Linux CPU sandboxes",
+    "max_solver_calls_per_question": 8,
+    "checks": [
+      {
+        "check": "pristine_taskagent_synthetic_rpc",
+        "actor_uid": 10001,
+        "passed": true
+      },
+      {
+        "check": "pristine_taskagent_synthetic_rpc",
+        "actor_uid": 10002,
+        "passed": true
+      },
+      {
+        "check": "pristine_taskagent_synthetic_rpc",
+        "actor_uid": 10003,
+        "passed": true
+      },
+      {
+        "check": "ninth_call_rejected_and_valid_answer_cannot_hide_violation",
+        "passed": true,
+        "synthetic_accepted_calls": 8
+      },
+      {
+        "check": "host_never_follows_actor_output_symlink",
+        "passed": true
+      },
+      {
+        "check": "official_metaagent_synthetic_rpc_and_constructor",
+        "passed": true
+      },
+      {
+        "check": "validation_vault_evaluator_and_host_rpc_are_not_visible_to_actor",
+        "passed": true
+      },
+      {
+        "check": "frozen_grader_counts_failed_actor_answer_in_denominator",
+        "passed": true
+      },
+      {
+        "check": "official_score_child_prop_seed_and_initial_scaling",
+        "passed": true
+      }
+    ]
+  },
+  "original_candidate_evaluation_actually_resumed": true,
+  "production_recovery_verified": true,
+  "production_recovery_proof": {
+    "seed": 43,
+    "generation": 14,
+    "generation_completed": true,
+    "checkpoint_sha256": "903b383478c315d07af51f3978eb5635b7db4778c273d407b04d2c53fe5b9b19",
+    "original_parent_rng_unchanged": true,
+    "candidate_source_unchanged": true,
+    "original_28_coach_calls_unchanged": true,
+    "screen10_and_train40_predictions_identical": true,
+    "validation_predictions_reused_exactly": 19,
+    "remaining_validation_questions_evaluated": 31,
+    "single_explicit_replacement_request_id": "38f1f80ff2a046fba46bbe700040aca9",
+    "original_failed_request_id": "6bb8c2e5cdb44fd28f7caa0f97b6fac2",
+    "replacement_request_body_sha256": "085d545030304e76afd28084e33843177ba9330edea99a779e0dc1f1ca82c39b",
+    "replacement_used_tokens": 28086,
+    "original_unknown_reservation_retained": 300000,
+    "original_unknown_usage": null,
+    "affected_mean_tokens_remains_null": true,
+    "confirmed_lower_bound_reported": 24195.64,
+    "four_real_cases_independently_audited": true,
+    "coach": {
+      "provider_calls": 28,
+      "tool_calls": 27,
+      "resumed": false
+    },
+    "actor_code_executed_on_mac": false,
+    "it_selection_or_extraction_performed": false
+  }
 }
