@@ -152,7 +152,7 @@ def main():
     if (root/'final.json').exists():
         (root/'final.json').rename(root/('final-before-'+str(time.time_ns())+'.json'))
     (root/'pid').write_text(str(__import__('os').getpid()))
-    api=load_api();gate=RateGate(plan['rate_limits']) if plan.get('rate_limits') else None
+    api=load_api();gate=RateGate(plan['rate_limits'],allow_serialized_oversized=plan.get('serialize_oversized_traffic_bounds',False)) if plan.get('rate_limits') else None
     services=[SeedService(p,root/p['name'],api,gate) for p in plan['seeds']]
     if gate:
         closed={}

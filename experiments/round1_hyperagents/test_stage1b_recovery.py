@@ -156,6 +156,18 @@ class TrafficGateTests(unittest.TestCase):
         gate=self.gate()
         with self.assertRaises(RateBoundExceedsQuota):gate.try_acquire('fixture',101)
 
+    def test_large_wire_bound_is_serialized_without_being_falsely_charged_as_measured_usage(self):
+        gate=self.gate();gate.allow_serialized_oversized=True
+        active=gate.try_acquire('fixture',40)
+        self.assertIsNone(gate.try_acquire('fixture',150))
+        gate.finish(active,actual=3);self.now+=30
+        large=gate.try_acquire('fixture',150);self.assertIsNotNone(large)
+        self.assertIsNone(gate.try_acquire('fixture',1));self.assertIsNone(gate.try_acquire('fixture',150))
+        self.assertEqual(gate.entries[large]['upper'],150)
+        gate.finish(large,actual=20)
+        self.assertEqual(gate.entries[large]['amount'],20)
+        self.assertIsNotNone(gate.try_acquire('fixture',50))
+
     def test_older_large_request_cannot_be_starved_by_new_small_requests(self):
         import threading,time
         gate=self.gate();active=gate.try_acquire('fixture',50)

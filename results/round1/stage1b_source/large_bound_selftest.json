@@ -1,0 +1,8 @@
+{
+  "scope": "traffic_admission_only",
+  "tests": 30,
+  "passed": true,
+  "log_sha256": "e733ce813005dcb25f9f8091761babe7788b4ce3c39b7feef42368d71cb3018b",
+  "behavior": "One oversized conservative JSON-wire bound may dispatch only in an empty model window; complete hard-budget reservation and exact settlement unchanged; explicit plan opt-in",
+  "new_provider_calls_in_tests": 0
+}

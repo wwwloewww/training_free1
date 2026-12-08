@@ -33,6 +33,21 @@
   "queue_segment_renewal_has_no_reservation_or_provider_call": true,
   "coordinator_runtime_commit": "1edda53e54f305d7c18621c924a6bb33d7722e9f",
   "other_two_seeds_continue_on_original_worker": true,
-  "recovery_status": "implementation_tested_before_submission",
-  "production_validation_pending": true
+  "recovery_status": "production_validated_gen2_completed",
+  "production_validation_pending": false,
+  "production_validation": {
+    "passed": true,
+    "seed": 44,
+    "generation": 2,
+    "checkpoint_sha256": "4e971b85b0b6ccfecf9cd6557ae9a3360dbc09c4ddd34394a8f1677827f9a9d7",
+    "cases_independently_audited": 4,
+    "coach_request_ids_unchanged": true,
+    "coach_calls": 20,
+    "candidate_source_unchanged": true,
+    "parent_and_rng_unchanged": true,
+    "screen_answers_reused_exactly": 10,
+    "partial_train_answers_reused_exactly": 26,
+    "actor_code_executed_on_mac": false,
+    "it_extraction_performed": false
+  }
 }

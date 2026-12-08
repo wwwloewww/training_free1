@@ -12,8 +12,9 @@ class RateQueueExpired(RateWaitCancelled):pass
 
 
 class RateGate:
-    def __init__(self,limits,clock=time.time):
+    def __init__(self,limits,clock=time.time,allow_serialized_oversized=False):
         self.limits=limits;self.clock=clock;self.condition=threading.Condition()
+        self.allow_serialized_oversized=allow_serialized_oversized
         self.entries={};self.stopped=set()
         self.waiters=defaultdict(list)
         for value in limits.values():
@@ -34,13 +35,20 @@ class RateGate:
         with self.condition:
             self.prune();limits=self.limits[model];now=self.clock()
             if model in self.stopped:raise RateWaitCancelled('Traffic-bound invariant requires review')
-            if upper>limits['usage_limit']:
+            oversized=upper>limits['usage_limit']
+            if oversized and not self.allow_serialized_oversized:
                 raise RateBoundExceedsQuota('A single request upper bound exceeds the verified account traffic window; no dispatch')
             if self.waiters[model] and self.waiters[model][0]!=ticket:return None
             rows=[r for r in self.entries.values() if r['model']==model]
             requests=sum(now-r['started']<limits['request_limit_period'] for r in rows) if limits['request_limit'] else 0
             amount=sum(r['amount'] for r in rows if r['finished'] is None or now-r['finished']<limits['usage_limit_period'])
-            if (limits['request_limit'] and requests>=limits['request_limit']) or amount+upper>limits['usage_limit']:return None
+            if limits['request_limit'] and requests>=limits['request_limit']:return None
+            if oversized:
+                # A text-wire upper bound is not a measured token count. Admit
+                # one such request only in an otherwise empty model window.
+                # Billing still reserves the complete proven upper bound.
+                if rows:return None
+            elif amount+upper>limits['usage_limit']:return None
             ident=uuid.uuid4().hex
             self.entries[ident]={'model':model,'amount':upper,'upper':upper,'started':now,'finished':None}
             return ident
