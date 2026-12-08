@@ -13,6 +13,7 @@ import oss2
 from infra.oss import bucket, PREFIX
 from infra.proxy.ledger import BudgetExhausted
 from infra.proxy.service import Proxy, load_api
+from infra.proxy.rate_gate import RateGate
 
 
 def transport(fn):
@@ -29,12 +30,12 @@ def accounting(proxy,row):
 
 
 class SeedService:
-    def __init__(self,plan,root,api):
+    def __init__(self,plan,root,api,rate_gate=None):
         self.plan=plan;self.root=root;self.root.mkdir(parents=True,exist_ok=True)
         self.prefix=plan['rpc_prefix'];assert self.prefix.startswith(PREFIX+'stage1b/')
         for d in ('claims','responses'):(self.root/d).mkdir(exist_ok=True)
         self.proxy=Proxy(*api,model_map=plan['aliases'],root=self.root/'proxy',
-                         model_policy=plan['model_policy'],budget=80000000,stage='1B')
+                         model_policy=plan['model_policy'],budget=80000000,stage='1B',rate_gate=rate_gate)
         self.completed=set();self.cursor=-1;self.local=threading.local()
 
     def handle(self,key):
@@ -119,12 +120,17 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--plan',type=Path,required=True)
     parser.add_argument('--timeout',type=int,default=6*86400);args=parser.parse_args()
     plan=json.loads(args.plan.read_text());assert plan['stage']=='1B' and plan['stage1c_authorized'] is False
+    assert plan.get('mode')!='exact_response_replay_selftest','Replay diagnostics must never start a model coordinator'
     assert [p['seed'] for p in plan['seeds']]==[42,43,44] and len({p['name'] for p in plan['seeds']})==3
     assert all(p['hard_token_budget']==80000000 for p in plan['seeds'])
-    root=args.plan.parent/'coordinator';root.mkdir(exist_ok=True)
+    root=Path(plan.get('coordinator_root',args.plan.parent/'coordinator'))
+    assert root.resolve().is_relative_to(Path('work/stage1b').resolve()) and root.name=='coordinator'
+    root.mkdir(exist_ok=True)
     lock=(root/'coordinator.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     (root/'pid').write_text(str(__import__('os').getpid()))
-    api=load_api();services=[SeedService(p,root/p['name'],api) for p in plan['seeds']]
+    api=load_api();gate=RateGate(plan['rate_limits']) if plan.get('rate_limits') else None
+    services=[SeedService(p,root/p['name'],api,gate) for p in plan['seeds']]
+    if gate:gate.recover([row for service in services for row in service.proxy.ledger.export()])
     store=bucket();active={};stats={'processed_rpc_slots':0,'provider_errors':0,'budget_rejections':0}
     deadline=time.monotonic()+args.timeout
     print(json.dumps({'stage':'1B','status':'ready','pid':__import__('os').getpid(),

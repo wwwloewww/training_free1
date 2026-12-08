@@ -9,7 +9,7 @@ QWEN_BOUNDS = {
 }
 
 
-def request_bound(body, mapped_model, policy):
+def request_bound(body, mapped_model, policy, apply_floor=True):
     floor=policy.get('reservation_tokens',2000000)
     if policy.get('reservation_mode')!='qwen_text_wire_upper':
         return floor
@@ -24,4 +24,5 @@ def request_bound(body, mapped_model, policy):
     framing=4096+1024*len(body['messages'])
     input_upper=min(limits['input'],wire+framing)
     native_upper=limits['input']+limits['reasoning']+output
-    return max(floor,min(native_upper,input_upper+limits['reasoning']+output))
+    upper=min(native_upper,input_upper+limits['reasoning']+output)
+    return max(floor,upper) if apply_floor else upper

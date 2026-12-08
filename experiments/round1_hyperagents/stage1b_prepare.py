@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import sqlite3
 from infra.oss import bucket,BUCKET,PREFIX
 from experiments.round1_hyperagents.stage1b_preflight import SPLIT_SHA,SEED_SHA
 from experiments.round1_hyperagents.prepare_micro_artifact import SELECTOR_HEADER,SELECTOR_FOOTER
@@ -22,7 +23,8 @@ POLICY={model:{'enable_thinking':True,'temperature':0,'stream_wall_seconds':3600
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--run-id',required=True)
-    parser.add_argument('--refresh-unsubmitted',action='store_true');args=parser.parse_args()
+    parser.add_argument('--refresh-unsubmitted',action='store_true')
+    parser.add_argument('--replay-from',type=Path);args=parser.parse_args()
     assert args.run_id.replace('-','').isalnum() and args.run_id.startswith('stage1b-')
     directory=ROOT/'work/stage1b'/args.run_id
     if directory.exists():
@@ -47,7 +49,7 @@ def main():
     shutil.copyfile(ROOT/'results/round1/stage1a_rev2/s0_contract_manifest.json',target/'s0-manifest.json')
     assert json.loads((target/'s0-manifest.json').read_text())['source_collection_sha256']==SEED_SHA
     for file in ('stage1b_driver.py','stage1b_runtime.py','stage1b_rpc.py','stage1b_rules.py','stage1b_assets.py',
-                 'stage1b_coach_runner.py','stage1b_container_selftest.py','question_runner.py','sandbox_limits.py',
+                 'stage1b_coach_runner.py','stage1b_container_selftest.py','stage1b_replay_driver.py','question_runner.py','sandbox_limits.py',
                  'firewall.py','edit_policy.py','eval_access_watch.py','validate_candidate.py','solver_runner.py',
                  'sdk_transport.py','tool_limits.py'):
         shutil.copyfile(SOURCE/file,runtime/file)
@@ -82,10 +84,10 @@ def main():
         assert key.startswith(prefix)
         return store.sign_url(method,key,7*86400,headers={'Content-Type':kind} if kind else None)
     aliases={'coach_qwen':'qwen4-max','solver_qwen':'qwen3.6-plus-2026-04-02'}
-    seeds={};plans=[];slot_count=16384
+    seeds={};plans=[];slot_count=0 if args.replay_from else 16384
     for i,seed in enumerate((42,43,44),1):
         name='s'+str(i);rpc_prefix=prefix+name+'/rpc/';run_id=args.run_id+'-'+name
-        common={'name':name,'seed':seed,'run_id':run_id,'actor_uid':10000+i,'question_concurrency':16,
+        common={'name':name,'seed':seed,'run_id':run_id,'actor_uid':10000+i,'question_concurrency':8 if args.replay_from else 16,
                 'hard_token_budget':80000000,'rpc_prefix':rpc_prefix,'aliases':aliases,'model_policy':POLICY}
         plans.append(common)
         slots=[{'put':sign('PUT',rpc_prefix+f'requests/{n:05d}.json','application/json'),
@@ -98,6 +100,32 @@ def main():
         'seed_results_put':{name:sign('PUT',prefix+name+'/results.tar.gz','application/octet-stream') for name in seeds},
         'checkpoint_put':{name:[sign('PUT',prefix+name+f'/checkpoints/gen{g:02d}.tar.gz','application/octet-stream')
                                for g in range(16)] for name in seeds}}
+    replay_counts={}
+    if args.replay_from:
+        old_plan=json.loads(args.replay_from.read_text());assert old_plan['stage']=='1B'
+        assert old_plan['stage1c_authorized'] is False
+        old_private=json.loads((Path(old_plan['bundle'])/'private-stage1b.json').read_text())
+        for name in seeds:
+            ledger=args.replay_from.parent/'coordinator'/name/'proxy/ledger.sqlite'
+            db=sqlite3.connect('file:'+str(ledger)+'?mode=ro',uri=True)
+            rows=[dict(request_id=r[0],state=r[1],reserved=r[2],used=r[3],**json.loads(r[4]))
+                  for r in db.execute('SELECT * FROM events')];db.close()
+            rows=[r for r in rows if r['state']=='settled' and r['role']=='solver_task']
+            assert all(r['generation_id']==0 and r['split']=='train' for r in rows)
+            assert len(rows)==len({r['question_id'] for r in rows})
+            records={}
+            for row in rows:
+                ident=row['question_id'];slot=int(row['rpc_slot'].split(':')[1])
+                digest=hashlib.sha256(ident.encode()).hexdigest()[:20]
+                path=args.replay_from.parent/'retrieved'/name/'output/evaluations/g0-train/items'/digest/'output/result.json'
+                original=json.loads(path.read_text()) if path.exists() else {}
+                records[ident]={'get':old_private['seeds'][name]['slots'][slot]['get'],
+                    'body_sha256':row['request_sha256'],'request_id':row['request_id'],'total_tokens':row['used'],
+                    'has_original_prediction':original.get('status')=='completed','original_prediction':original.get('prediction')}
+            file=target/('private-replay-'+name+'.json');file.write_text(json.dumps(records));file.chmod(0o600)
+            replay_counts[name]=len(records)
+        assert sum(replay_counts.values())>0
+        private['replay_only']=True
     file=target/'private-stage1b.json';file.write_text(json.dumps(private));file.chmod(0o600)
     manifest={'stage':'1B','upstream_commit':UPSTREAM,'seed_sha256':SEED_SHA,'split_manifest_sha256':SPLIT_SHA,
         'runtime_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
@@ -106,12 +134,15 @@ def main():
                  for p in sorted(target.rglob('*')) if p.is_file() and not p.name.startswith('private-') and p.name!='source-manifest.json'}}
     (target/'source-manifest.json').write_text(json.dumps(manifest,indent=2))
     plan={'stage':'1B','run_id':args.run_id,'bundle':str(target),'stage1c_authorized':False,'seeds':plans,
+        'mode':'exact_response_replay_selftest' if args.replay_from else 'source_evolution',
+        'replay_counts':replay_counts,
         'runtime_commit':manifest['runtime_commit'],
         'status_key':status,'progress_key':progress,'results_key':results,'slot_count_per_seed':slot_count,
         'seed_results_keys':{name:prefix+name+'/results.tar.gz' for name in seeds},
         'checkpoint_keys':{name:[prefix+name+f'/checkpoints/gen{g:02d}.tar.gz' for g in range(16)] for name in seeds},
         'bucket':BUCKET,'resource_profile':{'worker_cpu':12,'worker_memory_mb':24576,'worker_gpu':0,
-            'global_api_concurrency':32,'independent_seeds':3,'question_concurrency_per_seed':16},
+            'global_api_concurrency':0 if args.replay_from else 32,'independent_seeds':3,
+            'question_concurrency_per_seed':8 if args.replay_from else 16},
         'historical_ledger_anchor':anchor,'official_meta_agent_sha256':manifest['official_meta_agent_sha256'],
         'selector_function_sha256':manifest['selector_function_sha256']}
     (directory/'plan.json').write_text(json.dumps(plan,indent=2))

@@ -1,0 +1,87 @@
+"""Account-model traffic bounds shared by all seeds, separate from billing."""
+from collections import defaultdict
+import threading
+import time
+import uuid
+
+
+class RateBoundExceedsQuota(RuntimeError):pass
+class RateWaitCancelled(RuntimeError):pass
+
+
+class RateGate:
+    def __init__(self,limits,clock=time.time):
+        self.limits=limits;self.clock=clock;self.condition=threading.Condition()
+        self.entries={};self.stopped=set()
+        for value in limits.values():
+            assert all(type(value[key]) is int and value[key]>0 for key in
+                       ('usage_limit','usage_limit_period'))
+            assert ((value['request_limit'] is None and value['request_limit_period'] is None) or
+                    all(type(value[k]) is int and value[k]>0 for k in ('request_limit','request_limit_period')))
+            assert value['usage_limit_field']=='total_tokens'
+
+    def prune(self):
+        now=self.clock()
+        for ident,row in list(self.entries.items()):
+            limits=self.limits[row['model']]
+            if row['finished'] is not None and now-row['finished']>=limits['usage_limit_period'] and now-row['started']>=(limits['request_limit_period'] or 0):
+                del self.entries[ident]
+
+    def try_acquire(self,model,upper):
+        with self.condition:
+            self.prune();limits=self.limits[model];now=self.clock()
+            if model in self.stopped:raise RateWaitCancelled('Traffic-bound invariant requires review')
+            if upper>limits['usage_limit']:
+                raise RateBoundExceedsQuota('A single request upper bound exceeds the verified account traffic window; no dispatch')
+            rows=[r for r in self.entries.values() if r['model']==model]
+            requests=sum(now-r['started']<limits['request_limit_period'] for r in rows) if limits['request_limit'] else 0
+            amount=sum(r['amount'] for r in rows if r['finished'] is None or now-r['finished']<limits['usage_limit_period'])
+            if (limits['request_limit'] and requests>=limits['request_limit']) or amount+upper>limits['usage_limit']:return None
+            ident=uuid.uuid4().hex
+            self.entries[ident]={'model':model,'amount':upper,'upper':upper,'started':now,'finished':None}
+            return ident
+
+    def acquire(self,model,upper,stopped):
+        # Leave the rest of the fixed 4800s RPC window for the existing
+        # 3600s stream wall, bounded socket tail, and OSS delivery.
+        deadline=self.clock()+450
+        with self.condition:
+            while True:
+                if stopped():raise RateWaitCancelled('Seed stopped before traffic admission')
+                permit=self.try_acquire(model,upper)
+                if permit:return permit
+                if self.clock()>=deadline:raise RateWaitCancelled('Bounded traffic queue expired without dispatch')
+                self.condition.wait(timeout=.5)
+
+    def finish(self,ident,actual=None,terminal=False):
+        with self.condition:
+            row=self.entries[ident]
+            if actual is not None:
+                if type(actual) is not int or not 0<=actual<=row['upper']:
+                    self.stopped.add(row['model']);self.condition.notify_all()
+                    raise ValueError('Measured usage exceeded the traffic upper bound')
+                row['amount']=actual;row['finished']=self.clock()
+            elif terminal:
+                # An HTTP error is terminal, but its billing remains unknown.
+                # Charge its complete upper bound to this whole traffic window.
+                row['finished']=self.clock()
+            self.condition.notify_all()
+
+    def cancel(self,ident):
+        with self.condition:
+            del self.entries[ident];self.condition.notify_all()
+
+    def recover(self,records):
+        with self.condition:
+            for row in records:
+                model=row['mapped_model']
+                if model not in self.limits:continue
+                stamp=row.get('timestamp')
+                if row['state']=='settled':
+                    assert stamp is not None
+                    self.entries['ledger-'+row['request_id']]={'model':model,'amount':row['used'],'upper':row['reserved'],
+                        'started':stamp,'finished':stamp}
+                else:
+                    self.entries['ledger-'+row['request_id']]={'model':model,'amount':row['reserved'],'upper':row['reserved'],
+                        'started':self.clock(),'finished':None}
+            self.prune()

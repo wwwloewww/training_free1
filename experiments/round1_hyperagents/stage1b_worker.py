@@ -62,6 +62,7 @@ def archive(folder,target):
 def main():
     manifest=json.loads((ROOT/'source-manifest.json').read_text());summary={'stage':'1B','status':'initializing',
         'runtime_commit':manifest['runtime_commit'],
+        'mode':'exact_response_replay_selftest' if CONFIG.get('replay_only') else 'source_evolution',
         'stage1c_started':False,'seeds':{},'actor_code_executed_on_mac':False,'checkpoints':{}};code=1;processes={};logs={};artifacts={}
     def seal_seed(name):
         if name in artifacts:return
@@ -104,11 +105,12 @@ def main():
         # The negative test modifies a separate fixture tree, never the seed.
         for name,expected in manifest['files'].items():
             assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==expected,name
-        summary['status']='three_seed_evolution_running'
+        summary['status']='transport_replay_selftest_running' if CONFIG.get('replay_only') else 'three_seed_evolution_running'
         put(CONFIG['status_put'],b'{"terminal":false,"stage":"1B"}')
         for name in CONFIG['seeds']:
             log=(OUT/(name+'-driver.log')).open('w');logs[name]=log
-            processes[name]=subprocess.Popen([sys.executable,str(ROOT/'runtime/stage1b_driver.py'),
+            driver='stage1b_replay_driver.py' if CONFIG.get('replay_only') else 'stage1b_driver.py'
+            processes[name]=subprocess.Popen([sys.executable,str(ROOT/'runtime'/driver),
                 '--root',str(ROOT),'--name',name],cwd=ROOT,stdout=log,stderr=log)
         while any(p.poll() is None for p in processes.values()):
             for name in CONFIG['seeds']:
@@ -122,8 +124,9 @@ def main():
         for name,proc in processes.items():
             path=OUT/name/'seed_state.json'
             summary['seeds'][name]=json.loads(path.read_text()) if path.exists() else {'status':'infrastructure_failed','driver_exit_code':proc.returncode}
-        summary['status']='stage1b_seed_runs_finished'
-        code=0 if all(s['status'] in ('completed_15_generations','hard_budget_exhausted') for s in summary['seeds'].values()) else 1
+        summary['status']='stage1b_replay_selftest_finished' if CONFIG.get('replay_only') else 'stage1b_seed_runs_finished'
+        accepted=('replay_passed',) if CONFIG.get('replay_only') else ('completed_15_generations','hard_budget_exhausted')
+        code=0 if all(s['status'] in accepted for s in summary['seeds'].values()) else 1
     except Exception as error:
         message=re.sub(r'https?://\S+','[redacted URL]',str(error))[:1000]
         summary.update(status='infrastructure_failed',error_type=type(error).__name__,error_message=message)

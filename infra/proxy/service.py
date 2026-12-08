@@ -13,6 +13,7 @@ import urllib.request
 from infra.proxy.ledger import BudgetExhausted, Ledger
 from infra.proxy.streaming import collect_sse, StreamWallTimeout
 from infra.proxy.request_bounds import request_bound
+from infra.proxy.rate_gate import RateWaitCancelled
 
 ROLES = {'coach_meta', 'solver_task', 'grader_eval'}
 MODELS = {'qwen4-max','qwen3.6-plus','qwen3.6-plus-2026-04-02','glm-5',
@@ -39,12 +40,13 @@ def load_api():
 
 class Proxy:
     def __init__(self, base_url, key, model_map=None, root=None, model_policy=None,
-                 budget=49000000, stage='1A'):
+                 budget=49000000, stage='1A',rate_gate=None):
         if (stage,budget) not in (('1A',49000000),('1B',80000000)):
             raise ValueError('Unsupported stage budget')
         if stage=='1B' and (root is None or Path(root).resolve()==Path('work/probe').resolve()):
             raise ValueError('Stage1B requires a separate ledger directory')
         self.stage=stage
+        self.rate_gate=rate_gate
         self.base_url, self.key = base_url, key
         self.model_map = model_map or {m:m for m in MODELS}
         self.model_policy = model_policy or {}
@@ -53,6 +55,7 @@ class Proxy:
         if type(self.reservation_upper_bound) is not int or not 0 < self.reservation_upper_bound <= 2000000:
             raise ValueError('Invalid trusted reservation policy')
         self.lock = threading.RLock()
+        self.local=threading.local()
         self.active_reservations = set()
         root = Path('work/probe') if root is None else Path(root)
         root.mkdir(parents=True, exist_ok=True)
@@ -98,11 +101,35 @@ class Proxy:
         started = time.monotonic()
         wall = self.model_policy.get(body['model'],{}).get('stream_wall_seconds',1200)
         body = {**body, 'stream': True, 'stream_options': {'include_usage': True}}
+        headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json','Connection':'close'}
+        if self.stage=='1B':headers['X-DashScope-Custom-Data']=self.local.request_id
         request = urllib.request.Request(self.base_url+'/chat/completions',
-                  data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+self.key,
-                  'Content-Type':'application/json', 'Connection':'close'})
+                  data=json.dumps(body).encode(), headers=headers)
         with self.opener.open(request,timeout=600) as response:
-            return collect_sse(response, max_seconds=wall, started=started)
+            value=collect_sse(response,max_seconds=wall,started=started)
+            if self.stage=='1B':value['_provider_request_id']=response.headers.get('x-request-id')
+            return value
+
+    def record_http_failure(self,error,rid):
+        """Persist the response, never infer usage or erase its reservation."""
+        value={'http_status':error.code,'provider_request_id':error.headers.get('x-request-id') if error.headers else None,
+               'headers':{key:error.headers.get(key) for key in ('x-request-id','retry-after','content-type')
+                          if error.headers and error.headers.get(key)},'usage':None}
+        try:
+            body=error.read(512*1024)
+            try:value['body']=json.loads(body)
+            except (ValueError,UnicodeDecodeError):value['body_text']=body.decode(errors='replace')
+        except Exception as read_error:value['body_read_error']=type(read_error).__name__
+        directory=self.response_journal.parent/'http_failures';directory.mkdir(exist_ok=True,mode=0o700)
+        path=directory/(rid+'.json');temp=path.with_suffix('.tmp')
+        fd=os.open(temp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,'w') as file:
+            json.dump(value,file);file.flush();os.fsync(file.fileno())
+        temp.replace(path)
+        body=value.get('body') or {};error_data=(body.get('error') or body) if isinstance(body,dict) else {}
+        return {'upstream_http_status':error.code,'provider_request_id':value['provider_request_id'],
+                'upstream_error_code':error_data.get('code') if isinstance(error_data,dict) else None,
+                'http_failure_sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
     def dispatch(self, body, role, run_id, seed=42, child=None, child_bound=None, requested_model=None,
                  context=None):
@@ -175,12 +202,25 @@ class Proxy:
             if set(context)-{'generation_id','split','question_id','rpc_slot'}:
                 raise ValueError('Invalid trusted context')
             meta.update(context)
+        permit=None;rate_finished=False
+        if self.rate_gate is not None:
+            upper=request_bound(body,mapped,policy,apply_floor=False)
+            meta['traffic_bound_tokens']=upper
+            try:permit=self.rate_gate.acquire(mapped,upper,lambda:self.budget_stopped or self.infrastructure_stopped)
+            except RateWaitCancelled:
+                if self.budget_stopped:raise BudgetExhausted('hard_token_budget_exhausted') from None
+                raise
         with self.lock:
-            if self.stage=='1B' and self.budget_stopped:raise BudgetExhausted('hard_token_budget_exhausted')
-            if self.stage=='1B' and self.infrastructure_stopped:raise RuntimeError('seed_infrastructure_stopped')
+            if self.stage=='1B' and self.budget_stopped:
+                if permit:self.rate_gate.cancel(permit)
+                raise BudgetExhausted('hard_token_budget_exhausted')
+            if self.stage=='1B' and self.infrastructure_stopped:
+                if permit:self.rate_gate.cancel(permit)
+                raise RuntimeError('seed_infrastructure_stopped')
             child_id = child.reserve(child_bound, meta) if child is not None else None
             try:rid = self.ledger.reserve(reserved_bound, meta)
             except BudgetExhausted:
+                if permit:self.rate_gate.cancel(permit)
                 if self.stage=='1B' and not self.active_reservations:
                     self.budget_stopped=True
                     self.budget_stop_file.write_text(json.dumps({'reason':'hard_token_budget_exhausted',
@@ -193,6 +233,7 @@ class Proxy:
             forwarded = {**body,'model':mapped}
             if 'max_completion_tokens' in forwarded:
                 forwarded['max_tokens'] = forwarded.pop('max_completion_tokens')
+            self.local.request_id=rid
             response = self.provider(forwarded)
             usage = response['usage']
             cached = usage.get('prompt_tokens_details',{}).get('cached_tokens')
@@ -205,6 +246,7 @@ class Proxy:
                        'reasoning_tokens_field':'usage.completion_tokens_details.reasoning_tokens' if 'reasoning_tokens' in usage.get('completion_tokens_details',{}) else None,
                        'transport':response.get('_transport'),
                        'returned_model':response.get('model'),'finish_reason':response['choices'][0].get('finish_reason')}
+            if self.stage=='1B':details['provider_request_id']=response.get('_provider_request_id') or response.get('id')
             if self.stage=='1B':
                 path=self.response_journal/(rid+'.json')
                 temp=path.with_suffix('.tmp')
@@ -218,8 +260,18 @@ class Proxy:
                 if child is not None:
                     child.settle(child_id,usage,details)
                 self.append({'event':'settled','request_id':rid,**meta,**details})
+            if permit:
+                self.rate_gate.finish(permit,usage['total_tokens']);rate_finished=True
             return response
         except BaseException as e:
+            http_details={}
+            with self.lock:
+                failed_state=self.ledger.db.execute('SELECT state FROM events WHERE id=?',(rid,)).fetchone()[0]
+                if self.stage=='1B' and failed_state!='settled' and isinstance(e,Exception):self.infrastructure_stopped=True
+            if self.stage=='1B' and isinstance(e,urllib.error.HTTPError):
+                try:http_details=self.record_http_failure(e,rid)
+                except Exception as log_error:http_details={'http_failure_recording_error':type(log_error).__name__}
+            if permit and not rate_finished:self.rate_gate.finish(permit,terminal=isinstance(e,urllib.error.HTTPError))
             with self.lock:
                 state = self.ledger.db.execute('SELECT state,used FROM events WHERE id=?',(rid,)).fetchone()
                 if self.stage=='1B' and state[0]!='settled' and isinstance(e,Exception):
@@ -229,7 +281,7 @@ class Proxy:
                                 'socket_inactivity_or_connect_timeout' if isinstance(e,TimeoutError) else 'other',
                              'partial_transport':getattr(e,'transport',None),
                              'latency_ms':round((time.monotonic()-started)*1000),
-                             'reservation_retained':state[0] != 'settled','actual_tokens_charged':state[1],**meta})
+                             'reservation_retained':state[0] != 'settled','actual_tokens_charged':state[1],**meta,**http_details})
             raise
         finally:
             with self.lock:

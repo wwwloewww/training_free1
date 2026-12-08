@@ -73,7 +73,14 @@ class Runtime:
         argv+=['-v',str(self.root/'runtime/sandbox_limits.py')+':/sandbox_limits.py:ro']
         argv+=['trainingfree1-stage1a-cpu','python','/sandbox_limits.py']+command
         began=time.monotonic()
-        proc=None
+        proc=None;cleanup_attempted=False;cleanup_error=None
+        def cleanup():
+            nonlocal cleanup_attempted,cleanup_error
+            cleanup_attempted=True
+            try:
+                result=subprocess.run(self.engine()+['rm','-f',name],cwd=self.root,capture_output=True,timeout=180)
+                if result.returncode:cleanup_error='container_cleanup_nonzero'
+            except subprocess.TimeoutExpired:cleanup_error='container_cleanup_timeout'
         try:
             proc=subprocess.Popen(argv,cwd=self.root,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             tails={};excess=threading.Event()
@@ -94,14 +101,17 @@ class Runtime:
                 if excess.is_set():error='actor_stdout_limit_exceeded';break
                 time.sleep(.2)
             if error:
-                subprocess.run(self.engine()+['rm','-f',name],cwd=self.root,capture_output=True,timeout=30)
+                cleanup()
                 try:proc.wait(timeout=30)
                 except subprocess.TimeoutExpired:proc.kill();proc.wait()
             for thread in threads:thread.join(timeout=3)
             if excess.is_set() and error is None:error='actor_stdout_limit_exceeded'
-            return {'exit_code':proc.returncode,'error':error,**tails,'wall_seconds':round(time.monotonic()-began,3)}
+            return {'exit_code':proc.returncode,'error':error,'cleanup_error':cleanup_error,
+                    **tails,'wall_seconds':round(time.monotonic()-began,3)}
         finally:
-            subprocess.run(self.engine()+['rm','-f',name],cwd=self.root,capture_output=True,timeout=30)
+            # podman run --rm already removed normal completed containers.
+            # Concurrent redundant rm caused lock timeouts and masked outputs.
+            if proc is not None and proc.poll() is None and not cleanup_attempted:cleanup()
 
     def env(self):
         return {'OPENAI_BASE_URL':'http://127.0.0.1:8080/v1','OPENAI_API_BASE':'http://127.0.0.1:8080/v1',
@@ -135,7 +145,9 @@ class Runtime:
                     assert isinstance(result,dict) and result['id']==ident and 'prediction' in result
                 except (ValueError,AssertionError,KeyError):
                     result={'id':ident,'prediction':None,'status':'actor_protocol_error'}
-                if execution.get('error'):result.update(prediction=None,status=execution['error'])
+                if execution.get('cleanup_error'):
+                    result.update(prediction=None,status='infrastructure_error');self.rpc.failed.set()
+                elif execution.get('error'):result.update(prediction=None,status=execution['error'])
                 elif execution.get('exit_code')!=0:result.update(prediction=None,status='actor_process_error')
                 if violations:result.update(prediction=None,status='actor_output_path_violation',output_violations=violations)
         finally:

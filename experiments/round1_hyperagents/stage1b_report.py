@@ -52,6 +52,7 @@ def main():
     coverage=[tokens['seeds'][name]['cache_telemetry_request_coverage'] for name in audit['seeds']]
     lines+=['',f"新增 Stage 1B 实测总用量 **{tokens['confirmed_tokens']:,} Tokens**；未知请求 **{tokens['unknown_requests']}**。"
         '每个独立账本及合计均未超出硬上限。旧 Stage 1A/Rev2 的49M账本与历史记录字节级不变。',
+        '预算停止以无法保守预留下一请求且无在途结算为准，实测结算量可低于80M；各种子余额与触发请求预留额见Token汇总。',
         f"缓存遥测覆盖率分别为 {', '.join('null' if x is None else f'{x:.1%}' for x in coverage)}；"
         '缺失命中字段继续记null，不估算为0。',
         f'宿主在 {coach_attempts} 次教练执行窗口中，观测到 {observed_reads} 次读取评测历史文件；'
@@ -61,6 +62,8 @@ def main():
         'I_T按完整source_val最高、并列最早代数选择，且必须有实质元侧修改。仅共享agent/utils改动不入选；'
         '无合格资产的种子保留负结果，不重抽或补跑。每份资产的累计净补丁拆为task_side、meta_side、shared_runtime，'
         '静态归属不明确的辅助文件明确标记。Mac仅复算指标、解析AST与生成文本Diff，未执行actor代码。','',
+        '所有通过代码准入的候选共享运行时累计改动另存各种子的shared_changes/，包括未晋升及没有I_T的种子；'
+        '这些补丁不因此获得元资产资格。全部尝试的完整源码与训练轨迹保留在私有归档。','',
         f"运行代码提交：`{provenance['runtime_commit']}`。全部最终归档与逐代检查点SHA见[provenance.json](provenance.json)；"
         '逐代数据见[summary.csv](summary.csv)、[准入及资产清单](audit.json)、[Token账目](token_summary.json)。','',
         '![三种子学习曲线](learning_curves.png)','',

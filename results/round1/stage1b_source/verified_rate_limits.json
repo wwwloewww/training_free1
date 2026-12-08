@@ -1,0 +1,32 @@
+{
+  "operation": "GET /api/v1/models/limits",
+  "observed_utc": "2026-12-08T05:16:22.485748+00:00",
+  "model_generation_calls": 0,
+  "limits": {
+    "qwen4-max": {
+      "model_limit": {
+        "request_limit": null,
+        "request_limit_period": null,
+        "usage_limit": 500000,
+        "usage_limit_field": "total_tokens",
+        "usage_limit_period": 6,
+        "async_user_queue_limit": null,
+        "async_user_concurrency_limit": null
+      },
+      "workspace_limit": null
+    },
+    "qwen3.6-plus-2026-04-02": {
+      "model_limit": {
+        "request_limit": 60,
+        "request_limit_period": 6,
+        "usage_limit": 500000,
+        "usage_limit_field": "total_tokens",
+        "usage_limit_period": 30,
+        "async_user_queue_limit": null,
+        "async_user_concurrency_limit": null
+      },
+      "workspace_limit": null
+    }
+  },
+  "source": "https://help.aliyun.com/zh/model-studio/list-quotas"
+}

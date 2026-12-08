@@ -13,6 +13,7 @@ PROTECTED_FILES.update({'stage1b_rpc.py','stage1b_worker.py','stage1b_driver.py'
                         'stage1b_coach_runner.py','question_runner.py','stage1b_coordinator.py',
                         'request_bounds.py','sandbox_limits.py','stage1b_runtime.py',
                         'stage1b_assets.py','stage1b_rules.py','stage1b_container_selftest.py'})
+PROTECTED_FILES.update({'stage1b_replay_driver.py','rate_gate.py','private-stage1b.json'})
 
 
 def editable(name, arm='I_0'):

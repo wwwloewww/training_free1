@@ -1,0 +1,71 @@
+{
+  "stage": "1B",
+  "observed_utc": "2026-12-08T05:10:54.110120+00:00",
+  "status": "infrastructure_stopped_before_gen0_completed",
+  "scientific_seed_rerolls": 0,
+  "sdk_provider_auto_retries": 0,
+  "old_stage1a_ledger_modified": false,
+  "all_schedulers_exited": true,
+  "seeds": {
+    "s1": {
+      "requests": 43,
+      "settled": 35,
+      "confirmed_tokens": 792835,
+      "unknown_requests": 8,
+      "unknown_reserved_tokens": 2400000
+    },
+    "s2": {
+      "requests": 43,
+      "settled": 36,
+      "confirmed_tokens": 791835,
+      "unknown_requests": 7,
+      "unknown_reserved_tokens": 2100000
+    },
+    "s3": {
+      "requests": 39,
+      "settled": 35,
+      "confirmed_tokens": 805161,
+      "unknown_requests": 4,
+      "unknown_reserved_tokens": 1200000
+    }
+  },
+  "paid_new_diagnostic_calls": 0,
+  "api_authentication_get_models_http_status": 200,
+  "read_only_verified_solver_quota": {
+    "request_limit": 60,
+    "request_limit_period_seconds": 6,
+    "usage_limit": 500000,
+    "usage_limit_field": "total_tokens",
+    "usage_limit_period_seconds": 30,
+    "workspace_limit": null
+  },
+  "failure_diagnosis": {
+    "upstream_exception_type": "HTTPError",
+    "original_status_code_not_saved": true,
+    "throttling_is_unconfirmed_hypothesis": true,
+    "native_cleanup_timeout_observed": true,
+    "server_audit_requested_from_user": true
+  },
+  "archives": {
+    "main": {
+      "sha256": "5738258c1e4a663d2b6f9d144ef408cfd260525e7f0325d14aee8d5a963e0402",
+      "verified": true
+    },
+    "s2": {
+      "sha256": "be61b1d4c2079ffedd6b191758f4ee5c5d227c64dc81664f57c86a0a2f813650",
+      "verified": true
+    },
+    "s3": {
+      "sha256": "291c43bf5ad053e6df936243f2369b62bec27ca7bcf389d6087bfada17b80388",
+      "verified": true
+    },
+    "s1": {
+      "sha256": "80ebc9a4704d9585653fbe5dce4d62fbe7ed4f398329c07f7bee9eb23163b737",
+      "verified": true
+    }
+  },
+  "stage1c_started": false,
+  "actor_code_executed_on_mac": false,
+  "confirmed_tokens": 2389831,
+  "unknown_reserved_tokens": 5700000
+}
