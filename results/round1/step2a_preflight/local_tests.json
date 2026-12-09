@@ -1,0 +1,30 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest experiments.round1_hyperagents.test_step2a -v",
+  "passed": 16,
+  "failed": 0,
+  "seconds": 1.055,
+  "model_api_calls": 0,
+  "provider_calls": 0,
+  "network_policy": "all IP socket.connect blocked by sys audit hook; AF_UNIX fixtures only",
+  "candidate_actors_executed": false,
+  "native_container_rerun_performed": false,
+  "full_test_log_sha256": "e8c861d24fdd437b6c481225d44b6180a0733a98583bdc0cce1ce876d91da0ae",
+  "test_names": [
+    "test_80m_hard_fuse_and_unsafe_api_fields_still_reject_before_provider (experiments.round1_hyperagents.test_step2a.LocalGatewayTests.test_80m_hard_fuse_and_unsafe_api_fields_still_reject_before_provider)",
+    "test_diagnostic_schema_does_not_log_prompt_or_credential (experiments.round1_hyperagents.test_step2a.LocalGatewayTests.test_diagnostic_schema_does_not_log_prompt_or_credential)",
+    "test_opt_in_prefix_normalization_never_changes_role_or_unmapped_model (experiments.round1_hyperagents.test_step2a.LocalGatewayTests.test_opt_in_prefix_normalization_never_changes_role_or_unmapped_model)",
+    "test_production_gateway_rejects_historical_models_before_rpc (experiments.round1_hyperagents.test_step2a.LocalGatewayTests.test_production_gateway_rejects_historical_models_before_rpc)",
+    "test_request_86_blocked_before_rpc_and_solver_9_still_blocked (experiments.round1_hyperagents.test_step2a.LocalGatewayTests.test_request_86_blocked_before_rpc_and_solver_9_still_blocked)",
+    "test_tool_81_is_blocked_before_function_execution (experiments.round1_hyperagents.test_step2a.LocalGatewayTests.test_tool_81_is_blocked_before_function_execution)",
+    "test_actor_proposal_changes_only_instruction_and_keeps_official_signature (experiments.round1_hyperagents.test_step2a.PromptAndPlanTests.test_actor_proposal_changes_only_instruction_and_keeps_official_signature)",
+    "test_aware_prompt_contains_only_neutral_hints_and_exact_runtime_values (experiments.round1_hyperagents.test_step2a.PromptAndPlanTests.test_aware_prompt_contains_only_neutral_hints_and_exact_runtime_values)",
+    "test_coach_default_is_80_without_mutating_solver_function_or_source (experiments.round1_hyperagents.test_step2a.PromptAndPlanTests.test_coach_default_is_80_without_mutating_solver_function_or_source)",
+    "test_frozen_source_manifest_is_preserved_in_preparation (experiments.round1_hyperagents.test_step2a.PromptAndPlanTests.test_frozen_source_manifest_is_preserved_in_preparation)",
+    "test_old_path_reuse_nonempty_paths_and_symlink_aliases_rejected (experiments.round1_hyperagents.test_step2a.PromptAndPlanTests.test_old_path_reuse_nonempty_paths_and_symlink_aliases_rejected)",
+    "test_pending_plan_cannot_authorize_a_run_or_change_frozen_axes (experiments.round1_hyperagents.test_step2a.PromptAndPlanTests.test_pending_plan_cannot_authorize_a_run_or_change_frozen_axes)",
+    "test_forbidden_evaluator_change_rolls_back_entire_candidate_including_tests (experiments.round1_hyperagents.test_step2a.SelfTestFirewallTests.test_forbidden_evaluator_change_rolls_back_entire_candidate_including_tests)",
+    "test_mount_contract_never_exposes_grader_vault_ledger_or_proxy_code (experiments.round1_hyperagents.test_step2a.SelfTestFirewallTests.test_mount_contract_never_exposes_grader_vault_ledger_or_proxy_code)",
+    "test_only_separate_test_roots_are_added_and_meta_baseline_stays_fixed (experiments.round1_hyperagents.test_step2a.SelfTestFirewallTests.test_only_separate_test_roots_are_added_and_meta_baseline_stays_fixed)",
+    "test_self_test_symlink_to_vault_is_never_a_valid_candidate (experiments.round1_hyperagents.test_step2a.SelfTestFirewallTests.test_self_test_symlink_to_vault_is_never_a_valid_candidate)"
+  ]
+}

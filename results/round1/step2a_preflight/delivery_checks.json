@@ -1,0 +1,23 @@
+{
+  "date_beijing": "2026-12-10",
+  "step2a_local_tests_passed": 16,
+  "step2a_local_tests_failed": 0,
+  "new_model_api_calls": 0,
+  "new_model_tokens": 0,
+  "remote_jobs_submitted": 0,
+  "historical_existing_tracked_files_unchanged_except_appended_LOG": 294,
+  "historical_input_archives_rehashed": 4,
+  "historical_ledger_event_member_shas_unchanged": 8,
+  "historical_remote_objects_metadata_compared": 11975,
+  "historical_remote_objects_changed": 0,
+  "oss_new_archive_members_verified": 215,
+  "oss_new_archive_full_cli_readback_verified": true,
+  "oss_verification_proof_full_cli_readback_verified": true,
+  "local_step2a_scratch_deleted": true,
+  "local_step2a_scratch_bytes_removed": 329770022,
+  "no_v2_output_or_ledger_created": true,
+  "stage1b_v2_started": false,
+  "stage1c_started": false,
+  "native_container_or_model_integration_test_executed": false,
+  "provider_telemetry_claim": "No provider log query performed. Zero Step2A model consumption follows from no model calls, blocked IP connects in synthetic tests, no credential loading, and untouched historical ledgers."
+}

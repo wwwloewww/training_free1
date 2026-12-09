@@ -1,0 +1,25 @@
+{
+  "base_oci_sha256": "65a893f4d93e2a73efc3f5107815d46383a9fe5da73cb9c8f229836f5c7f21b4",
+  "binary_names_present": [
+    "python3.12"
+  ],
+  "binary_names_absent": [
+    "bun",
+    "codex",
+    "crun",
+    "docker",
+    "node",
+    "nodejs",
+    "opencode",
+    "pandoc",
+    "pdfinfo",
+    "pdftoppm",
+    "pdftotext",
+    "podman"
+  ],
+  "binary_paths": [
+    "usr/local/bin/python3.12"
+  ],
+  "inspection": "static filesystem-layer executable/symlink listing in standard bin paths, not container execution",
+  "remote_current_host_probe_performed": false
+}

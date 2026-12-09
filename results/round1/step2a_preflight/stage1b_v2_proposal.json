@@ -1,0 +1,42 @@
+{
+  "stage": "1B-v2-proposal",
+  "remote_run_authorized": false,
+  "model_calls_allowed": false,
+  "output_root": "work/stage1b_v2/UNAPPROVED/output",
+  "ledger_root": "work/stage1b_v2/UNAPPROVED/coordinator",
+  "s0_source_sha256": "b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73",
+  "split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_generations_excluding_gen0": 15,
+  "hard_token_budget_per_seed": 80000000,
+  "total_hard_token_budget": 240000000,
+  "coach_tool_limit": 80,
+  "coach_http_limit": 85,
+  "solver_call_limit": 8,
+  "coach_wall_seconds": 5400,
+  "question_wall_seconds": 6000,
+  "sdk_retries": 0,
+  "parent_selection": "score_child_prop",
+  "edit_select_parent": false,
+  "coach_model": "qwen4-max",
+  "solver_model": "qwen3.6-plus-2026-04-02",
+  "thinking_enabled": true,
+  "temperature": 0,
+  "allowed_data": [
+    "paper_review/source_train",
+    "paper_review/source_val"
+  ],
+  "validation_item_details_visible_to_coach": false,
+  "test_roots": [
+    "agent_tests",
+    "tests"
+  ],
+  "same_role_model_prefix_compatibility": "pending human decision",
+  "legacy_model_prefix_compatibility": false,
+  "historical_unknown_requests_and_reservations_unchanged": true,
+  "stage1c_authorized": false
+}

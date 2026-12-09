@@ -1,0 +1,45 @@
+{
+  "original_archives_rehashed_unchanged": [
+    {
+      "group": "s1",
+      "sha256": "e7cf42623e4f7ee35ed26e73e54a80cdd74a6580d6ef45d351e9a0338355c878",
+      "bytes": 86654852
+    },
+    {
+      "group": "s3",
+      "sha256": "9995a664e52ed1e7025fbfe3b7b416dd9d3399602add778456dad22402b75b4b",
+      "bytes": 80027987
+    },
+    {
+      "group": "host_evidence",
+      "sha256": "d3460df5f0b3d978ac26f70b8927435f4c81bb46548149f6cd4739ec2656c325",
+      "bytes": 20670689
+    },
+    {
+      "group": "prepared_inputs",
+      "sha256": "4f68a140f6773354974df7f11e416b5db3e09ffc93f641bbb03912840c7efe3a",
+      "bytes": 82408389
+    }
+  ],
+  "historical_gateway_versions": {
+    "s1": {
+      "file_sha256": "2af75c86df5fe9c558a0dea1b517f992a0263ffe55d1ab649ac7f8e267ef47d8",
+      "source_manifest_verified": true,
+      "entire_start_gateway_function_ast_equals_tested_current_version": true
+    },
+    "s3": {
+      "file_sha256": "a89aba58fa426896e46eac77edcc2ccde5cec79de8cb6cb833a962adf7a8e27c",
+      "source_manifest_verified": true,
+      "entire_start_gateway_function_ast_equals_tested_current_version": true
+    }
+  },
+  "historical_accounting_files_compared_to_previous_forensics": 8,
+  "historical_accounting_sha256_matches": true,
+  "tracked_existing_files_except_LOG_unchanged": 294,
+  "new_model_api_calls": 0,
+  "new_model_tokens": 0,
+  "remote_jobs_submitted": 0,
+  "evolved_actors_imported_or_executed": false,
+  "new_live_v2_output_or_ledger_created": false,
+  "verification_scope": "Full SHA readback of four historical archive inputs; historical ledger/event member SHAs; Git bytes. Remote old-object metadata is checked separately. No claim to provider dashboard telemetry."
+}

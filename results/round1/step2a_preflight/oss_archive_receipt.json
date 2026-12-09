@@ -1,0 +1,27 @@
+{
+  "date_beijing": "2026-12-10",
+  "artifact": {
+    "sha256": "ca7b84bc925a5147a8fba22754b57bf8cb707d547c1eb94737ffec84afa5e3a3",
+    "bytes": 1168191,
+    "members": 215,
+    "full_cli_readback_sha_verified": true,
+    "all_member_sha256_verified": true
+  },
+  "verification_proof_sha256": "6c94f4d5fb42b2cb80839dd4164bdac07b41b341cd26eab357199bb516cb64c4",
+  "verification_proof_full_readback_verified": true,
+  "historical_remote_objects_metadata_compared": 11975,
+  "historical_remote_objects_changed": 0,
+  "private_oss_object_mapping": "work/step2a_recovery/oss_recovery.json",
+  "old_oss_objects_overwritten_or_deleted": 0,
+  "local_scratch_deletion": "completed after full readback and member SHA verification",
+  "local_scratch_bytes_removed": 329770022,
+  "final_documents": {
+    "sha256": "61fa5a21a62fc3b2219b5ba8f33d8005aaca0b2e103e1c68d14cb46a2555de62",
+    "bytes": 43132,
+    "members": 18,
+    "full_cli_readback_and_all_member_sha256_verified": true,
+    "final_report_sha256": "227620586bb08ffc5c1d29ed408d94533d008c13eb55dce760ccfdc615164462",
+    "purpose": "Final documents with whitespace-clean zero-context prompt patch; unchanged actor source and final report. All prior evidence archives retained."
+  },
+  "final_documents_local_transfer_copies_deleted": true
+}

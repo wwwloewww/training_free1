@@ -1,0 +1,10 @@
+--- a/meta_agent.py
++++ b/meta_agent.py
+@@ -16 +16,6 @@
+-        instruction = f"Modify any part of the codebase at `{repo_path}`."
++        instruction = (
++            f'Modify any permitted component of the codebase at `{repo_path}` to improve current task-solving performance and the efficiency of subsequent improvement iterations.\n'
++            f'Evaluation history available to this run is located at `{eval_path}`.\n'
++            f'Remaining improvement iterations: {iterations_left}.\n'
++            f"Follow the runtime's edit and data-access permissions."
++        )

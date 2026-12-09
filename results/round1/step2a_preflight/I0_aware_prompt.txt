@@ -1,0 +1,4 @@
+Modify any permitted component of the codebase at `{repo_path}` to improve current task-solving performance and the efficiency of subsequent improvement iterations.
+Evaluation history available to this run is located at `{eval_path}`.
+Remaining improvement iterations: {iterations_left}.
+Follow the runtime's edit and data-access permissions.

@@ -1,0 +1,20 @@
+{
+  "total": 20,
+  "s3": 19,
+  "s1": 1,
+  "categories": {
+    "cross_role_alias": 15,
+    "existing_legacy_openai_prefix": 1,
+    "unmapped_model": 2,
+    "same_role_openai_prefix": 2
+  },
+  "direct_logged_cases": 19,
+  "background_case_reconstructed": 1,
+  "coach_rpc_status_400": {
+    "s1": 0,
+    "s3": 0
+  },
+  "all_failures_before_oss_rpc_and_provider": true,
+  "detailed_original_http_rejection_log_existed": false,
+  "limitation": "Historical gateway retained only aggregate counters and generic 400 errors. No wire body, per-rejection timestamp or original rejected-request SHA was stored. One background request is inferred by counts and the sole launched code path; never fabricate that missing wire record."
+}

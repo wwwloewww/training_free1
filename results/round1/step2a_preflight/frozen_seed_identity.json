@@ -1,0 +1,37 @@
+{
+  "s0_source_collection_sha256": "b84b4ba639e468fa2b69a423f2849665ab190bb366699d4ebe6312cbfa749d73",
+  "split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "solver_files_sha256": {
+    "agent/base_agent.py": "d748a08c4031d526279a7a6ad3a8cbf40200ee344f5895ac75ae8789a0c39a08",
+    "agent/llm.py": "9456a5c78d670f34d077e3e9e7ef179426be59c333e53ae8aac9d05daefbfe07",
+    "agent/llm_withtools.py": "b9af3daea510ac547bed843ef155ff8ba6b893777c548b2b8fab533c5209f98f",
+    "agent/tools/__init__.py": "f9a3c8fe77f91258cc1ec5883a7f2afd6eed6605676bbe6ccdd5843d5348616f",
+    "agent/tools/bash.py": "055f014099eebd587e3ad3f7c3effe2e98e5fa696965d20e79e54d6e96938d1e",
+    "agent/tools/edit.py": "607f96ad2ce0ec409e33da639ee5c4e53ed6cf5e12bbb4d39dc2458ae8ef810a",
+    "task_agent.py": "683d30c89c604292e1888c765423706be71d3d48bc58020ecf23c169b88238f7",
+    "utils/common.py": "1b8afe910447d0f45ff5d63642f717db9ce86b1e28207ba001c586855d57cc13",
+    "utils/constants.py": "874804521143dd84e3a8309425679756c72b3d1e70224a6baa753cd22fe13589",
+    "utils/docker_utils.py": "c3d4ca76560ac31e5a71174253d0a0d67081b4947c015732a8a319160bcc228f",
+    "utils/domain_utils.py": "045568977d37d8e596970fc78e15593c1a66e48a5fd05d7e37493b64a2d2759a",
+    "utils/git_utils.py": "a9cfddd3ee383d7ffbff2eea2302472d29da8aaf30dbb51dfa9f7d1ccf7cbeb8",
+    "utils/gl_utils.py": "4dca429a1d70b14460a03852c0da4de160dd92b0a05f855126d4ea4990ea1364",
+    "utils/run_ensemble.py": "0aaf53747f0b36f29d57e53562a30457aa04f8b7761e42ec783ea9301f86a963",
+    "utils/run_select_next_parent.py": "6ecc26a9e4a75c7d32492b5cbdac2d9b28a6919043357fd1f1d4d1ee544a0bfb",
+    "utils/thread_logger.py": "1c26950a6479bf7bfc2638d7621b66c1266e3d8797e97be6e7fe5d4e86183bea"
+  },
+  "source_files": {
+    "source_train": {
+      "sha256": "bf1f93fb5f0216cee0bd6d685feb4c08487ec932c85c5d9d7fedcbd42fc4d8f0",
+      "rows": 50
+    },
+    "source_val": {
+      "sha256": "2afb90dac5ed0d94ca714fd30eb4e0d89eaa33515ca22af4c453ae608befed36",
+      "rows": 50
+    }
+  },
+  "official_meta_sha256": "e9215559e7f1b8269c4a31e592bacb3ed5ae0ac27c33ce5c849826df13137bf6",
+  "aware_meta_sha256": "b43878b26bda8add11216fd706d669ce2ac351bee894e6710fc8cb34f55265fc",
+  "only_actor_seed_change": "meta_agent.py",
+  "no_live_output_or_ledger_created": true,
+  "source_ids_disjoint": true
+}
