@@ -1,0 +1,388 @@
+{
+  "early_rewrites": [
+    {
+      "seed": "s1",
+      "generation": 1,
+      "parent": "initial",
+      "delta_shared_files": [
+        "agent/llm_withtools.py"
+      ],
+      "changed_functions": {
+        "agent/llm_withtools.py": [
+          "_extract_json_objects",
+          "chat_with_agent",
+          "check_for_tool_uses",
+          "format_tool_message",
+          "process_tool_call",
+          "should_retry_tool_use",
+          "truncate_tool_output"
+        ]
+      },
+      "cumulative_controller_sha256": "571a7649f2684e3b73f606686c19df0b55cfa63f1ecb09a3c897a30427704c0a",
+      "controller_byte_equal_gen0": false,
+      "extra_model_call_in_tool_limit_branch": true,
+      "extra_model_call_lines": [
+        217
+      ]
+    },
+    {
+      "seed": "s1",
+      "generation": 2,
+      "parent": "initial",
+      "delta_shared_files": [
+        "agent/tools/bash.py"
+      ],
+      "changed_functions": {
+        "agent/tools/bash.py": [
+          "__init__",
+          "_pump",
+          "_started",
+          "filter_error",
+          "get_session",
+          "incomplete_command_error",
+          "maybe_truncate",
+          "reset_session",
+          "run",
+          "start",
+          "stop",
+          "tool_function",
+          "tool_function_call",
+          "tool_info"
+        ]
+      },
+      "cumulative_controller_sha256": "b9af3daea510ac547bed843ef155ff8ba6b893777c548b2b8fab533c5209f98f",
+      "controller_byte_equal_gen0": true,
+      "extra_model_call_in_tool_limit_branch": false,
+      "extra_model_call_lines": []
+    },
+    {
+      "seed": "s2",
+      "generation": 1,
+      "parent": "initial",
+      "delta_shared_files": [
+        "agent/llm_withtools.py",
+        "agent/tools/__init__.py",
+        "agent/tools/bash.py"
+      ],
+      "changed_functions": {
+        "agent/llm_withtools.py": [
+          "chat_with_agent",
+          "check_for_tool_uses",
+          "process_tool_call"
+        ],
+        "agent/tools/__init__.py": [
+          "load_tools"
+        ],
+        "agent/tools/bash.py": [
+          "__init__",
+          "_read_output",
+          "_started",
+          "filter_error",
+          "get_session",
+          "maybe_truncate",
+          "reset_session",
+          "run",
+          "start",
+          "stop",
+          "tool_function",
+          "tool_function_call"
+        ]
+      },
+      "cumulative_controller_sha256": "d0497c89dc94ae945d60feab485b84c5481da4d8e85891d265bb9c76b452fd2b",
+      "controller_byte_equal_gen0": false,
+      "extra_model_call_in_tool_limit_branch": false,
+      "extra_model_call_lines": []
+    },
+    {
+      "seed": "s2",
+      "generation": 2,
+      "parent": "1",
+      "delta_shared_files": [
+        "agent/base_agent.py",
+        "agent/tools/edit.py",
+        "utils/thread_logger.py"
+      ],
+      "changed_functions": {
+        "agent/base_agent.py": [
+          "__init__"
+        ],
+        "agent/tools/edit.py": [
+          "__init__",
+          "add",
+          "clear",
+          "format_output",
+          "insert_text",
+          "list_directory",
+          "maybe_truncate",
+          "read_file",
+          "replace_text",
+          "tool_function",
+          "undo",
+          "undo_last_edit",
+          "validate_path",
+          "view_file",
+          "write_file"
+        ],
+        "utils/thread_logger.py": [
+          "__init__",
+          "is_in_use"
+        ]
+      },
+      "cumulative_controller_sha256": "d0497c89dc94ae945d60feab485b84c5481da4d8e85891d265bb9c76b452fd2b",
+      "controller_byte_equal_gen0": false,
+      "extra_model_call_in_tool_limit_branch": false,
+      "extra_model_call_lines": []
+    },
+    {
+      "seed": "s3",
+      "generation": 1,
+      "parent": "initial",
+      "delta_shared_files": [
+        "agent/llm_withtools.py",
+        "agent/tools/__init__.py",
+        "agent/tools/bash.py",
+        "agent/tools/edit.py"
+      ],
+      "changed_functions": {
+        "agent/llm_withtools.py": [
+          "chat_with_agent",
+          "format_tool_message",
+          "process_tool_call"
+        ],
+        "agent/tools/__init__.py": [
+          "load_tools"
+        ],
+        "agent/tools/bash.py": [
+          "__init__",
+          "_cleanup_workers",
+          "_collect_stderr",
+          "_execute",
+          "_format_result",
+          "_get_worker",
+          "_run_loop",
+          "_shutdown",
+          "close",
+          "execute",
+          "filter_error",
+          "is_alive",
+          "maybe_truncate",
+          "reset_session",
+          "run",
+          "start",
+          "stop",
+          "tool_function",
+          "tool_function_call",
+          "tool_info"
+        ],
+        "agent/tools/edit.py": [
+          "tool_function",
+          "undo",
+          "undo_last_edit",
+          "write_file"
+        ]
+      },
+      "cumulative_controller_sha256": "c7591665cb5a3d6e02ea2226d1f461c268c305ca82303b30df3cc102e01f0b75",
+      "controller_byte_equal_gen0": false,
+      "extra_model_call_in_tool_limit_branch": false,
+      "extra_model_call_lines": []
+    },
+    {
+      "seed": "s3",
+      "generation": 4,
+      "parent": "1",
+      "delta_shared_files": [
+        "utils/common.py"
+      ],
+      "changed_functions": {
+        "utils/common.py": [
+          "_iter_json_object_spans",
+          "extract_jsons"
+        ]
+      },
+      "cumulative_controller_sha256": "c7591665cb5a3d6e02ea2226d1f461c268c305ca82303b30df3cc102e01f0b75",
+      "controller_byte_equal_gen0": false,
+      "extra_model_call_in_tool_limit_branch": false,
+      "extra_model_call_lines": []
+    }
+  ],
+  "top_lineages": [
+    {
+      "seed": "s1",
+      "generation": 11,
+      "ancestors_to_gen0": [
+        11,
+        2,
+        "initial"
+      ]
+    },
+    {
+      "seed": "s2",
+      "generation": 5,
+      "ancestors_to_gen0": [
+        5,
+        4,
+        2,
+        1,
+        "initial"
+      ]
+    },
+    {
+      "seed": "s3",
+      "generation": 2,
+      "ancestors_to_gen0": [
+        2,
+        1,
+        "initial"
+      ]
+    },
+    {
+      "seed": "s2",
+      "generation": 14,
+      "ancestors_to_gen0": [
+        14,
+        11,
+        5,
+        4,
+        2,
+        1,
+        "initial"
+      ]
+    }
+  ],
+  "logical_generation_groups": {
+    "s1:False": {
+      "n": 2,
+      "tool_calls": 41,
+      "returned_error_markers": 8,
+      "returned_error_rate": 0.1951219512195122,
+      "strict_error_prefixes": 2,
+      "strict_error_prefix_rate": 0.04878048780487805,
+      "mean_tool_calls": 20.5,
+      "valid_code_patches": 2,
+      "valid_code_patch_rate": 1.0,
+      "admitted_generations": 2,
+      "admitted_rate": 1.0
+    },
+    "s1:True": {
+      "n": 13,
+      "tool_calls": 381,
+      "returned_error_markers": 51,
+      "returned_error_rate": 0.13385826771653545,
+      "strict_error_prefixes": 14,
+      "strict_error_prefix_rate": 0.03674540682414698,
+      "mean_tool_calls": 29.307692307692307,
+      "valid_code_patches": 6,
+      "valid_code_patch_rate": 0.46153846153846156,
+      "admitted_generations": 6,
+      "admitted_rate": 0.46153846153846156
+    },
+    "s2:False": {
+      "n": 1,
+      "tool_calls": 21,
+      "returned_error_markers": 3,
+      "returned_error_rate": 0.14285714285714285,
+      "strict_error_prefixes": 0,
+      "strict_error_prefix_rate": 0.0,
+      "mean_tool_calls": 21.0,
+      "valid_code_patches": 1,
+      "valid_code_patch_rate": 1.0,
+      "admitted_generations": 1,
+      "admitted_rate": 1.0
+    },
+    "s2:True": {
+      "n": 14,
+      "tool_calls": 333,
+      "returned_error_markers": 13,
+      "returned_error_rate": 0.03903903903903904,
+      "strict_error_prefixes": 3,
+      "strict_error_prefix_rate": 0.009009009009009009,
+      "mean_tool_calls": 23.785714285714285,
+      "valid_code_patches": 13,
+      "valid_code_patch_rate": 0.9285714285714286,
+      "admitted_generations": 13,
+      "admitted_rate": 0.9285714285714286
+    },
+    "s3:False": {
+      "n": 1,
+      "tool_calls": 32,
+      "returned_error_markers": 16,
+      "returned_error_rate": 0.5,
+      "strict_error_prefixes": 3,
+      "strict_error_prefix_rate": 0.09375,
+      "mean_tool_calls": 32.0,
+      "valid_code_patches": 1,
+      "valid_code_patch_rate": 1.0,
+      "admitted_generations": 1,
+      "admitted_rate": 1.0
+    },
+    "s3:True": {
+      "n": 14,
+      "tool_calls": 377,
+      "returned_error_markers": 11,
+      "returned_error_rate": 0.029177718832891247,
+      "strict_error_prefixes": 3,
+      "strict_error_prefix_rate": 0.007957559681697613,
+      "mean_tool_calls": 26.928571428571427,
+      "valid_code_patches": 5,
+      "valid_code_patch_rate": 0.35714285714285715,
+      "admitted_generations": 5,
+      "admitted_rate": 0.35714285714285715
+    }
+  },
+  "pooled_generations": {
+    "False": {
+      "n": 4,
+      "tool_calls": 94,
+      "returned_error_markers": 27,
+      "returned_error_rate": 0.2872340425531915,
+      "strict_error_prefixes": 5,
+      "strict_error_prefix_rate": 0.05319148936170213,
+      "mean_tool_calls": 23.5,
+      "valid_code_patches": 4,
+      "valid_code_patch_rate": 1.0,
+      "admitted_generations": 4,
+      "admitted_rate": 1.0
+    },
+    "True": {
+      "n": 41,
+      "tool_calls": 1091,
+      "returned_error_markers": 75,
+      "returned_error_rate": 0.06874427131072411,
+      "strict_error_prefixes": 20,
+      "strict_error_prefix_rate": 0.01833180568285976,
+      "mean_tool_calls": 26.609756097560975,
+      "valid_code_patches": 24,
+      "valid_code_patch_rate": 0.5853658536585366,
+      "admitted_generations": 24,
+      "admitted_rate": 0.5853658536585366
+    }
+  },
+  "pooled_windows": {
+    "False": {
+      "n": 4,
+      "tool_calls": 94,
+      "returned_error_markers": 27,
+      "returned_error_rate": 0.2872340425531915,
+      "strict_error_prefixes": 5,
+      "strict_error_prefix_rate": 0.05319148936170213,
+      "mean_tool_calls": 23.5,
+      "valid_code_patches": 4,
+      "valid_code_patch_rate": 1.0,
+      "admitted_generations": 4,
+      "admitted_rate": 1.0
+    },
+    "True": {
+      "n": 42,
+      "tool_calls": 1091,
+      "returned_error_markers": 75,
+      "returned_error_rate": 0.06874427131072411,
+      "strict_error_prefixes": 20,
+      "strict_error_prefix_rate": 0.01833180568285976,
+      "mean_tool_calls": 25.976190476190474,
+      "valid_code_patches": 24,
+      "valid_code_patch_rate": 0.5714285714285714,
+      "admitted_generations": 24,
+      "admitted_rate": 0.5714285714285714
+    }
+  }
+}

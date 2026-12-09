@@ -1,0 +1,246 @@
+diff --git a/task_agent.py b/task_agent.py
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -1,6 +1,183 @@
++# Copyright (c) Meta Platforms, Inc. and affiliates.
++"""Task agent: turn one domain task input into a single labelled prediction."""
++
+ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
++
++# Allowed prediction values per domain. Domains not listed here accept any string.
++OUTPUT_VALUES = {
++    'paper_review': ('accept', 'reject'),
++    'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++    'search_arena': ('A', 'B', 'tie'),
++}
++
++# Safety net so a pathological input cannot blow up the model context.
++MAX_TEXT_CHARS = 120000
++
++
++def clean_text(value):
++    """Make a task field readable.
++
++    Datasets are often dumped with ``repr()``, so the text arrives wrapped in
++    quotes and with literal ``\\n`` sequences instead of real line breaks.  That
++    turns a whole paper into one unreadable line; undo it before prompting.
++    """
++    if not isinstance(value, str):
++        return value
++    text = value
++    if '\\n' in text and '\n' not in text:
++        text = text.replace('\\r\\n', '\\n')
++        text = text.replace('\\n', '\n').replace('\\t', '\t')
++        text = text.replace("\\'", "'").replace('\\"', '"')
++    text = text.strip()
++    if len(text) > 1 and text[0] == text[-1] and text[0] in ('"', "'"):
++        text = text[1:-1].strip()
++    return text
++
++
++def truncate_text(text, limit=MAX_TEXT_CHARS):
++    """Keep the head and the tail of very long fields."""
++    if not isinstance(text, str) or len(text) <= limit:
++        return text
++    half = limit // 2
++    return text[:half] + '\n\n[... middle of the document omitted for length ...]\n\n' + text[-half:]
++
++
++def format_task_input(inputs):
++    """Render the task inputs as readable, clearly labelled sections."""
++    if not isinstance(inputs, dict):
++        return truncate_text(clean_text(str(inputs)))
++    sections = []
++    for key, value in inputs.items():
++        if isinstance(value, str):
++            body = truncate_text(clean_text(value))
++        else:
++            body = str(value)
++        sections.append('### {}\n{}'.format(key, body))
++    return '\n\n'.join(sections)
++
++
++PAPER_REVIEW_GUIDE = """How to do this task (paper_review):
++You are an experienced area chair for a top-tier machine learning conference (ICLR).
++Read the whole submission, including the experiments and the appendix, and decide whether
++it clears the acceptance bar.
++
++The decisive question is what the paper adds to the literature, not how polished or
++thorough it is. Settle that question first and let it drive the score. Do not average a
++long list of pros and cons into a comfortable middle score: a well-executed paper that
++teaches the community nothing new is still below the bar.
++
++Write a short analysis (at most ~250 words) with these labelled parts:
++
++1. Core contribution: one sentence stating what the paper claims to add.
++2. Novelty verdict - choose exactly one, and name the closest prior work in one sentence:
++   * NEW: a new mechanism, objective, formulation or problem framing; a new theoretical
++     result; or a surprising empirical finding or insight. A known operation used to
++     reveal a phenomenon nobody had demonstrated is NEW - the finding is the contribution.
++     Simple ideas can be NEW; simplicity is not a weakness.
++   * INCREMENTAL: an existing technique ported to another architecture, domain or dataset;
++     a pipeline assembled from published modules; a scaling, benchmark or engineering
++     effort built on known methods; extra loss terms or heuristics layered on a known
++     method. If the method is best described as "X applied to Y" or "A + B + C", and the
++     payoff is only better numbers, it is INCREMENTAL.
++3. Soundness: is anything actually wrong or unsupported - a broken derivation, a claim the
++   experiments contradict, an evaluation that cannot test the central claim?
++4. Evidence: does the reported evidence support the central claim? Missing baselines,
++   ablations, seeds or error bars are secondary information, not the verdict.
++5. Overall score 1-10, using these anchors:
++   * 8-10: NEW and convincingly supported; a clear advance.
++   * 6-7: NEW and adequately supported; the reader learns something even if validation is
++     not exhaustive.
++   * 5: INCREMENTAL but competent and well executed; useful engineering, not a new idea.
++   * 3-4: INCREMENTAL with narrow or weak evidence, or over-claimed results.
++   * 1-2: unsound, or the central claim is not supported at all.
++
++Hard rules - apply them literally:
++* If the verdict is INCREMENTAL, the score must be 5 or lower, unless the paper enables a
++  capability that was previously impossible, or reports gains so large and so broadly
++  validated that they change practice. Thorough ablations, many datasets, error bars,
++  released code and clear writing do NOT lift an incremental paper above the bar.
++* If the verdict is NEW, do not push the score below 6 for missing seeds or error bars, few
++  datasets, small models, heuristic components, or missing comparisons to the very latest
++  baselines. Mention those as limitations; only a real soundness failure or evidence
++  contradicting the main claim justifies going below 6.
++* Judge substance, not presentation: a confident abstract, a popular topic, a long
++  reference list and dense mathematics are not contributions.
++* This pool mixes strong and weak submissions in roughly equal proportions, so neither
++  label is a safe default. Commit to a side.
++
++Final decision rule: answer "accept" if your overall score is 6 or higher, otherwise
++answer "reject"."""
++
++DOMAIN_GUIDES = {
++    'paper_review': PAPER_REVIEW_GUIDE,
++}
++
++DEFAULT_GUIDE = ('Reason briefly about the task before answering, then commit to the single '
++                 'best label. Do not hedge and do not invent extra labels.')
++
++
++def build_instruction(inputs):
++    """Build the full prompt for one task, including domain specific guidance."""
++    domain = inputs.get('domain') if isinstance(inputs, dict) else None
++    allowed_values = OUTPUT_VALUES.get(domain, ())
++
++    instruction = 'You are an expert assistant. Solve the task below and return one label.\n\n'
++    instruction += 'Task input:\n' + format_task_input(inputs) + '\n\n'
++    instruction += DOMAIN_GUIDES.get(domain, DEFAULT_GUIDE) + '\n\n'
++    instruction += ('Write your analysis first as plain text, then give the final answer '
++                    'as the JSON object described below.\n\n')
++    instruction += """Respond in JSON format with the following schema:
++<json>
++{
++    "response": ...
++}
++</json>"""
++    if allowed_values:
++        instruction += f'\nThe JSON field "response" must be a string with one of these values: {allowed_values}.'
++    instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
++    return instruction, allowed_values
++
++
++def normalize_prediction(raw, allowed_values):
++    """Coerce a raw response into one of `allowed_values`, or return None."""
++    if not isinstance(raw, str):
++        return None
++    candidate = raw.strip().strip('"\'`*.,').strip()
++    if not candidate:
++        return None
++    if not allowed_values:
++        return candidate
++    for value in allowed_values:
++        if candidate == value:
++            return value
++    lowered = candidate.lower()
++    for value in allowed_values:
++        if lowered == value.lower():
++            return value
++    return None
++
++
++def extract_prediction(msg_history, allowed_values):
++    """Scan the message history backwards for the last usable response."""
++    for message in reversed(msg_history or []):
++        if message.get('role') not in (None, 'assistant'):
++            continue
++        text = message.get('text', message.get('content'))
++        if not isinstance(text, str):
++            continue
++        try:
++            extracted_jsons = extract_jsons(text) or []
++        except Exception:
++            continue
++        for extracted_json in reversed(extracted_jsons):
++            if isinstance(extracted_json, dict) and 'response' in extracted_json:
++                prediction = normalize_prediction(extracted_json['response'], allowed_values)
++                if prediction is not None:
++                    return prediction
++    return None
++
+ 
+ class TaskAgent(AgentSystem):
+     def forward(self, inputs):
+@@ -15,36 +192,34 @@
+                 - prediction (str): The prediction made by the agent.
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+-        domain = inputs['domain']
+-        instruction = f"""You are an agent.
+-
+-Task input:
+-```
+-{inputs}
+-```
+-
+-Respond in JSON format with the following schema:
+-<json>
+-{{
+-    "response": ...
+-}}
+-</json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+-        instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
+-        instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
++        instruction, allowed_values = build_instruction(inputs)
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+ 
+         # Extract the response
+-        prediction = "None"
++        prediction = None
+         try:
+-            extracted_jsons = extract_jsons(new_msg_history[-1]['text'])
+-            if extracted_jsons is not None and "response" in extracted_jsons[-1]:
+-                prediction = extracted_jsons[-1]['response']
++            prediction = extract_prediction(new_msg_history, allowed_values)
+         except Exception as e:
+             self.log(f"Error extracting prediction: {e}")
++            prediction = None
++
++        # One corrective turn if the answer was missing or not an allowed value.
++        if prediction is None:
++            reminder = 'Your previous reply did not contain a valid response.'
++            if allowed_values:
++                reminder += f' The JSON field "response" must be exactly one of: {allowed_values}.'
++            reminder += ('\nReply with only the JSON object wrapped in <json> and </json> tags, '
++                         'using the schema {"response": ...}.')
++            try:
++                new_msg_history = chat_with_agent(
++                    reminder, model=self.model, msg_history=new_msg_history, logging=self.log,
++                )
++                prediction = extract_prediction(new_msg_history, allowed_values)
++            except Exception as e:
++                self.log(f"Error during prediction retry: {e}")
++
++        if prediction is None:
++            self.log("Could not extract a valid prediction; returning 'None'.")
+             prediction = "None"
+ 
+         return prediction, new_msg_history

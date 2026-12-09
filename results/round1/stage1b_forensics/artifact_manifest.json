@@ -1,0 +1,30 @@
+{
+  "sha256": {
+    "01_rejected_meta.md": "4e7a4be1f2cfb66a613fd818745899cc1575eba4b8b41ddade06b98106d580f8",
+    "02_top_tasks.md": "64d8d2aec89f4b89780b04f9457a34ca0633cc00c39b2503645feb49eb195093",
+    "03_shared_runtime.md": "9e9b9f418f190e08e5d5edbc46837c249d73dec70deaab152f9f8390aac256ab",
+    "04_history_reads.md": "475384db0de6d67dc8e660b7f4a2b2a00ef5ad363391bdad06dae8fa37123a41",
+    "REPORT.md": "55440d0184d63abf2822e52baad39a183e98e7d3a14d2af46d8d0146d2a0269b",
+    "coach_windows.csv": "ab21c0a057135134ab1ea2b83dfeb1630cba20da4ed9c881da69edece77f3fc3",
+    "generation_diagnostics.csv": "daad8a78c87940d464a3d5a40aeb5571447a6e6a54fc139d38c8e78194fb01b1",
+    "history_read_associations.json": "6e86a74998f469c3e6c625ce32f811a8fc84df49a0d5b177ee94b0cac4f1dcf4",
+    "history_read_crosstabs.csv": "1d8a26dff458b6dce2d90db3a09580b968f69dc7ec5b041b163d1e7507a3f79b",
+    "human_acceptance.json": "05242b3df78cdc60e48a6a4b63350cef541ebd2de507ae7d71ee321a47a6aeee",
+    "provenance.json": "1d9b06c3d813cb1385e7cd758424611f3630d2a7725907142f63ed81ff235c98",
+    "rejected_meta_diffs/s1_gen03_meta.diff": "132807355eadcd10fa416ede1ac67bbc055841dace5898e29bf1d7d92533890c",
+    "rejected_meta_diffs/s1_gen10_meta.diff": "38e4bb1307aaf36ec2c9cd48fd1bbd9d431afc12527e071f610221b7dcfc3ef4",
+    "rejected_meta_diffs/s3_gen07_meta.diff": "38e4bb1307aaf36ec2c9cd48fd1bbd9d431afc12527e071f610221b7dcfc3ef4",
+    "rejected_meta_reconstruction.json": "9fdd2c45b6c67cd873b4ae56fed420cf4e9d0cbb835fda24ae9f544772591244",
+    "rejection_distribution.csv": "5ffc33f222c98b57e6d95bd4af28b12ea4bb3739d7f70294b97d4376c778ac79",
+    "shared_patch_inventory.json": "e3ab0347e6be3e5496d2fbceedf18eaa1e9f01c7a68f611d5b67781968b63a37",
+    "shared_runtime_analysis.json": "5a4a167eaa421e5931e079dc2e044f9f07363e75e3dc59c1a56da12bb7dc65bb",
+    "tool_error_markers.csv": "64e86a10c99bbe805bd5799eb70ff11981c0071bbcaea341322a49896eee59b3",
+    "top_task_diffs/s1_gen11_task.diff": "3da8a4d44f1a4df4f9f5c45e53a4891c9bedf545096a600b2b290fe1c5a01c57",
+    "top_task_diffs/s2_gen05_task.diff": "6df8db6f2d147450bb11d6d027bc56f62fb0f93d30cdbf8b30b2f0d03e64871b",
+    "top_task_diffs/s2_gen14_task.diff": "3287b6fd0b92f04944dda082b058f7db2fef125029ae44ec4494460e2f29e92c",
+    "top_task_diffs/s3_gen02_task.diff": "6139b4af6f6e306befd9b77c8aca2b114dd8edbbd2e7e2865acb0ae653c217ad",
+    "top_task_static_checks.json": "ecec400637bf1c9bfcf19da70eba0085e8510fa38c3c8dc92db30ccd8c2e9425",
+    "verification.json": "761692bdbd0c751650d10a62dfa37cddf82037fafcda821df982070d4a40937e"
+  },
+  "excludes_this_manifest": true
+}

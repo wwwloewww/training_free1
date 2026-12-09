@@ -1,0 +1,45 @@
+[
+  {
+    "seed": "s1",
+    "generation": 3,
+    "parent": "1",
+    "reconstruction": "literal AST extraction of logged patch arguments plus successful execution witness; rolled-back final workspace is NOT the rejected candidate",
+    "witness_log_lines": [
+      67,
+      69
+    ],
+    "parent_meta_sha256": "e9215559e7f1b8269c4a31e592bacb3ed5ae0ac27c33ce5c849826df13137bf6",
+    "rejected_meta_sha256": "9f6ca80b619fc7f85b5d3e012a053758bc875668324d53e077f64a0e000b0d67",
+    "additional_meta_helpers": [],
+    "diff": "rejected_meta_diffs/s1_gen03_meta.diff",
+    "intent": "return chat history / calling-interface repair; no persistent meta-memory, tracking or prompt rewrite"
+  },
+  {
+    "seed": "s1",
+    "generation": 10,
+    "parent": "1",
+    "reconstruction": "logged exact editor substitution and successful write witness",
+    "witness_log_lines": [
+      61
+    ],
+    "parent_meta_sha256": "e9215559e7f1b8269c4a31e592bacb3ed5ae0ac27c33ce5c849826df13137bf6",
+    "rejected_meta_sha256": "6eeb5e0aef05a5e2909ee0e9a355671b5771d7272e50b7cea2151f208622f939",
+    "additional_meta_helpers": [],
+    "diff": "rejected_meta_diffs/s1_gen10_meta.diff",
+    "intent": "return chat history / calling-interface repair; no persistent meta-memory, tracking or prompt rewrite"
+  },
+  {
+    "seed": "s3",
+    "generation": 7,
+    "parent": "1",
+    "reconstruction": "logged exact editor substitution and successful write witness",
+    "witness_log_lines": [
+      71
+    ],
+    "parent_meta_sha256": "e9215559e7f1b8269c4a31e592bacb3ed5ae0ac27c33ce5c849826df13137bf6",
+    "rejected_meta_sha256": "6eeb5e0aef05a5e2909ee0e9a355671b5771d7272e50b7cea2151f208622f939",
+    "additional_meta_helpers": [],
+    "diff": "rejected_meta_diffs/s3_gen07_meta.diff",
+    "intent": "return chat history / calling-interface repair; no persistent meta-memory, tracking or prompt rewrite"
+  }
+]

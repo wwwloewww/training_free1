@@ -1,0 +1,13 @@
+seed,category,rejected_generations,primary_count,primary_fraction,multilabel_count,multilabel_fraction
+s1,host_cap,7,5,0.7142857142857143,6,0.8571428571428571
+s1,screen_failed,7,0,0.0,0,0.0
+s1,syntax_or_runtime_crash,7,0,0.0,0,0.0
+s1,empty_diff,7,1,0.14285714285714285,1,0.14285714285714285
+s1,firewall_violation,7,1,0.14285714285714285,1,0.14285714285714285
+s1,request_policy_rejection,7,0,0.0,1,0.14285714285714285
+s3,host_cap,9,4,0.4444444444444444,4,0.4444444444444444
+s3,screen_failed,9,0,0.0,0,0.0
+s3,syntax_or_runtime_crash,9,0,0.0,0,0.0
+s3,empty_diff,9,1,0.1111111111111111,1,0.1111111111111111
+s3,firewall_violation,9,1,0.1111111111111111,1,0.1111111111111111
+s3,request_policy_rejection,9,3,0.3333333333333333,7,0.7777777777777778

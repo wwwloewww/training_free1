@@ -1,0 +1,110 @@
+{
+  "seed_table": [
+    [
+      3,
+      13
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      10,
+      5
+    ]
+  ],
+  "seed_exact_two_sided_p": 0.00416658926243356,
+  "admitted_table": [
+    [
+      10,
+      8
+    ],
+    [
+      14,
+      14
+    ]
+  ],
+  "admitted_exact_two_sided_p": 0.7692836252047123,
+  "host_cap_table": [
+    [
+      17,
+      18
+    ],
+    [
+      7,
+      4
+    ]
+  ],
+  "host_cap_exact_two_sided_p": 0.49659612053259244,
+  "all_reason_categories": [
+    "admitted",
+    "empty_diff",
+    "firewall_violation",
+    "host_cap",
+    "request_policy_rejection"
+  ],
+  "all_reason_table": [
+    [
+      14,
+      14
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "all_reason_exact_two_sided_p": 0.10023736405207719,
+  "failure_reason_categories": [
+    "empty_diff",
+    "firewall_violation",
+    "host_cap",
+    "request_policy_rejection"
+  ],
+  "failure_reason_table": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "failure_reason_exact_two_sided_p": 0.02790346907993967,
+  "logical_generation_seed_table": [
+    [
+      3,
+      12
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      10,
+      5
+    ]
+  ],
+  "logical_generation_seed_exact_two_sided_p": 0.00994109766729751,
+  "caution": "Exploratory conditional exact tests, no multiple-comparison correction; inherited dependent lineages and one continued generation violate IID interpretation. Not causal."
+}

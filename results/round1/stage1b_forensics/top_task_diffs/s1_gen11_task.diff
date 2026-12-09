@@ -1,0 +1,359 @@
+diff --git a/task_agent.py b/task_agent.py
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -1,8 +1,306 @@
++"""Task agent.
++
++The previous version pasted the *raw* submission (reference list, figure dumps and
++OCR-style formula soup included) into a single "answer in JSON" prompt.  The model
++answered immediately, without any analysis, and accepted essentially every paper:
++every recorded training failure is a `reject` paper predicted as `accept`.
++
++This version
++  1. restructures the submission so the reviewer actually reads the abstract, the
++     method, the experimental sections and the result tables instead of tens of
++     thousands of characters of bibliography,
++  2. splits the judgement into an evidence-grounded review followed by an explicit,
++     calibrated accept/reject decision (reasoning *before* the label), and
++  3. never returns an invalid label, even when a call or a JSON parse fails.
++"""
++
++import re
++
+ from agent.base_agent import AgentSystem
++from agent.llm import get_response_from_llm
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
+ 
++OUTPUT_VALUES = {
++    'paper_review': ('accept', 'reject'),
++    'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++}
++
++# --------------------------------------------------------------------------- #
++# Submission pre-processing
++# --------------------------------------------------------------------------- #
++_SECTION_RE = re.compile(r'^Section:[ \t]*(.*)$', re.M)
++_TAIL_RE = re.compile(r'^(References|Figures|Tables|Formulas):[ \t]*$', re.M)
++_ENTRY_RE = re.compile(r'^(?:Figure|Table)\s+\S+:.*$', re.M)
++
++# Character budgets per part of the paper.  Empirical sections and tables carry
++# the evidence that separates accepted from rejected submissions, so they get the
++# largest share; related work and appendices are heavily compressed.
++_BUDGETS = [
++    ('abstract', 4500),
++    ('introduction', 6000),
++    ('related', 1500),
++    ('method', 9000),
++    ('experiments', 13000),
++    ('conclusion', 3000),
++    ('appendix', 3500),
++]
++_TABLE_BUDGET = 6000
++
++
++def _clean(text):
++    """Undo the escaped-newline / quoted representation the datasets ship with."""
++    text = '' if text is None else str(text)
++    text = text.replace('\\r\\n', '\n').replace('\\n', '\n').replace('\\t', '    ')
++    text = text.replace('\\"', '"').replace("\\'", "'")
++    text = text.strip()
++    if len(text) > 2 and text[0] in '"\'' and text[-1] == text[0]:
++        text = text[1:-1].strip()
++    return text
++
++
++def _clip(text, budget):
++    """Keep the beginning and the end of a chunk (setup first, findings last)."""
++    text = (text or '').strip()
++    if budget <= 0 or len(text) <= budget:
++        return text
++    head = int(budget * 0.7)
++    tail = budget - head
++    return text[:head].rstrip() + '\n[... middle omitted ...]\n' + text[-tail:].lstrip()
++
++
++def _classify(title):
++    t = (title or '').upper().strip()
++    if 'APPENDIX' in t or 'SUPPLEMENT' in t or re.match(r'^[A-F][\.\s]', t):
++        return 'appendix'
++    if 'INTRODUCTION' in t:
++        return 'introduction'
++    if 'RELATED' in t or 'BACKGROUND' in t or 'PRELIMINAR' in t:
++        return 'related'
++    if any(k in t for k in ('CONCLUSION', 'LIMITATION', 'DISCUSSION', 'FUTURE', 'BROADER IMPACT')):
++        return 'conclusion'
++    if any(k in t for k in ('EXPERIMENT', 'RESULT', 'EVALUAT', 'ABLATION', 'ANALYSIS',
++                            'BENCHMARK', 'COMPARISON', 'SETUP', 'EMPIRICAL', 'STUDY', 'STUDIES')):
++        return 'experiments'
++    return 'method'
++
++
++def _split_tail(text):
++    matches = list(_TAIL_RE.finditer(text))
++    if not matches:
++        return text, {}
++    body = text[:matches[0].start()]
++    blocks = {}
++    for i, m in enumerate(matches):
++        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
++        blocks[m.group(1)] = text[m.end():end].strip()
++    return body, blocks
++
++
++def _tables_digest(blocks):
++    """Captions + numbers of the result tables, dropping image descriptions."""
++    raw = (blocks.get('Tables') or '') + '\n' + (blocks.get('Figures') or '')
++    raw = raw.strip()
++    if not raw:
++        return ''
++    starts = [m.start() for m in _ENTRY_RE.finditer(raw)]
++    if not starts:
++        return _clip(raw, _TABLE_BUDGET)
++    starts.append(len(raw))
++    kept = []
++    for i in range(len(starts) - 1):
++        entry = raw[starts[i]:starts[i + 1]].strip()
++        is_table = 'Type: table' in entry
++        caption = re.search(r'^Caption:[ \t]*(.*)$', entry, re.M)
++        data = re.search(r'^Data:[ \t]*(.*)$', entry, re.M | re.S)
++        head = entry.splitlines()[0]
++        piece = head
++        if caption:
++            piece += '\nCaption: ' + _clip(caption.group(1), 450 if is_table else 200)
++        if is_table and data and data.group(1).strip():
++            piece += '\nData: ' + _clip(data.group(1), 800)
++        kept.append((0 if is_table else 1, piece))
++    kept.sort(key=lambda x: x[0])  # tables first: they hold the actual evidence
++    out, used = [], 0
++    for _, piece in kept:
++        if used + len(piece) > _TABLE_BUDGET:
++            continue
++        out.append(piece)
++        used += len(piece)
++    return '\n\n'.join(out)
++
++
++def prepare_paper(raw_text):
++    """Return a compact, well-structured version of the submission."""
++    text = _clean(raw_text)
++    body, blocks = _split_tail(text)
++
++    marks = list(_SECTION_RE.finditer(body))
++    groups = {}
++    if not marks:
++        groups['abstract'] = [body.strip()]
++    else:
++        groups['abstract'] = [body[:marks[0].start()].strip()]
++        for i, m in enumerate(marks):
++            end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
++            content = body[m.end():end].strip()
++            if content:
++                groups.setdefault(_classify(m.group(1)), []).append(
++                    '### ' + m.group(1).strip() + '\n' + content)
++
++    parts = []
++    for name, budget in _BUDGETS:
++        chunks = [c for c in groups.get(name, []) if c]
++        if not chunks:
++            continue
++        share = max(600, budget // len(chunks))
++        joined = '\n\n'.join(_clip(c, share) for c in chunks)
++        parts.append('## ' + name.upper() + '\n' + _clip(joined, budget))
++
++    tables = _tables_digest(blocks)
++    if tables:
++        parts.append('## RESULT TABLES (captions and reported numbers)\n' + tables)
++    n_formulas = len(re.findall(r'^Formula\s', blocks.get('Formulas', ''), re.M))
++    if n_formulas:
++        parts.append('## NOTE\n%d equations and the bibliography were omitted from this '
++                     'excerpt; judge the paper on the material above.' % n_formulas)
++    return '\n\n'.join(parts).strip()
++
++
++# --------------------------------------------------------------------------- #
++# Prompts
++# --------------------------------------------------------------------------- #
++REVIEW_INSTRUCTIONS = """You are an experienced reviewer for a top-tier machine learning conference (ICLR/NeurIPS).
++Read the submission excerpt below and write a rigorous, evidence-based review.
++
++Judge what actually determines acceptance:
++- Novelty: a genuine contribution, or an incremental recombination of known components?
++- Support for the claims: are the baselines strong and recent? Are comparisons fair
++  (same data, capacity, compute, tuning)? Are there ablations that isolate the claimed
++  mechanism? Several datasets/settings, or a single narrow one?
++- Size and reliability of the gains: marginal (<1 point) or within run-to-run noise?
++  Seeds, variance, significance reported?
++- Soundness: unjustified assumptions, missing theory, cherry-picked results, no failure
++  cases or limitations discussed?
++- Clarity and reproducibility: is the method precisely specified, are hyperparameters /
++  code available?
++
++Do not reward confident prose, long related-work lists or a large number of tables.
++Be specific: every weakness must point at something concrete in the paper. Be equally
++specific about genuine strengths; do not invent problems that the paper does not have.
++
++Respond in JSON format with this schema:
++<json>
++{
++    "summary": "...",
++    "strengths": ["..."],
++    "weaknesses": ["..."],
++    "missing_evidence": "...",
++    "soundness": 1-4,
++    "presentation": 1-4,
++    "contribution": 1-4,
++    "rating": 1-10,
++    "rating_justification": "..."
++}
++</json>
++Use the ICLR scale for "rating" (1-3 clearly below the bar, 4 borderline reject,
++5 marginally below, 6 marginally above, 7-8 good, 9-10 excellent).
++Enclose the JSON object in <json> and </json> tags."""
++
++DECISION_INSTRUCTIONS = """You are an Area Chair making the final accept/reject decision for a top-tier
++machine learning conference, where roughly half of the submissions are accepted.
++You are given the paper's abstract, its reported results and an independent review.
++
++Weigh the evidence yourself; the review is advice, not the verdict:
++- ACCEPT when the paper makes a clear, useful contribution and the experiments
++  convincingly support the main claims; remaining weaknesses are minor or fixable.
++- REJECT when the contribution is incremental, the evaluation is weak (missing or
++  outdated baselines, a single narrow benchmark, no ablation of the claimed mechanism),
++  the gains are marginal or unsupported, or there are real soundness / clarity problems.
++
++Do not rubber-stamp a polished-looking paper, and do not reject a solid paper merely
++because it is not flashy. Decide whether this specific paper clears the bar.
++
++Respond in JSON format with this schema:
++<json>
++{
++    "analysis": "2-5 sentences weighing the decisive strengths against the decisive weaknesses",
++    "response": "accept" or "reject"
++}
++</json>
++The "response" field must be exactly one of: 'accept', 'reject'.
++Enclose the JSON object in <json> and </json> tags."""
++
++
++def _label_from(text, allowed):
++    """Best-effort recovery of a valid label from a model reply."""
++    if not text:
++        return None
++    jsons = extract_jsons(text) or []
++    for obj in reversed(jsons):
++        if isinstance(obj, dict):
++            value = obj.get('response')
++            if isinstance(value, str) and value.strip().lower() in allowed:
++                return value.strip().lower()
++    match = re.findall(r'["\']response["\']\s*:\s*["\']([A-Za-z_]+)["\']', text)
++    for value in reversed(match):
++        if value.lower() in allowed:
++            return value.lower()
++    return None
++
++
+ class TaskAgent(AgentSystem):
++    def _ask(self, prompt, max_tokens):
++        response, _, _ = get_response_from_llm(
++            msg=prompt, model=self.model, temperature=0.0, max_tokens=max_tokens,
++        )
++        self.log(f"Output: {repr(response)}")
++        return response or ''
++
++    def _review_paper(self, inputs):
++        paper = prepare_paper(inputs.get('paper_text', ''))
++        review_prompt = REVIEW_INSTRUCTIONS + '\n\n--- SUBMISSION ---\n' + paper
++        self.log(f"Input: {repr(review_prompt)}")
++        review = ''
++        try:
++            review = self._ask(review_prompt, 4096)
++        except Exception as e:
++            self.log(f"Error during review stage: {e}")
++
++        # Compact evidence the Area Chair can check against the review.
++        abstract = _clip(paper.split('## INTRODUCTION')[0], 3500)
++        tables = ''
++        if '## RESULT TABLES' in paper:
++            tables = _clip('## RESULT TABLES' + paper.split('## RESULT TABLES', 1)[1], 4500)
++        decision_prompt = (DECISION_INSTRUCTIONS
++                           + '\n\n--- ABSTRACT ---\n' + abstract
++                           + ('\n\n--- REPORTED RESULTS ---\n' + tables if tables else '')
++                           + '\n\n--- INDEPENDENT REVIEW ---\n' + _clip(review, 9000)
++                           + '\n\nNow give the final decision.')
++        self.log(f"Input: {repr(decision_prompt)}")
++        try:
++            answer = self._ask(decision_prompt, 1500)
++        except Exception as e:
++            self.log(f"Error during decision stage: {e}")
++            answer = ''
++
++        prediction = _label_from(answer, ('accept', 'reject'))
++        if prediction is None:
++            prediction = _label_from(review, ('accept', 'reject'))
++        if prediction is None:
++            # Fall back on the reviewer's numeric rating rather than a blind label.
++            rating = None
++            for obj in reversed(extract_jsons(review) or []):
++                if isinstance(obj, dict) and isinstance(obj.get('rating'), (int, float)):
++                    rating = obj['rating']
++                    break
++            if rating is None:
++                match = re.findall(r'["\']rating["\']\s*:\s*(\d+)', review)
++                rating = int(match[-1]) if match else None
++            self.log(f"Falling back to reviewer rating: {rating}")
++            prediction = 'accept' if (rating is None or rating >= 6) else 'reject'
++        return prediction
++
+     def forward(self, inputs):
+         """
+         An agent that solves a given task.
+@@ -15,7 +313,13 @@
+                 - prediction (str): The prediction made by the agent.
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+-        domain = inputs['domain']
++        domain = inputs.get('domain')
++        allowed = OUTPUT_VALUES.get(domain, ('accept', 'reject'))
++
++        if domain == 'paper_review':
++            prediction = self._review_paper(inputs)
++            return prediction, [{'role': 'assistant', 'text': prediction}]
++
+         instruction = f"""You are an agent.
+ 
+ Task input:
+@@ -23,28 +327,21 @@
+ {inputs}
+ ```
+ 
++Work through the task carefully before answering.
+ Respond in JSON format with the following schema:
+ <json>
+ {{
++    "reasoning": "...",
+     "response": ...
+ }}
+ </json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+-        instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
++        instruction += f'\nThe JSON field "response" must be a string with one of these values: {allowed}.'
+         instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+ 
+-        # Extract the response
+-        prediction = "None"
++        prediction = 'None'
+         try:
+-            extracted_jsons = extract_jsons(new_msg_history[-1]['text'])
+-            if extracted_jsons is not None and "response" in extracted_jsons[-1]:
+-                prediction = extracted_jsons[-1]['response']
++            prediction = _label_from(new_msg_history[-1]['text'], allowed) or 'None'
+         except Exception as e:
+             self.log(f"Error extracting prediction: {e}")
+-            prediction = "None"
+-
+         return prediction, new_msg_history

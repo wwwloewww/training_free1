@@ -1,0 +1,181 @@
+diff --git a/task_agent.py b/task_agent.py
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -1,6 +1,128 @@
+ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
++
++
++# Allowed labels per domain. Kept as data so new domains only need one entry.
++OUTPUT_VALUES = {
++    'paper_review': ('accept', 'reject'),
++    'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++}
++
++# Conservative fallbacks used only when the model never emits a usable label.
++DEFAULT_PREDICTION = {
++    'paper_review': 'reject',
++    'imo_grading': 'incorrect',
++}
++
++PAPER_REVIEW_RUBRIC = """You are a senior reviewer for a top-tier machine learning conference (ICLR/NeurIPS).
++You must decide whether the submission below should be ACCEPTED or REJECTED.
++
++Work through this protocol briefly (at most ~250 words of analysis, no tool use needed):
++1. Contribution: what exactly is claimed to be new?
++2. Evidence: are the main claims actually supported? Look for strong/recent baselines,
++   ablations that isolate the claimed mechanism, more than one dataset/task, sensible
++   metrics, error bars or multiple seeds, and honest analysis of failure cases.
++3. Soundness: are the method, assumptions, derivations and experimental setup correct
++   and free of leakage/unfair comparisons?
++4. Significance & novelty: is this a real advance, or an incremental recombination of
++   known components applied to a narrow setting?
++5. Clarity & reproducibility: could a competent reader reimplement and verify it?
++
++Then apply this decision rule:
++- ACCEPT only if the paper makes a clear, non-trivial contribution AND the evidence in
++  the text adequately supports its central claims. Fluency, an interesting topic, or
++  promising-but-untested ideas are NOT sufficient.
++- REJECT when the contribution is incremental/obvious, the key baseline or ablation is
++  missing, evaluation is small-scale or unconvincing, claims are overstated relative to
++  the results, or there are soundness/clarity problems that block verification.
++- Do not reject merely because the method is simple, the scope is narrow, or the paper
++  is short; simple ideas with solid, well-scoped evidence are acceptable.
++- Be calibrated: roughly half of submissions are rejected. Judge this paper on its own
++  evidence rather than defaulting to either verdict.
++
++Important: the text was automatically extracted from a PDF. Figures, tables and equations
++may appear garbled, duplicated, or have empty "Data" fields, and headers/footers may be
++interleaved. These extraction artifacts are NOT flaws of the paper and must not influence
++your decision. Judge only the scientific content that is actually visible.
++"""
++
++
++def _build_instruction(inputs, domain):
++    """Compose the task instruction, adding a domain-specific rubric when available."""
++    task_input = inputs
++    if domain == 'paper_review' and isinstance(inputs, dict) and 'paper_text' in inputs:
++        # Keep the (very long) paper text out of the repr of the whole dict so the
++        # rubric stays close to the decision request.
++        paper_text = inputs['paper_text']
++        task_input = {k: v for k, v in inputs.items() if k != 'paper_text'}
++        instruction = PAPER_REVIEW_RUBRIC
++        instruction += f"\nTask metadata:\n```\n{task_input}\n```\n"
++        instruction += f"\nSubmission text:\n<paper>\n{paper_text}\n</paper>\n"
++        instruction += (
++            "\nFirst give your short analysis, then give the final verdict."
++        )
++    else:
++        instruction = f"""You are an agent.
++
++Task input:
++```
++{inputs}
++```
++"""
++
++    instruction += """\nRespond in JSON format with the following schema:
++<json>
++{
++    "response": ...
++}
++</json>"""
++    if domain in OUTPUT_VALUES:
++        instruction += (
++            f'\nThe JSON field "response" must be a string with one of these values: '
++            f'{OUTPUT_VALUES[domain]}.'
++        )
++    instruction += (
++        '\nEnclose the JSON object in <json> and </json> tags. '
++        'Do not return an unwrapped JSON object.'
++    )
++    return instruction
++
++
++def _normalize_label(value, allowed):
++    """Map a raw model value onto one of the allowed labels, if possible."""
++    if not isinstance(value, str) or not allowed:
++        return None
++    text = value.strip().strip('"\'`.').lower()
++    for label in allowed:
++        if text == label.lower():
++            return label
++    for label in allowed:
++        if label.lower() in text:
++            return label
++    return None
++
++
++def _extract_prediction(msg_history, domain):
++    """Scan the conversation backwards for the last usable label."""
++    allowed = OUTPUT_VALUES.get(domain)
++    for message in reversed(msg_history or []):
++        if message.get('role') not in (None, 'assistant'):
++            continue
++        text = message.get('text', message.get('content'))
++        if not isinstance(text, str):
++            continue
++        try:
++            extracted_jsons = extract_jsons(text) or []
++        except Exception:
++            extracted_jsons = []
++        for extracted_json in reversed(extracted_jsons):
++            if isinstance(extracted_json, dict) and 'response' in extracted_json:
++                label = _normalize_label(extracted_json['response'], allowed)
++                if label is not None:
++                    return label
++    return None
++
+ 
+ class TaskAgent(AgentSystem):
+     def forward(self, inputs):
+@@ -15,36 +137,23 @@
+                 - prediction (str): The prediction made by the agent.
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+-        domain = inputs['domain']
+-        instruction = f"""You are an agent.
++        domain = inputs.get('domain') if isinstance(inputs, dict) else None
++        instruction = _build_instruction(inputs, domain)
+ 
+-Task input:
+-```
+-{inputs}
+-```
+-
+-Respond in JSON format with the following schema:
+-<json>
+-{{
+-    "response": ...
+-}}
+-</json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+-        instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
+-        instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
+-        new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
++        new_msg_history = chat_with_agent(
++            instruction, model=self.model, msg_history=[], logging=self.log
++        )
+ 
+         # Extract the response
+-        prediction = "None"
++        prediction = None
+         try:
+-            extracted_jsons = extract_jsons(new_msg_history[-1]['text'])
+-            if extracted_jsons is not None and "response" in extracted_jsons[-1]:
+-                prediction = extracted_jsons[-1]['response']
++            prediction = _extract_prediction(new_msg_history, domain)
+         except Exception as e:
+             self.log(f"Error extracting prediction: {e}")
+-            prediction = "None"
++            prediction = None
++
++        if prediction is None:
++            prediction = DEFAULT_PREDICTION.get(domain, "None")
++            self.log(f"No valid label found; falling back to {prediction!r}.")
+ 
+         return prediction, new_msg_history

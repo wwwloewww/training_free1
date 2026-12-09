@@ -1,0 +1,16 @@
+diff --git a/meta_agent.py b/meta_agent.py
+--- a/meta_agent.py
++++ b/meta_agent.py
+@@ -15,4 +15,11 @@
+         """
+         instruction = f"Modify any part of the codebase at `{repo_path}`."
+ 
+-        new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log, tools_available='all')
++        new_msg_history = chat_with_agent(
++            instruction,
++            model=self.model,
++            msg_history=[],
++            logging=self.log,
++            tools_available='all',
++        )
++        return new_msg_history

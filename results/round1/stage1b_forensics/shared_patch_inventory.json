@@ -1,0 +1,350 @@
+[
+  {
+    "seed": "s1",
+    "generation": 1,
+    "parent": "initial",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py"
+    ],
+    "preserved_diff_sha256": "176ac11fff5ba1a5aeb4be21ead12ac01a76c2927bab98fb0f03f1863b581406"
+  },
+  {
+    "seed": "s1",
+    "generation": 2,
+    "parent": "initial",
+    "cumulative_shared_files": [
+      "agent/tools/bash.py"
+    ],
+    "preserved_diff_sha256": "10a76757b292ad88726dda2a190c2c51253b442fc9d555d48e4374f0c007a984"
+  },
+  {
+    "seed": "s1",
+    "generation": 5,
+    "parent": "2",
+    "cumulative_shared_files": [
+      "agent/llm.py",
+      "agent/llm_withtools.py",
+      "agent/tools/bash.py"
+    ],
+    "preserved_diff_sha256": "b0eaf1800e10e60f63ea90e2f3ee2274e86cf4ca286a032b7e7dfe81546841ed"
+  },
+  {
+    "seed": "s1",
+    "generation": 7,
+    "parent": "5",
+    "cumulative_shared_files": [
+      "agent/llm.py",
+      "agent/llm_withtools.py",
+      "agent/tools/bash.py"
+    ],
+    "preserved_diff_sha256": "b0eaf1800e10e60f63ea90e2f3ee2274e86cf4ca286a032b7e7dfe81546841ed"
+  },
+  {
+    "seed": "s1",
+    "generation": 9,
+    "parent": "2",
+    "cumulative_shared_files": [
+      "agent/llm.py",
+      "agent/llm_withtools.py",
+      "agent/tools/bash.py"
+    ],
+    "preserved_diff_sha256": "2e6cb4e3bf3b02b94486a6f68da06808079ef9325ad5578f398c55727a9a6c89"
+  },
+  {
+    "seed": "s1",
+    "generation": 11,
+    "parent": "2",
+    "cumulative_shared_files": [
+      "agent/tools/bash.py"
+    ],
+    "preserved_diff_sha256": "10a76757b292ad88726dda2a190c2c51253b442fc9d555d48e4374f0c007a984"
+  },
+  {
+    "seed": "s1",
+    "generation": 12,
+    "parent": "7",
+    "cumulative_shared_files": [
+      "agent/llm.py",
+      "agent/llm_withtools.py",
+      "agent/tools/bash.py",
+      "utils/common.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "7f3f6c984b2f274d4014da50c933a8b3ab31ed08c52991be2c5871b7713ca48a"
+  },
+  {
+    "seed": "s1",
+    "generation": 14,
+    "parent": "2",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm.py",
+      "agent/llm_withtools.py",
+      "agent/tools/bash.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "b062b85dd8e6275d56918c080e7ad994c0a61854242ab1f26ba6ccb05b45976f"
+  },
+  {
+    "seed": "s2",
+    "generation": 1,
+    "parent": "initial",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py"
+    ],
+    "preserved_diff_sha256": "900870410cb354883bd486c62a8ac1e0a7472c4d5b2da875c3b5beae8b251216"
+  },
+  {
+    "seed": "s2",
+    "generation": 2,
+    "parent": "1",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 3,
+    "parent": "1",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "utils/common.py"
+    ],
+    "preserved_diff_sha256": "95a15667f0186a74cceb4fb5ce1bb71fde983a9afa64b4f5462d1bfcf16660c2"
+  },
+  {
+    "seed": "s2",
+    "generation": 4,
+    "parent": "2",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 5,
+    "parent": "4",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 7,
+    "parent": "4",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 8,
+    "parent": "5",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 9,
+    "parent": "1",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "utils/common.py"
+    ],
+    "preserved_diff_sha256": "37b388a7671c5bdf941603d0539b54abae12f005a0b053996c0489270e20d968"
+  },
+  {
+    "seed": "s2",
+    "generation": 10,
+    "parent": "5",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 11,
+    "parent": "5",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 12,
+    "parent": "11",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 13,
+    "parent": "8",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 14,
+    "parent": "11",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s2",
+    "generation": 15,
+    "parent": "8",
+    "cumulative_shared_files": [
+      "agent/base_agent.py",
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/thread_logger.py"
+    ],
+    "preserved_diff_sha256": "6901ce89738d8f7fb28a226a14b4dcdebeef18ba04e4d6a46f8f880a63e47883"
+  },
+  {
+    "seed": "s3",
+    "generation": 1,
+    "parent": "initial",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py"
+    ],
+    "preserved_diff_sha256": "d3fca74ad6cf1c0070dbf47e00d108be081ab5c32b2411903806b904f1e93693"
+  },
+  {
+    "seed": "s3",
+    "generation": 2,
+    "parent": "1",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py"
+    ],
+    "preserved_diff_sha256": "d3fca74ad6cf1c0070dbf47e00d108be081ab5c32b2411903806b904f1e93693"
+  },
+  {
+    "seed": "s3",
+    "generation": 4,
+    "parent": "1",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py",
+      "utils/common.py"
+    ],
+    "preserved_diff_sha256": "2301e7320561d1d77e30c0936eec8e5a5ce8037e224e535a135100c11718f71c"
+  },
+  {
+    "seed": "s3",
+    "generation": 8,
+    "parent": "1",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py"
+    ],
+    "preserved_diff_sha256": "d3fca74ad6cf1c0070dbf47e00d108be081ab5c32b2411903806b904f1e93693"
+  },
+  {
+    "seed": "s3",
+    "generation": 9,
+    "parent": "2",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py"
+    ],
+    "preserved_diff_sha256": "d3fca74ad6cf1c0070dbf47e00d108be081ab5c32b2411903806b904f1e93693"
+  },
+  {
+    "seed": "s3",
+    "generation": 11,
+    "parent": "9",
+    "cumulative_shared_files": [
+      "agent/llm_withtools.py",
+      "agent/tools/__init__.py",
+      "agent/tools/bash.py",
+      "agent/tools/edit.py"
+    ],
+    "preserved_diff_sha256": "d3fca74ad6cf1c0070dbf47e00d108be081ab5c32b2411903806b904f1e93693"
+  }
+]

@@ -1,0 +1,309 @@
+diff --git a/task_agent.py b/task_agent.py
+--- a/task_agent.py
++++ b/task_agent.py
+@@ -1,6 +1,246 @@
++# Copyright (c) Meta Platforms, Inc. and affiliates.
++"""Task agent: turn one domain task input into a single labelled prediction."""
++
+ from agent.base_agent import AgentSystem
+ from agent.llm_withtools import chat_with_agent
+ from utils.common import extract_jsons
++
++# Allowed prediction values per domain. Domains not listed here accept any string.
++OUTPUT_VALUES = {
++    'paper_review': ('accept', 'reject'),
++    'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
++    'search_arena': ('A', 'B', 'tie'),
++}
++
++# Safety net so a pathological input cannot blow up the model context.
++MAX_TEXT_CHARS = 120000
++
++
++def clean_text(value):
++    """Make a task field readable.
++
++    Datasets are often dumped with ``repr()``, so the text arrives wrapped in
++    quotes and with literal ``\\n`` sequences instead of real line breaks.  That
++    turns a whole paper into one unreadable line; undo it before prompting.
++    """
++    if not isinstance(value, str):
++        return value
++    text = value
++    if '\\n' in text and '\n' not in text:
++        text = text.replace('\\r\\n', '\\n')
++        text = text.replace('\\n', '\n').replace('\\t', '\t')
++        text = text.replace("\\'", "'").replace('\\"', '"')
++    text = text.strip()
++    if len(text) > 1 and text[0] == text[-1] and text[0] in ('"', "'"):
++        text = text[1:-1].strip()
++    return text
++
++
++def truncate_text(text, limit=MAX_TEXT_CHARS):
++    """Keep the head and the tail of very long fields."""
++    if not isinstance(text, str) or len(text) <= limit:
++        return text
++    half = limit // 2
++    return text[:half] + '\n\n[... middle of the document omitted for length ...]\n\n' + text[-half:]
++
++
++def format_task_input(inputs):
++    """Render the task inputs as readable, clearly labelled sections."""
++    if not isinstance(inputs, dict):
++        return truncate_text(clean_text(str(inputs)))
++    sections = []
++    for key, value in inputs.items():
++        if isinstance(value, str):
++            body = truncate_text(clean_text(value))
++        else:
++            body = str(value)
++        sections.append('### {}\n{}'.format(key, body))
++    return '\n\n'.join(sections)
++
++
++PAPER_REVIEW_GUIDE = """How to do this task (paper_review):
++You are an experienced area chair for a top-tier machine learning conference (ICLR).
++Read the whole submission, including the experiments and the appendix, and decide whether
++it clears the acceptance bar.
++
++Almost every submission here is competent, clearly written and reports better numbers than
++its baselines. That is the floor, not the bar. The bar is what a reader who already knows the
++closest prior work can do, or knows, afterwards that they could not before. Settle that first,
++and do not average a list of pros and cons into a comfortable middle score.
++
++Write a short analysis (at most ~250 words) with these labelled parts:
++
++1. Core contribution: one sentence stating what the paper claims to add.
++2. Closest prior work: name the specific method, model or analysis a reader would compare it
++   against, and say in one sentence what that work already did.
++3. The delta: one concrete sentence naming the mechanism, result, representation, capability
++   or measured effect that the prior work did not have. Stock phrases such as "bridges a
++   critical gap", "addresses a recognised limitation", "a novel combination of known
++   components", "well motivated and thoroughly ablated" or "the first to combine" are not a
++   delta: every competent paper closes the limitation it names. If you cannot write this
++   sentence without them, the verdict is THIN.
++4. Contribution verdict - choose exactly one. Work through the SUBSTANTIAL shapes first and
++   only fall back to the THIN shapes if none of them fits.
++   * SUBSTANTIAL - typical shapes:
++     - a new mechanism, objective, formulation or problem framing, including a new way to
++       represent a signal, a physical process or a generative model, even when the parts and
++       the mathematics are known;
++     - an explanation: it identifies the mechanism behind a phenomenon, or reports an
++       empirical finding a knowledgeable reader would not have predicted;
++     - a theoretical result that settles a question the field could not answer - a new
++       identification result, rate, bound or complexity characterisation - even when the
++       proof machinery is standard;
++     - a released artifact, library or architecture that changes the cost or the usable scale
++       of a task by an order of magnitude, or makes something possible that was not possible;
++     - a new source of supervision or training data that did not exist before, as opposed to
++       recycling a signal that was already available;
++     - a change in the cost structure of a capability, for example keeping the benefit of a
++       large model while removing its inference cost, shown consistently on several real
++       datasets and more than one backbone.
++     Simple ideas and reused components are not weaknesses by themselves. A known operation
++     used to reveal something nobody had demonstrated is SUBSTANTIAL: the finding is the
++     contribution.
++   * THIN - typical shapes:
++     - a known fix, token, adapter, regulariser or training trick ported to another backbone,
++       architecture, domain or dataset, even when the port needs real engineering and even
++       when it lets the model scale further;
++     - an attack or a defence assembled from known detection, masking, compression and loss
++       tricks;
++     - an extra loss term, guidance term or refinement stage layered on a known pipeline,
++       including matching derivatives instead of values or adding another resolution;
++     - a subroutine inside a known algorithm replaced by a standard robust variant, with a
++       guarantee that follows from the existing analysis;
++     - an existing latent-variable, Bayesian or statistical model extended with extra
++       parameters for a new application, plus a routine identifiability or convergence proof;
++     - an application workflow chaining off-the-shelf stages such as clustering, search,
++       active learning and filtering for a new domain;
++     - an existing automatic verifier, reward or execution signal recycled as preference data
++       for a standard preference-optimisation or self-training objective;
++     - a generalist, unified or foundation model that only matches the tuned specialists it
++       replaces, whatever the pretraining scale;
++     - a post-hoc analysis or extraction framework that repackages a known pipeline around a
++       different encoder or attribution map;
++     - a benchmark, survey or empirical study whose main finding is what the field already
++       believed.
++5. Validation reach - choose exactly one:
++   * THEORY: the central contribution is a theorem, proof, bound or formal analysis. Judge it
++     on correctness, generality and significance. Idealised assumptions and small numerical
++     checks are normal here and are not a weakness.
++   * REAL: the central claim is tested on realistic benchmarks, real data or a released
++     artifact, at a scale where the claim would matter to a practitioner.
++   * NARROW: the headline claim is a practical method or a statement about how real models and
++     real data behave, yet every experiment stays inside synthetic data, small algorithmic
++     puzzles, toy or MNIST-scale proofs of concept, or a simulation of the paper's own
++     idealised setting.
++6. Overall score 1-10, using these anchors:
++   * 8-10: SUBSTANTIAL, convincingly supported where it matters; a clear advance.
++   * 6-7: SUBSTANTIAL and adequately supported; the reader learns or gains something real even
++     if the validation is not exhaustive.
++   * 5: competent and well executed but THIN, or SUBSTANTIAL with NARROW validation.
++   * 3-4: THIN with narrow or weak evidence, or over-claimed results.
++   * 1-2: unsound, or the central claim is not supported at all.
++
++Calibration - apply these literally:
++* If the verdict is THIN, the score must be 5 or lower. The only exception is an
++  order-of-magnitude capability jump: something that could not be done at all before, or a
++  measured order-of-magnitude gain in speed, cost, compression or usable scale. Beating the
++  previous best by a few points, even consistently across several standard benchmarks with
++  thorough ablations, error bars and released code, is the normal payoff of a well-executed
++  transfer, not that exception.
++* If the verdict is SUBSTANTIAL and the reach is REAL or THEORY, do not push the score below 6
++  for missing seeds or error bars, few datasets, small models, heuristic components, reused
++  modules, or missing comparisons to the very latest baselines. Mention those as limitations;
++  only a real soundness failure, or evidence contradicting the central claim, puts such a
++  paper below the bar. Never call a paper THIN merely because it is simple, built from known
++  parts, or mainly an engineering effort.
++* NARROW validation caps the score at 5, and you must name the real experiment that is
++  missing. A released library or artifact whose headline claim is speed, cost or scale is
++  validated by the artifact and its benchmarks; small illustrative demos do not make it
++  NARROW. This cap never applies to a THEORY paper - do not reject a sound, significant
++  result for lacking large-scale experiments.
++* Judge the evidence in the experiments, not the confidence of the abstract. A popular topic,
++  dense mathematics, a long reference list and strong prose are not contributions.
++* This pool mixes strong and weak submissions in roughly equal proportions, so neither label
++  is a safe default. Weigh the two sides and commit to one.
++* Sanity check before answering: "useful, solid and well executed" is not a reason to accept,
++  and "simple, built from known parts" is not a reason to reject. Re-read your delta sentence;
++  the label must follow from it and from the evidence, not from the tone of the paper.
++* When genuinely torn between 5 and 6, ask one question: would a reader who already knows the
++  closest prior work learn or gain something they could not get from it, in a setting they
++  care about? If yes, score 6; if the only difference is better numbers on the same setting,
++  score 5.
++
++Final decision rule: answer "accept" if your overall score is 6 or higher, otherwise
++answer "reject"."""
++
++DOMAIN_GUIDES = {
++    'paper_review': PAPER_REVIEW_GUIDE,
++}
++
++DEFAULT_GUIDE = ('Reason briefly about the task before answering, then commit to the single '
++                 'best label. Do not hedge and do not invent extra labels.')
++
++
++def build_instruction(inputs):
++    """Build the full prompt for one task, including domain specific guidance."""
++    domain = inputs.get('domain') if isinstance(inputs, dict) else None
++    allowed_values = OUTPUT_VALUES.get(domain, ())
++
++    instruction = 'You are an expert assistant. Solve the task below and return one label.\n\n'
++    instruction += 'Task input:\n' + format_task_input(inputs) + '\n\n'
++    instruction += DOMAIN_GUIDES.get(domain, DEFAULT_GUIDE) + '\n\n'
++    instruction += ('Write your analysis first as plain text, then give the final answer '
++                    'as the JSON object described below.\n\n')
++    instruction += """Respond in JSON format with the following schema:
++<json>
++{
++    "response": ...
++}
++</json>"""
++    if allowed_values:
++        instruction += f'\nThe JSON field "response" must be a string with one of these values: {allowed_values}.'
++    instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
++    return instruction, allowed_values
++
++
++def normalize_prediction(raw, allowed_values):
++    """Coerce a raw response into one of `allowed_values`, or return None."""
++    if not isinstance(raw, str):
++        return None
++    candidate = raw.strip().strip('"\'`*.,').strip()
++    if not candidate:
++        return None
++    if not allowed_values:
++        return candidate
++    for value in allowed_values:
++        if candidate == value:
++            return value
++    lowered = candidate.lower()
++    for value in allowed_values:
++        if lowered == value.lower():
++            return value
++    return None
++
++
++def extract_prediction(msg_history, allowed_values):
++    """Scan the message history backwards for the last usable response."""
++    for message in reversed(msg_history or []):
++        if message.get('role') not in (None, 'assistant'):
++            continue
++        text = message.get('text', message.get('content'))
++        if not isinstance(text, str):
++            continue
++        try:
++            extracted_jsons = extract_jsons(text) or []
++        except Exception:
++            continue
++        for extracted_json in reversed(extracted_jsons):
++            if isinstance(extracted_json, dict) and 'response' in extracted_json:
++                prediction = normalize_prediction(extracted_json['response'], allowed_values)
++                if prediction is not None:
++                    return prediction
++    return None
++
+ 
+ class TaskAgent(AgentSystem):
+     def forward(self, inputs):
+@@ -15,36 +255,34 @@
+                 - prediction (str): The prediction made by the agent.
+                 - new_msg_history (list): A list of messages representing the message history of the interaction.
+         """
+-        domain = inputs['domain']
+-        instruction = f"""You are an agent.
+-
+-Task input:
+-```
+-{inputs}
+-```
+-
+-Respond in JSON format with the following schema:
+-<json>
+-{{
+-    "response": ...
+-}}
+-</json>"""
+-        output_values = {
+-            'paper_review': ('accept', 'reject'),
+-            'imo_grading': ('incorrect', 'partial', 'almost', 'correct'),
+-        }
+-        instruction += f'\nThe JSON field "response" must be a string with one of these values: {output_values[domain]}.'
+-        instruction += '\nEnclose the JSON object in <json> and </json> tags. Do not return an unwrapped JSON object.'
++        instruction, allowed_values = build_instruction(inputs)
+         new_msg_history = chat_with_agent(instruction, model=self.model, msg_history=[], logging=self.log)
+ 
+         # Extract the response
+-        prediction = "None"
++        prediction = None
+         try:
+-            extracted_jsons = extract_jsons(new_msg_history[-1]['text'])
+-            if extracted_jsons is not None and "response" in extracted_jsons[-1]:
+-                prediction = extracted_jsons[-1]['response']
++            prediction = extract_prediction(new_msg_history, allowed_values)
+         except Exception as e:
+             self.log(f"Error extracting prediction: {e}")
++            prediction = None
++
++        # One corrective turn if the answer was missing or not an allowed value.
++        if prediction is None:
++            reminder = 'Your previous reply did not contain a valid response.'
++            if allowed_values:
++                reminder += f' The JSON field "response" must be exactly one of: {allowed_values}.'
++            reminder += ('\nReply with only the JSON object wrapped in <json> and </json> tags, '
++                         'using the schema {"response": ...}.')
++            try:
++                new_msg_history = chat_with_agent(
++                    reminder, model=self.model, msg_history=new_msg_history, logging=self.log,
++                )
++                prediction = extract_prediction(new_msg_history, allowed_values)
++            except Exception as e:
++                self.log(f"Error during prediction retry: {e}")
++
++        if prediction is None:
++            self.log("Could not extract a valid prediction; returning 'None'.")
+             prediction = "None"
+ 
+         return prediction, new_msg_history
