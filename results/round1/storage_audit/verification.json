@@ -1,0 +1,77 @@
+{
+  "date_beijing": "2026-12-10",
+  "model_weight_files": 0,
+  "model_weights_service_hosted": true,
+  "existing_archive_objects_full_oss_cli_readback_verified": 90,
+  "existing_archive_readback_bytes": 3799459169,
+  "expected_published_or_content_address_sha_matches": 75,
+  "canonical_checkpoints_sha_verified": 48,
+  "supplement_packages_verified": 5,
+  "supplement_files_member_sha_verified": 44747,
+  "supplement_archive_bytes": 464314539,
+  "supplements": [
+    {
+      "group": "host_evidence",
+      "sha256": "d3460df5f0b3d978ac26f70b8927435f4c81bb46548149f6cd4739ec2656c325",
+      "bytes": 20670689,
+      "files": 16432
+    },
+    {
+      "group": "prepared_inputs",
+      "sha256": "4f68a140f6773354974df7f11e416b5db3e09ffc93f641bbb03912840c7efe3a",
+      "bytes": 82408389,
+      "files": 1366
+    },
+    {
+      "group": "repository_results",
+      "sha256": "edc58762b3eb59439d8503e4692e4857c04b7856715319577b513249b7b80d68",
+      "bytes": 1136749,
+      "files": 290
+    },
+    {
+      "group": "run_metadata",
+      "sha256": "c29c279f9733a07251e6a07afd8f489a0d014742d6cf199382b6d6958369f999",
+      "bytes": 357781011,
+      "files": 26566
+    },
+    {
+      "group": "final_metadata",
+      "sha256": "07ff5da175df69744109f71718b1678febfa3f80547fe0a54727098e0af74737",
+      "bytes": 2317701,
+      "files": 93
+    }
+  ],
+  "private_cloud_inventory_sha256": "aa9cac18d1dbd4d348e31efe610dcd8e825559e47e35dfe7648a247e3aa9bb44",
+  "private_cloud_inventory_full_readback_verified": true,
+  "local_cleanup": {
+    "scope": "project work/ only; source/Git/development environment/credentials retained",
+    "user_requested_after_verified_oss_upload": true,
+    "local_experiment_data_and_checkpoint_caches_removed": true,
+    "removed_file_count": 157628,
+    "removed_logical_bytes": 14136074656,
+    "removed_allocated_bytes_before_cleanup": 14585753600,
+    "observed_free_space_increase_bytes": 14079705088,
+    "remaining_work_bytes": 96314,
+    "kept_private_files": [
+      "storage_inventory.json",
+      "inventory_upload_verified.json",
+      "cleanup_receipt.json"
+    ],
+    "canonical_checkpoints_preserved_on_oss": 48,
+    "oss_objects_deleted": 0,
+    "model_api_calls": 0,
+    "additional_project_temporary_artifacts_removed": 90,
+    "additional_temp_bytes_removed": 473066,
+    "sealed_test_vault_retained_pending_explicit_payload_approval": true
+  },
+  "remaining_private_index_and_receipt_bytes": 97134,
+  "model_api_calls": 0,
+  "stage1b_v2_started": false,
+  "stage1c_started": false,
+  "sealed_test_vault": {
+    "local_bytes": 8680162,
+    "retained": true,
+    "upload_or_delete_executed": false,
+    "reason": "Automatic approval rejected this specific uninspected sensitive payload; explicit user authorization requested."
+  }
+}

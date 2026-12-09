@@ -6,6 +6,8 @@
 
 [零成本归档法医核查](results/round1/stage1b_forensics/REPORT.md)已整理三份被拒元侧Diff、四份高分任务Diff、共享工具层对比及46个历史读取窗口交叉表；分析全程只读本地归档、0网络/模型调用。Stage 1B-v2与Stage 1C路线均待后续人工决定。
 
+[OSS归档与本地清理核验](results/round1/storage_audit/REPORT.md)：90个既有归档及5个补充包已完整回读核验，包含原48个检查点和完整账本。本地work原始中间数据与缓存已按用户要求删除，保留私有恢复索引；后续复算先从OSS恢复，严禁重置账本。项目外测试保险库的迁移/删除被自动审批拦截，等待具体载荷授权；代码、轻量报告、开发环境及认证配置保留。
+
 [Stage 1A-Rev2 原始验收简报](results/round1/stage1a_rev2/REPORT.md)与49M历史账本永久保留。2026-12-08人工豁免修复前11笔GLM未知预留项并授权Stage 1B，详见[放行记录](results/round1/stage1b_source/stage1a_release.json)、[两项启动核查](results/round1/stage1b_source/preflight.json)和[Stage 1B预注册约定](notes/STAGE1B_PROTOCOL.md)。三个独立种子各80M硬预算，仅paper_review训练/验证；完成并推送后停止，禁止自动启动Stage 1C。
 
 [验收闸门](results/round1/stage1a_rev2/acceptance.json) · [完整 Token 汇总](results/round1/stage1a_rev2/token_summary.json) · [来源与归档校验](results/round1/stage1a_rev2/provenance.json) · [LOG.md](LOG.md)
