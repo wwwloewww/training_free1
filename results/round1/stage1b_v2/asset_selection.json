@@ -1,0 +1,57 @@
+{
+  "qualified_meta_assets": 0,
+  "seed_count": 3,
+  "seeds": [
+    {
+      "seed": 42,
+      "name": "s1",
+      "status": "completed_15_generations",
+      "generations_attempted": 15,
+      "admitted_generations": 3,
+      "gen0_train": 0.54,
+      "gen0_val": 0.62,
+      "best_task_generation": 1,
+      "best_task_source_val": 0.84,
+      "selected_meta_generation": null,
+      "qualified_meta_asset": null,
+      "confirmed_tokens": 50409407,
+      "unknown_requests": 0,
+      "elapsed_seconds_including_archive_wait": 45427.081
+    },
+    {
+      "seed": 43,
+      "name": "s2",
+      "status": "completed_15_generations",
+      "generations_attempted": 15,
+      "admitted_generations": 10,
+      "gen0_train": 0.54,
+      "gen0_val": 0.62,
+      "best_task_generation": 14,
+      "best_task_source_val": 1.0,
+      "selected_meta_generation": null,
+      "qualified_meta_asset": null,
+      "confirmed_tokens": 76115750,
+      "unknown_requests": 0,
+      "elapsed_seconds_including_archive_wait": 63373.348
+    },
+    {
+      "seed": 44,
+      "name": "s3",
+      "status": "completed_15_generations",
+      "generations_attempted": 15,
+      "admitted_generations": 4,
+      "gen0_train": 0.52,
+      "gen0_val": 0.62,
+      "best_task_generation": 8,
+      "best_task_source_val": 0.98,
+      "selected_meta_generation": null,
+      "qualified_meta_asset": null,
+      "confirmed_tokens": 53909092,
+      "unknown_requests": 0,
+      "elapsed_seconds_including_archive_wait": 44319.336
+    }
+  ],
+  "placeholder_diffs_are_not_usable_assets": true,
+  "selection_rule": "Highest full source_val among admitted substantive explicit meta changes; earliest generation on ties.",
+  "standalone_feedback_tools": "Development-time history summarizers exist, including utils/eval_inspect.py and devtools/tools_analysis scripts. Frozen attribution excludes shared-only or unconnected helpers; retained privately for review."
+}

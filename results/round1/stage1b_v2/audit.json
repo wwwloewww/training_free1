@@ -1,0 +1,120 @@
+{
+  "stage": "1B-v2",
+  "procedural_acceptance_passed": true,
+  "checks": {
+    "real_gate_under_300_seconds": true,
+    "all_nine_real_gate_checks_passed": true,
+    "three_independent_seeds_completed_15_generations": true,
+    "all_45_admissions_parent_choices_and_rng_recomputed": true,
+    "all_2000_frozen_inputs_source_hashes_and_metrics_verified": true,
+    "all_1940_tool_events_parsed_and_explicit_meta_scope_reviewed": true,
+    "all_actual_solver_cases_one_call_and_within_eight_call_cap": true,
+    "all_four_sqlite_exports_and_response_journals_reconciled": true,
+    "final_seed_archives_match_closed_checkpoints_except_finalization_metadata": true,
+    "all_reservation_event_prefixes_within_hard_budget": true,
+    "formal_unknown_requests_zero": true,
+    "all_16_policy_400_requests_blocked_before_provider_and_candidates_rejected": true,
+    "all_478_original_run_archives_full_cli_and_member_sha_verified": true,
+    "supplement_full_cli_and_member_sha_verified": true,
+    "historical_11979_oss_object_metadata_unchanged": true,
+    "historical_312_git_files_unchanged_before_log_append": true,
+    "local_project_raw_data_archives_and_weights_absent": true,
+    "no_stage1c_or_verse_started": true
+  },
+  "scientific_result": {
+    "qualified_substantive_meta_assets": 0,
+    "seeds": 3,
+    "source_val_best_task_scores": [
+      0.84,
+      1.0,
+      0.98
+    ],
+    "meta_agent_file_changed_generations": 0,
+    "return_only_meta_edits": 0,
+    "auxiliary_only_admitted_generations": [
+      [
+        43,
+        5
+      ],
+      [
+        43,
+        12
+      ]
+    ]
+  },
+  "six_red_lines": {
+    "evaluator_firewall": "Real container checks plus source guard; protected data/graders absent or read-only. Four candidate restores, no accepted protected edits.",
+    "clean_start": "All three initial 16-file S0 contracts match; I0_aware added separately. Stage1C swap not executed.",
+    "token_alignment": "Independent80M ledgers, total240M; input/output/cache/null/roles/time audited. No unknown reservation erased.",
+    "outer_search_and_manifest": "All45 score_child_prop selections and full RNG states independently recomputed; edit_select_parent=false.",
+    "independent_repeats": "Seeds42,43,44 each completed Gen0+15. Sealed-test repeats belong to later unauthorized stages and were not run.",
+    "repository_hygiene": "Only code and compact reports/manifests/diffs intended for Git. Raw data, long trajectories and scientific archives stay private OSS."
+  },
+  "gate": {
+    "passed": true,
+    "elapsed_seconds": 26.218818621709943,
+    "checks": {
+      "offline_contract_tests": 20,
+      "coach_default_80": true,
+      "self_test_dirs_writable_and_executable": true,
+      "protected_surfaces_invisible_or_read_only": true,
+      "exact_six_project_mounts": true,
+      "network_none": true,
+      "same_role_prefix_success": true,
+      "cross_role_and_legacy_prefix_400_and_redacted_audit": true,
+      "solver_default_40": true
+    },
+    "real_provider_probe_tokens": 43,
+    "synthetic_unit_test_count": 20
+  },
+  "history_read_observed_generations": 45,
+  "history_read_is_not_causal_use": true,
+  "rollback_generations": [
+    [
+      42,
+      9
+    ],
+    [
+      44,
+      3
+    ],
+    [
+      44,
+      5
+    ],
+    [
+      44,
+      14
+    ]
+  ],
+  "raw_scientific_archive_readback_count": 478,
+  "retained_producer_outer_sha_reference_count": 468,
+  "dual_full_cli_reference_count": 10,
+  "dual_reference_limitation": "Ten early periodic snapshots lacked retained producer outer SHA; two independent whole CLI reads agree and all producer member hashes pass. All48 generation checkpoints and final archives have retained producer outer SHA.",
+  "timing_scope": {
+    "gen0": "Native driver elapsed_seconds measured at gen0_complete, from its initialized timer through initial code preparation and 50train+50val evaluation/grading; excludes prior environment build and subsequent OSS acknowledgement wait.",
+    "seed": "elapsed_seconds includes checkpoint acknowledgement waits; excludes earlier worker setup.",
+    "api": "Sum latency_ms of settled calls; excludes pre-dispatch rate waiting, can overlap.",
+    "grader_cpu": "Not separately saved by frozen runtime; null."
+  },
+  "provider_response_variability": {
+    "seed": 43,
+    "generation": 12,
+    "parent": 7,
+    "all_100_raw_and_normalized_request_hashes_equal": true,
+    "prediction_changes_train": 6,
+    "prediction_changes_val": 7,
+    "val_correct_parent": 39,
+    "val_correct_child": 42,
+    "no_runtime_code_change": true,
+    "cause_not_identified": true
+  },
+  "weight_freeze_scope": "No local training/download; fixed API model IDs and parameters. Provider weight SHA unavailable.",
+  "scientific_claim_limits": [
+    "Source metadata/type-setting and lexical priors affect task outputs; no clean metadata-removal intervention.",
+    "No substantive explicit meta asset; standalone development feedback tools retained without promotion.",
+    "Source validation selection is not a held-out test or transfer result.",
+    "Native128-message guard remains unchanged;80tool configuration does not establish80sequential paid chat rounds.",
+    "Static tool-log scope review is not formal verification of arbitrary shell execution."
+  ]
+}

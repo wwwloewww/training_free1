@@ -1,0 +1,24 @@
+{
+  "Task ID": "01a25fd55cb1b5467d29dc8147beba93",
+  "Status": "SUCCESS",
+  "Application ID": "xdl-6b1a94d4a1b3",
+  "Project": "nebula_trial",
+  "Queue": "nebula_dev",
+  "Worker": "1 × (CPU: 12, GPU: 0, Mem: 24576M)",
+  "Commit ID": "316595eea02e6cba1b2a24d9cd991912ba9b303b",
+  "containers": [
+    {
+      "role": "scheduler",
+      "rank": "0",
+      "status": "KILLED",
+      "exit_code": "137 (SIGKILL)"
+    },
+    {
+      "role": "worker",
+      "rank": "0",
+      "status": "FINISHED",
+      "exit_code": "0 (正常退出)"
+    }
+  ],
+  "checked_unix": 1796968368.9035678
+}

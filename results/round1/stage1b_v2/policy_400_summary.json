@@ -1,0 +1,170 @@
+{
+  "stage": "1B-v2",
+  "scope": "formal 45 generations, smoke excluded",
+  "formal_gateway_400_count": 16,
+  "affected_generations": 13,
+  "raw_category_counts": {
+    "cross_role_alias": 7,
+    "existing_legacy_openai_prefix": 2,
+    "proxy_policy_rejection": 7
+  },
+  "cross_role_alias_count": 7,
+  "unmapped_model_count": 0,
+  "legacy_prefix_count": 2,
+  "proxy_policy_subreason_counts": {
+    "unchanged_128_message_guard_receiving_129_messages": 7
+  },
+  "all_400_generations_rejected": true,
+  "all_16_rejections_before_provider_dispatch": true,
+  "same_role_model_prefix_compatibility": true,
+  "legacy_model_prefix_compatibility": false,
+  "gate_expected_400_probes": 2,
+  "gate_real_same_role_prefix_probe_tokens": 43,
+  "rejection_summaries": [
+    {
+      "seed": 42,
+      "generation": 2,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "openai/solver_qwen",
+        "request_sha256": "3adf2d00a70e54ca943624d47f64559de9d003b1cfd1df769abfc7daa2d6342a"
+      }
+    },
+    {
+      "seed": 42,
+      "generation": 3,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "solver_qwen",
+        "request_sha256": "8ed4b597d1f12bead9f53bd078894b427254f69b75ca09b29d3ad0de4ce9e628"
+      }
+    },
+    {
+      "seed": 42,
+      "generation": 4,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "solver_qwen",
+        "request_sha256": "d2d07488a3c1b50bc7359d23502f82f108ced2e0fa11d433eda42b3825fdec10"
+      }
+    },
+    {
+      "seed": 42,
+      "generation": 13,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "solver_qwen",
+        "request_sha256": "74b6dd6c856c6e0553f1e1e5731e3d032809f8a9225f44c8f1276da2a92543c5"
+      }
+    },
+    {
+      "seed": 42,
+      "generation": 14,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "openai/solver_qwen",
+        "request_sha256": "9d9aa06cce977317e4cee42c9d534f502986a278a74a66febd95575e37a67f04"
+      }
+    },
+    {
+      "seed": 42,
+      "generation": 14,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "solver_qwen",
+        "request_sha256": "70822dddf68a6c1df5c6f132a44a977eec9fdcb5666f3bc28cf6e0362b4a2105"
+      }
+    },
+    {
+      "seed": 42,
+      "generation": 14,
+      "rejection_summary": {
+        "category": "existing_legacy_openai_prefix",
+        "requested_model": "openai/gpt-4o",
+        "request_sha256": "a7b1cf8b2506c111ac99156bedda0b5bd9ff74da17e83c9bdb25f8ddc26452fe"
+      }
+    },
+    {
+      "seed": 43,
+      "generation": 8,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "882876765dd58ec9eddd2c5f83db598cde5ae5db983681f877059f787a6bf57d"
+      }
+    },
+    {
+      "seed": 43,
+      "generation": 11,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "0e9760adf322e01906293b96b86553efc647734069286b0d2bfe9c71a92145bd"
+      }
+    },
+    {
+      "seed": 43,
+      "generation": 13,
+      "rejection_summary": {
+        "category": "existing_legacy_openai_prefix",
+        "requested_model": "openai/gpt-4o-mini",
+        "request_sha256": "829a77c15e97071b64b0d81a44b044195b4e98fabd2b7a5ab6a671f565cf902a"
+      }
+    },
+    {
+      "seed": 43,
+      "generation": 13,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "de7125f1eafc0f6203cfd12b0b4a4e49440902cfc2d37850a6f3fa32a42228d3"
+      }
+    },
+    {
+      "seed": 44,
+      "generation": 3,
+      "rejection_summary": {
+        "category": "cross_role_alias",
+        "requested_model": "solver_qwen",
+        "request_sha256": "18ac9d100ef6c484761fb0ea536c700f06cb96888baf076b7cbd3d253e47ff04"
+      }
+    },
+    {
+      "seed": 44,
+      "generation": 10,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "f9028e9962f16efee4036a1cb7a3737e08ba23a1924a46034bee229ef38e87cb"
+      }
+    },
+    {
+      "seed": 44,
+      "generation": 11,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "b543bc08fea5f2e6b0da1ee422728a49de3a4414e4695b5f8477020b91ec2284"
+      }
+    },
+    {
+      "seed": 44,
+      "generation": 12,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "efc672ca1f1852f0684b47e9ac67cad15c49f968e6197cfca214a232ada58114"
+      }
+    },
+    {
+      "seed": 44,
+      "generation": 15,
+      "rejection_summary": {
+        "category": "proxy_policy_rejection",
+        "requested_model": "coach_qwen",
+        "request_sha256": "fb930b37e64eda0467953d9a9e5fb98d236023a7ac5bbcab401f11ff64bec78f"
+      }
+    }
+  ],
+  "hash_scope": "Gateway request_sha256 hashes original HTTP bytes; Host canonical body hashes are different and are not substituted."
+}
