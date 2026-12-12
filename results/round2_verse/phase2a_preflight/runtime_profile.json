@@ -1,0 +1,48 @@
+{
+  "engine_user": {
+    "name": "verse_engine",
+    "uid": 20001,
+    "rootless_security_flag": true,
+    "uid_map": {
+      "gidmap": [
+        {
+          "container_id": 0,
+          "host_id": 20001,
+          "size": 1
+        },
+        {
+          "container_id": 1,
+          "host_id": 100000,
+          "size": 65536
+        }
+      ],
+      "uidmap": [
+        {
+          "container_id": 0,
+          "host_id": 20001,
+          "size": 1
+        },
+        {
+          "container_id": 1,
+          "host_id": 100000,
+          "size": 65536
+        }
+      ]
+    }
+  },
+  "oci_runtime": {
+    "name": "crun",
+    "package": "crun-1.14.3-2.al8.x86_64",
+    "path": "/usr/bin/crun",
+    "version": "crun version 1.14.3\ncommit: 1961d211ba98f532ea52d2e80f4c20359f241a98\nrundir: /checkpoint/binary/train_package/engine-runtime/crun\nspec: 1.0.0\n+SYSTEMD +SELINUX +APPARMOR +CAP +SECCOMP +EBPF +CRIU +YAJL"
+  },
+  "kernel": "4.19.91-009.ali4000.alios7.x86_64",
+  "readonly_empty_sys_tmpfs": true,
+  "passed": true,
+  "trusted_outer_bootstrap_required": true,
+  "nested_cgroups_supported": false,
+  "resource_enforcement": "Nebula12CPU24GiB allocation + CPU affinity + nproc ulimit",
+  "actor_host_proc_bind": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

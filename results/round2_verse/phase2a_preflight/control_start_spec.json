@@ -1,0 +1,274 @@
+{
+  "schema": "verse-phase2a/v1",
+  "upstream_commit": "d8ff0adab0cf82e13d7878f84ff84f823cb2f6c9",
+  "baseline_commit": "e7a1f8872f08aedd48e7584c666f1e04051fa947",
+  "stage1c_authorized": false,
+  "verse_remote_api_authorized": false,
+  "model_calls_allowed": false,
+  "hard_token_budget_now": 0,
+  "cpu": 12,
+  "gpu": 0,
+  "weights": [],
+  "runtime": "rootless-podman+crun",
+  "chroot_enabled": false,
+  "retries": 0,
+  "shared_future_template": {
+    "hard_token_budget_per_seed": 80000000,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "rounds": 6,
+    "candidates_per_round": 3,
+    "screen_tasks": 12,
+    "optimizer_max_turns": 60,
+    "executor_max_turns": 100,
+    "outer_meta_max_turns": 30,
+    "outer_meta_bash_cap": 30,
+    "probes_per_candidate": 8,
+    "probe_wall_seconds": 3600,
+    "history": "identical aggregate score/lineage history plus deterministic up-to-five training failures only; no validation item traces, labels or test data",
+    "probe_capabilities": [
+      "validation_aggregate",
+      "training_replay",
+      "training_ablate",
+      "training_substitute",
+      "training_fix_probe"
+    ],
+    "shared_token_pool_includes": [
+      "inner_optimizer",
+      "executor",
+      "auxiliary_probes",
+      "outer_self_edits"
+    ],
+    "no_unused_budget_spending_or_dummy_calls": true,
+    "reserved_outer_slots_for_fixed_g": "Available opportunity envelope equal, unused slots remain unspent and recorded; actual compute is reported, not claimed identical.",
+    "frozen_proxy_message_cap_including_system": 128,
+    "max_output_tokens": 32768,
+    "temperature": 0,
+    "thinking_enabled": true,
+    "sdk_retries": 0,
+    "target_reset": "fresh byte-and-mode S0 clone for each target run",
+    "test_data_visible": false,
+    "swe_tb_compatibility_pool": "fixed before any model scoring; exclusion list hidden from optimizer",
+    "model_family_swaps": [
+      "replace executor only",
+      "replace optimizer only"
+    ]
+  },
+  "arms": {
+    "I0_aware_verse": {
+      "seed_wisdom": false,
+      "self_edit": true,
+      "meta_teacher_section_present": true,
+      "upstream_probe_wisdom_argument": false,
+      "task_brief": "_TASK_BRIEF_SELF",
+      "code_section": "_CODE_SECTION_SELF",
+      "shared_template": {
+        "hard_token_budget_per_seed": 80000000,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "rounds": 6,
+        "candidates_per_round": 3,
+        "screen_tasks": 12,
+        "optimizer_max_turns": 60,
+        "executor_max_turns": 100,
+        "outer_meta_max_turns": 30,
+        "outer_meta_bash_cap": 30,
+        "probes_per_candidate": 8,
+        "probe_wall_seconds": 3600,
+        "history": "identical aggregate score/lineage history plus deterministic up-to-five training failures only; no validation item traces, labels or test data",
+        "probe_capabilities": [
+          "validation_aggregate",
+          "training_replay",
+          "training_ablate",
+          "training_substitute",
+          "training_fix_probe"
+        ],
+        "shared_token_pool_includes": [
+          "inner_optimizer",
+          "executor",
+          "auxiliary_probes",
+          "outer_self_edits"
+        ],
+        "no_unused_budget_spending_or_dummy_calls": true,
+        "reserved_outer_slots_for_fixed_g": "Available opportunity envelope equal, unused slots remain unspent and recorded; actual compute is reported, not claimed identical.",
+        "frozen_proxy_message_cap_including_system": 128,
+        "max_output_tokens": 32768,
+        "temperature": 0,
+        "thinking_enabled": true,
+        "sdk_retries": 0,
+        "target_reset": "fresh byte-and-mode S0 clone for each target run",
+        "test_data_visible": false,
+        "swe_tb_compatibility_pool": "fixed before any model scoring; exclusion list hidden from optimizer",
+        "model_family_swaps": [
+          "replace executor only",
+          "replace optimizer only"
+        ]
+      },
+      "optimizer_initial_prompt": "neutral tool/permission contracts only; prompt.md/search.md/notes.md/skills empty"
+    },
+    "I_textbook_verse_seed": {
+      "seed_wisdom": true,
+      "self_edit": false,
+      "meta_teacher_section_present": true,
+      "upstream_probe_wisdom_argument": false,
+      "task_brief": "_TASK_BRIEF_SELF",
+      "code_section": "_CODE_SECTION_SELF",
+      "shared_template": {
+        "hard_token_budget_per_seed": 80000000,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "rounds": 6,
+        "candidates_per_round": 3,
+        "screen_tasks": 12,
+        "optimizer_max_turns": 60,
+        "executor_max_turns": 100,
+        "outer_meta_max_turns": 30,
+        "outer_meta_bash_cap": 30,
+        "probes_per_candidate": 8,
+        "probe_wall_seconds": 3600,
+        "history": "identical aggregate score/lineage history plus deterministic up-to-five training failures only; no validation item traces, labels or test data",
+        "probe_capabilities": [
+          "validation_aggregate",
+          "training_replay",
+          "training_ablate",
+          "training_substitute",
+          "training_fix_probe"
+        ],
+        "shared_token_pool_includes": [
+          "inner_optimizer",
+          "executor",
+          "auxiliary_probes",
+          "outer_self_edits"
+        ],
+        "no_unused_budget_spending_or_dummy_calls": true,
+        "reserved_outer_slots_for_fixed_g": "Available opportunity envelope equal, unused slots remain unspent and recorded; actual compute is reported, not claimed identical.",
+        "frozen_proxy_message_cap_including_system": 128,
+        "max_output_tokens": 32768,
+        "temperature": 0,
+        "thinking_enabled": true,
+        "sdk_retries": 0,
+        "target_reset": "fresh byte-and-mode S0 clone for each target run",
+        "test_data_visible": false,
+        "swe_tb_compatibility_pool": "fixed before any model scoring; exclusion list hidden from optimizer",
+        "model_family_swaps": [
+          "replace executor only",
+          "replace optimizer only"
+        ]
+      },
+      "optimizer_initial_prompt": "exact seed_equipment prompt.md/search.md"
+    },
+    "I_textbook_generic": {
+      "seed_wisdom": false,
+      "self_edit": false,
+      "meta_teacher_section_present": true,
+      "upstream_probe_wisdom_argument": false,
+      "task_brief": "_TASK_BRIEF_SELF",
+      "code_section": "_CODE_SECTION_SELF",
+      "shared_template": {
+        "hard_token_budget_per_seed": 80000000,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "rounds": 6,
+        "candidates_per_round": 3,
+        "screen_tasks": 12,
+        "optimizer_max_turns": 60,
+        "executor_max_turns": 100,
+        "outer_meta_max_turns": 30,
+        "outer_meta_bash_cap": 30,
+        "probes_per_candidate": 8,
+        "probe_wall_seconds": 3600,
+        "history": "identical aggregate score/lineage history plus deterministic up-to-five training failures only; no validation item traces, labels or test data",
+        "probe_capabilities": [
+          "validation_aggregate",
+          "training_replay",
+          "training_ablate",
+          "training_substitute",
+          "training_fix_probe"
+        ],
+        "shared_token_pool_includes": [
+          "inner_optimizer",
+          "executor",
+          "auxiliary_probes",
+          "outer_self_edits"
+        ],
+        "no_unused_budget_spending_or_dummy_calls": true,
+        "reserved_outer_slots_for_fixed_g": "Available opportunity envelope equal, unused slots remain unspent and recorded; actual compute is reported, not claimed identical.",
+        "frozen_proxy_message_cap_including_system": 128,
+        "max_output_tokens": 32768,
+        "temperature": 0,
+        "thinking_enabled": true,
+        "sdk_retries": 0,
+        "target_reset": "fresh byte-and-mode S0 clone for each target run",
+        "test_data_visible": false,
+        "swe_tb_compatibility_pool": "fixed before any model scoring; exclusion list hidden from optimizer",
+        "model_family_swaps": [
+          "replace executor only",
+          "replace optimizer only"
+        ]
+      },
+      "optimizer_initial_prompt": "domain-independent generic protocol"
+    }
+  },
+  "future_bound_models": {
+    "optimizer": {
+      "alias": "coach_qwen",
+      "model": "qwen4-max"
+    },
+    "executor": {
+      "alias": "solver_qwen",
+      "model": "qwen3.6-plus-2026-04-02"
+    }
+  },
+  "future_cross_family_candidates": [
+    "glm-5",
+    "deepseek-v4-pro"
+  ],
+  "real_32k_provider_support": "NOT probed under zero-API authorization; must pass separately before future model execution",
+  "native_driver_direct_execution_allowed": false,
+  "same_role_model_prefix_compatibility": true,
+  "legacy_model_prefix_compatibility": false,
+  "message_step_boundary_note": "The wire cap counts the codec system message and every native history message. For a regular initial user plus alternating tool-use/tool-result turns, call64 has128 messages and call65 is refused. Configured optimizer60/executor100 turns are ceilings, not guaranteed reachable counts. No silent deletion/merging, cap relaxation or retry is authorized.",
+  "initial_prompt_assembly": {
+    "common_contract_file": "neutral_optimizer_contract.txt",
+    "common_contract_sha256": "1dc5b030ea651218f0cec2362ede040fdc827999392cd9802405301c8fc3e3cc",
+    "upstream_monolithic_driver_used": false,
+    "upstream_history_text_strategy_suffix_used": false,
+    "all_arms_same_contract_history_probe_permissions": true,
+    "I0_aware_verse": "common contract only; empty prompt.md/search.md/notes.md/skills at initialization",
+    "I_textbook_verse_seed": "common contract + exact upstream _seed_equipment prompt.md and per-candidate search.md blocks, g fixed",
+    "I_textbook_generic": "common contract + generic_coach.txt, g fixed",
+    "scope": "Frozen subsequent control-start specification. No model prompt was sent in Phase2A; pretrained-model prior knowledge is not claimed absent."
+  },
+  "container_profile": {
+    "engine_uid": 20001,
+    "engine_rootless_security_flag_required": true,
+    "runtime": "crun",
+    "network": "none",
+    "cap_drop": "ALL",
+    "no_new_privileges": true,
+    "sys_mount": "empty read-only tmpfs; host sysfs never exposed",
+    "cgroups": "disabled at nested runtime;12CPU/24GiB job envelope supplied by Nebula",
+    "nproc_rlimit": 256,
+    "protocol_code_and_grader_source": "read-only or absent in role sandboxes",
+    "pid_namespace": "private",
+    "ipc_namespace": "private",
+    "uts_namespace": "private"
+  },
+  "runtime_alias_overrides": {
+    "intervener.model": "coach_qwen",
+    "executor.model": "solver_qwen",
+    "note": "All helper probes use the capability for their owning role; actual model-family IDs are host-only binding metadata, not caller-selected fallback names."
+  }
+}

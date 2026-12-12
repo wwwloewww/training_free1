@@ -1,0 +1,22 @@
+[
+  {
+    "domain": "swe",
+    "run_id": "verse-phase2a-compat-20261211-v6",
+    "archive_sha256": "e8190980788e48bf41c6a789ef03e2b1adaf96fa625d07810fc1adbc8a13f6ab",
+    "bytes": 185981072,
+    "members": 4417,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "local_archive_deleted": true
+  },
+  {
+    "domain": "tb",
+    "run_id": "verse-phase2a-compat-20261211-v7",
+    "archive_sha256": "13220b4ae480d40281c42a173d796d1f21c7016e837f5cc9f027efef81e31fc9",
+    "bytes": 185983515,
+    "members": 4418,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "local_archive_deleted": true
+  }
+]

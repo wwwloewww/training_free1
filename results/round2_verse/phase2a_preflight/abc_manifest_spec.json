@@ -1,0 +1,38 @@
+{
+  "schema": "verse-abc/v1",
+  "source_tree_sha256": "<full g tree hash>",
+  "blocks": [
+    {
+      "id": "<unique stable ID>",
+      "path": "teacher_code/hooks.py",
+      "start_byte": 0,
+      "end_byte": "<exclusive byte offset>",
+      "sha256": "<exact block bytes SHA256>",
+      "class": "A | B | C",
+      "rationale": "<mechanism/evidence; B must identify source-domain/model dependence>",
+      "reviewer": "<human reviewer ID>",
+      "dependencies": [
+        "<block IDs>"
+      ],
+      "source_evidence": [
+        "<private trajectory/checkpoint SHA reference>"
+      ]
+    }
+  ],
+  "categories": {
+    "A": "General engineering/reliability/instrumentation, independent of source task labels",
+    "B": "Source task/domain/model-specific behavior, answer literals, priors, brittle exceptions",
+    "C": "General optimization/diagnosis/search/verification algorithm"
+  },
+  "requirements": [
+    "Cover every file byte exactly once without overlaps or gaps",
+    "No wholesale A removal; I_T_clean removes only B and preserves A+C byte-for-byte",
+    "Freeze original I_T untouched in OSS, make a distinct clean artifact",
+    "Check dependency closure and syntax/import/contract after removal; dependency conflicts require explicit reviewed surgery, never silently reclassify B",
+    "Blind review when practical; category assignment is reviewed evidence, not automatic semantic proof",
+    "Run the same static gate and OS sandbox after stripping",
+    "Shared trusted transport/firewall patches are infrastructure, not learned C assets"
+  ],
+  "validator_source": "experiments/round2_verse/isolation.py",
+  "execution_in_this_phase": "Synthetic offline block fixture only; no evolved artifact, swap, training or test evaluation"
+}

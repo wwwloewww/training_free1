@@ -1,0 +1,14 @@
+{
+  "object_suffix": "round2_verse/phase2a/storage-copy-probe-20261211-v1/verified-range.bin",
+  "bytes": 8388608,
+  "sha256": "bb3690cfaa61ad2fc601109aedd335e97a1a075b8a51a0f47cc3e2be3fb8e193",
+  "source_previously_full_CLI_verified": true,
+  "server_side_copy_seconds": 0.203,
+  "total_seconds": 17.883,
+  "part_copy_etag_present": true,
+  "oss_cli_full_readback_verified": true,
+  "local_image_bytes_saved": 0,
+  "image_code_executed": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

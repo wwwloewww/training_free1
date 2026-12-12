@@ -1,0 +1,35 @@
+{
+  "probe": {
+    "scope": "public immutable source-byte transfer only",
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "local_binary_files_created": 0,
+    "active_helper_changed": false,
+    "passed": true,
+    "bytes": 33554432,
+    "range_SHA256": "7a788cb9319be14fd9bc4f874c3cc5529287942ac022453444c8aabf58d44fe2",
+    "source_full_CLI_archive_SHA256": "d3d1eb8b437c5861782621ae67d1339229b54d2449619eb86d8d457e15881576",
+    "public_transfer_seconds": 66.889,
+    "request_counts": {
+      "registry_requests": 1,
+      "cdn_requests": 2,
+      "blob_location_cache_hits": 1,
+      "expired_blob_locations": 0,
+      "auth_requests": 1
+    },
+    "helper_source_sha256": "909d156e9b464626cd8786e200105ca62a2df9e85710c20c41c7ca2a1bef2284",
+    "total_seconds": 72.016
+  },
+  "promotion": {
+    "previous_helper_sha256": "50159630bbe4d3bf1ef9ea818df0e6a88f6a30af8443e91a106e3320e0c8a3b9",
+    "adopted_helper_sha256": "909d156e9b464626cd8786e200105ca62a2df9e85710c20c41c7ca2a1bef2284",
+    "promoted_unix": 1797029877.1627278,
+    "official_redirect_reuse_only": true,
+    "manifest_pinning_and_blob_and_whole_CLI_checks_unchanged": true,
+    "maximum_blob_resumes": 3,
+    "maximum_transport_recoveries_per_image": 2,
+    "current_transfers_restarted": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  }
+}

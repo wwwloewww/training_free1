@@ -1,0 +1,31 @@
+{
+  "package": "duckdb",
+  "version": "1.4.1",
+  "filename": "duckdb-1.4.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "sha256": "2bf93347f37a46bacce6ac859d651dbf5731e2c94a64ab358300425b09e3de23",
+  "bytes": 20487080,
+  "public_source_url": "https://files.pythonhosted.org/packages/d4/3c/eef454cd7c3880c2d55b50e18a9c7a213bf91ded79efcfb573d8d6dd8a47/duckdb-1.4.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "official_pypi_digest_matches": true,
+  "oss_cli_full_readback_verified": true,
+  "binary_downloaded_on_mac_as_inert_artifact": true,
+  "binary_executed_or_imported_on_mac": false,
+  "local_binary_copies_deleted": true,
+  "download_attempts": [
+    {
+      "host": "mirrors.aliyun.com",
+      "exit_code": 28,
+      "bytes": 6618330
+    },
+    {
+      "host": "pypi.tuna.tsinghua.edu.cn",
+      "exit_code": 28,
+      "bytes": 10485760
+    },
+    {
+      "host": "files.pythonhosted.org",
+      "exit_code": 0,
+      "bytes": 20487080
+    }
+  ],
+  "object_suffix": "round2_verse/phase2a/dependency-assets/2bf93347f37a46bacce6ac859d651dbf5731e2c94a64ab358300425b09e3de23/duckdb-1.4.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "4ca2b37063d52bf84f5a561e",
+  "domain": "swe",
+  "role": "train",
+  "instance_id": "ASPP__pelita-863",
+  "image_id": "sha256:663c0260054ff32ca32d49e6ec90b472f62bf0962f6c8d23e4fb71612ef34c44",
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "source_sha256": "8f552eb648c0e52a9af91c80adceec8f271e9a600e39adddebf97f8f106719be",
+  "controls": [
+    {
+      "name": "baseline",
+      "verdict": 0,
+      "parsed_test_status_count": 28,
+      "summary_counts": {
+        "failed": 1,
+        "passed": 27
+      },
+      "log_sha256": "bc51d208280a416aee0008eab2d27efbf986ee95b43054c7800913b769bc85bf"
+    },
+    {
+      "name": "reference1",
+      "verdict": 1,
+      "parsed_test_status_count": 28,
+      "summary_counts": {
+        "passed": 28
+      },
+      "log_sha256": "78523e6744afeb1826a24894050391d39219cc5aac880eedfb77f886f4d6ce1e"
+    },
+    {
+      "name": "reference2",
+      "verdict": 1,
+      "parsed_test_status_count": 28,
+      "summary_counts": {
+        "passed": 28
+      },
+      "log_sha256": "de066c633b69ca88435452c16e1bba6b1eba071a8324d1d82c82a8552bbf4ee4"
+    }
+  ],
+  "passed": true,
+  "native_interactive_environment_probe": {
+    "start": true,
+    "execute": true,
+    "blank_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_commit_count_one_and_no_remotes": true,
+    "closed_before_official_grader": true,
+    "model_api_calls": 0
+  },
+  "determinate_official_grader_observed": true,
+  "original_grader_source_sha256": "d412b31c0b0a2c8a9ece59bf6aa145196c84ec995814507f31e8467d6e945ec0",
+  "wall_seconds": 151.12662461400032
+}

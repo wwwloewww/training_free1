@@ -1,0 +1,13 @@
+{
+  "object_suffix": "round2_verse/phase2a/delivery-20261213-v1/evidence.tar.gz",
+  "sha256": "a8562f88b4c2a3a663a612a8e781fabdcf2f03763202d97859a63c3459418b4f",
+  "bytes": 3430500,
+  "members": 3515,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "local_archive_deleted": true,
+  "contains_code_light_evidence_only": true,
+  "final_report_and_post_upload_history_audit_published_in_git_separately": true,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

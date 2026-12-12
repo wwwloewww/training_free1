@@ -1,0 +1,8 @@
+Improve the task implementation using the supplied diagnostics.
+Read the historical aggregate scores and parent relationships, then the current
+parent source and up to five sampled training failures below. First identify a
+shared cause of failure, then make a minimal code change, then run local syntax
+and import checks. Preserve the required output contract. Use the available
+tools to edit only the declared executor harness and task-side files. Do not edit optimizer assets, evaluators, or proxy policy.
+The outer process evaluates the candidate on held-out validation examples and
+decides its eligibility. Do not access validation examples or sealed data.

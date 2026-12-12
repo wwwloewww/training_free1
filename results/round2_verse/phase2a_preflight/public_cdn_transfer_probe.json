@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "error_type": "URLError",
+  "http_status": null,
+  "seconds": 0.88,
+  "source_reference": "docker.io/swerebench/sweb.eval.x86_64.aspp_1776_pelita-863:latest",
+  "official_blob_digest": "sha256:da4cb36f60e7624837ec4946a323111ea38e3d322751142863138dbe4c23ee50",
+  "official_blob_bytes": 592126112,
+  "range_bytes": 16777216,
+  "expected_range_sha256": "c835ea642b159033483337b4ed3a6ca77f091891b7050e1f6dd51d07dee9b21c",
+  "already_full_CLI_verified_archive_sha256": "d3d1eb8b437c5861782621ae67d1339229b54d2449619eb86d8d457e15881576",
+  "source_object_suffix": "round2_verse/phase2a/source-images-20261211/5792bf67dbc843ff41f9cfb5ad173f4c8d71c3a5b732489dc80167cef58e9ea9/image.oci.tar",
+  "source_blob_offset": 254358016,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "task_or_model_code_executed": false,
+  "source_layer_file_created": false,
+  "evidence": {
+    "sha256": "25492008b4d8dac4d8cd2278009e25ab5e79a5c6f5a3f2c32a7c5d41762b08d2",
+    "bytes": 1265,
+    "members": 4,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "readback_deleted": true
+  },
+  "run_id": "verse-phase2a-cdn-probe-20261212-v1",
+  "scope": "Optional trusted input-byte transport probe only; neither a model test nor an official grader acceptance test",
+  "direct_remote_CDN_path_accepted": false,
+  "existing_stream_to_OSS_path_kept": true
+}

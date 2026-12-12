@@ -1,0 +1,1963 @@
+{
+  "schema": "verse-phase2a-preflight-report/v1",
+  "status": "offline_preflight_complete_waiting_human_review",
+  "baseline_commit": "e7a1f8872f08aedd48e7584c666f1e04051fa947",
+  "upstream_repository": "https://github.com/wzekai/VERSE",
+  "upstream_commit": "d8ff0adab0cf82e13d7878f84ff84f823cb2f6c9",
+  "stage1b_v2_human_acceptance": {
+    "accepted": true,
+    "procedural_checks": "18/18",
+    "unknown_requests": 0,
+    "original_full_readback_archives": 478,
+    "explicit_substantial_meta_assets": "0/3",
+    "decision_branch": "B",
+    "stage1b_v3_repeated": false
+  },
+  "phase2a_model_api_calls": 0,
+  "phase2a_real_api_tokens": 0,
+  "synthetic_fixture_usage_is_real_API_usage": false,
+  "stage1c_authorized": false,
+  "verse_remote_api_authorized": false,
+  "stage1c_started": false,
+  "verse_model_smoke_started": false,
+  "evolution_started": false,
+  "runtime": {
+    "engine_user": {
+      "name": "verse_engine",
+      "uid": 20001,
+      "rootless_security_flag": true,
+      "uid_map": {
+        "gidmap": [
+          {
+            "container_id": 0,
+            "host_id": 20001,
+            "size": 1
+          },
+          {
+            "container_id": 1,
+            "host_id": 100000,
+            "size": 65536
+          }
+        ],
+        "uidmap": [
+          {
+            "container_id": 0,
+            "host_id": 20001,
+            "size": 1
+          },
+          {
+            "container_id": 1,
+            "host_id": 100000,
+            "size": 65536
+          }
+        ]
+      }
+    },
+    "oci_runtime": {
+      "name": "crun",
+      "package": "crun-1.14.3-2.al8.x86_64",
+      "path": "/usr/bin/crun",
+      "version": "crun version 1.14.3\ncommit: 1961d211ba98f532ea52d2e80f4c20359f241a98\nrundir: /checkpoint/binary/train_package/engine-runtime/crun\nspec: 1.0.0\n+SYSTEMD +SELINUX +APPARMOR +CAP +SECCOMP +EBPF +CRIU +YAJL"
+    },
+    "kernel": "4.19.91-009.ali4000.alios7.x86_64",
+    "readonly_empty_sys_tmpfs": true,
+    "passed": true,
+    "trusted_outer_bootstrap_required": true,
+    "nested_cgroups_supported": false,
+    "resource_enforcement": "Nebula12CPU24GiB allocation + CPU affinity + nproc ulimit",
+    "actor_host_proc_bind": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "user_requested_image_startup_check": {
+    "schema": "verse-user-requested-image-startup/v1",
+    "passed": true,
+    "scope": "one independently CLI-verified SWE image; not a claim about every task image",
+    "run_id": "verse-phase2a-image-startup-20261212-v1",
+    "task_id": "01a268dd7e065dae7a83beab45ddab52",
+    "cpu": 12,
+    "gpu": 0,
+    "instance_id": "python-markdown__markdown-1587",
+    "case_id": "3472e7ce1a5d4ff87633d150",
+    "image_reference": "swerebench/sweb.eval.x86_64.python-markdown_1776_markdown-1587:latest",
+    "image_cache": {
+      "sha256": "aee447705dbd73b2f24b2ff782eacfc2ad31956416d72d784e9fd20348a89557",
+      "bytes": 1231892480,
+      "image_id": "sha256:ced47590c38905c40966cc71b7be38596c132e196b35ae48abfc314903fb6052",
+      "object_suffix": "round2_verse/phase2a/source-images-20261211/bd7e805865f438f9f958f0a507726e51866d64c775792434623e1ea2144557fd/image.oci.tar",
+      "archive_format": "oci-archive",
+      "case_id": "3472e7ce1a5d4ff87633d150",
+      "reused_independently_cli_verified_source_archive": true,
+      "remote_whole_source_sha_checked_before_load": true,
+      "remote_imported_configuration_id_verified": true,
+      "no_format_conversion": true
+    },
+    "native_interactive_environment_probe": {
+      "start": true,
+      "execute": true,
+      "blank_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_commit_count_one_and_no_remotes": true,
+      "closed_before_official_grader": true,
+      "model_api_calls": 0
+    },
+    "official_grader_result": {
+      "case_id": "3472e7ce1a5d4ff87633d150",
+      "domain": "swe",
+      "role": "train",
+      "instance_id": "python-markdown__markdown-1587",
+      "image_id": "sha256:ced47590c38905c40966cc71b7be38596c132e196b35ae48abfc314903fb6052",
+      "model_api_calls": 0,
+      "api_tokens": 0,
+      "source_sha256": "8e78c8f2cf1ee87f798480e2c42f83ba2973ac9b3c57d48ba58920280c7941c7",
+      "controls": [
+        {
+          "name": "baseline",
+          "verdict": 0,
+          "parsed_test_status_count": 118,
+          "summary_counts": {
+            "failed": 1,
+            "passed": 117
+          },
+          "log_sha256": "927c97bf5de7f7e9abee8f09a63dd97c28bdc38779cba75ee133221128c49c0e"
+        },
+        {
+          "name": "reference1",
+          "verdict": 1,
+          "parsed_test_status_count": 118,
+          "summary_counts": {
+            "passed": 118
+          },
+          "log_sha256": "fbbb1baed53bf226881515fac042828b4806e08789409a1a70cb296bbd60f6b2"
+        },
+        {
+          "name": "reference2",
+          "verdict": 1,
+          "parsed_test_status_count": 118,
+          "summary_counts": {
+            "passed": 118
+          },
+          "log_sha256": "b43e786fa758647566669758403bfc5fe3113557f38739413a6a8f6d58830057"
+        }
+      ],
+      "passed": true,
+      "native_interactive_environment_probe": {
+        "start": true,
+        "execute": true,
+        "blank_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_commit_count_one_and_no_remotes": true,
+        "closed_before_official_grader": true,
+        "model_api_calls": 0
+      },
+      "determinate_official_grader_observed": true,
+      "original_grader_source_sha256": "d412b31c0b0a2c8a9ece59bf6aa145196c84ec995814507f31e8467d6e945ec0",
+      "wall_seconds": 124.70222300291061
+    },
+    "rootless_engine": {
+      "name": "verse_engine",
+      "uid": 20001,
+      "rootless_security_flag": true,
+      "uid_map": {
+        "gidmap": [
+          {
+            "container_id": 0,
+            "host_id": 20001,
+            "size": 1
+          },
+          {
+            "container_id": 1,
+            "host_id": 100000,
+            "size": 65536
+          }
+        ],
+        "uidmap": [
+          {
+            "container_id": 0,
+            "host_id": 20001,
+            "size": 1
+          },
+          {
+            "container_id": 1,
+            "host_id": 100000,
+            "size": 65536
+          }
+        ]
+      }
+    },
+    "oci_runtime": {
+      "name": "crun",
+      "package": "crun-1.14.3-2.al8.x86_64"
+    },
+    "kernel": "4.19.91-009.ali4000.alios7.x86_64",
+    "full_worker_archive": {
+      "sha256": "e061fc3d50aaf44eec55444bfc53e01712a250dd4b4ba8ed6792d7b04a19ffc1",
+      "bytes": 185985041,
+      "members": 4417,
+      "oss_cli_full_readback_verified": true,
+      "all_member_sha256_verified": true,
+      "readback_deleted": true
+    },
+    "per_case_archive": {
+      "case_id": "3472e7ce1a5d4ff87633d150",
+      "object_suffix": "round2_verse/phase2a/verse-phase2a-image-startup-20261212-v1/cases/3472e7ce1a5d4ff87633d150/evidence.tar.gz",
+      "source_sha256": "8e78c8f2cf1ee87f798480e2c42f83ba2973ac9b3c57d48ba58920280c7941c7",
+      "sha256": "a9f016a79e73470bbf94f8fd60353a7b3520a3d034f34d55148e02c14ca72a73",
+      "bytes": 12910,
+      "members": 13,
+      "archive_generated_in_memory": true,
+      "scratch_archive_bytes_written": 0,
+      "oss_cli_full_readback_verified": true,
+      "all_member_sha256_verified": true,
+      "local_archive_deleted": true,
+      "verified_unix": 1797056485.808434
+    },
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "checked_unix": 1797056554.409844
+  },
+  "unit_tests": {
+    "passed": true,
+    "tests_run": 51,
+    "failures": 0,
+    "errors": 0,
+    "classes": {
+      "AccountingTelemetry": 2,
+      "AdditionalBoundaries": 4,
+      "Assets": 9,
+      "CompleteSourceTreeIdentity": 1,
+      "Contract": 15,
+      "DirectOptimizerRuntime": 1,
+      "Metering": 7,
+      "OfficialGraderNoiseBoundary": 2,
+      "PatchedUpstream": 6,
+      "ProviderAuthorization": 2,
+      "ScratchIndependentArchive": 1,
+      "SymlinkBoundary": 1
+    }
+  },
+  "four_touchpoints": {
+    "executor_transport_routed_to_role_broker": true,
+    "messages_plain_text_chat_contract": true,
+    "bedrock_retry_role_budget_boundaries": true,
+    "CPU_API_only_configuration_and_equal_future_envelopes": true
+  },
+  "compatibility": {
+    "fixed_original_pool": 362,
+    "covered": 362,
+    "unresolved": 0,
+    "qualified": 126,
+    "excluded": 236,
+    "bounded_source_recovery_cases": 36,
+    "full_coverage": true,
+    "by_domain": {
+      "swe": {
+        "covered": 160,
+        "qualified": 110,
+        "excluded": 50,
+        "static_excluded": 0,
+        "by_role": {
+          "train": {
+            "covered": 110,
+            "qualified": 73,
+            "excluded": 37
+          },
+          "val": {
+            "covered": 50,
+            "qualified": 37,
+            "excluded": 13
+          }
+        }
+      },
+      "tb": {
+        "covered": 202,
+        "qualified": 16,
+        "excluded": 186,
+        "static_excluded": 30,
+        "by_role": {
+          "train": {
+            "covered": 104,
+            "qualified": 13,
+            "excluded": 91
+          },
+          "val": {
+            "covered": 98,
+            "qualified": 3,
+            "excluded": 95
+          }
+        }
+      }
+    },
+    "missing_evidence": [],
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "compatibility_outcomes_sha256": "c295c70e101043b78e98198e683c1925735d07760c999591fc56fc1d75443e14",
+  "dual_rail": {
+    "actual_rootless_podman_crun_containers": true,
+    "role_socket_loopback_bridge_synthetic_requests": 3,
+    "paid_provider_calls": 0,
+    "g_and_h_role_model_rejections_before_provider": true,
+    "network_none": true,
+    "separate_pid_namespaces": true,
+    "optimizer_alive_during_both_executor_runs": true,
+    "disjoint_role_mounts": true,
+    "g_loaded_only_in_optimizer_process": true,
+    "upstream_evolution_auto_registry_not_loaded_in_g": true,
+    "unchanged_hooks_runtime_sha256": "922ade86ffed5b374531f28dff6d642b48e0371bdc2a122c1003c11f349ef96d",
+    "no_shared_python_module_cache": true,
+    "two_target_starts_match_full_s0_tree_and_modes": true,
+    "g_file_sha256": "5b9b2de4e065ea2556a7520931027bcdc63f6c7917cd47a04036c726b60db058",
+    "s0_tree_sha256": "5ae2fde56278e797f1a110a2b91afb8f49ed10432663f304f0fb5dc58fcf1d1f",
+    "g_protected_paths_absent": {
+      "/tests": true,
+      "/domains": true,
+      "/vault": true,
+      "/grader": true,
+      "/proxy": true,
+      "/workspace/s0": true,
+      "/excluded_tasks.json": true,
+      "/code/verse/runtime/swe_judge.py": true,
+      "/code/api_runtime.py": true,
+      "/code/broker.py": true
+    },
+    "trusted_code_read_only": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "scope": "Architecture test loads real audited upstream Hooks; no task/model episode, benchmark solve or evolution is executed."
+  },
+  "seed_wisdom": {
+    "exact_files": [
+      "seed_wisdom/prompt.md",
+      "seed_wisdom/search.md"
+    ],
+    "verbatim_text": {
+      "prompt.md": "## Experiment strategy (spend your budget where the answer is uncertain)\n1. fix_probe is your highest-value tool: BEFORE submitting, draft your edits and fix_probe them on 2-3 tasks you predict they fix. Historical predicted-fix hit rates without testing are 0-16% — a verified draft is the single biggest upgrade you can make to a proposal. Iterate: 0 flips -> revise -> probe again, but AT MOST twice; then submit your best change-set regardless. A refuted probe downgrades specific predicted_fixes, it does not veto the proposal — probes test 1-3 noisy tasks, and probe-refuted proposals have measured best-of-arm on the full validation sweep. NEVER end an episode without submitting: an unsubmitted episode scores zero and wastes the whole round. Evidence attaches to the EXACT change-set probed: submit the same edits your last successful probe tested (byte-identical), or the verification does not carry over to your submission.\n2. The report's Attribute layer (when present) already carries EXECUTED minimal cores with an omission/commission classification and a failure-mode ledger — route on it: OMISSION modes need the harness to teach the missing behavior (draft the edit, validate with fix_probe); COMMISSION modes need the causal step banned or replaced (validate the replacement with substitute). Attack the largest ALIVE/GROWING ledger modes first; do not re-attack EXTINCT ones.\n3. ablate PASSING trajectories to prove which winning behaviors are load-bearing, then distill exactly those into skills (successes live in trajectories/ too).\n4. Do NOT spend budget re-confirming what is already near-certain (replaying a deterministic failure, ablating single steps of failed traces: these almost never flip). Verification tells you WHERE to be confident, not to shrink your ambition: propose the full set of edits the evidence supports.\n\n## Code-edit discipline (you have fix_probe — use it)\nCode edits are high-variance: one wrong after_tool can truncate every observation; one\nright sanitize mechanically kills a whole failure class. NEVER submit a hooks.py change\nwithout a fix_probe run on it: the probe mounts your draft code on real episodes and\nreturns per-hook call counts and exception tracebacks alongside the flip results. A\n0-flip, 0-exception probe means your code ran clean but changed nothing that matters —\nrevise the mechanism, not just the syntax.\n",
+      "search.md": "## Your lens this round\nAttack OMISSION failures: cases where the executor never produced the needed behavior (missing exploration, missing verification, missing fix). Teach the missing behavior at the right layer.\n---\n## Your lens this round\nAttack COMMISSION failures: cases where a specific wrong action sank the episode (bad edits, destructive commands, wrong submit timing). Ban or replace the causal action at the right layer.\n---\n## Your lens this round\nAttack MECHANICAL failure modes: tool-call formatting, observation noise/truncation, context bloat, error messages the model misreads. Prefer the executable code layer (harness_code/hooks.py) when available — these modes are exactly what instructions cannot reliably fix.\n"
+    },
+    "actual_factory_evidence": "seed_wisdom/seed_wisdom_evidence.json"
+  },
+  "preferred_far_domain": "imo_grading",
+  "domain_adapter_status": "interface specification; no sealed data or grading execution",
+  "controls": "control_start_spec.json",
+  "ABC_schema": "abc.schema.json",
+  "ABC_review_spec": "abc_manifest_spec.json",
+  "historical_integrity": {
+    "archive_full_readback": {
+      "historical_archive_count": 577,
+      "whole_archive_bytes": 43939648347,
+      "all_prior_sha256_match": true,
+      "all_full_oss_cli_readbacks_verified": true,
+      "archive_members_not_extracted": true,
+      "local_temporary_copies_deleted": true,
+      "receipt_file_sha256": "07ea5ca341a6ed4678b501c2b91e9f6d7467a087d59f3e31299cd8e693143dd8",
+      "completed_unix": 1796994658.278982
+    },
+    "object_and_git_metadata_check": {
+      "baseline_commit": "e7a1f8872f08aedd48e7584c666f1e04051fa947",
+      "historical_object_count": 12509,
+      "all_old_object_last_modified_size_storage_class_etag_unchanged": true,
+      "old_object_metadata_sha256": "549f70b197136314de7de9ddfaa902115014023fdedc12a71d80ee3de836941c",
+      "current_old_object_metadata_sha256": "549f70b197136314de7de9ddfaa902115014023fdedc12a71d80ee3de836941c",
+      "historical_git_file_count": 396,
+      "all_old_git_bytes_unchanged_except_append_only_log": true,
+      "new_objects_only_in_phase2a_prefix": true,
+      "new_object_count": 651,
+      "checked_unix": 1797091932.702513,
+      "model_api_calls": 0,
+      "api_tokens": 0
+    },
+    "final_metadata_recheck_required_before_push": false,
+    "final_metadata_check_after_delivery_archive_sha256": "a8562f88b4c2a3a663a612a8e781fabdcf2f03763202d97859a63c3459418b4f"
+  },
+  "delivery_archive": {
+    "object_suffix": "round2_verse/phase2a/delivery-20261213-v1/evidence.tar.gz",
+    "sha256": "a8562f88b4c2a3a663a612a8e781fabdcf2f03763202d97859a63c3459418b4f",
+    "bytes": 3430500,
+    "members": 3515,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "local_archive_deleted": true,
+    "contains_code_light_evidence_only": true,
+    "final_report_and_post_upload_history_audit_published_in_git_separately": true,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "local_storage_cleanup": {
+    "schema": "phase2a-local-storage-cleanup/v1",
+    "checked_unix": 1797091926.74145,
+    "source_delivery_archive_sha256": "a8562f88b4c2a3a663a612a8e781fabdcf2f03763202d97859a63c3459418b4f",
+    "worker_log_cleanup": {
+      "removed_files": 1511,
+      "removed_bytes": 19541610,
+      "receipts": [
+        {
+          "receipt": "worker-log-cleanup-1797090980753433000.json",
+          "sha256": "6536ada9107c26c847b2aac2710e9d5005c6d2cd5fdd57c8d9b0102ba6dad082",
+          "files": 9,
+          "bytes": 26324
+        },
+        {
+          "receipt": "worker-log-cleanup-1797090873484027000.json",
+          "sha256": "7a0419269fb103ba56d6471d50050675046d07db130aa3dfb825fb7105761dfe",
+          "files": 15,
+          "bytes": 104534
+        },
+        {
+          "receipt": "worker-log-cleanup-1797067505756025000.json",
+          "sha256": "d8b21958768bbd1e4a874816e72dbbb615cb05a03004f955c7ee6611fc6ba15f",
+          "files": 115,
+          "bytes": 1104533
+        },
+        {
+          "receipt": "worker-log-cleanup-1797088482699460000.json",
+          "sha256": "dc4758038f12f90521ef2ce400dc0d58fee6ec7eea3ff19d3d5883e09ac9cdb9",
+          "files": 15,
+          "bytes": 68737
+        },
+        {
+          "receipt": "worker-log-cleanup-1797077532592405000.json",
+          "sha256": "1627ba3355c984f6f6d11d80836b509bdb087b5d8f3d6bb4b3defb4d0efdd7e3",
+          "files": 21,
+          "bytes": 196711
+        },
+        {
+          "receipt": "worker-log-cleanup-1797034843138306000.json",
+          "sha256": "0f3689d580a244f7d9bd020c03195a57bd695b0e451287e003ab72afea5f9610",
+          "files": 21,
+          "bytes": 143504
+        },
+        {
+          "receipt": "worker-log-cleanup-1797029054381762000.json",
+          "sha256": "a9ddeb936ddbcd521a6463f4e2a79bd5799ad599c7bb85b72c12e185d0b14019",
+          "files": 19,
+          "bytes": 228913
+        },
+        {
+          "receipt": "worker-log-cleanup-1797089648229321000.json",
+          "sha256": "4e94244ccf200473606bbfa3ae08e75f64c3a4f99a8274de67b03cc4622ba546",
+          "files": 9,
+          "bytes": 37639
+        },
+        {
+          "receipt": "worker-log-cleanup-1797056554612802000.json",
+          "sha256": "4049a84d8a3696385b4bbf8f9587844f0d3bfe0aeb03c8ca067c98732b3ceb76",
+          "files": 9,
+          "bytes": 89582
+        },
+        {
+          "receipt": "worker-log-cleanup-1797081772630440000.json",
+          "sha256": "82ffa29698637a9fd476ca9779c119b51974860d16d775f6cf143fb0608df7fd",
+          "files": 21,
+          "bytes": 126913
+        },
+        {
+          "receipt": "worker-log-cleanup-1797086152717169000.json",
+          "sha256": "6c8301366bf884c49bd2733ede5d1951109d972923df2da0d4b77c4408119236",
+          "files": 9,
+          "bytes": 26848
+        },
+        {
+          "receipt": "worker-log-cleanup-1797061164415368000.json",
+          "sha256": "80cf7039fdbe6e7140aedc83627ec2abac9bb1f62e45d0771dbf42fad3bf0514",
+          "files": 0,
+          "bytes": 0
+        },
+        {
+          "receipt": "worker-log-cleanup-1797085341264713000.json",
+          "sha256": "e4adcd551e7aca84bde348ac4ba37d0463162c7014ae70970fa9c2cb416943f5",
+          "files": 21,
+          "bytes": 93663
+        },
+        {
+          "receipt": "worker-log-cleanup-1797070990009332000.json",
+          "sha256": "8c3124b57a6b082d33187c133722a0ef5724448aadc5a09e77970341d35ee853",
+          "files": 0,
+          "bytes": 0
+        },
+        {
+          "receipt": "worker-log-cleanup-1797061336271930000.json",
+          "sha256": "03b804e5bc570a82022823efc1e894dc8da937fa6798439c736461e586453c37",
+          "files": 15,
+          "bytes": 99185
+        },
+        {
+          "receipt": "worker-log-cleanup-1797070132128040000.json",
+          "sha256": "53fbff225625cd11564f8d40008e3e55671a93143f3379cc68739c7814c46e94",
+          "files": 133,
+          "bytes": 1850360
+        },
+        {
+          "receipt": "worker-log-cleanup-1797071301658246000.json",
+          "sha256": "d7f0659dd7990c0ae36869285f10f5481122145615f42fcd4c70e17019280d15",
+          "files": 19,
+          "bytes": 93680
+        },
+        {
+          "receipt": "worker-log-cleanup-1797091814362968000.json",
+          "sha256": "c11048869c752c8f9e42dda473bfb6a8199d788586c0cf06983f05fb1b9bcd5a",
+          "files": 9,
+          "bytes": 28896
+        },
+        {
+          "receipt": "worker-log-cleanup-1797077327859174000.json",
+          "sha256": "af0e85ad75a24ed0f1ed65f581121914af44d6fb0696cdea3ce907fa3d9c2564",
+          "files": 187,
+          "bytes": 4131177
+        },
+        {
+          "receipt": "worker-log-cleanup-1797069660011712000.json",
+          "sha256": "526470c716c205aa59fc6cf4955985127ebf31b918558c01ed1fd95a311081e1",
+          "files": 143,
+          "bytes": 4720074
+        },
+        {
+          "receipt": "worker-log-cleanup-1797087547341346000.json",
+          "sha256": "6ea60a7b9ab5f7027c9e8cf58ded2d4684207297c6ea44ec2399c3fdfb0990c7",
+          "files": 9,
+          "bytes": 40145
+        },
+        {
+          "receipt": "worker-log-cleanup-1797026165478192000.json",
+          "sha256": "2fe4c468627f2af91b712ad8db2114e7a0107d0c3a25ee004fa6259eb1f89d84",
+          "files": 703,
+          "bytes": 6286238
+        },
+        {
+          "receipt": "worker-log-cleanup-1797074955620401000.json",
+          "sha256": "8dc834efdc0fe74bd14994b0a01e3244bcd30482a1cad3176d36a9e32892a986",
+          "files": 9,
+          "bytes": 43954
+        }
+      ]
+    },
+    "coordinator_and_transfer_log_cleanup": {
+      "removed_files": 512,
+      "removed_bytes": 7624252,
+      "receipts": [
+        {
+          "receipt": "delivery-log-cleanup-1797091877086642000.json",
+          "sha256": "44a79ac5459a119e22fa665fcdc24fc5dd1314f12c90c295af2521b480f6aca0",
+          "files": 512,
+          "bytes": 7624252
+        }
+      ]
+    },
+    "all_archived_log_copies_removed": true,
+    "historical_files_touched": false,
+    "retained": "source code, lightweight results and private recovery metadata",
+    "final_scan": {
+      "checked_unix": 1797091926.74112,
+      "scope": "whole project excluding Git metadata, dependency environments and interpreter/test caches",
+      "scanned_files": 11899,
+      "bytes": 113766250,
+      "payload_suffix_matches": [],
+      "files_over_1MiB": [
+        {
+          "path": "work/round2_verse/phase2a/historical_oss_before.txt",
+          "bytes": 2892638
+        },
+        {
+          "path": "work/round2_verse/phase2a/historical_oss_current.txt",
+          "bytes": 2897706
+        }
+      ],
+      "models_or_images_executed_locally": false,
+      "model_api_calls": 0,
+      "api_tokens": 0,
+      "final_cleanup_recheck_still_required": false
+    },
+    "final_scan_receipt_sha256": "d6eb2d0b1c78cb65ae2c313092f92e3ca52a85ad10922acd14af146a93b6f194",
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "source_transport_closure": {
+    "schema": "phase2a-source-transport-closure/v1",
+    "closed_unix": 1797090847.278253,
+    "fixed_SWE_source_tasks": 160,
+    "all_started_transfer_sessions_exited": true,
+    "scoped_host_process_check_found_active_source_transfers": false,
+    "all_acquisition_intents_have_verified_or_failed_receipt": true,
+    "state_counts": {
+      "whole_CLI_verified": 134,
+      "technical_source_failure": 26
+    },
+    "maximum_transport_recoveries": 2,
+    "retry_allowance_is_cap_not_required_spend": true,
+    "further_source_transfer_sweeps_started": false,
+    "qualification_pool_frozen_by_this_file": false,
+    "qualification_requires_official_controls_and_separate_final_freeze": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "rows": [
+      {
+        "case_id": "452e09faa6b943852bea5e04",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "whole_CLI_verified",
+        "image_sha256": "3e4f1f8146cee8d63734b83709d9165c36f4790efb067f7cd44cad131044bcc1",
+        "receipt_sha256": "ebcc660538615aa4bc6bdf0e1e0f1645dbe9860b389dab42a17ebbbc7a87d0d7"
+      },
+      {
+        "case_id": "c178650f736905c92fd19417",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "081414f339994a8440f14ebf0158ed0cd5980366833cc45eeee8563bddf3324c",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "7de859f4845be4d8d5819a79",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "35b4fdf5d32124339259205033c90d2287187c22fbadae3750cf936544d3898b",
+        "receipt_sha256": "c3b802d040bb839b2a10fa96b8345dbf841ff1d056db14aa3b07bb3f7cb44046"
+      },
+      {
+        "case_id": "e90ce780bc3b9841b15eaac3",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "157e179b7a384904eede0433889871f695c716daab6b55191ae381edc5e5ccff",
+        "receipt_sha256": "e86fbe3f80f30c3a2047a9ded12ed259b120a5fa1d3c3e49031cd5fd594dfbbf"
+      },
+      {
+        "case_id": "c97d8e37f73b1f68b33c8d10",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b646880c7689f25d125cd08ea3ea910f1a632c8a20619daa45a6682e1f0eae7d",
+        "receipt_sha256": "ccd854d9f52e53c526e0f1352c1076bdd34fd1d08823a01fa9ea246a9caf15fd"
+      },
+      {
+        "case_id": "0c1ad1733ba17950571ad57f",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e4d4242fc31df2a9b3a45f59c8e1327dcb9c6ce223523f33d50635431fb2a7f6",
+        "receipt_sha256": "c80ea96553a13fe1ffd6a5e00c3dfe7387d778a9ccc1a35578759e7d39aed47f"
+      },
+      {
+        "case_id": "1e1376b672cdbe068be7c936",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "9a5568752a6603cd88604891882b0bc24c0bc6af77701925428395b3b87061a0",
+        "receipt_sha256": "b42f3146ad0a93f427817846d16f8526a8d974714d575644f0914b2d8da1584e"
+      },
+      {
+        "case_id": "253253dc3a09b81e6906c3dc",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "ce2330b5e6459b0d8f52d5afd6a9845b192f3397fc52f126ed7b48dac7104289",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "8c2d9448255dcc8cf95abe22",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "15a83b3605983aacada0258aec79f8a1524c9972c92de9d3937cb6b735336aa6",
+        "receipt_sha256": "c547edf25021abc222c702c31cbc6b6ef2f4ca20a9852b380778b9acc038cbc6"
+      },
+      {
+        "case_id": "be8c80ba4f6d1918a0741d90",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "7d8b7982979cd46a8a446f147408cda546e89a72efddfdf65cc88483bd1989c7",
+        "receipt_sha256": "f70445ca8d14bd324c4d1de08a04850aa15854df7c946ecc05be0233603a2a83"
+      },
+      {
+        "case_id": "b6cc4724583a173b4be63287",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "6486afee26ee904d56b745396d8ffb5d4bd326ae92a34d5fe091d00a19acf369",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "ac9dc758cd86e8ba512a45e6",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "c09874baccde599d474d360da00b4d6d084e4a618c373fb821bf1930b342048c",
+        "receipt_sha256": "dd90a0526b73e90c5ee3b1db10482c9ee2125d32a800549aa769d143e3a2563e"
+      },
+      {
+        "case_id": "066672238789bc966d3f02e1",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "a674c9a2ba20d55ad95844e78fd4030f4caaa87b2670580add068fa984fdb8fa",
+        "receipt_sha256": "7e13cd7b1bdc4872589810b835dc2b8637778b5da594d984257846627c74322a"
+      },
+      {
+        "case_id": "045f8743ddf1a80fc7442be3",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e2f5fbb2b63fc5ee8b420b3f90bd5bc5021c87a9269eb165d6946d90773d836d",
+        "receipt_sha256": "277ce282e82d7119f782ada0e71331eb4136b44ee301dd4abfca8ea888a2beb5"
+      },
+      {
+        "case_id": "a346033f20772cd636d7ae77",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e63fb41e76c8b42993dcb1466902e1357b990cce9d4da359218c2367f62b4167",
+        "receipt_sha256": "26138d4046072c59fc4ea6a6aae6d3891d2c8abfdce7a6fe58119a379c34b130"
+      },
+      {
+        "case_id": "1a3853ca6fe332a7580de1ea",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "50960ea934c6ea9475f8fa808a2e9c50e83a98417056bb4de6ae895d5287112a",
+        "receipt_sha256": "0b89818fe58af6dd7e2d68ed8418d7a8100fd927f8df9d2350b220b3673bb4e9"
+      },
+      {
+        "case_id": "bcd698629565a5d5257164d7",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "93f22a5eb2acc70831467ab18c706dc53ff70558b37a861541a86f34e908191f",
+        "receipt_sha256": "ca73cb6571a8e2775f1be8b94b2c681cec9bf30e1f743cf21cfc5eca1447f8f2"
+      },
+      {
+        "case_id": "fd8a11f64b0de93318e077de",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "4a536c9fcf1a716148d98ed03e332627ac0a935dd2db1df515b80a81cfea0ba3",
+        "receipt_sha256": "ed8b61614049b0ba89747791f9f986cdbe1a8cebcb6ea2221221f53b48fecb80"
+      },
+      {
+        "case_id": "eb1336c45f412920601e223d",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b7703004d8b5ba14712578bc9d24decf9791c4383b1abfde9aa422c195853c1c",
+        "receipt_sha256": "b5b3eb58a47ac4cae0c7ac69c2fa60c435eb6dda475abf841e28fab994a046fd"
+      },
+      {
+        "case_id": "2b5727e119d7864cb5c722a2",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "3a5d0e4c28f519dc42cb4b1362f2d764babfb4e4200616eae921ab2fcb328b21",
+        "receipt_sha256": "19824473fe86329802a7e10dc1737285d06e6e6171b07951fa79b9d9dd216de2"
+      },
+      {
+        "case_id": "4eee40089704becdf1239b9c",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "4b610c9d8ab0d01eda11212fdb140194f07286e1cb2e7b2a57421d274d61df94",
+        "receipt_sha256": "25bf624fcb132b3be1c3fcc40a2a57ffe50d34f54e6285e0245a53abfbe18ad1"
+      },
+      {
+        "case_id": "a2a6c500a83786d8ba21c215",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "45f2f7b7328ca661042779c6f6d1362ebc31d3238d6ec67f515b0e0af375164b",
+        "receipt_sha256": "539052cc194bd7a59c39a66c572621f743e5d14f05fea48e1a15ecc2c3f3ecae"
+      },
+      {
+        "case_id": "ad8ac2726ed69417aee4021f",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "f0cc1f64c1211ba20073ded620f2fccdd62f52360188154526b840809ae4b59c",
+        "receipt_sha256": "b4b0a5d591fdb3987f879dd16136eff6e9736470d9ff7199a77e0cf18e2451c9"
+      },
+      {
+        "case_id": "9408e5a54389cb45e49d24ae",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b5ddcb3224b0f933a9605244b4fe59d3fabae43704064ae4ca7b2a88b7407ea0",
+        "receipt_sha256": "e4c92784c6b895bce64c330a7769cf3c7df20b8404aefb82f8e411120607c488"
+      },
+      {
+        "case_id": "e3d6a9ef4875397fded0c72f",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "f8ad38ba24af7c920e23e5bb813e9465534774438a2dcdea836ebeaaf97aa8c2",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "bf76d1eea94dd43e9acc5473",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "whole_CLI_verified",
+        "image_sha256": "dea0dfeec1f1e44209a76689d3615da672766e0b8a1e624e04f8a2852f9ee84c",
+        "receipt_sha256": "d860ce782f63337955f09a4760d47a3ffde8ea66f5dea62e923195ed0374832f"
+      },
+      {
+        "case_id": "2c8b88382278d371ceeee4f6",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "cb0dd63c6f9366d4d3fc71ca445626a1d503dea443cbd7f14dd1674ad342f4db",
+        "receipt_sha256": "65f3fed058cd85347276ee4f97b8ed32b473d14e0f0e798c66aeac519a32ee63"
+      },
+      {
+        "case_id": "c07d887b4dc940b0779020a8",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "c9e67e8b887262c54f06495479c944c846b1c00245234113f7bf1e66be0bb10d",
+        "receipt_sha256": "ea9f6b8d04054bfe131b24bc581d6b05abe87f4f5b778986bf127494ecde3d84"
+      },
+      {
+        "case_id": "23b9c02af110457f46cf3a39",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "cddc1aa7c2c10e72b810eabd42117ab1292cd678c6ec252f1c8140b2a8e4f0b9",
+        "receipt_sha256": "194dbd318f50db286fa40e808916acea37e2bb92fa2116697a065c612d82f18c"
+      },
+      {
+        "case_id": "02a5faeb1b47a7aca9ddd001",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "8b2b7e64a301039c03f4735e135216ed26a4dd4a023bf82bf5ef27089b4f03e7",
+        "receipt_sha256": "4227e7be69699529b6e50bcf1650b468cce3d4d7da088715113bc7e8ee49d559"
+      },
+      {
+        "case_id": "4ca2b37063d52bf84f5a561e",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d3d1eb8b437c5861782621ae67d1339229b54d2449619eb86d8d457e15881576",
+        "receipt_sha256": "b2e94cc8a9be2bf07435b28da29f565d53036b7d3390a74c6b951dea573f8db7"
+      },
+      {
+        "case_id": "4463174faf1f2f620d565c4e",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "6686d893378c1523fa448dced11b7bdb509ec2f035d67abb83c52ccb35daf4a9",
+        "receipt_sha256": "9f8885f0eb5e00da1514463d555f68a893a1903ea8c3407f69d521bb4d31578b"
+      },
+      {
+        "case_id": "108076e0884b8330a9b0574a",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "4987a8b2b95f9d9ab0f127df1568ab2a2f2eec51808594831c7b7527ab49de9e",
+        "receipt_sha256": "94deb08993a0557d0505b7170741585e32a5689c08e122bd651fee0a98392760"
+      },
+      {
+        "case_id": "d88e34d1d670598cda224b1e",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "b683b923c41e1ac1a84000fe4408e3b76a090b64c1458b19a315b4f312dfcafd",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "8e0c77bb77b17a8a5936268e",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "7d30539e2c412746c4106cd6aaf7aa2002dc510d3234a8c32b1925f74a2963cf",
+        "receipt_sha256": "95c5557117fe274db447ea32555a81505601d60bb4f7704f2a57ece7c835b122"
+      },
+      {
+        "case_id": "e4e63a31521585d0d3b4e668",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "2375cc7b146d9973e3ad0188ecce13883230a6c2b9829f37b306d573961631ce",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "e5de5c7fea2867bf6971ee04",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "fd68ce91abd7a4357e601657b74fa93ccb0509a9ab94d27f5ba8da8029155194",
+        "receipt_sha256": "f91c834146f21a6fd98c54602e8af4bd932a7d5a62cd9e3f135604cb74ce768a"
+      },
+      {
+        "case_id": "50049ad7e19088ff8f9ed154",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "1b903e08114741a47bef43f0f0c73be1052ef26d87f0461cd7509103c810c7f2",
+        "receipt_sha256": "ef74932a9597f72eb78e5be3d9094000cb4ed3c77150ed1bbf5f7c7fad87108f"
+      },
+      {
+        "case_id": "a92a0020892b9e496535efd2",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "faf29c24f093645020342da53b9809ed25cbff3b3513900a73efb93d10930429",
+        "receipt_sha256": "cf82c580607e3ca646d0d153abee40778fc9eb32a0fb09a8d55a099ca8bece11"
+      },
+      {
+        "case_id": "1f313bbda1b2c495e285403e",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "45c9563121c189aab57cedb31c6c732c76710dc65a430fbc93686cfdad043802",
+        "receipt_sha256": "374fe915db81b944e11bda24ced5263ce0c10b0929f7d5ee484ef618145c2afe"
+      },
+      {
+        "case_id": "4ffcf21a59bb7a227cd41eeb",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "40ab02dd8a41cd8a3aeac4294653e1d40c60f3c39dbffe28e989a073b670c35c",
+        "receipt_sha256": "b75badfa40717545d5c620ec1479ff6f8a8d27cb64505b4fdde018a6bab9119f"
+      },
+      {
+        "case_id": "32dc7db7d21ff177adc3732f",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "6e67703c2ecb01b1baa85a06da33ef14033a35645adf00987f71ed7102f82abd",
+        "receipt_sha256": "57e738047025b420fed3715e8ab77af63465e229758f7af5528d17eb15560da9"
+      },
+      {
+        "case_id": "c1ff4d4f491c11a6c5107d34",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "dac9ad625f65bc09c0224aa06613bef15c9c348f2fd3bfef77a891fb01004006",
+        "receipt_sha256": "3d0071b0ed2ceb51aff5a02c0ed5315b736139518aa4349ee0a8cd4740b65f43"
+      },
+      {
+        "case_id": "b474ee3906b74a5691aade9b",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "0c91ece9eac557155af1db793293d348140e673f323dc623a2d25450c4aac741",
+        "receipt_sha256": "fdf40d0e0b5981c79e4e3b8737ebe192bc461153983897aedae3464b8a4c02d0"
+      },
+      {
+        "case_id": "6143b6eaac488006e0d37088",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "18edfaaebf4fa92de390e0ad2f7bf12d62aa0b8d72d852bcabf1cf03e7d038a7",
+        "receipt_sha256": "ba5af6128a9b546bb9494a66e85d49fa4e300025e5b181be025c1b300ff3e1be"
+      },
+      {
+        "case_id": "2584ff68f0bd55c0ffe657bd",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "f3c9330750036a72fe1a04cd6dacc67c3f46041d2249117271229f2973c1069e",
+        "receipt_sha256": "2bac2365b3ed032a49373de1afeb5bab88af6888eb5860f9398df1ba59225c27"
+      },
+      {
+        "case_id": "91dd9292b85908cb74c2e8bd",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "7223ec694b27c19da5153e64f48974fc0f64ad1d0f7e2d4d42250cfcfc0cf9e5",
+        "receipt_sha256": "79ae98ec249fec8ca5cbd3c0afa2da7a608dbbc2d791d73e3fed1f12234259f3"
+      },
+      {
+        "case_id": "5d9026536722982f1b08d2df",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "f50915ff4e6ad77d97ea5a4b382bc27ce3cfdf8e1b0541b7a8e249fccbb22f2b",
+        "receipt_sha256": "79afa881140efcbbb4b829f12234767acbe809c94bc539774f9167187d106a20"
+      },
+      {
+        "case_id": "51abfb54a4acb73551713646",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "3c739224d17f9bddee256ebf1036af44fabf67a42d11ee6f20998b35ffce4dce",
+        "receipt_sha256": "d48d4030e25e7d848361ee8a0397df9897a3fd5f15322ac9dc3d05392a2862d2"
+      },
+      {
+        "case_id": "bd0a3ccdb00eb7c7dce85058",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "575f5ce7064bebc9e3e9af1227c257aff1ae7d7b4b847bee51c6e1fb1e2faf2b",
+        "receipt_sha256": "6e2a1d85261486a4e40b5fddaefb5b1c8061756332dcd2beb5662e18fa8d5ade"
+      },
+      {
+        "case_id": "b82ef5830e645946a0047077",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "c13929402667c59217344bb2fbbc84234cf654a26a85b4cdfdc955b69e3477aa",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "7fce0d333c730cbea2136f45",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "7bb062b0cf133ab661746e22c0a1cf8577362ceb1ccc93409c19e6fa0bc14ade",
+        "receipt_sha256": "cc2f3ae421eb176b16cba7610ff6dd7684c71b540c0895f51a244e10c9676cc4"
+      },
+      {
+        "case_id": "1efe4fecb4bd7ca38618e5b8",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "whole_CLI_verified",
+        "image_sha256": "4695c04dab4141a8b8d7a514c449e6ce93e430a7d09f420f84b6b59f0ead5c78",
+        "receipt_sha256": "cf51c6dc456c2726c6aadc4f8690af8db5320bb5541cec3db6a966138e38da33"
+      },
+      {
+        "case_id": "9e235fdd1e1531dc3a6f08cf",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "017633f83b2d9f42229758cc9f1d668957fc6fb74251ecd2efff2782b3b93969",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "8573244a2fdbccc123342fe0",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "50a4d9784f36461ca2ffb76efe7f88f90f25e9b75eb0b39a18e8765fa946da07",
+        "receipt_sha256": "2db76c846049f5fa8e4763b6867641a2d83d4fd21a45161009f589a9eef0f540"
+      },
+      {
+        "case_id": "3209e9acd90d6ea5ce35a030",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "b300c474ee91383f9ad2c5f31316c6ec3848c63a8ed0741871ceff757d9d48fe",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "5713e52cce92242e4baebf07",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "769417f3d75859b394115c85ce18b99e6bac279222a46e081c2c5457f695cab3",
+        "receipt_sha256": "23712ac339860c1961e46155be94f612d0e45e37cef3ab048b99f7872ea8dfc0"
+      },
+      {
+        "case_id": "8edbdb9213a4b3f7c757de9a",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "a5085de098d1f2921ac23516b6cab2206717f62f1c54370cf802dafd04508234",
+        "receipt_sha256": "d4e112e09b394ea831176c9a494d0817b1ee8cfd922d3798fb1a0db11be682bc"
+      },
+      {
+        "case_id": "6e0f33457d6b722d9cb3bbd4",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "77b0002e68ba77e43c75c0048bf2de2a5121aff6c01a0e80e302ee159849e882",
+        "receipt_sha256": "25bc0717978933d2a74ef248053f453b187055c8450b33f87f069e0bb00638a4"
+      },
+      {
+        "case_id": "74989d9314fb32f56fb28023",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "57ea7427fef8fa2e5ef0fcc6243de20caec15ba5635d83c042b82ad5d13353a6",
+        "receipt_sha256": "cb31bf3b972fc941e58cbfb0f0651347c810d7581d0ca2b708aec16e417d3cab"
+      },
+      {
+        "case_id": "eb13fbfeb77e1b10cf87d453",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "50ea695cdf61ddc23850a736f77afd3d055772defc81bf12e37f595f9deb4c49",
+        "receipt_sha256": "5e6a8965eee0146261072cfe5f94a4d68534af689348c74d98cbf00e86b67b6a"
+      },
+      {
+        "case_id": "5a88ef2c7bf40166208a8cc5",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "8b469ff94ced9f9688722bd489626327412affccb955b6cd7a0843fa5992da6f",
+        "receipt_sha256": "e3ed33260887698aea3b82ec98e741e20e678d1c722bbbf13dd2aae8e46efdb3"
+      },
+      {
+        "case_id": "fd25088b25829c3426af2208",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "1f60c3920df62b3ca28330bab05671c5c9f9ff823f6b91a3e618104ae8a02e4d",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "f56b20318b20acebb12e278d",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "07507d2e279b796ecff327779151e170ec03780d605d2062d75e1f016bad0733",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "85ae54fc8ee42630690d8786",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "00fd20222a7d7615647e8ea7257ad22954dd88257db65f684376273900b1bc74",
+        "receipt_sha256": "dcfd3d13405c1d0f5cdbe626fd039ba3ef7869e21f3b07b760e9659689551e91"
+      },
+      {
+        "case_id": "22fc6e2b34bb90c524b50ac1",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "345d3f7418b4cef6f470879f6387588c453780eff2b831e51904eed043bd820d",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "ce6a89f4de00cc9a6e03e05c",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "6906750f4804928a109ef1cbee754546c10855bea6e2a07e528419ec1b1d3f0a",
+        "receipt_sha256": "87d3c2aba34e8402f673d06f123a1d428b9c29bd617cb42928791b8b49a7375e"
+      },
+      {
+        "case_id": "011e960096578e3b576ad872",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "97212a1ac0a4f3a415720e7d317a6d3690e7c7670493596920ef8b3e9287a1c8",
+        "receipt_sha256": "32d2ee6b0ca8c4d1107b371e081fb484e6dbd39760a77f8b8d541e9cf22bacd0"
+      },
+      {
+        "case_id": "0125f0ff66b680758603296f",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "796e4c9a1f0e978d5ae3089f17e60e3bd8fac0ae695725f330def592eb301664",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "d3a2e3e2b87ca731cb249a27",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "c7f748c2f46c7c9df0498ce16bf53638b69455fd0d331f6231c6b73da39a7b04",
+        "receipt_sha256": "7cda38b11b001d6e4212a38e7d8816bc4b263a24fb6f876e60cb0b1359a8422f"
+      },
+      {
+        "case_id": "32bb377304b1979f1a29682d",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "41beba43edf91c0f7f3afc936b32c642594d1e34965ae9fcea110c072fc727f2",
+        "receipt_sha256": "3253229d031abb0681fd64b2080fe744d6b418a5e2ff2673e348bfdfd99e927f"
+      },
+      {
+        "case_id": "a5f41d7a74715eea0f2fe8e5",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e78e39541abecfadb24348cbe07705b7c535d48b5d5d6e83aeb366b5f1b19e5c",
+        "receipt_sha256": "bcb0d66780e32c2871e9fddcbff96e0dd54f719ed2c0f44f512fe6c7b3c17089"
+      },
+      {
+        "case_id": "3ec16f58b6ba5d90b0d3f63a",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "8db51ff4fbc19903a08141be66a3d9bf6d244457a77758cba06b589ca3cd4a47",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "b14c34c2e2d284b06772255b",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "bc7044872839b7c253af7b9787fc41334722191ecfd599ffa4b81ff17c8ce141",
+        "receipt_sha256": "9e35a55a0d56c628e0f17c211d685f3eab2219437d53a856adfac7c96d41df82"
+      },
+      {
+        "case_id": "daf182d63a0279273930310b",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "f461eabff6d6db8e9823c166e845c3cae1d0591a4b91838be2dad6c6d1e462aa",
+        "receipt_sha256": "d05d89206a2f336980ff884cf2fc7008f358c9c9a20067fd55d04db2c7d26ced"
+      },
+      {
+        "case_id": "a9076e9e54cb9224895d70d7",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "afe5673cf33ffe1990fe7ec6af13da103f53c06afd6e8e9bedada26620cf9908",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "68be6a8aaf75a385de981e0e",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d1b5b53650488c5828b98b93eeac2a504c487f912bbc36bf2a1d33a1427aaacc",
+        "receipt_sha256": "d9da6aca803ec8126e223819ad098998e96bda578bbabb8f64afc3c0f1b4d28c"
+      },
+      {
+        "case_id": "9cad0529fedf83ae691a04f8",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "dda9ada9fdda29bb29f2a89e48f8d1e39099f736f2e099de020a5977e65dcee0",
+        "receipt_sha256": "e401da513f97f56ae155743195c718a0ea6971baba60dcf6a965761a98314f3f"
+      },
+      {
+        "case_id": "72d4f460a64560dbd812539d",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "2913762326b60fca3e91a30ff2ec49e3d150bcede526f2ccc9e2a5a981f983e8",
+        "receipt_sha256": "94c59b8f04890acf8d912c11a552738c2ab8894a42f5ee00df2057ef9e86a20a"
+      },
+      {
+        "case_id": "bedd43954dcd46d221096c86",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "a17822f1d4a1bdb237224af1fd5121495568f778bf5f59f0e6ece7776ae12d5e",
+        "receipt_sha256": "c24bf041130739d8a536b29fa6facdd58ffe4bdb3ea090a014731240092c3208"
+      },
+      {
+        "case_id": "7b6ed9527d894b191f2a0411",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "df62ad734c82adcf4d66f86724cce8516717b34b462ec581ba1755d318911e2f",
+        "receipt_sha256": "fcdee46f1f11ec2e01fef5b11a64d793e61e5409bc084edecc3547c0095f7d9d"
+      },
+      {
+        "case_id": "f00497d414a3f67cb61ec05d",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "57f118cc6808cf4d8a1c3ca3adddb94fcfe5596da02d92615bc834a4aa537cc3",
+        "receipt_sha256": "f3b53ad9b104d3b96684559a43eeb8427477cc480181017eb8cd564f31b132f8"
+      },
+      {
+        "case_id": "a61ca6cd3ec71f5142ff8236",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d10a72746f2a0ff8bc03bfd006910eaf440416d52a0eafe289e9f288bf29bafa",
+        "receipt_sha256": "6a3ebddd0c649ed73c8f58b955983d15fa75bdd51312cf68cfd916c7f6b3500d"
+      },
+      {
+        "case_id": "2556af4009efed975179bc09",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "ef7f04d9016eff100d8f2765975ca4bd6c3d214f314bfbbecc6cd62023900974",
+        "receipt_sha256": "1da66528e29a5375f23af12f40ad69b569b3a94f9da4989ed27e3d7efd00d08d"
+      },
+      {
+        "case_id": "7d3d251d38a836152dae1111",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "ea6cad7a2dc9745214d9a100619fe88016a7781b362b89db36083d2a3ed970a4",
+        "receipt_sha256": "891ff378768a88fa73313a65c571493f1f4d2eccc08c5ab81f54796fe4fbf978"
+      },
+      {
+        "case_id": "a1c3f7fcd0c885dcc0ff97a0",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "a6b82924c2ec1110c440b76bbc0d2ac1080f77db0bc195ab8e42bbf9239bf3c3",
+        "receipt_sha256": "8a946f89314ab0dd19982bbab99f304cace1563af854ca36fb15fe756785d0b6"
+      },
+      {
+        "case_id": "4d1e9db2f653c905fa80fb54",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "ef50011ed50b92d54ee20ed5e6858f8cdf5a4f49143d717eca1f763d5e2d6097",
+        "receipt_sha256": "929dfd7c0b617bcd2e4942ddb7306c0997e264922a8749a2caaf2bdfab52dc85"
+      },
+      {
+        "case_id": "dc3a52e4f5ee1dde56199887",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "afcf1f707d76629f0d9fc01d9fe67bb1abc25a0a4d4d38ad8e6793f4578a4fc1",
+        "receipt_sha256": "e74ad83517df9cbbca3b56e0b615093c58f619f4b847def9d6a22a878d5b80f2"
+      },
+      {
+        "case_id": "3a15fadab25196735ae6cae2",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "1b2113beace3dc1fce3d6ddda752993010378b369ea4938d7f459241c022ae89",
+        "receipt_sha256": "3309ed26bcbb76bf2e0c7320c413f69bcbab3e2ca18426fe4590c9d03ea64a79"
+      },
+      {
+        "case_id": "1714d3ed118be2d6b01f5ac2",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "319dbba3ae3c834b1359681a4e07cb6aa7aee91ea44934cc09be1784bbb497ae",
+        "receipt_sha256": "6aead74a681cee31b202beaf4ea96fc487b5257a9a53f535d0e098afafab0efb"
+      },
+      {
+        "case_id": "7c721901716ab90c60ca03bf",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "e2f5cb9e30e5c6d4755b70eb74ad84a68d2ebccd52839021cb49ae620ef153b4",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "dfc6545727f3eba8bb28678f",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "61b03c97a00ce69847abe6cd40518389311777cd5a4842e159178bfa356fa562",
+        "receipt_sha256": "7319bc998c62b094d59fe52ede45aff402ebd0e1c0c89b1f97cf5db28263dfa1"
+      },
+      {
+        "case_id": "7ade3434bd7f41c5b803df56",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "17f16bc660cf09d4ebe306a581d2efb5e63e7b970c521d025722782247204437",
+        "receipt_sha256": "1ad0e9c7dede9aa5b966a925d6421343e91cfa5feb6c448bdf5c5d8af0f8a3d9"
+      },
+      {
+        "case_id": "a174a646e4fec84c33e707e8",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "8e406d446c4fb5058e2b48ba42f5523ef140c3f9e9b6837c429879e95e5d76c6",
+        "receipt_sha256": "03a192a713b57f4a24c67610eb4ff885bc5676b3cc6895268486ab89eb48e713"
+      },
+      {
+        "case_id": "71ca057209255daeefc9c834",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e92d72f93170cfb38be967d81d6ddd8253f1f3259242201bafc7b74c6e069699",
+        "receipt_sha256": "1b68baac97a2a4ab67f4e7cf2d40b115e91f3a397eecdb7e11738ca620c97e3b"
+      },
+      {
+        "case_id": "c337e1e37a18373a35727208",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "8175e6dc97adc33f925cd79a709a2bedfaa8fac653809f2d2ea35de65486911a",
+        "receipt_sha256": "989ef0a0e116f7221450cb1fa2409936d78c329581d5f1f1e295eedfea96703a"
+      },
+      {
+        "case_id": "a80f40e56993bb48d7658fbd",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "11dc66319a13aed333471f198414f7a8fc1e55d5905ad60aea496fda6b78f4fa",
+        "receipt_sha256": "e72c78e4bc3217cef7d1b69f0ad96ae43f193afe9d9a29d9fc4970736816e01f"
+      },
+      {
+        "case_id": "fb795d6c2df1dbff15b65f00",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "42403f2afa46e11813aa8c91c8d159ead515000d7c51950783f828fa251af2f7",
+        "receipt_sha256": "dd2b45e973110fb52403d257fcb37df69285153659d91a3a8d54aae6da3cb7ff"
+      },
+      {
+        "case_id": "c5c25463bc1a00bccd991f78",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d90b4f0d7608df4255e996c243e6dafd29fcaf8758b6b32d8a1a10c84f421726",
+        "receipt_sha256": "ebc35214d216e729d83a3eb6c2d3bb3a9956cd5d0efe1bd216f60fcc1692df14"
+      },
+      {
+        "case_id": "b540637b80d5f5382e2fc8e1",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b3df1af721caf96f4e6e1893c04a94093676d98d55c49f44bb835d6d0c780147",
+        "receipt_sha256": "54f332334b6b6edb7a614516fde2eb48da7b3fd5d1cc954ff6448e03fb5cd029"
+      },
+      {
+        "case_id": "3472e7ce1a5d4ff87633d150",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "aee447705dbd73b2f24b2ff782eacfc2ad31956416d72d784e9fd20348a89557",
+        "receipt_sha256": "0bc1b7cabe3082384f1245009ac5f4dada8a29e02426bd5cd44a4a0b2bdf03b0"
+      },
+      {
+        "case_id": "cbc3af98e60f32565da48013",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "d36738c56ce4d4659e46fc2217b02865678f20ab7423646272c28a7378a2248e",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "56809c1c8db7edea15acaa53",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "f943861ca93175775fdb8b4474b9dc9bf235ebe3fd0f5b80bbacb1a29791f04d",
+        "receipt_sha256": "768a67b48202ef399e0b72884d57dad1783371b30dc753b7905e77929e91137b"
+      },
+      {
+        "case_id": "ae506486696207c73d0aebd9",
+        "role": "train",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "9f77ac26187f6891c1fe2b7f22df0faf248583a126153116e2a3ebfe85d15b9e",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "4e8f827316908eb9ff056601",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b9f4356bc0f279244522be8b0d28dd0d5c527d025e8793503641df717dedbcf7",
+        "receipt_sha256": "9d9b9e0308862c906388110bc2f2d652dd489b2d96e8c56c412d1a53551fa919"
+      },
+      {
+        "case_id": "4f8663a18907c3beefceb553",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "7553eb3a591130dff4bb63003014f215369ee1417068922be861f4e7b387b30a",
+        "receipt_sha256": "f504b28ea532f31c9f8570c8d423393345b9ac0fa0bc1da2ab551163afce1581"
+      },
+      {
+        "case_id": "744dc9c234b841b99364cf17",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "8dae42d5326722d46881dc3b6a394716a28a449fdaea11636ff5c4e1faefa704",
+        "receipt_sha256": "da22d704fbb6bb3c263083edae0962037b223270dc8b05ca610c0f3772e2df1b"
+      },
+      {
+        "case_id": "84bf0642416f6f1432717abb",
+        "role": "train",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "cd5df5ce96abe0ed86ecf6a6dac9c9b0378259fed0ef7d819a9236127a039575",
+        "receipt_sha256": "f917db0c60ef16301da392ab4629c3832948c198d919452ff6a48fd45dcc6007"
+      },
+      {
+        "case_id": "5263fe288220209015f8f80d",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "ef463cb0cc1500afa24ec9d36da9a83315f5c12312db235cf3f750f7e398185d",
+        "receipt_sha256": "6105629c1b153b2ad4a4377db3db4bae50168f6bb7279aeab923b4fd6e66ceba"
+      },
+      {
+        "case_id": "dec74c4b5486bcd6558caf8d",
+        "role": "train",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "488c226af23fa58c5b5242dcb6ca63fd45052ccbfdad920a929148d075bcac39",
+        "receipt_sha256": "efc1c73e7cc281d5abd0f3c1487c310170038ad5950990c019ca8173432bdcf2"
+      },
+      {
+        "case_id": "ae8ec834cc86672777ecb57c",
+        "role": "val",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "2bf63de99b9b11e888efb9f38717d1d76c30180acef22b457d295bb782b6fb40",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "c5b390680323b3c988e04100",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e46a3fd807c21cccf96b4a5aaac7efb40712267b791a6b735d9c293d124de88e",
+        "receipt_sha256": "57a483ec98e84edd9c93d75748986ddd6565c0fc3f0da9eecc9a0120f40e9240"
+      },
+      {
+        "case_id": "a417789892d25db7c1fdd5d5",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "61fb6ec9595a8d0b54e90fc5401877deadf7192d480e1b03731df7de08b03f5c",
+        "receipt_sha256": "f229c9b48985b37f10df2e751e4fec5e7a87d7f223f67a89fe12ce8ab5322978"
+      },
+      {
+        "case_id": "227a93b2abdbd08e4ac0a513",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "877bb9c600f79e2f85b29c8b80368d35e04781a306882f3bd4ff8ed67adf3a5d",
+        "receipt_sha256": "ced1da85808c97b8af12430d0555ea6711e4b0bc672535e7466c7c66e0a58691"
+      },
+      {
+        "case_id": "e1af4dc71b0bf07a2e2bc55b",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d10183b0e6e86ff618e6e37975cc262663942596714754b8a3a7cccd3f682f6b",
+        "receipt_sha256": "789a36ff21af45e091316fcf4b01bb2a3ddf3c0cca18c586e377b8705a06e2e8"
+      },
+      {
+        "case_id": "99d4cd5529346fa4efc68bc4",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "cfcea1f266cd6f936993031aac24c68db2292f0c28ff35e1691339e11c7b7865",
+        "receipt_sha256": "9e46a1752ec42966f567b6e5776636e89d84b083131f5c3f52c8617331209287"
+      },
+      {
+        "case_id": "9be21665cc37e03991f263f1",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "780b7b61b4433475f6228ccdf53519563f13077591a39e5609f98ae884031791",
+        "receipt_sha256": "dd0f96bc81682a405e287d18f399a728f1a83db31a2edfb15f61493a180d5b90"
+      },
+      {
+        "case_id": "9ed9644b7ec4d433cc6f5313",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "58031fb6f9fcbcd4c8fa3139955c2315835a1ee70470d4f9ac8de937a9a752b4",
+        "receipt_sha256": "2de335f306b25405e222b4f2f881f036734ca10036fbe7396a36045f99f0f216"
+      },
+      {
+        "case_id": "172678f42fa7f1b1581222c5",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "9cb7f23ba64f0c2a1fd459e34e5c84307d6c3b7932b66df2af1eb081e054ed9f",
+        "receipt_sha256": "b4d620c64dee8c27674a88309a6bb761073aab88cddf5dc39c787f7765d44f4c"
+      },
+      {
+        "case_id": "ecdb5d248dc97b7135780921",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d99ffef9df09b2161b820578a50db1e8c5d1efd5764460ec7640126760604949",
+        "receipt_sha256": "a73eaff6faf94bc71760a3a85586718e3f27dc353090777459f8c8e0d4d870d9"
+      },
+      {
+        "case_id": "0b7a40b8cb4f3c4290619b12",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "9cddb7e08a7ceb0785522bb23a30133e305a5d7ca95ae05d423af4876e1b5c26",
+        "receipt_sha256": "f0904f5abf85bd1213cc06419bde5326232f9ae7f5baf4ed2b7675e1023e740a"
+      },
+      {
+        "case_id": "335c0dcec7b47ec62f7d4fae",
+        "role": "val",
+        "transport_recoveries_started": 2,
+        "state": "technical_source_failure",
+        "receipt_sha256": "260e9560667b5bad38552733a14daf9c50a13d81c8783218730b884a3b4bb3db",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "e2d4d9a4de610df46d7b5267",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "3a48a09b3c463f774905e9a50ff83d463fe2c5eefad15cc47e52f3a1db349867",
+        "receipt_sha256": "c29310827d6b46dd41b9bf1808cb19d1900aa4577c269a533a4c7d2675e6cd41"
+      },
+      {
+        "case_id": "8b3f456dd4fdb57d907a5470",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "ffd27d6eb548ef411e80e66be3febf56efee058c16e46f66e9986c0a23f21521",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "b19345041ca301122ff68e62",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "751ae639f0fc70908510a72c3c31adcd5cfcf5d3f6afff43f37732c10e7e54f1",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "9e0f82c5974b9fea633c2104",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "80fa55dd044817994b20d8637cc567587510af87f878cc8f65db9a005f951edd",
+        "receipt_sha256": "85ce727a395e7fa991d3f463af56cce8fa020deb718a9b718b063c4fefe2020f"
+      },
+      {
+        "case_id": "9acac1ec7e0073b9f777e9f4",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "7787d777567d3d37abfa196d3ba153955b8d117d5645f1a54b1e20a82d5761f3",
+        "receipt_sha256": "e3a22456da5ac0eb52c741be754c2ae9006952cda493dfc479e747a1e5566760"
+      },
+      {
+        "case_id": "c4b560030a3d15f9e47af714",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "984537bf6f10b448f115cfd601071713ac524bb87a4d9367608e5dfd1fb578ba",
+        "receipt_sha256": "212bf3f8f5e2442800f04a2286591c6587b6425034271814cc5e194ed0e9ed9c"
+      },
+      {
+        "case_id": "071ee950c277a160c2716a55",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "ba63e177470caf58832ae902c42c013ac98406c54b8269127d59b63880787657",
+        "receipt_sha256": "dca04defe6e6708b9db2d5f07de777b4073ccac3b829e4bbf848eaa37a970eb9"
+      },
+      {
+        "case_id": "b74a0d8dda804d3e3e00b268",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "a0db9f3043cdd557bd609df8ae3f4d3f7474a788abbaa1e95427d6485e9ed13d",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "9f590b267bf385d02e1a091e",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "83123e2caf03597242b245e266b51f3d8d2fdff74a08fa4328fef42041155537",
+        "receipt_sha256": "855735d7112c61227ca35a5774ec1574b8acd3c881d9c760e9f8f9969be5684b"
+      },
+      {
+        "case_id": "6ac7d5c90b85fa417c319223",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "45806c68a9a51d9ab495437d20629ab29656399c0b5375cc729ca2816e6de6d7",
+        "receipt_sha256": "0c0bafa965aec58216a4424a0295a36493ba2de9429f41a5ffeeca6d22508cb1"
+      },
+      {
+        "case_id": "e853391e78185ba49034a809",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "6b6c090fd91d50a8be82b7d24f7aad457f383bf2fd8d7efb9ab9d5d25b8d7aac",
+        "receipt_sha256": "58c87ac7d2b135f8955505a3591139a5f5aa5145f51ac406a0cb40a91df49e91"
+      },
+      {
+        "case_id": "dd97d0a8799b781b8df43541",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "e5576b68868f024c01195ded55e43f310e91c642e012d4b2b1af8806e1fd41c3",
+        "receipt_sha256": "b9d17273d6617e4c6655694dd987ac98155bd10be8761ce7ee377350416483b1"
+      },
+      {
+        "case_id": "5412428d41d3b179ceb2a3c8",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "55bec386e7df1f9d89e5783c72280ab12057c285ef9e5fd5c24d64894cc93a3a",
+        "receipt_sha256": "6b0675883cd4c0ef0384c7dcde79b1714494a736d00cad70ed8069de4a511041"
+      },
+      {
+        "case_id": "4ea5d9459e55bbf3bf5437dc",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "354fed0084905a54e09193f87588abfd0e95b15936d05740d6a2fd8cbbeafad7",
+        "receipt_sha256": "75b0bf9e5d9b22f19eb581223604ea81ea0ec02f678c228f8f74f947a4cd386c"
+      },
+      {
+        "case_id": "c443e247fcbac262fdf180ce",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "fe35e0258f44be333bbd4326353cfbc078715e8dcdcccba78e5b5cf24f302e27",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "fe638e11a8508cb6f0f6b69f",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "45aba45e9b84ac2d7f59e09eb8f23003565a0badd6f79e232c2fe7547d45def2",
+        "receipt_sha256": "ceb78e8b3c47f626c05399039f5226316f5fb10b13a664ab8c80b7ed78a49bcc"
+      },
+      {
+        "case_id": "80badb765eca81c0bf294f3d",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "2e2254a24ffa67db28c5b5acc6a81af1ee30d328bce3a0af7f34fa0b373d5dc3",
+        "receipt_sha256": "a939e695425f0329ea08ba564d08cac914d9f2fff0ea9334e84a9795e40b627c"
+      },
+      {
+        "case_id": "a818fa287d6cbee13240f404",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "77ab872b5cf447700f49e60e90a6fe7811199d2779798f279022dec2ec2f7f88",
+        "receipt_sha256": "e69bbb1f15bd87ac1c63e3f41f1cfe568525ae1b894de2da8d05cd43eee73bb0"
+      },
+      {
+        "case_id": "94d9fee8c66628212bbc2b74",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "66e6452151e5633722a56e037c595f603d14d62a29166edbcec2ac0432dbee4e",
+        "receipt_sha256": "637d020e71404d94a670140dd6db8279b9e3cadf6bbc287ab44090e4d7076a2c"
+      },
+      {
+        "case_id": "41fab73f7e27e529eb97e6a3",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "40c7486cd68ae3ec40b1d6cb02476f02e4400ba3db30b3e344966b19731785d2",
+        "receipt_sha256": "c2edf5a53e1cbab4e7ed6af09efd9ec0d66baac3b17d0856a89a2b2ef6888fad"
+      },
+      {
+        "case_id": "01dc1570a44f80bf82d78c42",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "feb62004769791cfce309501168c091d137fe3f045dd04a6de9ebcd8c94661e9",
+        "receipt_sha256": "1252398aa6e0ca965a867666da184f40e39e968a6c8b82ffda79e952b082e119"
+      },
+      {
+        "case_id": "fb4ccf2b292ceb234b6030ea",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "0b8694cf46435d34decf60f5212ed5263d89b8e8126e8633b56106e30cca602a",
+        "receipt_sha256": "f75212932509cde5465adeccf644b80f03203a353485735a424fdb369002b50e"
+      },
+      {
+        "case_id": "a3d274b276455c5b6c206304",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b99a28610628fe4d705739cbda2b4c19bf24058acf814603bb5dec1a9ff2a8a6",
+        "receipt_sha256": "2c4681a204eee7849d7b44a3695465eba5c283848c9577a3661c57baf9cf43ac"
+      },
+      {
+        "case_id": "cd91eed98e7fd697f40d0d70",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "6011e0f353142411a3d32fa216f48894999bd1dda50bc1ca12ea2ba22b73a46d",
+        "receipt_sha256": "ebc1c7f84e8a8e01152e80f802239c53022bab876479ff38e0017f7ff30c9e67"
+      },
+      {
+        "case_id": "31eb16dd8b2a964df5b965b5",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "93b4baa9a7061dc14400303f56121e3385d998bb5999835ef74dc895363764cc",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "cc9ecc9914fd590d0a1295ad",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "technical_source_failure",
+        "receipt_sha256": "bab7b1c8d245bc50db673fcfeff36fb555db3e26657be39a4c1395303b353bb5",
+        "reason": "RuntimeError:public_registry_transfer_or_verification_failed"
+      },
+      {
+        "case_id": "a78711be93957f84e39e40e6",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "254d9e3a16d1ac7a393afcfcb6372ecc04b742f87ba9696d47c7c32d115476ba",
+        "receipt_sha256": "72b71590ae95f27cd50b0980fc4a22fdf55be3446e12bb9ab2fb9cf60ccf0b3b"
+      },
+      {
+        "case_id": "01b5962a7cc93fdfe0057819",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "0504f366b2892eb935589b72e8ca597897013303f3ee7064bd798b1b55fabe47",
+        "receipt_sha256": "74e071ff1195254e14978f2b842533efa5584606d75ee527d66163595861c5cb"
+      },
+      {
+        "case_id": "938032a1031115afd07387b2",
+        "role": "val",
+        "transport_recoveries_started": 1,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d23c5412de264aec4cd0cb84b91af1c208b4f71b8823d79f3ca1f9421468a8df",
+        "receipt_sha256": "cac2c000bac6a28fe87ff2a4087d37740ef9d58bc42b02b704ef04035a0a8d13"
+      },
+      {
+        "case_id": "6d2e45d513801824726f4bf6",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "9e874610174e60298c1965cf79d6d07678c1d7182dca9ea3e98c76fe528043e4",
+        "receipt_sha256": "b6ea4f5356403e557d4e1e239cc8ece81ed74f148d44461e0c7d7cd78a264132"
+      },
+      {
+        "case_id": "a1674081d6ee03c4a2c1886d",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "bfc3909127e9f6ac0ac7aa584a472931e80c343d13c27913de0dd14938253d22",
+        "receipt_sha256": "39baaf41175965ee56d41ae71896521251a67277f319194e004fdd9112b3c304"
+      },
+      {
+        "case_id": "728a4a134346de403152e2f0",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "8f0a285eb7a0a436c7cc8d9a8e52c9492a230858c6e32b631a05e06145e5e443",
+        "receipt_sha256": "f67774f0f597dab7a90541aa0bf0971f59997125a2e80114c045a85ddfff68ad"
+      },
+      {
+        "case_id": "28917e1c43cf6380767138f4",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "d2664a2ac9402d47144939c217e8c3c5d1f3299d87d579d15838d5d1c0d64a3e",
+        "receipt_sha256": "ab325ae0d24d61128dfc197b248ba6031c3fdf011ee6eecc57f3c26d5f53824a"
+      },
+      {
+        "case_id": "3a000ea757b8c75c93c23f4a",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "b92dcc178da8a08d6978614ac3de3b889eb842df234e16cd340d53ec99742803",
+        "receipt_sha256": "63168e112c71d8ce899a5063a06119971d1298dbda2040a47f5c557acde20619"
+      },
+      {
+        "case_id": "ad38dd3d9b315936d7298590",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "35c53afc6fb045e49a195436ccd47b7b0b9763b4738d3bde561ae9fa9adbdc60",
+        "receipt_sha256": "bd7eee2909e114ed8875e405561f009739fc645099328c67600ba7b0f2d91dbe"
+      },
+      {
+        "case_id": "c0cae419900e3b4b1e2aa9fc",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "40587a7b77a29bd0952ff4ad4f55a49688f7ce989c439d33a5a8ad285cd3c005",
+        "receipt_sha256": "ccb95de28ba8df73f69ffc2021b24408030113e228d62668aa7fe62c4307e23f"
+      },
+      {
+        "case_id": "ab715d6de2b304e008fd566e",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "f0a52ac527ec90e78c1946c666770fd0797128c8b6a522e935137416ad4bf78f",
+        "receipt_sha256": "6da94e70ef6237383c56738c8a2f71e6935039170e67fa18d0b33c15e5082c8a"
+      },
+      {
+        "case_id": "c053d5e2fb495102667fff44",
+        "role": "val",
+        "transport_recoveries_started": 0,
+        "state": "whole_CLI_verified",
+        "image_sha256": "db8ba81055b414e7719f87f95f9aaaf3ede86cfbb84652f483b0a71d5da49cc9",
+        "receipt_sha256": "fd411f231954faee02a3b2aa804bf5f4c44ef5efc100aefd6226f0294318671b"
+      }
+    ]
+  },
+  "qualification_failed_attempt_replacements": [
+    {
+      "run_id": "verse-phase2a-full-tb-s1-b0-20261212-v2",
+      "archive_sha256": "39dd87c041d3be49183f2a0d44285b0a710bd2221b504455e0d14c033bb22ce5",
+      "archive_bytes": 185989599,
+      "archive_members": 4437,
+      "source_manifest_sha256": "b1236109a96f7ad67a5087a76ca33fe9dcef28e645b7650b1c5858bd5f903e21",
+      "whole_and_member_SHA_verified": true,
+      "local_archive_deleted": true,
+      "prior_failed_attempt": {
+        "run_id": "verse-phase2a-full-tb-s1-20261211-v1",
+        "task_id": "01a265a7e73906728ebca2144b9dbdb1",
+        "platform_status": "FAILED",
+        "verified_complete_archive": false,
+        "failure_diagnostic_sha256": "f102896c5bf8c7db679ad4d91b851466e4cd0daa7de074ce48fb9f1f2d873b5e",
+        "reason": "Scratch quota exhausted during final archive; original raw task outcomes unavailable, all designated controls rerun with frozen inputs."
+      }
+    },
+    {
+      "run_id": "verse-phase2a-full-tb-s1-b1-20261212-v2",
+      "archive_sha256": "3c1a0f136845312b07ad65c17e5395c4a80fead5f06aeb31283b965876956fcd",
+      "archive_bytes": 185985346,
+      "archive_members": 4436,
+      "source_manifest_sha256": "b52c7ea2d3272693e7e9d6032996fd122af0732a74d5c0466a9f95c30639cbd9",
+      "whole_and_member_SHA_verified": true,
+      "local_archive_deleted": true,
+      "prior_failed_attempt": {
+        "run_id": "verse-phase2a-full-tb-s1-20261211-v1",
+        "task_id": "01a265a7e73906728ebca2144b9dbdb1",
+        "platform_status": "FAILED",
+        "verified_complete_archive": false,
+        "failure_diagnostic_sha256": "f102896c5bf8c7db679ad4d91b851466e4cd0daa7de074ce48fb9f1f2d873b5e",
+        "reason": "Scratch quota exhausted during final archive; original raw task outcomes unavailable, all designated controls rerun with frozen inputs."
+      }
+    },
+    {
+      "run_id": "verse-phase2a-full-tb-s1-b2-20261212-v2",
+      "archive_sha256": "18d17e0b61a7f5056ab4ece4dad666bb3bad85faf6553179e3f623fceb8a5f4e",
+      "archive_bytes": 185988287,
+      "archive_members": 4439,
+      "source_manifest_sha256": "861fe54b47311f476d0cd0f335b78701ff7b2a4e563efcfdfa701e09f605189c",
+      "whole_and_member_SHA_verified": true,
+      "local_archive_deleted": true,
+      "prior_failed_attempt": {
+        "run_id": "verse-phase2a-full-tb-s1-20261211-v1",
+        "task_id": "01a265a7e73906728ebca2144b9dbdb1",
+        "platform_status": "FAILED",
+        "verified_complete_archive": false,
+        "failure_diagnostic_sha256": "f102896c5bf8c7db679ad4d91b851466e4cd0daa7de074ce48fb9f1f2d873b5e",
+        "reason": "Scratch quota exhausted during final archive; original raw task outcomes unavailable, all designated controls rerun with frozen inputs."
+      }
+    },
+    {
+      "run_id": "verse-phase2a-full-tb-s1-b3-20261212-v2",
+      "archive_sha256": "969db8d463bf291e661e9009d613212da871f7f62cb4319a0f85518ff1ab11c6",
+      "archive_bytes": 185984310,
+      "archive_members": 4433,
+      "source_manifest_sha256": "69584c21cb08bcf3e1e7efa59af85efa95447d46e6c5a4eb7601ffd42c701f4d",
+      "whole_and_member_SHA_verified": true,
+      "local_archive_deleted": true,
+      "prior_failed_attempt": {
+        "run_id": "verse-phase2a-full-tb-s1-20261211-v1",
+        "task_id": "01a265a7e73906728ebca2144b9dbdb1",
+        "platform_status": "FAILED",
+        "verified_complete_archive": false,
+        "failure_diagnostic_sha256": "f102896c5bf8c7db679ad4d91b851466e4cd0daa7de074ce48fb9f1f2d873b5e",
+        "reason": "Scratch quota exhausted during final archive; original raw task outcomes unavailable, all designated controls rerun with frozen inputs."
+      }
+    }
+  ],
+  "unsuccessful_prototype_archive_exceptions": [
+    {
+      "run_id": "verse-phase2a-tests-20261211-v7",
+      "verified_complete_archive": false,
+      "reason": "Archive packer rejected ephemeral Unix socket; platform failure, exit138 wrapper. Sanitized diagnostic retained."
+    },
+    {
+      "run_id": "verse-phase2a-tests-20261211-v8",
+      "verified_complete_archive": false,
+      "reason": "Same Unix socket packer defect; not accepted as a passing run. Later fixed and v13 all71 members verified."
+    }
+  ],
+  "limitations": [
+    "Actual Bailian availability, native 32K generation and semantic tool-following were not probed: this phase permits zero model calls.",
+    "Family swaps require independently reviewed model bounds and native parameter probes.",
+    "Static auditing detects its tested syntactic/literal classes; reviewed ABC labels and the OS firewall remain necessary.",
+    "Nested cgroup delegation is unavailable; resource claims refer to the Nebula job allocation and recorded CPU affinity.",
+    "Compatibility applies to the frozen source IDs, source/image hashes, adapter and observed platform; technical exclusions are not model failures.",
+    "The full model evolution orchestrator is deliberately disabled and remains a separately reviewed future implementation."
+  ]
+}

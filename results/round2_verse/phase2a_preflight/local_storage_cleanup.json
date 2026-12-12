@@ -1,0 +1,188 @@
+{
+  "schema": "phase2a-local-storage-cleanup/v1",
+  "checked_unix": 1797091926.74145,
+  "source_delivery_archive_sha256": "a8562f88b4c2a3a663a612a8e781fabdcf2f03763202d97859a63c3459418b4f",
+  "worker_log_cleanup": {
+    "removed_files": 1511,
+    "removed_bytes": 19541610,
+    "receipts": [
+      {
+        "receipt": "worker-log-cleanup-1797090980753433000.json",
+        "sha256": "6536ada9107c26c847b2aac2710e9d5005c6d2cd5fdd57c8d9b0102ba6dad082",
+        "files": 9,
+        "bytes": 26324
+      },
+      {
+        "receipt": "worker-log-cleanup-1797090873484027000.json",
+        "sha256": "7a0419269fb103ba56d6471d50050675046d07db130aa3dfb825fb7105761dfe",
+        "files": 15,
+        "bytes": 104534
+      },
+      {
+        "receipt": "worker-log-cleanup-1797067505756025000.json",
+        "sha256": "d8b21958768bbd1e4a874816e72dbbb615cb05a03004f955c7ee6611fc6ba15f",
+        "files": 115,
+        "bytes": 1104533
+      },
+      {
+        "receipt": "worker-log-cleanup-1797088482699460000.json",
+        "sha256": "dc4758038f12f90521ef2ce400dc0d58fee6ec7eea3ff19d3d5883e09ac9cdb9",
+        "files": 15,
+        "bytes": 68737
+      },
+      {
+        "receipt": "worker-log-cleanup-1797077532592405000.json",
+        "sha256": "1627ba3355c984f6f6d11d80836b509bdb087b5d8f3d6bb4b3defb4d0efdd7e3",
+        "files": 21,
+        "bytes": 196711
+      },
+      {
+        "receipt": "worker-log-cleanup-1797034843138306000.json",
+        "sha256": "0f3689d580a244f7d9bd020c03195a57bd695b0e451287e003ab72afea5f9610",
+        "files": 21,
+        "bytes": 143504
+      },
+      {
+        "receipt": "worker-log-cleanup-1797029054381762000.json",
+        "sha256": "a9ddeb936ddbcd521a6463f4e2a79bd5799ad599c7bb85b72c12e185d0b14019",
+        "files": 19,
+        "bytes": 228913
+      },
+      {
+        "receipt": "worker-log-cleanup-1797089648229321000.json",
+        "sha256": "4e94244ccf200473606bbfa3ae08e75f64c3a4f99a8274de67b03cc4622ba546",
+        "files": 9,
+        "bytes": 37639
+      },
+      {
+        "receipt": "worker-log-cleanup-1797056554612802000.json",
+        "sha256": "4049a84d8a3696385b4bbf8f9587844f0d3bfe0aeb03c8ca067c98732b3ceb76",
+        "files": 9,
+        "bytes": 89582
+      },
+      {
+        "receipt": "worker-log-cleanup-1797081772630440000.json",
+        "sha256": "82ffa29698637a9fd476ca9779c119b51974860d16d775f6cf143fb0608df7fd",
+        "files": 21,
+        "bytes": 126913
+      },
+      {
+        "receipt": "worker-log-cleanup-1797086152717169000.json",
+        "sha256": "6c8301366bf884c49bd2733ede5d1951109d972923df2da0d4b77c4408119236",
+        "files": 9,
+        "bytes": 26848
+      },
+      {
+        "receipt": "worker-log-cleanup-1797061164415368000.json",
+        "sha256": "80cf7039fdbe6e7140aedc83627ec2abac9bb1f62e45d0771dbf42fad3bf0514",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "receipt": "worker-log-cleanup-1797085341264713000.json",
+        "sha256": "e4adcd551e7aca84bde348ac4ba37d0463162c7014ae70970fa9c2cb416943f5",
+        "files": 21,
+        "bytes": 93663
+      },
+      {
+        "receipt": "worker-log-cleanup-1797070990009332000.json",
+        "sha256": "8c3124b57a6b082d33187c133722a0ef5724448aadc5a09e77970341d35ee853",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "receipt": "worker-log-cleanup-1797061336271930000.json",
+        "sha256": "03b804e5bc570a82022823efc1e894dc8da937fa6798439c736461e586453c37",
+        "files": 15,
+        "bytes": 99185
+      },
+      {
+        "receipt": "worker-log-cleanup-1797070132128040000.json",
+        "sha256": "53fbff225625cd11564f8d40008e3e55671a93143f3379cc68739c7814c46e94",
+        "files": 133,
+        "bytes": 1850360
+      },
+      {
+        "receipt": "worker-log-cleanup-1797071301658246000.json",
+        "sha256": "d7f0659dd7990c0ae36869285f10f5481122145615f42fcd4c70e17019280d15",
+        "files": 19,
+        "bytes": 93680
+      },
+      {
+        "receipt": "worker-log-cleanup-1797091814362968000.json",
+        "sha256": "c11048869c752c8f9e42dda473bfb6a8199d788586c0cf06983f05fb1b9bcd5a",
+        "files": 9,
+        "bytes": 28896
+      },
+      {
+        "receipt": "worker-log-cleanup-1797077327859174000.json",
+        "sha256": "af0e85ad75a24ed0f1ed65f581121914af44d6fb0696cdea3ce907fa3d9c2564",
+        "files": 187,
+        "bytes": 4131177
+      },
+      {
+        "receipt": "worker-log-cleanup-1797069660011712000.json",
+        "sha256": "526470c716c205aa59fc6cf4955985127ebf31b918558c01ed1fd95a311081e1",
+        "files": 143,
+        "bytes": 4720074
+      },
+      {
+        "receipt": "worker-log-cleanup-1797087547341346000.json",
+        "sha256": "6ea60a7b9ab5f7027c9e8cf58ded2d4684207297c6ea44ec2399c3fdfb0990c7",
+        "files": 9,
+        "bytes": 40145
+      },
+      {
+        "receipt": "worker-log-cleanup-1797026165478192000.json",
+        "sha256": "2fe4c468627f2af91b712ad8db2114e7a0107d0c3a25ee004fa6259eb1f89d84",
+        "files": 703,
+        "bytes": 6286238
+      },
+      {
+        "receipt": "worker-log-cleanup-1797074955620401000.json",
+        "sha256": "8dc834efdc0fe74bd14994b0a01e3244bcd30482a1cad3176d36a9e32892a986",
+        "files": 9,
+        "bytes": 43954
+      }
+    ]
+  },
+  "coordinator_and_transfer_log_cleanup": {
+    "removed_files": 512,
+    "removed_bytes": 7624252,
+    "receipts": [
+      {
+        "receipt": "delivery-log-cleanup-1797091877086642000.json",
+        "sha256": "44a79ac5459a119e22fa665fcdc24fc5dd1314f12c90c295af2521b480f6aca0",
+        "files": 512,
+        "bytes": 7624252
+      }
+    ]
+  },
+  "all_archived_log_copies_removed": true,
+  "historical_files_touched": false,
+  "retained": "source code, lightweight results and private recovery metadata",
+  "final_scan": {
+    "checked_unix": 1797091926.74112,
+    "scope": "whole project excluding Git metadata, dependency environments and interpreter/test caches",
+    "scanned_files": 11899,
+    "bytes": 113766250,
+    "payload_suffix_matches": [],
+    "files_over_1MiB": [
+      {
+        "path": "work/round2_verse/phase2a/historical_oss_before.txt",
+        "bytes": 2892638
+      },
+      {
+        "path": "work/round2_verse/phase2a/historical_oss_current.txt",
+        "bytes": 2897706
+      }
+    ],
+    "models_or_images_executed_locally": false,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "final_cleanup_recheck_still_required": false
+  },
+  "final_scan_receipt_sha256": "d6eb2d0b1c78cb65ae2c313092f92e3ca52a85ad10922acd14af146a93b6f194",
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

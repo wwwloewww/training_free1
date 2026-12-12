@@ -1,0 +1,25 @@
+{
+  "files": {
+    "memory.md": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "system_prompt.md": {
+      "sha256": "7fe8eac86fc60d16b92523584d292f92cf01cc152a3ed689191c3f49247c05f4",
+      "mode": 420
+    },
+    "workflow.md": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  },
+  "directories": {
+    "harness_code": 493,
+    "middleware": 493,
+    "skills": 493,
+    "subagents": 493,
+    "tool_notes": 493
+  },
+  "root_mode": 511,
+  "tree_sha256": "5ae2fde56278e797f1a110a2b91afb8f49ed10432663f304f0fb5dc58fcf1d1f"
+}

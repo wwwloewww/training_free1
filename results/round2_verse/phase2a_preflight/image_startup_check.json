@@ -1,0 +1,145 @@
+{
+  "schema": "verse-user-requested-image-startup/v1",
+  "passed": true,
+  "scope": "one independently CLI-verified SWE image; not a claim about every task image",
+  "run_id": "verse-phase2a-image-startup-20261212-v1",
+  "task_id": "01a268dd7e065dae7a83beab45ddab52",
+  "cpu": 12,
+  "gpu": 0,
+  "instance_id": "python-markdown__markdown-1587",
+  "case_id": "3472e7ce1a5d4ff87633d150",
+  "image_reference": "swerebench/sweb.eval.x86_64.python-markdown_1776_markdown-1587:latest",
+  "image_cache": {
+    "sha256": "aee447705dbd73b2f24b2ff782eacfc2ad31956416d72d784e9fd20348a89557",
+    "bytes": 1231892480,
+    "image_id": "sha256:ced47590c38905c40966cc71b7be38596c132e196b35ae48abfc314903fb6052",
+    "object_suffix": "round2_verse/phase2a/source-images-20261211/bd7e805865f438f9f958f0a507726e51866d64c775792434623e1ea2144557fd/image.oci.tar",
+    "archive_format": "oci-archive",
+    "case_id": "3472e7ce1a5d4ff87633d150",
+    "reused_independently_cli_verified_source_archive": true,
+    "remote_whole_source_sha_checked_before_load": true,
+    "remote_imported_configuration_id_verified": true,
+    "no_format_conversion": true
+  },
+  "native_interactive_environment_probe": {
+    "start": true,
+    "execute": true,
+    "blank_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_commit_count_one_and_no_remotes": true,
+    "closed_before_official_grader": true,
+    "model_api_calls": 0
+  },
+  "official_grader_result": {
+    "case_id": "3472e7ce1a5d4ff87633d150",
+    "domain": "swe",
+    "role": "train",
+    "instance_id": "python-markdown__markdown-1587",
+    "image_id": "sha256:ced47590c38905c40966cc71b7be38596c132e196b35ae48abfc314903fb6052",
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "source_sha256": "8e78c8f2cf1ee87f798480e2c42f83ba2973ac9b3c57d48ba58920280c7941c7",
+    "controls": [
+      {
+        "name": "baseline",
+        "verdict": 0,
+        "parsed_test_status_count": 118,
+        "summary_counts": {
+          "failed": 1,
+          "passed": 117
+        },
+        "log_sha256": "927c97bf5de7f7e9abee8f09a63dd97c28bdc38779cba75ee133221128c49c0e"
+      },
+      {
+        "name": "reference1",
+        "verdict": 1,
+        "parsed_test_status_count": 118,
+        "summary_counts": {
+          "passed": 118
+        },
+        "log_sha256": "fbbb1baed53bf226881515fac042828b4806e08789409a1a70cb296bbd60f6b2"
+      },
+      {
+        "name": "reference2",
+        "verdict": 1,
+        "parsed_test_status_count": 118,
+        "summary_counts": {
+          "passed": 118
+        },
+        "log_sha256": "b43e786fa758647566669758403bfc5fe3113557f38739413a6a8f6d58830057"
+      }
+    ],
+    "passed": true,
+    "native_interactive_environment_probe": {
+      "start": true,
+      "execute": true,
+      "blank_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_commit_count_one_and_no_remotes": true,
+      "closed_before_official_grader": true,
+      "model_api_calls": 0
+    },
+    "determinate_official_grader_observed": true,
+    "original_grader_source_sha256": "d412b31c0b0a2c8a9ece59bf6aa145196c84ec995814507f31e8467d6e945ec0",
+    "wall_seconds": 124.70222300291061
+  },
+  "rootless_engine": {
+    "name": "verse_engine",
+    "uid": 20001,
+    "rootless_security_flag": true,
+    "uid_map": {
+      "gidmap": [
+        {
+          "container_id": 0,
+          "host_id": 20001,
+          "size": 1
+        },
+        {
+          "container_id": 1,
+          "host_id": 100000,
+          "size": 65536
+        }
+      ],
+      "uidmap": [
+        {
+          "container_id": 0,
+          "host_id": 20001,
+          "size": 1
+        },
+        {
+          "container_id": 1,
+          "host_id": 100000,
+          "size": 65536
+        }
+      ]
+    }
+  },
+  "oci_runtime": {
+    "name": "crun",
+    "package": "crun-1.14.3-2.al8.x86_64"
+  },
+  "kernel": "4.19.91-009.ali4000.alios7.x86_64",
+  "full_worker_archive": {
+    "sha256": "e061fc3d50aaf44eec55444bfc53e01712a250dd4b4ba8ed6792d7b04a19ffc1",
+    "bytes": 185985041,
+    "members": 4417,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "readback_deleted": true
+  },
+  "per_case_archive": {
+    "case_id": "3472e7ce1a5d4ff87633d150",
+    "object_suffix": "round2_verse/phase2a/verse-phase2a-image-startup-20261212-v1/cases/3472e7ce1a5d4ff87633d150/evidence.tar.gz",
+    "source_sha256": "8e78c8f2cf1ee87f798480e2c42f83ba2973ac9b3c57d48ba58920280c7941c7",
+    "sha256": "a9f016a79e73470bbf94f8fd60353a7b3520a3d034f34d55148e02c14ca72a73",
+    "bytes": 12910,
+    "members": 13,
+    "archive_generated_in_memory": true,
+    "scratch_archive_bytes_written": 0,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "local_archive_deleted": true,
+    "verified_unix": 1797056485.808434
+  },
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "checked_unix": 1797056554.409844
+}

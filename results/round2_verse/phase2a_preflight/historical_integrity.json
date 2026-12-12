@@ -1,0 +1,28 @@
+{
+  "archive_full_readback": {
+    "historical_archive_count": 577,
+    "whole_archive_bytes": 43939648347,
+    "all_prior_sha256_match": true,
+    "all_full_oss_cli_readbacks_verified": true,
+    "archive_members_not_extracted": true,
+    "local_temporary_copies_deleted": true,
+    "receipt_file_sha256": "07ea5ca341a6ed4678b501c2b91e9f6d7467a087d59f3e31299cd8e693143dd8",
+    "completed_unix": 1796994658.278982
+  },
+  "object_and_git_metadata_check": {
+    "baseline_commit": "e7a1f8872f08aedd48e7584c666f1e04051fa947",
+    "historical_object_count": 12509,
+    "all_old_object_last_modified_size_storage_class_etag_unchanged": true,
+    "old_object_metadata_sha256": "549f70b197136314de7de9ddfaa902115014023fdedc12a71d80ee3de836941c",
+    "current_old_object_metadata_sha256": "549f70b197136314de7de9ddfaa902115014023fdedc12a71d80ee3de836941c",
+    "historical_git_file_count": 396,
+    "all_old_git_bytes_unchanged_except_append_only_log": true,
+    "new_objects_only_in_phase2a_prefix": true,
+    "new_object_count": 651,
+    "checked_unix": 1797091932.702513,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "final_metadata_recheck_required_before_push": false,
+  "final_metadata_check_after_delivery_archive_sha256": "a8562f88b4c2a3a663a612a8e781fabdcf2f03763202d97859a63c3459418b4f"
+}

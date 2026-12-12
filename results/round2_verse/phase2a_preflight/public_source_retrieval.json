@@ -1,0 +1,24 @@
+{
+  "repository": "nebius/SWE-rebench-leaderboard",
+  "revision": "34d5a58864acf91613740a09ec5d205228dcfa39",
+  "required_ids": 160,
+  "retrieval": "Pinned Parquet over public mirror; exact file SHA and available published Git LFS SHA checked, only fixed train/val IDs selected.",
+  "response_revisions": [],
+  "found_ids": 160,
+  "missing_ids": [],
+  "all_required_ids_found": true,
+  "parquet_receipts": [
+    {
+      "filename": "data/test-00000-of-00001.parquet",
+      "sha256": "1497b218db0a8259d22471812f0de12b779c699daf741b930d68bc717636f0bf",
+      "bytes": 4864925,
+      "published_lfs_sha256": "1497b218db0a8259d22471812f0de12b779c699daf741b930d68bc717636f0bf",
+      "selected_rows": 160
+    }
+  ],
+  "trusted_reader": {
+    "name": "duckdb",
+    "version": "1.4.1"
+  },
+  "raw_public_cache_visibility": "Trusted evaluator preparation only, never mounted to g or h."
+}

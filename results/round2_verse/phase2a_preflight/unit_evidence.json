@@ -1,0 +1,10 @@
+{
+  "run_id": "verse-phase2a-tests-20261212-v13",
+  "source_manifest_sha256": "0f7d4ce34d5c68761cfc2ff5c18bc82a520b717c44d43d2d0d34da8262d2c026",
+  "sha256": "14256dc8847cdac92fbc0831d1f9c904dd930c6fc3c2214280714f6ee37ff314",
+  "bytes": 62322,
+  "members": 71,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "readback_deleted": true
+}

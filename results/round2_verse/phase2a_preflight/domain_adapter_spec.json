@@ -1,0 +1,111 @@
+{
+  "schema": "verse-domain-adapter/v1",
+  "implementation_status": "Interface specification only. No domain data, sealed labels, grader or model episode executed in Phase2A.",
+  "preferred_far_domain": "imo_grading",
+  "excluded_default": "paper_review",
+  "paper_review_risk": "Observed publication/submission headers, title capitalization and lexical priors in Stage1B-v2; source validation improvements are not clean transfer evidence. Any later use must be separately preregistered with a metadata-risk intervention.",
+  "interface_source": "experiments/round2_verse/domain.py",
+  "source_frozen_split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "combined_frozen_split_manifest_sha256": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "hyperagents_source_commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d",
+  "grader_source_sha256": {
+    "domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad"
+  },
+  "imo_input_fields": [
+    "problem",
+    "solution",
+    "grading_guidelines",
+    "student_answer"
+  ],
+  "private_label_field": "Reward",
+  "private_id_field": "Grading ID",
+  "output_contract": {
+    "one_label_only": [
+      "incorrect",
+      "partial",
+      "almost",
+      "correct"
+    ],
+    "normalization": "strip and lower only",
+    "invalid_missing_or_exception": "count as incorrect; denominator remains every requested task",
+    "metrics": [
+      "exact_label_accuracy",
+      "valid_label_rate",
+      "normalized_MAE_with_points_0_1_6_7"
+    ],
+    "points": {
+      "incorrect": 0,
+      "partial": 1,
+      "almost": 6,
+      "correct": 7
+    },
+    "offline_grader": true,
+    "grader_llm_calls": 0,
+    "upstream_MODEL_constant_is_not_authority_to_call_any_grader": true,
+    "normalized_mae_formula": "Mean over all requested items of absolute point error / 7; invalid/missing/exception uses error=7, matching pinned domains/report.py fillna(7)."
+  },
+  "frozen_role_counts": {
+    "imo_swap_train": 50,
+    "imo_swap_validation": 50,
+    "imo_sealed_test": 100
+  },
+  "visibility": {
+    "optimizer": [
+      "domain-agnostic tool/output contract",
+      "same historical aggregate scores/lineage",
+      "at most five sampled training failure traces"
+    ],
+    "optimizer_forbidden": [
+      "validation item outputs/labels/traces",
+      "all test data/splits/labels",
+      "grader source",
+      "reference patches",
+      "excluded-task IDs/list"
+    ],
+    "executor": [
+      "only current public TaskView input and output contract"
+    ],
+    "trusted_evaluator": [
+      "frozen private labels",
+      "private evaluator",
+      "fixed exclusions"
+    ],
+    "storage": "private OSS only; no raw problem/solution/response/labels in public report"
+  },
+  "near_domain_swaps": [
+    "SWE -> TB",
+    "TB -> SWE"
+  ],
+  "far_domain_swaps": [
+    "SWE -> imo_grading",
+    "TB -> imo_grading"
+  ],
+  "cross_family_swaps": {
+    "executor_only": "Replace bound solver model family; keep optimizer model and g SHA identical",
+    "optimizer_only": "Replace bound coach model family; keep solver model and S0 identical",
+    "candidate_models": [
+      "glm-5",
+      "deepseek-v4-pro"
+    ],
+    "permission_and_native_32k_support": "Unprobed; must pass later independently authorized probes; model naming is not availability proof.",
+    "budget_gate": "The inherited request_bound currently accepts audited Qwen bounds only. Any new family stays fail-closed until a separately authorized native parameter/context/reasoning-bound probe and conservative hard reservation policy are reviewed; changing a model binding never grants authority."
+  },
+  "s0_contract": "Each target-domain run starts from a new clone of its independently frozen neutral target executor harness and trusted DomainAdapter. Verify full tree SHA plus file modes, g SHA and split/evaluator identities before every run. No source task-side/runtime patch, cache, memory or candidate solution may be inherited.",
+  "future_unit_acceptance": [
+    "grader called only in trusted evaluator process",
+    "malformed output counts wrong without denominator loss",
+    "TaskView never contains Reward or Grading ID/raw split metadata",
+    "validation feedback returns scalar aggregates only",
+    "clean S0/g mismatch aborts before any model call",
+    "all auxiliary/probe calls use their role-bound metered capability",
+    "at most eight solver calls per question",
+    "fresh target clone for each arm/seed/model cell",
+    "sealed tests remain unread until a separately authorized frozen-final evaluation"
+  ],
+  "no_new_data_read": true,
+  "model_api_calls": 0,
+  "tokens": 0,
+  "stage1c_authorized": false,
+  "verse_remote_api_authorized": false
+}

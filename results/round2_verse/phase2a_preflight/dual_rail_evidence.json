@@ -1,0 +1,33 @@
+{
+  "actual_rootless_podman_crun_containers": true,
+  "role_socket_loopback_bridge_synthetic_requests": 3,
+  "paid_provider_calls": 0,
+  "g_and_h_role_model_rejections_before_provider": true,
+  "network_none": true,
+  "separate_pid_namespaces": true,
+  "optimizer_alive_during_both_executor_runs": true,
+  "disjoint_role_mounts": true,
+  "g_loaded_only_in_optimizer_process": true,
+  "upstream_evolution_auto_registry_not_loaded_in_g": true,
+  "unchanged_hooks_runtime_sha256": "922ade86ffed5b374531f28dff6d642b48e0371bdc2a122c1003c11f349ef96d",
+  "no_shared_python_module_cache": true,
+  "two_target_starts_match_full_s0_tree_and_modes": true,
+  "g_file_sha256": "5b9b2de4e065ea2556a7520931027bcdc63f6c7917cd47a04036c726b60db058",
+  "s0_tree_sha256": "5ae2fde56278e797f1a110a2b91afb8f49ed10432663f304f0fb5dc58fcf1d1f",
+  "g_protected_paths_absent": {
+    "/tests": true,
+    "/domains": true,
+    "/vault": true,
+    "/grader": true,
+    "/proxy": true,
+    "/workspace/s0": true,
+    "/excluded_tasks.json": true,
+    "/code/verse/runtime/swe_judge.py": true,
+    "/code/api_runtime.py": true,
+    "/code/broker.py": true
+  },
+  "trusted_code_read_only": true,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "scope": "Architecture test loads real audited upstream Hooks; no task/model episode, benchmark solve or evolution is executed."
+}

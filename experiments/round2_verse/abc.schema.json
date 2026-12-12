@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed VERSE atomic A/B/C manifest",
+  "type": "object",
+  "required": ["schema", "source_tree_sha256", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "verse-abc/v1"},
+    "source_tree_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "start_byte", "end_byte", "sha256", "class", "rationale", "reviewer", "dependencies", "source_evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "start_byte": {"type": "integer", "minimum": 0},
+          "end_byte": {"type": "integer", "minimum": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "class": {"enum": ["A", "B", "C"]},
+          "rationale": {"type": "string", "minLength": 1},
+          "reviewer": {"type": "string", "minLength": 1},
+          "dependencies": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "source_evidence": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

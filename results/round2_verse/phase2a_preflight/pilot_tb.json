@@ -1,0 +1,52 @@
+{
+  "case_id": "4955df2eb0a5ca59f8bbadc4",
+  "domain": "tb",
+  "role": "train",
+  "instance_id": "hello-world",
+  "image_id": "sha256:119f99795a39fea6974c98146dfa36ef15b1a27a0655d3e9480855f257a9584a",
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "source_sha256": "7166def458c4c97f6af015fefe66c36eae6940a243944908f2783935005e6669",
+  "controls": [
+    {
+      "name": "baseline",
+      "verdict": 0.0,
+      "log_sha256": "3ccad60a6e7718ac70b93424f85ef50ffb720a30da4ab5cd2afcc4141e462101",
+      "grader_adapter_evidence": {
+        "native_verdict": 0.0,
+        "adapted_verdict": 0.0,
+        "parser": "all_official_pytest_terminal_summaries",
+        "official_runner_and_tests_modified": false,
+        "raw_output_preserved": true
+      }
+    },
+    {
+      "name": "reference1",
+      "verdict": 1.0,
+      "log_sha256": "badd49370a5c8bbf8e54339594326d9a2b630a573bcde8745072a76dc0f7217b",
+      "grader_adapter_evidence": {
+        "native_verdict": 0.0,
+        "adapted_verdict": 1.0,
+        "parser": "all_official_pytest_terminal_summaries",
+        "official_runner_and_tests_modified": false,
+        "raw_output_preserved": true
+      }
+    },
+    {
+      "name": "reference2",
+      "verdict": 1.0,
+      "log_sha256": "d6360263ae4763477e2f102573bab8d259f9e3e6c65d40d3a18f919419e28211",
+      "grader_adapter_evidence": {
+        "native_verdict": 0.0,
+        "adapted_verdict": 1.0,
+        "parser": "all_official_pytest_terminal_summaries",
+        "official_runner_and_tests_modified": false,
+        "raw_output_preserved": true
+      }
+    }
+  ],
+  "passed": true,
+  "determinate_official_grader_observed": true,
+  "source_tree_unchanged": true,
+  "wall_seconds": 50.715735107660294
+}

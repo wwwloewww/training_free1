@@ -1,0 +1,33 @@
+{
+  "sources": [
+    {
+      "name": "tb1",
+      "repository": "https://github.com/harbor-framework/terminal-bench-1.git",
+      "commit": "d28711d0da2675d0bb1d56de45ae5df6082438a3",
+      "git_tree_sha": "0111edd4e1626b2903dd7f6316a96145f0f530f2",
+      "git_blob_count": 2474,
+      "census_is_file_count": 2474,
+      "symlinks": [],
+      "directory_symlink_count": 0,
+      "raw_ls_tree_sha256": "afe20b3c97341125ad13e591342403dec34d94578d523d52a2395948852ce51d",
+      "checkout_created": false,
+      "task_or_model_code_executed": false
+    },
+    {
+      "name": "tblite",
+      "repository": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "commit": "5c37b41f00ce04719a4453061076ae9f46b74b7d",
+      "git_tree_sha": "6e353258c17062a8264733026e52330874c917a9",
+      "git_blob_count": 1807,
+      "census_is_file_count": 1807,
+      "symlinks": [],
+      "directory_symlink_count": 0,
+      "raw_ls_tree_sha256": "6f489a88263104c6bad041c7ec1aae29288c01269473f705d67db20c22574e99",
+      "checkout_created": false,
+      "task_or_model_code_executed": false
+    }
+  ],
+  "public_Git_metadata_only": true,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

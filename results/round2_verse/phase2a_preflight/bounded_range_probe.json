@@ -1,0 +1,12 @@
+{
+  "fixed_range_bytes": 16777216,
+  "official_blob_bytes": 30151491,
+  "official_blob_SHA_verified": true,
+  "range_requests": 2,
+  "unexpected_resume_count": 0,
+  "seconds": 6.02,
+  "local_image_files": 0,
+  "image_or_task_code_executed": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}
