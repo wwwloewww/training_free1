@@ -1,0 +1,83 @@
+{
+  "schema": "verse-phase2b-token-summary/v1",
+  "hard_limit": 20000000,
+  "substage_hard_caps": {
+    "2B-0": 0,
+    "2B-1": 2500000,
+    "2B-2": 5500000,
+    "2B-3": 12000000
+  },
+  "model_api_calls": 0,
+  "confirmed_tokens": 0,
+  "retained_unknown_reservations": 0,
+  "confirmed_plus_retained_reservations": 0,
+  "real_unknown_requests": 0,
+  "by_substage": {
+    "2B-0": {
+      "calls": 0,
+      "tokens": 0
+    },
+    "2B-1": {
+      "calls": 0,
+      "tokens": 0
+    },
+    "2B-2": {
+      "calls": 0,
+      "tokens": 0
+    },
+    "2B-3": {
+      "calls": 0,
+      "tokens": 0
+    }
+  },
+  "by_role": {
+    "executor": {
+      "calls": 0,
+      "tokens": 0
+    },
+    "optimizer": {
+      "calls": 0,
+      "tokens": 0
+    },
+    "outer_meta": {
+      "calls": 0,
+      "tokens": 0
+    },
+    "provider_probe": {
+      "calls": 0,
+      "tokens": 0
+    }
+  },
+  "by_model": {
+    "qwen4-max": {
+      "calls": 0,
+      "tokens": 0,
+      "cached_tokens": 0
+    },
+    "qwen3.6-plus-2026-04-02": {
+      "calls": 0,
+      "tokens": 0,
+      "cached_tokens": 0
+    },
+    "deepseek-v4-pro": {
+      "calls": 0,
+      "tokens": 0,
+      "cached_tokens": 0
+    },
+    "glm-5": {
+      "calls": 0,
+      "tokens": 0,
+      "cached_tokens": 0
+    },
+    "MiniMax-M2.5": {
+      "calls": 0,
+      "tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "production_ledger_created": false,
+  "historical_ledgers_unchanged": true,
+  "negative_test_synthetic_usage_excluded_from_real_usage": true,
+  "automatic_provider_retries": 0,
+  "Bedrock_fallbacks": 0
+}

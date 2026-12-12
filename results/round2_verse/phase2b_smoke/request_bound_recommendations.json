@@ -1,0 +1,13 @@
+{
+  "status": "not_available",
+  "reason": "No real probes authorized after Gate2B-0 failure",
+  "recommendations": {
+    "qwen4-max": null,
+    "qwen3.6-plus-2026-04-02": null,
+    "deepseek-v4-pro": null,
+    "glm-5": null,
+    "MiniMax-M2.5": null
+  },
+  "all_real_provider_construction_gated_off": true,
+  "candidate_families_formal_evolution": "fail_closed"
+}

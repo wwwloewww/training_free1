@@ -1,0 +1,32 @@
+{
+  "status": "not_run",
+  "blocked_by": "failed Gate2B-0",
+  "model_API_key_read": false,
+  "models": [
+    {
+      "model": "qwen4-max",
+      "status": "not_probed",
+      "calls": 0
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "status": "not_probed",
+      "calls": 0
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "status": "not_probed",
+      "calls": 0
+    },
+    {
+      "model": "glm-5",
+      "status": "not_probed",
+      "calls": 0
+    },
+    {
+      "model": "MiniMax-M2.5",
+      "status": "not_probed",
+      "calls": 0
+    }
+  ]
+}

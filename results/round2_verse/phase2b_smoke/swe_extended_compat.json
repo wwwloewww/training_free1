@@ -1,0 +1,63 @@
+{
+  "schema": "verse-phase2b-extended-compat/v1",
+  "status": "stopped_before_official_controls",
+  "fixed_scope": {
+    "ID": 110,
+    "OOD_before_official_invalid_filter": 111,
+    "OOD_official_invalid_removed": 4,
+    "OOD_after_filter": 107,
+    "total": 217
+  },
+  "private_scope_sha256": "e05e5305f5523dec41733c3abaf07d714bf52636e15b0df61c37a0cd2cc4191f",
+  "qualified_count": null,
+  "excluded_count": null,
+  "official_controls_executed": 0,
+  "unexecuted_count": 217,
+  "OOD_pinned_metadata_language_counts": {
+    "Go": 21,
+    "Java": 17,
+    "Python": 20,
+    "Rust": 25,
+    "TypeScript": 24
+  },
+  "ID_declared_language": "Python",
+  "ID_record_level_language_verification": "not_run",
+  "language_qualification_counts": {
+    "Go": {
+      "qualified": null,
+      "excluded": null,
+      "status": "not_run"
+    },
+    "Java": {
+      "qualified": null,
+      "excluded": null,
+      "status": "not_run"
+    },
+    "Python": {
+      "qualified": null,
+      "excluded": null,
+      "status": "not_run"
+    },
+    "Rust": {
+      "qualified": null,
+      "excluded": null,
+      "status": "not_run"
+    },
+    "TypeScript": {
+      "qualified": null,
+      "excluded": null,
+      "status": "not_run"
+    }
+  },
+  "no_compatibility_exclusion_claims_from_interrupted_prefetch": true,
+  "source_preparation": {
+    "ID_official_Parquet_full_CLI_SHA_verified": true,
+    "OOD_official_API_host_blocked_HTTP403": true,
+    "OOD_version_resolution_completed": false,
+    "prefetch_stopped_on_acceptance_failure": true
+  },
+  "TB16": "appendix diagnostics only; excluded from main swap matrix",
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "public_task_IDs_bodies_patches_tests": false
+}

@@ -1,0 +1,7 @@
+{
+  "status": "not_run",
+  "reason": "Gate2B-0 failed; 2B-2 not started",
+  "sampled_tasks": 0,
+  "model_api_calls": 0,
+  "metrics": null
+}

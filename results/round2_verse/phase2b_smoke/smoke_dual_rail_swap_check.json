@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "reason": "New coordinator fixture never started after unit failure",
+  "legacy_Phase2A_dual_rail_regression_passed": true,
+  "actual_Phase2B_target_switches": 0
+}

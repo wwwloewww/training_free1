@@ -1,0 +1,10 @@
+{
+  "status": "not_run",
+  "reason": "Gate2B-0 failed; 2B-3 not started",
+  "rounds": 0,
+  "candidate_h1": null,
+  "g1": null,
+  "outer_update_attempts": 0,
+  "empty_diff_is_delivery_placeholder_only": true,
+  "cannot_infer_meta_asset_production_success_or_failure": true
+}

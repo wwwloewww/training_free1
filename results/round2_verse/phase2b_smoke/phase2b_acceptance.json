@@ -1,0 +1,68 @@
+{
+  "schema": "verse-phase2b-acceptance/v1",
+  "status": "failed",
+  "failed_gate": "2B-0",
+  "stop_loss_executed": true,
+  "phase2a_human_acceptance": "a90efa6 accepted and permanently sealed",
+  "baseline_commit": "d8551e91946ae6cd19aa1c4d9bdb0e85c6bc3a2c",
+  "config_sha256": "98141678cf55ca74c7ebb4544d772d6b5147ad52a51ad9590da80a0c4a371113",
+  "substage_status": {
+    "2B-0": "failed",
+    "2B-1": "not_started",
+    "2B-2": "not_started",
+    "2B-3": "not_started"
+  },
+  "criteria": {
+    "legacy_51_regression": true,
+    "role_message_caps": true,
+    "fixed_g_hygiene": true,
+    "imo_nine_contracts": false,
+    "dual_rail_fixture_cycle": false,
+    "synthetic_budget_fuse": true,
+    "s0_integrity_pre_call": false,
+    "extended_SWE_complete": false,
+    "historical_integrity": true
+  },
+  "failure": {
+    "error_type": "PermissionError",
+    "operation": "IMOGradingAdapter.load_partition / IMONineContracts.setUpClass",
+    "sanitized_error": "[Errno 13] Permission denied: '/output/imo-inputs/train.csv'",
+    "root_cause": "Private CSV ownership set to engine UID20001; CPU image USER10001 maps to a different host UID.",
+    "evidence_basis": [
+      "original private unittest traceback",
+      "frozen test_worker.py os.chown(engine_uid)",
+      "frozen Dockerfile.offline USER10001:10001",
+      "actual rootless setup UID maps"
+    ],
+    "model_behavior_observation": false,
+    "runtime_fix_applied": false,
+    "acceptance_rerun": false
+  },
+  "legacy_tests_passed": 51,
+  "new_base_tests_passed": 12,
+  "new_suite_setup_errors": 1,
+  "imo_contracts_executed": 0,
+  "imo_contracts_passed": 0,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "production_ledger_created": false,
+  "model_API_key_read": false,
+  "phase2c_started": false,
+  "stage1c_started": false,
+  "sealed_test_model_evaluations": 0,
+  "original_archives": [
+    {
+      "sha256": "26a4d596d0b73bd386a1837b4443e0fe2d3a0cd4e212e052687146592e5b2903",
+      "bytes": 62289,
+      "members": 71,
+      "full_OSS_CLI_and_all_members_verified": true
+    },
+    {
+      "sha256": "cb2ac3b25c329e15b0da597c9ff4e432882965a54fd2e7faf5a31a30383f9d1f",
+      "bytes": 741679,
+      "members": 197,
+      "full_OSS_CLI_and_all_members_verified": true
+    }
+  ],
+  "further_experiment_requires_new_explicit_human_review": true
+}

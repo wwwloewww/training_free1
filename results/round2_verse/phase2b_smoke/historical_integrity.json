@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "archive_audit": {
+    "historical_archive_count": 878,
+    "whole_archive_bytes": 261065426175,
+    "all_prior_sha256_match": true,
+    "all_full_oss_cli_readbacks_verified": true,
+    "archive_members_not_extracted": true,
+    "local_payload_bytes_saved": 0,
+    "receipt_file_sha256": "5539c4becb12b034b2e9f5a0115618e6038781f847bc5d4c03a5b6051b3b6d18",
+    "Nebula_unique_object_receipts": 136,
+    "storage_worker_archive_sha256": "99b853924ded7a8fa38930585b65f0c8ac8fb6d5bc9875468164a814143b447b",
+    "completed_unix": 1797104332.2219892
+  },
+  "metadata_and_git_audit": {
+    "historical_object_count": 13160,
+    "old_object_metadata_sha256": "2a19696f9f5677c650fb6befe1b31e0826e495552e7f0aa2260e9102aabdc07f",
+    "current_old_object_metadata_sha256": "2a19696f9f5677c650fb6befe1b31e0826e495552e7f0aa2260e9102aabdc07f",
+    "all_old_object_metadata_unchanged": true,
+    "historical_Git_file_count": 486,
+    "all_old_Git_bytes_unchanged_except_append_LOG": true,
+    "new_objects_only_in_phase2b": true,
+    "new_object_count": 25,
+    "checked_unix": 1797104509.648544,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "original_files_immutable_except_append_LOG": true
+}

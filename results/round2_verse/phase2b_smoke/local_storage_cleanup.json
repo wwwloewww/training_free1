@@ -1,0 +1,36 @@
+{
+  "schema": "verse-phase2b-local-cleanup/v1",
+  "status": "completed",
+  "scope": "new Phase2B artifacts only",
+  "model_weights_created_or_downloaded": false,
+  "Mac_image_or_raw_dataset_payloads_retained": 0,
+  "worker_readback_tar_copies_remaining": 0,
+  "new_incomplete_OSS_multipart_uploads_aborted": 32,
+  "uncommitted_multipart_bytes_released": 3623878656,
+  "historical_objects_or_files_deleted": false,
+  "original_user_attachment_staged_or_modified": false,
+  "final_generated_log_cleanup_completed": true,
+  "created_unix": 1797104269.879576,
+  "log_files_removed": 54,
+  "log_bytes_removed": 79044,
+  "cleanup_receipts": [
+    {
+      "scope": "new Phase2B coordinator/public-cache logs only",
+      "files_removed": 51,
+      "bytes_removed": 75849,
+      "applied": true
+    },
+    {
+      "scope": "Phase2B generated worker log copies only",
+      "files_removed": 3,
+      "bytes_removed": 3195,
+      "applied": true
+    }
+  ],
+  "remaining_new_local_heavy_payloads": [],
+  "delivery_readback_tar_copies_remaining": 0,
+  "Nebula_storage_audit_temporary_payload_copies_remaining": 0,
+  "delivery_archive_sha256": "1a65929f1b4dfcff8d6c70e7e408e7e049d9afa0e7916baa65398f87a53c454f",
+  "all_deletions_followed_complete_CLI_SHA_and_member_verification": true,
+  "finished_unix": 1797104507.60954
+}

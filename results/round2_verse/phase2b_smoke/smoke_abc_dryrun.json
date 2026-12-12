@@ -1,0 +1,7 @@
+{
+  "status": "not_run_on_real_g1",
+  "g1": null,
+  "semantic_approval": false,
+  "synthetic_static_structure_unit_passed": true,
+  "not_evidence_of_outer_loop_success": true
+}
