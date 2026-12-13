@@ -1,0 +1,12 @@
+{
+  "status": "not_available",
+  "reason": "Gate2B-0 failed; no real probes",
+  "recommendations": {
+    "qwen4-max": null,
+    "qwen3.6-plus-2026-04-02": null,
+    "deepseek-v4-pro": null,
+    "glm-5": null,
+    "MiniMax-M2.5": null
+  },
+  "candidate_families_formal_evolution": "fail_closed"
+}

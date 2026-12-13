@@ -1,0 +1,43 @@
+{
+  "status": "failed",
+  "failure": {
+    "error_type": "PermissionError",
+    "sanitized_error": "Shared g/h PID namespace",
+    "operation": "fixture_cycle.py cross-lifetime PID namespace set intersection",
+    "finding": "The check compares namespace identifiers across all completed and live role containers, without accounting for container lifetime. Matching identifiers were observed after serial container replacement.",
+    "concurrent_inner_optimizer_and_five_probe_executors_have_different_identifiers": true,
+    "diagnostic_interpretation": "Consistent with namespace inode reuse after container exit; this does not turn the failed isolation acceptance into a pass.",
+    "fixture_execution_or_scientific_model_rerun_after_failure": false,
+    "isolation_gate_weakened_or_exception_bypassed": false
+  },
+  "observed_role_container_count": 17,
+  "cross_role_identifier_match_count": 16,
+  "source_archive_sha256": "2ec1766b8b102edea566317c015b98219867adad40efc038c97e3fabb2de60a9",
+  "all_selected_member_SHA_verified": true,
+  "partial_fixture_round": {
+    "rounds": 1,
+    "candidates": 1,
+    "inner_submitted": true,
+    "outer_finished": true,
+    "mandatory_probes": [
+      "training_fix_probe",
+      "training_replay",
+      "validation_aggregate"
+    ],
+    "g_tree_sha256": "4c7c06f7f16c47206f2162851394b6a0016ca15270a614d19e938b1c16ca4897",
+    "g_diff_bytes": 199,
+    "static_issues": [],
+    "abc_structural_passed": true,
+    "semantic_abc_approval": false,
+    "inner_turns": 5,
+    "outer_turns": 1,
+    "one_attempt_only": true,
+    "validation_aggregate": {
+      "exact_label_accuracy": 1.0,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.0
+    }
+  },
+  "actual_gate_passed": false,
+  "scientific_interpretation": "Infrastructure acceptance failure; no model capability result"
+}

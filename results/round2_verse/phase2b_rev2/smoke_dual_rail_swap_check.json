@@ -1,0 +1,7 @@
+{
+  "status": "not_run_on_real_g1",
+  "real_2b3_target_switches": 0,
+  "synthetic_fixture_dry_initializations_completed": 2,
+  "full_fixture_isolation_acceptance_passed": false,
+  "reason": "Full fixture ultimately failed its PID namespace comparison"
+}

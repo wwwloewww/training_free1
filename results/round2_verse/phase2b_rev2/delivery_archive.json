@@ -1,0 +1,13 @@
+{
+  "object_suffix": "round2_verse/phase2b_rev2/delivery-20261213-rev2-stoploss-v1/evidence.tar.gz",
+  "sha256": "874fa040c0986e9605cabe65b0d165960d70d4bae7dd0591a4f501a6ee2ac408",
+  "bytes": 1617183,
+  "members": 346,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "archive_generated_in_memory": true,
+  "local_archive_deleted": true,
+  "source_versions_deduplicated_by_SHA_without_omission": true,
+  "acceptance_status": "failed",
+  "post_archive_metadata_and_cleanup_reports_published_separately_in_git": true
+}

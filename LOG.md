@@ -51,3 +51,5 @@
 - 2026-12-13：VERSE Phase2A 远端12CPU/GPU0离线预检完成：51/51核心单测通过，SWE110/160、TB16/202通过官方0/1/1对照，362项全覆盖、236项明确排除；新增模型调用/Token均为0，577份历史归档SHA及12,509个旧对象元信息不变；新证据OSS完整回读验SHA后已清理本机归档与长日志副本，Stage1C与VERSE模型运行仍禁用，推送后等待人工审阅。
 - 2026-12-13：按新指导书人工正式验收 Phase2A（a90efa6）并永久只读封存全部历史；仅授权 Phase2B 分阶段门控，Phase2C 与 Stage1C 继续关闭。
 - 2026-12-13：VERSE Phase2B Gate2B-0 失败止损：原51项回归及新增12项基础契约通过，IMO组因CSV的UID权限映射错误初始化失败（9项未执行），未修复重跑；真实模型调用/Token均0，2B-1/2/3未启动，诊断及归档/历史校验/清理见 results/round2_verse/phase2b_smoke/PHASE2B_SMOKE_REPORT.md，推送后停止等待审阅。
+- 2026-12-13：人工验收并永久只读封存 98bad00 的 Phase2B 止损交付，Phase2A（a90efa6）及 Stage1A–1B-v2 继续封存；按新授权在独立 phase2b_rev2 路径执行，批准的三项契约产出逐字复用，SWE 扩展池217题延后且未预取。
+- 2026-12-13：Phase2B-Rev2 Gate2B-0 失败止损：51项回归+12项基础契约+9项IMO契约通过，S0调用前篡改检查通过；完整合成循环因跨生命周期PID命名空间编号比较失败，UID正式负向验收未完成，失败后未修复重跑；真实模型调用/Token均0，2B-1/2/3未启动；884个历史对象（261,080,006,073字节）全量CLI验SHA通过，诊断与独立OSS归档/清理见 results/round2_verse/phase2b_rev2/PHASE2B_REV2_REPORT.md，推送核对SHA后停止等待审阅。

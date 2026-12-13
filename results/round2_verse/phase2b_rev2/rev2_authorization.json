@@ -1,0 +1,24 @@
+{
+  "schema": "verse-phase2b-rev2-approval/v1",
+  "baseline_commit": "98bad00e565aa13369e47e394330dff4d825d1ce",
+  "authority": "Explicit user Phase2B-Rev2 reauthorization in this chat",
+  "phase2b_stoploss_accepted_and_readonly": true,
+  "real_model_budget": 20000000,
+  "substage_caps": {
+    "2B-0": 0,
+    "2B-1": 2500000,
+    "2B-2": 5500000,
+    "2B-3": 12000000
+  },
+  "legacy_51_and_new_12_approved": true,
+  "UID_fix_only_in_rev2": true,
+  "new_UID_negative_role_isolation_test_required": true,
+  "extended217_preparation_or_qualification_authorized": false,
+  "mirror_prefetch_authorized": false,
+  "remaining_original_spec_rules_unchanged": true,
+  "approved_artifact_SHA256": {
+    "generic_coach.txt": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+    "fixed_g_hygiene_audit.json": "806c5ed391a7fa4db81f2194b3953c150333123523fc965f08547220aee16b16",
+    "control_start_spec_v2.json": "62065fe3306f2a689054b72a5379316339c08815bcf3bdafda01bdc79f2263b9"
+  }
+}

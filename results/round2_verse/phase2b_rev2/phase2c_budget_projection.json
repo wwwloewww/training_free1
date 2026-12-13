@@ -1,0 +1,9 @@
+{
+  "status": "not_estimable",
+  "reason": "No 2B-2/2B-3 measured costs exist",
+  "six_round_token_projection": null,
+  "swap_matrix_token_projection": null,
+  "concurrency_wall_time_recommendation": null,
+  "phase2c_authorized": false,
+  "phase2c_started": false
+}

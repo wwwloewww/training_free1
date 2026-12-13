@@ -1,0 +1,10 @@
+{
+  "status": "not_run",
+  "reason": "Gate2B-0 failed; real 2B-3 never started",
+  "rounds": 0,
+  "candidate_h1": null,
+  "g1": null,
+  "outer_update_attempts": 0,
+  "empty_diff_is_unexecuted_delivery_placeholder": true,
+  "synthetic_fixture_partial_diff_in_private_archive_only": true
+}

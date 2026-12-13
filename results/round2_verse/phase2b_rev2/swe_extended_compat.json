@@ -1,0 +1,14 @@
+{
+  "schema": "verse-phase2b-rev2-extended-compat/v1",
+  "status": "deferred_by_explicit_human_revision",
+  "official_controls_executed": 0,
+  "image_prefetch_processes_started": 0,
+  "compatibility_exclusions_claimed": 0,
+  "total_deferred": 217,
+  "decision_boundary": "Phase2C-0, only after separate human acceptance of Phase2B-3",
+  "official_API_HTTP403_policy_bypass": false,
+  "qualification_by_language": null,
+  "TB16": "appendix small-sample diagnostics only; excluded from main swap matrix",
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "verse-phase2b-rev2-local-cleanup/v1",
+  "status": "completed",
+  "scope": "new Rev2 artifacts only",
+  "model_weights_created_or_downloaded": false,
+  "Mac_image_or_raw_dataset_payloads_retained": 0,
+  "worker_readback_tar_copies_remaining": 0,
+  "delivery_readback_tar_copies_remaining": 0,
+  "Nebula_storage_audit_temporary_payload_copies_remaining": 0,
+  "remaining_new_local_heavy_payloads": [],
+  "historical_objects_or_files_deleted": false,
+  "new_prefix_incomplete_OSS_multipart_uploads": 0,
+  "original_user_attachment_staged_or_modified": false,
+  "source_and_lightweight_receipts_retained": true,
+  "log_cleanup_receipts": [
+    {
+      "files_removed": 14,
+      "bytes_removed": 11381,
+      "source_receipt": "worker-log-cleanup-1797133508465251000.json"
+    },
+    {
+      "files_removed": 14,
+      "bytes_removed": 52141,
+      "source_receipt": "delivery-log-cleanup-1797133508505567000.json"
+    }
+  ],
+  "log_files_removed": 28,
+  "log_bytes_removed": 63522,
+  "scoped_temporary_capability_files_removed": 7,
+  "capability_files": [
+    {
+      "path": "verse-phase2b-rev2-storage-history-20261213-v1/bundle/private-storage.json",
+      "bytes": 385025,
+      "sha256": "84d5f4baeee04774904bf8e73bc5b60266238f927ae396122f7840c8249e311f",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    },
+    {
+      "path": "verse-phase2b-rev2-zero-architecture-20261213-v1/bundle/private-offline.json",
+      "bytes": 1181,
+      "sha256": "08b0be9c7a0c65f469af34b495911d6ad816aee0c6da77c674149a9b0a8b7cc4",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    },
+    {
+      "path": "verse-phase2b-rev2-zero-architecture-20261213-v1/bundle/private-transfer.json",
+      "bytes": 1230,
+      "sha256": "adbac7a373210a8b813212ae5798707c6a6129185cb39b12378b6fc58ee88424",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    },
+    {
+      "path": "verse-phase2b-rev2-zero-architecture-20261213-v2/bundle/private-offline.json",
+      "bytes": 1187,
+      "sha256": "0c231509af4671b419275e476cab36534a02e718b55a70dfbe97ae80c73fab28",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    },
+    {
+      "path": "verse-phase2b-rev2-zero-architecture-20261213-v2/bundle/private-transfer.json",
+      "bytes": 1230,
+      "sha256": "3b59edab57a53540bc0660027c2fa2f5eed8b68c59b7e3c8a8adc0957148484d",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    },
+    {
+      "path": "verse-phase2b-rev2-zero-architecture-20261213-v3/bundle/private-offline.json",
+      "bytes": 1183,
+      "sha256": "aa07ec9ce471028eef3a5d1ec27063875ff797ec35c752fa8ee8b731e1790fe7",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    },
+    {
+      "path": "verse-phase2b-rev2-zero-architecture-20261213-v3/bundle/private-transfer.json",
+      "bytes": 1230,
+      "sha256": "9580d0da9de0a43717b273454a29c61114e7ad77ac4e8b7e33c317d31ffd048a",
+      "kind": "expired_run_transport_capabilities_not_scientific_payload",
+      "excluded_from_OSS_and_Git_to_avoid_credential_archival": true
+    }
+  ],
+  "regenerable_bytecode_cache_directories_removed": [
+    "experiments/round2_verse/phase2b_rev2/__pycache__"
+  ],
+  "delivery_archive_sha256": "874fa040c0986e9605cabe65b0d165960d70d4bae7dd0591a4f501a6ee2ac408",
+  "all_scientific_payload_or_log_deletions_followed_complete_CLI_SHA_and_member_verification": true,
+  "finished_unix": 1797133508.599232
+}

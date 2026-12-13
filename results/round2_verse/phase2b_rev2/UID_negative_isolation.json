@@ -1,0 +1,9 @@
+{
+  "status": "not_completed",
+  "passed": false,
+  "reason": "Cross-lifetime PID namespace assertion failed before the formal UID negative integration check",
+  "containers_observed": 17,
+  "observed_private_paths_absent_unreadable_unmounted": true,
+  "must_not_count_observed_path_conditions_as_a_pass": true,
+  "source_archive_sha256": "2ec1766b8b102edea566317c015b98219867adad40efc038c97e3fabb2de60a9"
+}
