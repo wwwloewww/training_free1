@@ -1,0 +1,9 @@
+{
+  "status": "not_estimable",
+  "reason": "No real Stage2 calibration or Stage3 round; synthetic probe cost cannot estimate benchmark evolution.",
+  "estimated_tokens": null,
+  "estimated_wall_seconds": null,
+  "real_benchmark_observations": 0,
+  "phase2c_launched": false,
+  "measured_probe_cost_only": 117017
+}

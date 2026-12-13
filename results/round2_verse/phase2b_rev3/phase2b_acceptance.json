@@ -1,0 +1,86 @@
+{
+  "schema": "verse-phase2b-rev3-acceptance/v1",
+  "status": "failed",
+  "substage_status": {
+    "2B-0": "passed",
+    "2B-1": "failed",
+    "2B-2": "not_run_failed_prior_gate",
+    "2B-3": "not_run_failed_prior_gate"
+  },
+  "gate0": {
+    "schema": "verse-phase2b-rev3-gate/v1",
+    "substage": "2B-0",
+    "status": "passed",
+    "config_sha256": "052be171ac6bb243a0405772dad4bb42dad29ce7353dfb52b2eac4dd9d27debc",
+    "oss_cli_full_readback_verified": true,
+    "criteria": {
+      "UID_private_inputs_isolation": true,
+      "synthetic_budget_fuse": true,
+      "legacy_51_regression": true,
+      "s0_integrity_pre_call": true,
+      "PID_private_and_concurrent_isolation": true,
+      "role_message_caps": true,
+      "fixed_g_hygiene": true,
+      "historical_integrity": true,
+      "imo_nine_contracts": true,
+      "dual_rail_fixture_cycle": true
+    },
+    "legacy_tests_passed": 51,
+    "imo_contract_tests_passed": 9,
+    "base_contract_tests_passed": 12,
+    "pid_contract_tests_passed": 5,
+    "PID_concurrent_barrier_passed": true,
+    "UID_negative_isolation_passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "worker_archive_sha256": "1fa611de0bcdf5f1adccc76da6f0ff5b8cccdd6d4ec38ef31491f2660663ee00",
+    "historical_strategy": "human-approved layered metadata884/sample3/Rev2full3",
+    "historical_full_read_receipts_sha256": "5bb8d62d776481ff0b18ed62ff3a610c787b50878e6b12a9c727e1a9d4cde087"
+  },
+  "model_API_key_read": true,
+  "real_model_calls": 28,
+  "api_tokens": 117017,
+  "gate1": {
+    "schema": "verse-phase2b-rev3-gate/v1",
+    "substage": "2B-1",
+    "status": "failed",
+    "config_sha256": "052be171ac6bb243a0405772dad4bb42dad29ce7353dfb52b2eac4dd9d27debc",
+    "criteria": {
+      "qwen_json_closure_at_least_95pct": false,
+      "qwen_zero_unknown": true,
+      "qwen_safe_output_bounds": false,
+      "zero_fallback_and_retries": true,
+      "budget_within_caps": true
+    },
+    "oss_cli_full_readback_verified": true,
+    "worker_archive_sha256": "0d7baf4434c0f858ea6ac08989aea906ebc40cbae5f4930bf32078662e0927bd",
+    "model_api_calls": 28,
+    "api_tokens": 117017
+  },
+  "further_experiment_requires_new_explicit_human_review": true,
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-1",
+    "reason": "Mandatory Qwen probe failed: stop before all later models/stages",
+    "failed_criteria": [
+      "qwen_json_closure_at_least_95pct",
+      "qwen_safe_output_bounds"
+    ],
+    "no_rerun_or_prompt_change": true,
+    "later_stages_started": false,
+    "created_unix": 1797137226.818912
+  },
+  "stop_loss_honored": true,
+  "failed_gate": "2B-1",
+  "root_cause": "plain JSON tool envelope mismatch",
+  "overall_acceptance_passed": false,
+  "no_automatic_rerun": true,
+  "phase2c_authorized": false,
+  "stage1c_authorized": false,
+  "sealed_test_model_evaluations": 0,
+  "image_prefetch_processes_started": 0,
+  "invalid_preexecution_withdrawals": 0,
+  "real_production_stage2_or_stage3_calls": 0,
+  "stop_after_main_push": true,
+  "final_shutdown_verification": "final_process_shutdown.json"
+}

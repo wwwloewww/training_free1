@@ -53,3 +53,5 @@
 - 2026-12-13：VERSE Phase2B Gate2B-0 失败止损：原51项回归及新增12项基础契约通过，IMO组因CSV的UID权限映射错误初始化失败（9项未执行），未修复重跑；真实模型调用/Token均0，2B-1/2/3未启动，诊断及归档/历史校验/清理见 results/round2_verse/phase2b_smoke/PHASE2B_SMOKE_REPORT.md，推送后停止等待审阅。
 - 2026-12-13：人工验收并永久只读封存 98bad00 的 Phase2B 止损交付，Phase2A（a90efa6）及 Stage1A–1B-v2 继续封存；按新授权在独立 phase2b_rev2 路径执行，批准的三项契约产出逐字复用，SWE 扩展池217题延后且未预取。
 - 2026-12-13：Phase2B-Rev2 Gate2B-0 失败止损：51项回归+12项基础契约+9项IMO契约通过，S0调用前篡改检查通过；完整合成循环因跨生命周期PID命名空间编号比较失败，UID正式负向验收未完成，失败后未修复重跑；真实模型调用/Token均0，2B-1/2/3未启动；884个历史对象（261,080,006,073字节）全量CLI验SHA通过，诊断与独立OSS归档/清理见 results/round2_verse/phase2b_rev2/PHASE2B_REV2_REPORT.md，推送核对SHA后停止等待审阅。
+- 2026-12-13：人工接受并永久只读封存 9c03b418 的 Phase2B-Rev2 止损交付；仅在独立 phase2b_rev3 路径重新授权 PID1/真实并发隔离修订、提交前静态检查与分层历史核验，SWE217 继续延后且无预取。
+- 2026-12-13：Phase2B-Rev3 77/77 单测、17 个角色隔离、7 对并发 g/h 与双域并发初始化全部通过；Gate2B-1 因 qwen4-max 多轮工具 JSON 信封格式错误止损（观察闭环2/5），32K阶梯通过；28次真实调用、117,017 Token、0未知用量、0重试，2B-2/3未启动；旧884对象分层校验无损，独立OSS全量CLI/逐成员SHA与清理见 results/round2_verse/phase2b_rev3/PHASE2B_REV3_REPORT.md，推送核对远端SHA后立即停止等待审阅。

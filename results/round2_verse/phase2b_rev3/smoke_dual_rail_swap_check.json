@@ -1,0 +1,8 @@
+{
+  "status": "not_run_for_real_g1",
+  "reason": "Gate2B-3 never entered",
+  "gate0_synthetic_dual_domain_concurrent_swap_passed": true,
+  "gate0_evidence": "PID_isolation.json",
+  "real_g1_swap_attempts": 0,
+  "additional_model_calls": 0
+}

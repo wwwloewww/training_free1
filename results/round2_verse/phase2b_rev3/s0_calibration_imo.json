@@ -1,0 +1,11 @@
+{
+  "status": "not_run",
+  "reason": "Gate2B-1 failed; 2B-2 prohibited",
+  "planned_questions": 10,
+  "completed_questions": 0,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "metrics": null,
+  "selection_frozen_without_model_scores": true,
+  "sealed_tasks_accessed": false
+}

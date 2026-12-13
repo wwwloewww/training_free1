@@ -1,0 +1,49 @@
+"""Construct Gate0 only from independently CLI/member-verified receipts."""
+from pathlib import Path
+import hashlib
+import json
+from .gate_policy import CRITERIA
+
+ROOT=Path(__file__).resolve().parents[3]
+WORK=ROOT/'work/round2_verse/phase2b_rev3'
+PUBLIC=ROOT/'results/round2_verse/phase2b_rev3'
+
+
+def main():
+    run=WORK/'verse-phase2b-rev3-zero-architecture-20261213-v1'
+    status=json.loads((run/'latest-status.json').read_text());proof=json.loads((run/'cli_verified_receipt.json').read_text())
+    assert status['terminal'] and status['exit_code']==0 and status['new_units_and_fixture_passed'] is True
+    assert status['model_api_calls']==status['api_tokens']==0 and proof['oss_cli_full_readback_verified'] and proof['all_member_sha256_verified']
+    index=json.loads((run/'verified_archive_member_sha256.json').read_text())
+    def receipt(name):
+        raw=(run/'verified_metadata'/name).read_bytes()
+        assert index['output/'+name]=={'type':'file','sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+        return json.loads(raw)
+    legacy=receipt('unit_tests.json');units=receipt('unit_tests_2b.new.json');pid=receipt('PID_isolation.json');uid=receipt('UID_negative_isolation.json');integrity=receipt('s0_integrity_pre_call.json');fixture=receipt('phase2b_rev3_dual_rail_fixture.json')
+    assert legacy['passed'] and legacy['tests_run']==51 and units['passed'] and units['tests_run']==26 and units['imo_contracts_passed']==9 and units['pid_contracts_passed']==5
+    assert pid['passed'] and len(pid['roles'])==17 and len(pid['overlapping_g_h_pairs'])>=7
+    assert uid['passed'] and uid['real_role_containers_checked']==17 and integrity['passed'] and len(integrity['cases'])==3
+    assert fixture['passed'] and fixture['model_api_calls']==fixture['api_tokens']==0 and fixture['fixture_provider_calls']==17
+    swaps=fixture['dry_swaps'];assert len(swaps)==2 and all(r['concurrent_alive_proof']['both_roles_alive'] and r['concurrent_alive_proof']['different_namespaces'] and r['additional_model_calls']==0 and r['same_fresh_s0_bytes_and_modes'] for r in swaps)
+    history=json.loads((WORK/'historical_integrity_layered.json').read_text());assert history['status']=='passed' and history['Rev2_archives_full_CLI_and_all_members_verified']==3 and history['fixed_old_samples_full_CLI_SHA_verified']==3
+    current=ROOT/'experiments/round2_verse/phase2b_rev3';frozen=run/'bundle/phase2b_rev3'
+    for name in ('actor.py','runtime.py','coordinator.py','pid_isolation.py','budget.py','broker.py','codec.py','codec_core.py','gate_policy.py','imo_domain.py','visibility.py','config.json'):
+        assert (current/name).read_bytes()==(frozen/name).read_bytes(),'Tested core changed: '+name
+    gate={'schema':'verse-phase2b-rev3-gate/v1','substage':'2B-0','status':'passed','config_sha256':hashlib.sha256((current/'config.json').read_bytes()).hexdigest(),
+        'oss_cli_full_readback_verified':True,'criteria':{k:True for k in CRITERIA['2B-0']},'legacy_tests_passed':51,'imo_contract_tests_passed':9,
+        'base_contract_tests_passed':12,'pid_contract_tests_passed':5,'PID_concurrent_barrier_passed':True,'UID_negative_isolation_passed':True,
+        'model_api_calls':0,'api_tokens':0,'worker_archive_sha256':proof['sha256'],'historical_strategy':'human-approved layered metadata884/sample3/Rev2full3',
+        'historical_full_read_receipts_sha256':history['full_read_receipts_sha256']}
+    target=WORK/'gates/2B-0.json';target.parent.mkdir(exist_ok=True);assert not target.exists();target.write_text(json.dumps(gate,indent=2)+'\n')
+    def emit(n,v):(PUBLIC/n).write_text(json.dumps(v,indent=2)+'\n')
+    emit('unit_tests_2b.json',{'passed':True,'legacy_51':legacy,'new_26':units,'formal_UID_negative_isolation':uid,'s0_integrity_pre_call':integrity,
+        'PID_isolation':{'passed':True,'roles_checked':17,'overlapping_g_h_pairs':pid['overlapping_g_h_pairs'],'both_swaps_proved_simultaneously_alive':True},
+        'full_dual_rail_fixture':{'passed':True,'synthetic_calls':17,'real_model_calls':0,'real_tokens':0},'archive_sha256':proof['sha256']})
+    emit('PID_isolation.json',{'passed':True,'roles_checked':17,'all_private_PID1_only':True,'overlapping_g_h_pairs_checked':len(pid['overlapping_g_h_pairs']),'concurrent_swaps':[s['concurrent_alive_proof'] for s in swaps],'namespace_identifier_reuse_between_disjoint_lifetimes_permitted':True})
+    emit('UID_negative_isolation.json',{'passed':True,'roles_checked':17,'executor_optimizer_outer_meta_covered':True,'private_IMO_paths_absent_unreadable_unmounted':True,'CSV_mode':'0400','sealed_partition_restored':False})
+    emit('s0_integrity_pre_call.json',integrity)
+    emit('phase2b_acceptance.json',{'schema':'verse-phase2b-rev3-acceptance/v1','status':'in_progress','substage_status':{'2B-0':'passed','2B-1':'not_started','2B-2':'not_started','2B-3':'not_started'},'gate0':gate,'model_API_key_read':False,'real_model_calls':0,'api_tokens':0})
+    print(json.dumps({'Gate2B0':'passed','individual_unit_tests':77,'formal_UID_negative_isolation':True,'actual_concurrent_g_h_pairs':len(pid['overlapping_g_h_pairs']),'gate_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'model_key_read':False}))
+
+
+if __name__=='__main__':main()

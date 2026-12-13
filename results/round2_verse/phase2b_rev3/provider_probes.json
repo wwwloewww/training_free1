@@ -1,0 +1,159 @@
+{
+  "status": "failed",
+  "models": [
+    {
+      "model": "qwen4-max",
+      "mandatory": true,
+      "passed": false,
+      "closed_loop_rate": 0.4,
+      "unknown_requests": 0,
+      "model_identity_mismatch": false,
+      "calls": 28,
+      "boundary_summary": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1537,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1580,
+            "total_tokens": 3138,
+            "completion_tokens": 1558,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 1580
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21
+            }
+          },
+          "latency_seconds": 10.77012450993061
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9601,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9644,
+            "total_tokens": 19274,
+            "completion_tokens": 9630,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536,
+              "text_tokens": 9644
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29
+            }
+          },
+          "latency_seconds": 62.030822560191154
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32001,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32044,
+            "total_tokens": 64112,
+            "completion_tokens": 32068,
+            "prompt_tokens_details": {
+              "cached_tokens": 9472,
+              "text_tokens": 32044
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 67
+            }
+          },
+          "latency_seconds": 205.29495579004288
+        }
+      ],
+      "formal_evolution": "primary_only",
+      "native_limit_evidence_sha256": "a5d66bc08e2c1f9104692fd1548b7f9036849fa4b13a573bb09f0b1846c4bc72",
+      "status": "failed",
+      "dialogs_started": 5,
+      "dialog_count_required": 5,
+      "turns_required_per_dialog": 6,
+      "dialogs_completed": 2,
+      "legal_tool_steps": 24,
+      "dialog_failures": [
+        {
+          "case": 1,
+          "error_type": "RuntimeError",
+          "completed_steps": 5
+        },
+        {
+          "case": 2,
+          "error_type": "TransportHardStop",
+          "completed_steps": 4
+        },
+        {
+          "case": 3,
+          "error_type": "RuntimeError",
+          "completed_steps": 3
+        }
+      ],
+      "probe_error_type": null,
+      "private_report_member": "output/model-0/result/probe_summary.json",
+      "dialogs_with_actual_decode_failure": 1,
+      "dialogs_censored_by_shared_stop": 2,
+      "observed_rate_is_censored": true,
+      "decode_valid_turns": 24,
+      "dialog_requests": 25,
+      "all_three_output_stairs_passed": true
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "mandatory": true,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mandatory": false,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed"
+    },
+    {
+      "model": "glm-5",
+      "mandatory": false,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed"
+    },
+    {
+      "model": "MiniMax-M2.5",
+      "mandatory": false,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed"
+    }
+  ],
+  "criteria": {
+    "qwen_json_closure_at_least_95pct": false,
+    "qwen_zero_unknown": true,
+    "qwen_safe_output_bounds": false,
+    "zero_fallback_and_retries": true,
+    "budget_within_caps": true
+  },
+  "transport_failures": [],
+  "automatic_provider_retries": 0,
+  "Bedrock_fallbacks": 0,
+  "archive_sha256": "0d7baf4434c0f858ea6ac08989aea906ebc40cbae5f4930bf32078662e0927bd",
+  "full_failure_cases_and_outputs": "private OSS worker archive; never published in Git",
+  "candidate_failures_block_Qwen_continuation": false,
+  "new_families_formal_evolution_authorized": false,
+  "failure_diagnostic": "probe_failure_diagnostic.json",
+  "criteria_interpretation": {
+    "qwen_safe_output_bounds": "Qwen4 passed all three stairs; the mandatory second model was not reached, so the combined criterion is unfulfilled.",
+    "qwen_json_closure_at_least_95pct": "Observed2/5; one actual format failure stopped two other dialogs. No rerun."
+  }
+}

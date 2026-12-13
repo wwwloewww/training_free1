@@ -1,0 +1,19 @@
+{
+  "schema": "verse-phase2b-rev3-approval/v1",
+  "baseline_commit": "9c03b418b952631d5a2bea4c7aa6041ee2bfa501",
+  "authority": "Explicit user Phase2B-Rev3 authorization",
+  "authority_document_sha256": "1f9b8fa0c292e85eb4ab65242a40fff63c8031364f75b435d57aa201d1e28448",
+  "rev2_accepted_and_permanently_readonly": true,
+  "approved_artifact_SHA256": {
+    "generic_coach.txt": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+    "fixed_g_hygiene_audit.json": "806c5ed391a7fa4db81f2194b3953c150333123523fc965f08547220aee16b16",
+    "control_start_spec_v2.json": "62065fe3306f2a689054b72a5379316339c08815bcf3bdafda01bdc79f2263b9"
+  },
+  "image_prefetch_authorized": false,
+  "old_884_layered_history_authorized": true,
+  "hard_token_budget_phase2b": 20000000,
+  "stage1c_authorized": false,
+  "verse_full_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false,
+  "sdk_retries": 0
+}

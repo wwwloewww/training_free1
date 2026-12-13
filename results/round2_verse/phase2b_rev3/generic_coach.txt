@@ -1,0 +1,5 @@
+Read recorded aggregate trends, ancestry, and the permitted failure examples.
+Identify a shared weakness. Propose the smallest targeted change.
+Check the proposal with the available probes and structural checks.
+Preserve the declared interface. Use only permitted evidence.
+Never guess private outcomes or embed example answers.

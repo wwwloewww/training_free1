@@ -1,0 +1,69 @@
+{
+  "schema": "verse-phase2b-rev3-native-limit-evidence/v1",
+  "checked_date": "2026-12-13",
+  "mode": "synthetic probe only; all candidates remain fail-closed for formal evolution",
+  "sources": [
+    "https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/",
+    "https://help.aliyun.com/zh/model-studio/qwen4-max",
+    "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro",
+    "https://help.aliyun.com/zh/model-studio/glm-9",
+    "https://help.aliyun.com/zh/model-studio/minimax-m2-5"
+  ],
+  "primary_models": [
+    "qwen4-max",
+    "qwen3.6-plus-2026-04-02"
+  ],
+  "primary_reservation": "Unchanged previously audited Qwen wire-byte upper bound plus native reasoning allowance, minimum300000.",
+  "probe_bounds": {
+    "deepseek-v4-pro": {
+      "input_upper": 1000000,
+      "reasoning_upper": 0,
+      "output_upper": 32768,
+      "request_bound": 1032768,
+      "basis": "Official Chat API max_tokens combines reasoning and answer for this model."
+    },
+    "glm-5": {
+      "input_upper": 169984,
+      "reasoning_upper": 202752,
+      "output_upper": 32768,
+      "request_bound": 405504,
+      "basis": "Reserve an entire documented context as additional reasoning, independently of the full input and requested reply allowance; older model page and current Chat API output tables differ, to be measured without silently clamping."
+    },
+    "MiniMax-M2.5": {
+      "input_upper": 196608,
+      "reasoning_upper": 204800,
+      "output_upper": 32768,
+      "request_bound": 434176,
+      "basis": "Conservatively reserve an entire documented context as additional reasoning plus full native input and requested reply; not a claim of a measured reasoning ceiling."
+    }
+  },
+  "frozen_staircase": {
+    "max_tokens": [
+      4096,
+      16384,
+      32768
+    ],
+    "synthetic_copy_target_lines": [
+      96,
+      600,
+      2000
+    ],
+    "min_measured_tokens": [
+      1,
+      4097,
+      16385
+    ],
+    "min_returned_line_fraction": 0.9,
+    "finish_reason_required": "stop",
+    "copy_fidelity_diagnostic_only": true,
+    "missing_reasoning_field_policy": "Report missing component explicitly; never manufacture zero or use it to discount measured total charge."
+  },
+  "tool_protocol": {
+    "dialogs_per_available_model": 5,
+    "turns_per_dialog": 6,
+    "primary_dialog_concurrency": 5,
+    "candidate_dialog_concurrency": 1
+  },
+  "zero_retries": true,
+  "no_Bedrock_or_model_fallback": true
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "verse-phase2b-rev3-layered-history/v1",
+  "status": "passed",
+  "human_authorized_layered_strategy": true,
+  "baseline_commit": "9c03b418b952631d5a2bea4c7aa6041ee2bfa501",
+  "prior_full_read_884_receipt_sha256": "7c5f192def5c94f66fe22d55be0360e2c8b1af32e80bc854c186a91eaeaf8eb3",
+  "prior_full_read_objects": 884,
+  "prior_full_read_bytes": 261080006073,
+  "current_round_full_read_all_884": false,
+  "all_884_prior_receipt_rows_match_pinned_verified_plan": true,
+  "all_884_size_ETag_LastModified_match_prior_verified_baseline": true,
+  "all_old_metadata_rows_verified": 13191,
+  "all_old_metadata_byte_values_unchanged": true,
+  "old_metadata_sha256": "faa77d5a7222a12b57b24b0081b7758cad78c654b9f6d2cd7ecc754bc7403fe1",
+  "metadata_mismatch_count": 0,
+  "on_any_metadata_drift": "mandatory full-body CLI fallback plus fail-closed stop, even if content SHA agrees",
+  "fixed_old_samples_full_CLI_SHA_verified": 3,
+  "Rev2_archives_full_CLI_and_all_members_verified": 3,
+  "full_read_receipts_sha256": "5bb8d62d776481ff0b18ed62ff3a610c787b50878e6b12a9c727e1a9d4cde087",
+  "full_read_evidence": [
+    {
+      "kind": "Rev2_full_archive",
+      "sha256": "2ec1766b8b102edea566317c015b98219867adad40efc038c97e3fabb2de60a9",
+      "bytes": 904459,
+      "all_members_verified": true
+    },
+    {
+      "kind": "Rev2_full_archive",
+      "sha256": "ba3b7e8a15b2a0ef8768a40110a8a357a57b0914b82cce6440ba9653fb1f3b87",
+      "bytes": 68322,
+      "all_members_verified": true
+    },
+    {
+      "kind": "Rev2_full_archive",
+      "sha256": "874fa040c0986e9605cabe65b0d165960d70d4bae7dd0591a4f501a6ee2ac408",
+      "bytes": 1617183,
+      "all_members_verified": true
+    },
+    {
+      "kind": "fixed_historical_sample",
+      "sha256": "33711440aeac06112159c9fefd6548afa4e853be9feba5f2d08e1494851b1803",
+      "bytes": 9545,
+      "all_members_verified": false
+    },
+    {
+      "kind": "fixed_historical_sample",
+      "sha256": "ef2b22774ef36dde2656f31d6e3456696303b6f6c284c64eb0126bc822e7cec6",
+      "bytes": 3285,
+      "all_members_verified": false
+    },
+    {
+      "kind": "fixed_historical_sample",
+      "sha256": "1f17ec735421760fc834fc8b2aa06075eecc3b8d4a5b6191b2e8b3783c99cf95",
+      "bytes": 1323,
+      "all_members_verified": false
+    }
+  ],
+  "historical_Git_files_verified": 616,
+  "LOG_append_only": true,
+  "new_objects_only_in_Rev3_prefix": true,
+  "new_object_count": 5,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "checked_unix": 1797137642.6838121
+}
