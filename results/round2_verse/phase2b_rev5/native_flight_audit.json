@@ -1,0 +1,20 @@
+{
+  "schema": "verse-phase2b-rev5-native-flight-audit/v1",
+  "status": "passed",
+  "scope": "Actual native framing/history fidelity only; not a model semantic-fidelity acceptance",
+  "requests_verified": 232,
+  "native_tools_requests": 226,
+  "function_definitions_verified": 678,
+  "native_function_responses": 192,
+  "assistant_history_function_entries": 569,
+  "exact_reasoning_history_entries": 440,
+  "paired_tool_result_history_entries": 569,
+  "content_fallback_used": false,
+  "string_second_unescape_used": false,
+  "primary_tool_stream_fields_sent": 0,
+  "all_streaming_with_usage": true,
+  "automatic_retries": 0,
+  "model_fallbacks": 0,
+  "worker_archive_sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc",
+  "postmortem_model_calls": 0
+}

@@ -1,0 +1,227 @@
+{
+  "status": "incomplete_failed_gate",
+  "models": [
+    {
+      "model": "qwen4-max",
+      "probe_status": "passed",
+      "observed_reservation_min": 300000,
+      "observed_reservation_max": 300000,
+      "measured_boundaries": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1537,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1580,
+            "total_tokens": 3132,
+            "completion_tokens": 1552,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 1580
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 15
+            }
+          },
+          "latency_seconds": 12.212307132780552
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9601,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9644,
+            "total_tokens": 19286,
+            "completion_tokens": 9642,
+            "prompt_tokens_details": {
+              "cached_tokens": 7680,
+              "text_tokens": 9644
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 41
+            }
+          },
+          "latency_seconds": 66.52089282125235
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32001,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32044,
+            "total_tokens": 64074,
+            "completion_tokens": 32030,
+            "prompt_tokens_details": {
+              "cached_tokens": 30720,
+              "text_tokens": 32044
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29
+            }
+          },
+          "latency_seconds": 206.89090399444103
+        }
+      ],
+      "documented_native_limit_reference": "inherited audited Qwen native limits",
+      "applied_reservation_policy": "Qwen native full wire JSON bytes + 4096 + 1024 per message + native reasoning allowance + requested max_tokens, minimum300000",
+      "optional_model_cap": null,
+      "native_platform_policy": {
+        "tool_stream": "omitted"
+      },
+      "formal_evolution": "eligible_only_after_all_primary_gate_criteria_pass",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "probe_status": "failed",
+      "observed_reservation_min": 300000,
+      "observed_reservation_max": 300000,
+      "measured_boundaries": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1540,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1568,
+            "total_tokens": 3776,
+            "completion_tokens": 2208,
+            "completion_tokens_details": {
+              "reasoning_tokens": 668,
+              "text_tokens": 2208
+            }
+          },
+          "latency_seconds": 37.938545532524586
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9604,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9632,
+            "total_tokens": 20086,
+            "completion_tokens": 10454,
+            "completion_tokens_details": {
+              "reasoning_tokens": 850,
+              "text_tokens": 10454
+            }
+          },
+          "latency_seconds": 178.37137477099895
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32004,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32032,
+            "total_tokens": 64991,
+            "completion_tokens": 32959,
+            "completion_tokens_details": {
+              "reasoning_tokens": 955,
+              "text_tokens": 32959
+            }
+          },
+          "latency_seconds": 561.4890735670924
+        }
+      ],
+      "documented_native_limit_reference": "inherited audited Qwen native limits",
+      "applied_reservation_policy": "Qwen native full wire JSON bytes + 4096 + 1024 per message + native reasoning allowance + requested max_tokens, minimum300000",
+      "optional_model_cap": null,
+      "native_platform_policy": {
+        "tool_stream": "omitted"
+      },
+      "formal_evolution": "eligible_only_after_all_primary_gate_criteria_pass",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "probe_status": "not_probed",
+      "observed_reservation_min": null,
+      "observed_reservation_max": null,
+      "measured_boundaries": [],
+      "documented_native_limit_reference": {
+        "input_upper": 1000000,
+        "reasoning_upper": 0,
+        "output_upper": 32768,
+        "request_bound": 1032768,
+        "basis": "Official Chat API max_tokens combines reasoning and answer for this model."
+      },
+      "applied_reservation_policy": "all native wire JSON UTF8 bytes + 4096 + 1024 per message + documented reasoning allowance + requested max_tokens; reject above native input ceiling, no clipping",
+      "optional_model_cap": 600000,
+      "native_platform_policy": {
+        "tool_stream": "omitted"
+      },
+      "formal_evolution": "fail_closed_pending_human_review",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "glm-5",
+      "probe_status": "not_probed",
+      "observed_reservation_min": null,
+      "observed_reservation_max": null,
+      "measured_boundaries": [],
+      "documented_native_limit_reference": {
+        "input_upper": 169984,
+        "reasoning_upper": 202752,
+        "output_upper": 32768,
+        "request_bound": 405504,
+        "basis": "Reserve an entire documented context as additional reasoning, independently of the full input and requested reply allowance; older model page and current Chat API output tables differ, to be measured without silently clamping."
+      },
+      "applied_reservation_policy": "all native wire JSON UTF8 bytes + 4096 + 1024 per message + documented reasoning allowance + requested max_tokens; reject above native input ceiling, no clipping",
+      "optional_model_cap": 600000,
+      "native_platform_policy": {
+        "extra_body": {
+          "tool_stream": true
+        },
+        "condition": "stream=true and tools nonempty"
+      },
+      "formal_evolution": "fail_closed_pending_human_review",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "MiniMax-M2.5",
+      "probe_status": "not_probed",
+      "observed_reservation_min": null,
+      "observed_reservation_max": null,
+      "measured_boundaries": [],
+      "documented_native_limit_reference": {
+        "input_upper": 196608,
+        "reasoning_upper": 204800,
+        "output_upper": 32768,
+        "request_bound": 434176,
+        "basis": "Conservatively reserve an entire documented context as additional reasoning plus full native input and requested reply; not a claim of a measured reasoning ceiling."
+      },
+      "applied_reservation_policy": "all native wire JSON UTF8 bytes + 4096 + 1024 per message + documented reasoning allowance + requested max_tokens; reject above native input ceiling, no clipping",
+      "optional_model_cap": 600000,
+      "native_platform_policy": {
+        "tool_stream": "omitted"
+      },
+      "formal_evolution": "fail_closed_pending_human_review",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    }
+  ],
+  "official_limits_evidence_sha256": "9686f3da1db4d8c842bd5a6434be7c92463cbcd3b19900ee71ff465a942d991a"
+}

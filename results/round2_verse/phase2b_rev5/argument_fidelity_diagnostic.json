@@ -1,0 +1,405 @@
+{
+  "schema": "verse-phase2b-rev5-argument-fidelity/v1",
+  "status": "measured",
+  "protocol": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "models": [
+    {
+      "model": "qwen4-max",
+      "standard_dialogs": 20,
+      "closed_loop_rate": 1.0,
+      "failed_standard_dialogs": [],
+      "failed_stress_dialogs": [],
+      "single_step_decode_valid_rate": 1.0,
+      "arguments_exact_steps": 120
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "standard_dialogs": 20,
+      "closed_loop_rate": 0.65,
+      "failed_standard_dialogs": [
+        {
+          "suite": "standard",
+          "case": 1,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-f1a73d96-92b3-95f1-94c5-ac7a41f46bf0",
+          "request_sha256": "84a810f14e2ea756e0761c0451d3b82cd2596533a358ea66dfdbaec1471ed193",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_e24ec749cf804a58851a88f5",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/e90076935855477990a369c620f8ad12.json",
+          "native_response_member_sha256": "84b1ef58e46f445bbbb055428dbecd0764e2473533a504bd0d3756bb56ebbdcc",
+          "decoded_values_equal_original_native_arguments": true
+        },
+        {
+          "suite": "standard",
+          "case": 4,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-03b20ad8-dd9b-92b8-90dc-255b7ccc157b",
+          "request_sha256": "7662bd0495dc399e92c24455c91941a07b018b03de426dd1a7e429a3f49a27ff",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_45229722e62a4326a98b39b1",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/3a68405a96d14f64a6b371f5b7432b95.json",
+          "native_response_member_sha256": "ecb0f309a3670c0037d257fb1310788451d4228e830d8efa85b73fcaa636b2d3",
+          "decoded_values_equal_original_native_arguments": true
+        },
+        {
+          "suite": "standard",
+          "case": 7,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-2c3c57c8-4279-990e-adcb-5ccc177ec200",
+          "request_sha256": "323aa0e78778aeb14ff8a60c6a8b3a5a581dfa4f92cae407a54dcc0831046eb4",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_6274e277fb0c44cf94fa439a",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/5fc6a03adc0749618b7e898c2f92bae8.json",
+          "native_response_member_sha256": "718b0f792cdf027afafbd42c1ed4a1d979628a6c6a76d31aaef4f9f1c07617d9",
+          "decoded_values_equal_original_native_arguments": true
+        },
+        {
+          "suite": "standard",
+          "case": 8,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-0dd63b97-3b1b-9c04-ab58-6c3155d22c40",
+          "request_sha256": "3b50f0822c2d577e95c7eee597455fab854835525e4f87f68c9a9399cef549ea",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_fd2bd3fc0dea479e8b0fc175",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/37e28022fb994ce08bde3233a9f88da5.json",
+          "native_response_member_sha256": "6f951d48f71916a3d6ffd36b4285abe9b36381d57342d771dbf043b05581b908",
+          "decoded_values_equal_original_native_arguments": true
+        },
+        {
+          "suite": "standard",
+          "case": 14,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-e6b5513c-3d27-9097-88f4-7a6bc0b10e60",
+          "request_sha256": "982e4269583b5a2dda3dfe9979a849274f61c68e92a80e038fe5d1cd158adbf1",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_11fecdd2f49a4035abd9d4a3",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/e96c12770c9244d7bef441c4afc42cf9.json",
+          "native_response_member_sha256": "6131469f0d5ecc10ab873371a9164f42b71490573dbe678780a82f66278f3f81",
+          "decoded_values_equal_original_native_arguments": true
+        },
+        {
+          "suite": "standard",
+          "case": 17,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-1cfd7fc2-2332-961e-b86d-98631ded6d74",
+          "request_sha256": "f7771620e57eb37796c83470f9438d887cb2abd795d3c1b941239dfdc212fe17",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_d9cd357c181b4cc5b766c4d5",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/06a5633cfc1645858d6de7a1395474aa.json",
+          "native_response_member_sha256": "2134160112e1ad11f182c0da08062e28f0a6ed34b0cebe37338334671fb4768b",
+          "decoded_values_equal_original_native_arguments": true
+        },
+        {
+          "suite": "standard",
+          "case": 18,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-daa317b4-e7c2-9c71-ac53-aceb678d057e",
+          "request_sha256": "34459e00e03845afcacd645e5cd3e98ea52f1eefa15cfc15127962d2f894898a",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_f96cf41feba64eedb3952889",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/c7fa0ca7c4524b0285ec133050134d41.json",
+          "native_response_member_sha256": "d7ae85608c623a94c4cd71f9472d128435c66739143397451b66db64f309742a",
+          "decoded_values_equal_original_native_arguments": true
+        }
+      ],
+      "failed_stress_dialogs": [
+        {
+          "suite": "long_stress",
+          "case": 20,
+          "turn_index": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "decode_valid": true,
+          "request_id": "chatcmpl-f5b1fbf8-a714-99f2-b1a7-feb06975e38f",
+          "request_sha256": "022d706bcb5e496000a939c7f995255e65257cc90cc3d3ebc45ba5c7db4780bb",
+          "original_grade_unchanged": true,
+          "expected_next_instruction": [
+            "store_diff",
+            {
+              "path": "example.py",
+              "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n"
+            }
+          ],
+          "observed_calls": [
+            {
+              "type": "tool_use",
+              "id": "call_e240875f82fc4ae686deda06",
+              "name": "store_diff",
+              "input": {
+                "path": "example.py",
+                "diff": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\""
+              }
+            }
+          ],
+          "exact_differences": [
+            {
+              "path": [
+                "diff"
+              ],
+              "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+              "observed": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"",
+              "expected_UTF8_SHA256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+              "observed_UTF8_SHA256": "64ddcce3952639313c22e50b031f138b12f3c92874d0156c88e1d20b7a38c5d9",
+              "expected_characters": 91,
+              "observed_characters": 90,
+              "only_terminal_LF_missing": true
+            }
+          ],
+          "native_response_member": "output/provider-responses/a937b9531e554253af3cf3026ffd995d.json",
+          "native_response_member_sha256": "85ba69c568cd5e14333795ce8c039f40bede185dac53a2ca37ef7abf7abfd074",
+          "decoded_values_equal_original_native_arguments": true
+        }
+      ],
+      "single_step_decode_valid_rate": 1.0,
+      "arguments_exact_steps": 85
+    }
+  ],
+  "benchmark_task_or_answer_content_included": false,
+  "second_unescape_performed": false,
+  "response_repairs": 0,
+  "original_grades_unchanged": true,
+  "new_model_calls": 0,
+  "root_cause_counts": {
+    "standard_terminal_LF_omissions": 7,
+    "stress_terminal_LF_omissions": 1
+  },
+  "archive_sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc"
+}

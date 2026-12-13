@@ -1,0 +1,82 @@
+{
+  "schema": "verse-phase2b-rev5/v1",
+  "phase2a_accepted": true,
+  "phase2a_commit": "a90efa653a8416812845e5d8b11dccb2eb0eb45b",
+  "spec_commit": "c2230a8fd8fd8aa5077199e2c1629e3d0e8c8375",
+  "upstream_commit": "d8ff0adab0cf82e13d7878f84ff84f823cb2f6c9",
+  "stage1c_authorized": false,
+  "verse_phase2b_smoke_authorized": true,
+  "verse_full_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false,
+  "hard_token_budget_phase2b": 20000000,
+  "substage_token_caps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 5000000,
+    "2B-3": 11000000
+  },
+  "native_driver_direct_execution_allowed": false,
+  "chroot_enabled": false,
+  "sdk_retries": 0,
+  "stop_after_phase2b_push": true,
+  "cpu": 12,
+  "memory_MB": 24576,
+  "gpu": 0,
+  "weights": [],
+  "role_message_caps_including_system": {
+    "executor": 220,
+    "optimizer": 140,
+    "outer_meta": 80
+  },
+  "role_max_turns": {
+    "executor": 100,
+    "optimizer": 60,
+    "outer_meta": 30
+  },
+  "max_output_tokens": 32768,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "sample_seed": 42,
+  "micro_rounds": 1,
+  "micro_candidates": 1,
+  "outer_updates": 1,
+  "micro_training_tasks": 3,
+  "micro_validation_tasks": 3,
+  "micro_fix_probe_max": 3,
+  "outer_meta_bash_cap": 30,
+  "solver_max_calls_per_imo_question": 8,
+  "probe_capabilities": [
+    "validation_aggregate",
+    "training_replay",
+    "training_ablate",
+    "training_substitute",
+    "training_fix_probe"
+  ],
+  "allowed_imo_roles": [
+    "imo_swap_train",
+    "imo_swap_validation"
+  ],
+  "training_fallback": "Only if the first three tasks all pass: follow the preregistered permutation until at least two S0 failures are collected; retain the full selection log.",
+  "TB16_status": "appendix_small_sample_diagnostics_only_excluded_from_main_swap_matrix",
+  "extended_SWE_scope": "Deferred to a separate Phase2C-0 decision after human acceptance; no prefetch",
+  "cross_family_formal_evolution_status": "fail_closed_pending_human_review_of_probes_and_request_bounds",
+  "rev5_authorized": true,
+  "phase2b_stoploss_accepted": true,
+  "image_prefetch_authorized": false,
+  "pid_isolation_policy": "private_pid1_only_and_actual_lifetime_overlap",
+  "history_policy": "884_metadata_fixed3_Rev2_Rev3_Rev4_full_CLI",
+  "codec_contract": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "probe_suite": {
+    "primary_dialogs": 20,
+    "candidate_dialogs": 10,
+    "standard_turns": 6,
+    "primary_stress_dialogs": 1,
+    "stress_turns": 12,
+    "primary_minimum_successes": 19,
+    "within_model_decode_failure_censors_other_dialogs": false,
+    "model_boundary_mandatory_stop": true
+  },
+  "native_OpenAI_tools_protocol_authorized": true,
+  "optional_model_token_cap": 600000,
+  "baseline_commit": "160eab737d4fba0d4a1e232fec98eb042f140ae1"
+}

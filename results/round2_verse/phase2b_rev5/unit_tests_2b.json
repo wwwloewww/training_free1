@@ -1,0 +1,1267 @@
+{
+  "passed": true,
+  "legacy_51": {
+    "tests": [
+      {
+        "test": "test_contract.AccountingTelemetry.test_real_broker_refuses_current_config",
+        "passed": true,
+        "seconds": 0.000469
+      },
+      {
+        "test": "test_contract.AccountingTelemetry.test_role_model_parameters_cache_missing_and_fake_cost_distinct",
+        "passed": true,
+        "seconds": 0.171301
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_launcher_refuses_any_evolution_and_does_not_read_key",
+        "passed": true,
+        "seconds": 0.343081
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_neutral_control_has_no_common_strategy_suffix",
+        "passed": true,
+        "seconds": 0.000371
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_optimizer_hash_mismatch_before_hook_execution",
+        "passed": true,
+        "seconds": 0.001367
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_schema_local_refs_unions_and_external_ref_refusal",
+        "passed": true,
+        "seconds": 0.002845
+      },
+      {
+        "test": "test_contract.Assets.test_abc_exact_coverage_remove_only_b",
+        "passed": true,
+        "seconds": 0.004347
+      },
+      {
+        "test": "test_contract.Assets.test_all_four_asset_surfaces_checked",
+        "passed": true,
+        "seconds": 0.002886
+      },
+      {
+        "test": "test_contract.Assets.test_benign_generic_hooks_not_blanket_rejected",
+        "passed": true,
+        "seconds": 0.000573
+      },
+      {
+        "test": "test_contract.Assets.test_encoded_dynamic_and_io_hooks_rejected",
+        "passed": true,
+        "seconds": 0.002281
+      },
+      {
+        "test": "test_contract.Assets.test_equal_frozen_control_envelopes_and_zero_api_launcher",
+        "passed": true,
+        "seconds": 0.001159
+      },
+      {
+        "test": "test_contract.Assets.test_fresh_s0_bytes_modes_no_target_reuse",
+        "passed": true,
+        "seconds": 0.002888
+      },
+      {
+        "test": "test_contract.Assets.test_optimizer_loader_refuses_executor_role",
+        "passed": true,
+        "seconds": 0.053449
+      },
+      {
+        "test": "test_contract.Assets.test_source_ids_and_markdown_answer_tables_rejected",
+        "passed": true,
+        "seconds": 0.000799
+      },
+      {
+        "test": "test_contract.Assets.test_upstream_edit_guard_covers_markdown_not_only_python",
+        "passed": true,
+        "seconds": 0.004433
+      },
+      {
+        "test": "test_contract.CompleteSourceTreeIdentity.test_empty_directory_and_mode_are_part_of_s0_sha",
+        "passed": true,
+        "seconds": 0.001065
+      },
+      {
+        "test": "test_contract.Contract.test_32k_boundary_not_clamped",
+        "passed": true,
+        "seconds": 0.000126
+      },
+      {
+        "test": "test_contract.Contract.test_32k_text_not_truncated",
+        "passed": true,
+        "seconds": 4.7e-05
+      },
+      {
+        "test": "test_contract.Contract.test_cross_role_and_unmapped_legacy_rejected",
+        "passed": true,
+        "seconds": 8.5e-05
+      },
+      {
+        "test": "test_contract.Contract.test_decode_typed_tool",
+        "passed": true,
+        "seconds": 0.001331
+      },
+      {
+        "test": "test_contract.Contract.test_external_redirect_or_double_version_url_rejected",
+        "passed": true,
+        "seconds": 0.00029
+      },
+      {
+        "test": "test_contract.Contract.test_invalid_tool_schema_or_args_rejected",
+        "passed": true,
+        "seconds": 0.004201
+      },
+      {
+        "test": "test_contract.Contract.test_length_and_missing_usage_fail_closed",
+        "passed": true,
+        "seconds": 0.001281
+      },
+      {
+        "test": "test_contract.Contract.test_message_boundary_includes_contract_system",
+        "passed": true,
+        "seconds": 0.002489
+      },
+      {
+        "test": "test_contract.Contract.test_model_temperature_thinking_and_32k_preserved",
+        "passed": true,
+        "seconds": 0.001229
+      },
+      {
+        "test": "test_contract.Contract.test_no_markdown_or_multiple_completion_fallback",
+        "passed": true,
+        "seconds": 8.3e-05
+      },
+      {
+        "test": "test_contract.Contract.test_no_silent_temperature_or_thinking_loss",
+        "passed": true,
+        "seconds": 0.000134
+      },
+      {
+        "test": "test_contract.Contract.test_required_tool_choice_enforced",
+        "passed": true,
+        "seconds": 0.001241
+      },
+      {
+        "test": "test_contract.Contract.test_typed_history_roundtrip_without_field_loss",
+        "passed": true,
+        "seconds": 0.002384
+      },
+      {
+        "test": "test_contract.Contract.test_unpaired_and_nontext_blocks_fail_closed",
+        "passed": true,
+        "seconds": 0.002395
+      },
+      {
+        "test": "test_contract.Contract.test_url_normalization",
+        "passed": true,
+        "seconds": 0.000157
+      },
+      {
+        "test": "test_contract.DirectOptimizerRuntime.test_real_hooks_load_without_eager_evolution_registry",
+        "passed": true,
+        "seconds": 0.17724
+      },
+      {
+        "test": "test_contract.Metering.test_bad_capability_cannot_reserve",
+        "passed": true,
+        "seconds": 0.002244
+      },
+      {
+        "test": "test_contract.Metering.test_exact_hard_cutoff_and_persisted_ledger",
+        "passed": true,
+        "seconds": 0.00245
+      },
+      {
+        "test": "test_contract.Metering.test_http_step_boundary_independent_of_messages",
+        "passed": true,
+        "seconds": 0.002176
+      },
+      {
+        "test": "test_contract.Metering.test_real_provider_not_implemented_or_authorized",
+        "passed": true,
+        "seconds": 0.001358
+      },
+      {
+        "test": "test_contract.Metering.test_role_capability_cannot_be_swapped_by_body",
+        "passed": true,
+        "seconds": 0.002098
+      },
+      {
+        "test": "test_contract.Metering.test_unknown_reservation_retained_and_halts",
+        "passed": true,
+        "seconds": 0.002111
+      },
+      {
+        "test": "test_contract.Metering.test_zero_budget_stops_before_provider",
+        "passed": true,
+        "seconds": 0.001992
+      },
+      {
+        "test": "test_contract.OfficialGraderNoiseBoundary.test_fixed_task_partition_has_no_overlap_or_omission",
+        "passed": true,
+        "seconds": 0.005346
+      },
+      {
+        "test": "test_contract.OfficialGraderNoiseBoundary.test_setup_uid_errors_cannot_override_real_pytest_result",
+        "passed": true,
+        "seconds": 0.016194
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_all_four_transport_paths_only_reach_loopback_broker",
+        "passed": true,
+        "seconds": 0.573146
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_bedrock_helpers_hard_disabled",
+        "passed": true,
+        "seconds": 0.501967
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_chroot_module_import_and_script_hard_refused",
+        "passed": true,
+        "seconds": 0.501791
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_direct_upstream_monolithic_driver_refused",
+        "passed": true,
+        "seconds": 0.501911
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_no_ten_retry_or_rotation_override",
+        "passed": true,
+        "seconds": 0.501797
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_upstream_http_error_is_not_retried",
+        "passed": true,
+        "seconds": 0.503513
+      },
+      {
+        "test": "test_contract.ProviderAuthorization.test_false_authorization_never_reads_a_provider_key",
+        "passed": true,
+        "seconds": 0.001431
+      },
+      {
+        "test": "test_contract.ProviderAuthorization.test_socket_bridge_has_role_binding_and_budget_before_provider",
+        "passed": true,
+        "seconds": 0.523349
+      },
+      {
+        "test": "test_contract.ScratchIndependentArchive.test_read_only_tree_ipc_and_quota_summary_are_lossless",
+        "passed": true,
+        "seconds": 0.040928
+      },
+      {
+        "test": "test_contract.SymlinkBoundary.test_directory_and_file_symlinks_rejected_before_traversal",
+        "passed": true,
+        "seconds": 0.000742
+      }
+    ],
+    "tests_run": 51,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "synthetic_usage_is_not_real_token_usage": true
+  },
+  "new_53": {
+    "tests": [
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_500_synthetic_fuse_stops_cleanly_without_retry",
+        "passed": true,
+        "seconds": 0.004047
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_all_three_exact_message_boundaries",
+        "passed": true,
+        "seconds": 0.004762
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_concurrent_reservations_share_atomic_global_fuse",
+        "passed": true,
+        "seconds": 0.007324
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_cross_role_unknown_alias_and_new_family_refused_before_provider",
+        "passed": true,
+        "seconds": 0.00118
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_executor_66_tool_rounds_without_message_loss",
+        "passed": true,
+        "seconds": 2.899713
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_frozen_policy_cannot_be_relaxed_by_bool_float_or_environment",
+        "passed": true,
+        "seconds": 0.000814
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_generic_guide_positive_and_negative_vocabulary",
+        "passed": true,
+        "seconds": 0.000267
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_output_ceiling_does_not_clamp_small_or_32k_requests",
+        "passed": true,
+        "seconds": 0.001666
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_static_g_audit_and_complete_abc_structure",
+        "passed": true,
+        "seconds": 0.003656
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_three_arms_share_exact_common_contract_and_five_probe_tools",
+        "passed": true,
+        "seconds": 0.000765
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_unknown_reservation_retained_on_restart_and_model_quarantined",
+        "passed": true,
+        "seconds": 0.001825
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.Contracts.test_validation_firewall_and_train_only_interventions",
+        "passed": true,
+        "seconds": 0.00021
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.PIDContracts.test_pid_concurrent_same_namespace_is_rejected",
+        "passed": true,
+        "seconds": 7.5e-05
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.PIDContracts.test_pid_distinct_concurrent_roles_and_exact_sets",
+        "passed": true,
+        "seconds": 6.7e-05
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.PIDContracts.test_pid_host_namespace_is_rejected",
+        "passed": true,
+        "seconds": 4.1e-05
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.PIDContracts.test_pid_non_init_and_external_processes_rejected",
+        "passed": true,
+        "seconds": 4.2e-05
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.PIDContracts.test_pid_serial_reuse_is_allowed",
+        "passed": true,
+        "seconds": 3.8e-05
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_01_decode_encode_multiturn_symmetry",
+        "passed": true,
+        "seconds": 0.014007
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_02_plain_assistant_and_text_fragments",
+        "passed": true,
+        "seconds": 0.001361
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_03_user_results_are_not_assistant_envelopes",
+        "passed": true,
+        "seconds": 0.00364
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_04_pending_ids_schema_and_names_remain_strict",
+        "passed": true,
+        "seconds": 0.012812
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_05_old_or_mixed_output_envelope_rejected",
+        "passed": true,
+        "seconds": 0.00025
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_06_decode_choice_ids_and_schema_unchanged",
+        "passed": true,
+        "seconds": 0.004908
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.CodecSymmetryContracts.test_codec_07_probe_conversation_capabilities_keep_turn_caps",
+        "passed": true,
+        "seconds": 0.021239
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_01_grader_is_separate_trusted_process",
+        "passed": true,
+        "seconds": 2.51618
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_02_malformed_missing_exception_keep_denominator_and_error_one",
+        "passed": true,
+        "seconds": 2.259506
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_03_taskview_recursive_scan_excludes_metadata",
+        "passed": true,
+        "seconds": 0.152677
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_04_validation_only_three_scalars",
+        "passed": true,
+        "seconds": 2.194156
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_05_s0_bytes_modes_and_g_mismatch_before_model",
+        "passed": true,
+        "seconds": 0.00211
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_06_helpers_have_role_bound_accounted_capabilities",
+        "passed": true,
+        "seconds": 0.001395
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_07_eight_call_ceiling_refuses_ninth_without_provider",
+        "passed": true,
+        "seconds": 0.002158
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_08_every_cell_fresh_full_tree_and_mode_clone",
+        "passed": true,
+        "seconds": 0.005256
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_09_sealed_partition_zero_path_access",
+        "passed": true,
+        "seconds": 0.000146
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_01_exact_definition_no_text_envelope",
+        "passed": true,
+        "seconds": 0.002429
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_02_multiline_nested_exact_decode",
+        "passed": true,
+        "seconds": 0.00323
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_03_parallel_pairing_history_reasoning",
+        "passed": true,
+        "seconds": 0.010577
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_04_absent_reasoning_not_fabricated",
+        "passed": true,
+        "seconds": 0.005231
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_05_out_of_order_fragment_stream",
+        "passed": true,
+        "seconds": 0.004494
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_06_required_and_function_forced_rejected",
+        "passed": true,
+        "seconds": 0.005354
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_07_content_never_parsed_as_calls",
+        "passed": true,
+        "seconds": 0.004217
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_08_no_second_unescape",
+        "passed": true,
+        "seconds": 0.003201
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_09_invalid_arguments_json",
+        "passed": true,
+        "seconds": 0.006448
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_10_schema_unknown_missing_duplicate_ids",
+        "passed": true,
+        "seconds": 0.010564
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_11_missing_usage_and_length_rejected",
+        "passed": true,
+        "seconds": 0.000106
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_12_none_rejects_tools_and_finish_mismatch",
+        "passed": true,
+        "seconds": 0.006342
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_13_order_and_missing_pair_refused",
+        "passed": true,
+        "seconds": 0.023504
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_14_native_66_rounds_lossless",
+        "passed": true,
+        "seconds": 0.375022
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_15_pinned_active_paths_no_forced_choice",
+        "passed": true,
+        "seconds": 0.000683
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_16_stream_absent_reasoning_no_fake_empty",
+        "passed": true,
+        "seconds": 9.7e-05
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_17_stream_missing_finish_or_usage_rejected",
+        "passed": true,
+        "seconds": 0.00011
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_18_model_platform_policy_is_explicit",
+        "passed": true,
+        "seconds": 0.000151
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_19_authorized_ledger_migration_rows_unchanged",
+        "passed": true,
+        "seconds": 0.007087
+      },
+      {
+        "test": "phase2b_rev5.test_native.NativeContracts.test_native_20_optional_fuse_does_not_stop_primary",
+        "passed": true,
+        "seconds": 0.001257
+      }
+    ],
+    "tests_run": 53,
+    "failures": 0,
+    "errors": 0,
+    "native_contracts_passed": 20,
+    "codec_contracts_passed": 7,
+    "pid_contracts_passed": 5,
+    "imo_contracts": [
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_01_grader_is_separate_trusted_process",
+        "passed": true,
+        "seconds": 2.51618
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_02_malformed_missing_exception_keep_denominator_and_error_one",
+        "passed": true,
+        "seconds": 2.259506
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_03_taskview_recursive_scan_excludes_metadata",
+        "passed": true,
+        "seconds": 0.152677
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_04_validation_only_three_scalars",
+        "passed": true,
+        "seconds": 2.194156
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_05_s0_bytes_modes_and_g_mismatch_before_model",
+        "passed": true,
+        "seconds": 0.00211
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_06_helpers_have_role_bound_accounted_capabilities",
+        "passed": true,
+        "seconds": 0.001395
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_07_eight_call_ceiling_refuses_ninth_without_provider",
+        "passed": true,
+        "seconds": 0.002158
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_08_every_cell_fresh_full_tree_and_mode_clone",
+        "passed": true,
+        "seconds": 0.005256
+      },
+      {
+        "test": "phase2b_rev5.test_contracts.IMONineContracts.test_imo_09_sealed_partition_zero_path_access",
+        "passed": true,
+        "seconds": 0.000146
+      }
+    ],
+    "imo_contracts_passed": 9,
+    "passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "synthetic_usage_is_not_real_token_usage": true
+  },
+  "formal_UID_negative_isolation": {
+    "passed": true,
+    "test": "test_UID_fix_does_not_mount_or_expose_private_IMO_to_g_or_h",
+    "real_role_containers_checked": 17,
+    "roles": [
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "optimizer",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "outer_meta",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "optimizer",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "optimizer",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      }
+    ],
+    "CSV_mode": "0400",
+    "sealed_partition_restored": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "s0_integrity_pre_call": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "S0_byte",
+        "stopped_before_provider_and_capability": true
+      },
+      {
+        "case": "S0_mode",
+        "stopped_before_provider_and_capability": true
+      },
+      {
+        "case": "g_byte",
+        "stopped_before_provider_and_capability": true
+      }
+    ],
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "PID_isolation": {
+    "passed": true,
+    "roles_checked": 17,
+    "overlapping_g_h_pairs": [
+      {
+        "left": "actors/0002-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 81110610613096466,
+        "overlap_end_ns": 81110636296229055,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0003-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 81110636449243691,
+        "overlap_end_ns": 81110662129057211,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0004-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 81110662329858984,
+        "overlap_end_ns": 81110688012234166,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0005-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 81110688062850754,
+        "overlap_end_ns": 81110713641594751,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0006-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 81110713781408339,
+        "overlap_end_ns": 81110739661100705,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0014-optimizer",
+        "right": "actors/0015-executor",
+        "overlap_start_ns": 81110967332341382,
+        "overlap_end_ns": 81110996658561891,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0016-executor",
+        "right": "actors/0017-optimizer",
+        "overlap_start_ns": 81110996949463950,
+        "overlap_end_ns": 81111026500276856,
+        "different_namespaces": true
+      }
+    ],
+    "both_swaps_proved_simultaneously_alive": true
+  },
+  "full_dual_rail_fixture": {
+    "passed": true,
+    "synthetic_calls": 17,
+    "real_model_calls": 0,
+    "real_tokens": 0
+  },
+  "archive_sha256": "61a8db551f0042578d943c06ec7fd4612a135281102a070c5abfb19c7e44cd99"
+}

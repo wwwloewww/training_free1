@@ -1,0 +1,93 @@
+{
+  "schema": "verse-phase2b-rev5-acceptance/v1",
+  "status": "failed",
+  "substage_status": {
+    "2B-0": "passed",
+    "2B-1": "failed",
+    "2B-2": "not_run_failed_prior_gate",
+    "2B-3": "not_run_failed_prior_gate"
+  },
+  "gate0": {
+    "schema": "verse-phase2b-rev5-gate/v1",
+    "substage": "2B-0",
+    "status": "passed",
+    "config_sha256": "db1b6b9b1a0c13b191585bc8bb4c64838cf75f5d3881b131f8d08331905fb791",
+    "oss_cli_full_readback_verified": true,
+    "criteria": {
+      "PID_private_and_concurrent_isolation": true,
+      "synthetic_budget_fuse": true,
+      "legacy_51_regression": true,
+      "codec_history_symmetry_and_strict_rejection": true,
+      "native_tools_stream_history_and_strict_rejection": true,
+      "role_message_caps": true,
+      "dual_rail_fixture_cycle": true,
+      "UID_private_inputs_isolation": true,
+      "historical_integrity": true,
+      "imo_nine_contracts": true,
+      "fixed_g_hygiene": true,
+      "s0_integrity_pre_call": true
+    },
+    "legacy_tests_passed": 51,
+    "imo_contract_tests_passed": 9,
+    "base_contract_tests_passed": 12,
+    "pid_contract_tests_passed": 5,
+    "codec_symmetry_contract_tests_passed": 7,
+    "PID_concurrent_barrier_passed": true,
+    "UID_negative_isolation_passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "worker_archive_sha256": "61a8db551f0042578d943c06ec7fd4612a135281102a070c5abfb19c7e44cd99",
+    "historical_strategy": "human-approved layered metadata884/sample3/Rev3full3 plus Rev2full3",
+    "historical_full_read_receipts_sha256": "c98e06d4a2224b8047e630c3411447df7adbb5386e52310d8035ac970be72bca"
+  },
+  "model_API_key_read": true,
+  "real_model_calls": 232,
+  "api_tokens": 424604,
+  "cumulative_phase2b_real_model_calls": 516,
+  "cumulative_phase2b_confirmed_tokens": 1096331,
+  "gate1": {
+    "schema": "verse-phase2b-rev5-gate/v1",
+    "substage": "2B-1",
+    "status": "failed",
+    "config_sha256": "db1b6b9b1a0c13b191585bc8bb4c64838cf75f5d3881b131f8d08331905fb791",
+    "criteria": {
+      "qwen_json_closure_at_least_95pct": false,
+      "qwen_zero_unknown": true,
+      "qwen_safe_output_bounds": true,
+      "zero_fallback_and_retries": true,
+      "budget_within_caps": true
+    },
+    "oss_cli_full_readback_verified": true,
+    "worker_archive_sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc",
+    "model_api_calls": 516,
+    "api_tokens": 1096331
+  },
+  "further_experiment_requires_new_explicit_human_review": true,
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-1",
+    "reason": "Mandatory Qwen probe failed: stop before all later models/stages",
+    "failed_criteria": [
+      "qwen_json_closure_at_least_95pct"
+    ],
+    "no_rerun_or_prompt_change": true,
+    "later_stages_started": false,
+    "created_unix": 1797149567.610105
+  },
+  "overall_acceptance_passed": false,
+  "failed_gate": "2B-1",
+  "root_cause": "qwen3.6-plus omitted exactly the terminal U+000A of store_diff.diff in seven standard dialogs and the separate stress dialog; original native arguments preserved without repair",
+  "native_OpenAI_tools_protocol_started": true,
+  "native_transport_and_history_fidelity_verified": true,
+  "stop_loss_honored": true,
+  "later_stages_started": false,
+  "cumulative_confirmed_plus_retained_reservations": 1096331,
+  "historical_Rev3_Rev4_tokens_charged_to_unchanged_budget": 671727,
+  "stop_after_main_push": true,
+  "stage1c_authorized": false,
+  "verse_full_evolution_authorized": false,
+  "sealed_test_model_evaluations": 0,
+  "image_prefetch_processes_started": 0,
+  "invalid_preexecution_withdrawals": 0,
+  "final_shutdown_verification": "final_process_shutdown.json"
+}

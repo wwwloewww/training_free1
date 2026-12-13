@@ -1,0 +1,17 @@
+{
+  "standard_dialogs_per_primary": 20,
+  "turns_per_standard_dialog": 6,
+  "required_closed_dialogs": 19,
+  "same_Rev4_diff_bytes": true,
+  "same_Rev4_nested_note_bytes": true,
+  "diff_UTF8_sha256": "9599212a9777a7248e1a4bf886f4c7c534a012c48507d5c7e6e47974df384726",
+  "note_UTF8_sha256": "7a9935c7dd1c83df9d5626b19a41cd7ec3dd3237d58822388d60ea3fc390e22d",
+  "diff_characters": 91,
+  "diff_terminal_codepoint": "U+000A",
+  "real_targets_not_changed_after_failure": true,
+  "only_authorized_protocol_change": "native tools with thinking-compatible auto/none; no output envelope",
+  "stress_separate_from_standard_threshold": true,
+  "stress_repetition_avoidance": "only second/third synthetic store_diff.path and second ticket cycle differ; exact diff/nested content retained",
+  "zero_repair_regrade_retry": true,
+  "checked_unix": 1797149748.418286
+}

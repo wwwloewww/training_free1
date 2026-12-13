@@ -1,0 +1,29 @@
+{
+  "historical_event_rows_sha256": "99ae9ba9d884aa0671b6d44fb5d9b9578a52fe6ca2e74f5d7e1368e06cf47a64",
+  "prior_calls": 284,
+  "prior_confirmed_tokens": 671727,
+  "historical_rows_byte_values_unchanged": true,
+  "budget_reset": false,
+  "authorization_sha256": "1e3a4c72ae1777cc173b2d62d4a3221a9aecff991fdb2589a3632e0e9bffbac8",
+  "policy_before": {
+    "limit": 20000000,
+    "subcaps": {
+      "2B-0": 0,
+      "2B-1": 2500000,
+      "2B-2": 5500000,
+      "2B-3": 12000000
+    },
+    "simulation_only": false
+  },
+  "policy_after": {
+    "limit": 20000000,
+    "subcaps": {
+      "2B-0": 0,
+      "2B-1": 4000000,
+      "2B-2": 5000000,
+      "2B-3": 11000000
+    },
+    "simulation_only": false,
+    "optional_model_cap": 600000
+  }
+}

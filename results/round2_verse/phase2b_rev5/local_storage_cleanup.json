@@ -1,0 +1,81 @@
+{
+  "schema": "verse-phase2b-rev5-local-cleanup/v1",
+  "status": "completed",
+  "scope": "new Rev5 artifacts only",
+  "model_weights_created_or_downloaded": false,
+  "Mac_image_or_raw_dataset_payloads_retained": 0,
+  "worker_or_delivery_readback_tar_copies_remaining": 0,
+  "new_extracted_worker_intermediate_copies_remaining": 0,
+  "new_prefix_model_response_ledger_copies_remaining_on_Mac": 0,
+  "encrypted_handoff_objects_remaining_in_OSS": 0,
+  "historical_objects_or_files_deleted": false,
+  "source_and_lightweight_receipts_retained": true,
+  "original_user_attachment_staged_or_modified": false,
+  "worker_and_delivery_cleanup_receipts": [
+    {
+      "source_receipt": "delivery-log-cleanup-1797149962804373000.json",
+      "files_removed": 5,
+      "bytes_removed": 59201
+    },
+    {
+      "source_receipt": "worker-log-cleanup-1797147998675404000.json",
+      "files_removed": 57,
+      "bytes_removed": 581449
+    },
+    {
+      "source_receipt": "worker-log-cleanup-1797149962701880000.json",
+      "files_removed": 248,
+      "bytes_removed": 3707026
+    }
+  ],
+  "other_scoped_files_deleted": [
+    {
+      "path": "verse-phase2b-rev5-probes-20261213-v1/bundle/private-probes.json",
+      "bytes": 2290,
+      "sha256": "e2eeaf5075605fe27d842d0640e0c6770f34b8e56c9e86d9af2984c134003c8b",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev5-probes-20261213-v1/bundle/private-transfer.json",
+      "bytes": 1217,
+      "sha256": "1f9e626c2acb19179b1d9af1d0744fd3391abd981b7dde4de65a4b40c28e4743",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev5-probes-20261213-v1/resource-query.private.json",
+      "bytes": 11269,
+      "sha256": "e74d7d57846ca9c2a22ddba931c9497a6335834eabdb1fa997f7cb0f0425e789",
+      "kind": "archived resource query"
+    },
+    {
+      "path": "verse-phase2b-rev5-probes-20261213-v1/credential-locator.json",
+      "bytes": 197,
+      "sha256": "27c2fd66e1799d3bec76eb02c7bddd6117877382d2a73ebc47a9a9c0d18f0421",
+      "kind": "nonsecret credential locator; no credential value"
+    },
+    {
+      "path": "verse-phase2b-rev5-zero-architecture-20261213-v1/bundle/private-offline.json",
+      "bytes": 1181,
+      "sha256": "bbdfd7895f1e14237d70d761f0785ac495bec2a98061ec24b02e7e03b3a90365",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev5-zero-architecture-20261213-v1/bundle/private-transfer.json",
+      "bytes": 1230,
+      "sha256": "5938b81f396b5a90de1bc071bbd913e74d582ab547707494ab16fb18462ab1d1",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev5-zero-architecture-20261213-v1/pre-submit-resources.private.json",
+      "bytes": 8993,
+      "sha256": "eeb31b14723c4db7eb5ebf3074dcabc6bb72a1ac1e6f286b5c1409f2d93b9fdd",
+      "kind": "archived resource query"
+    }
+  ],
+  "regenerable_bytecode_directories_removed": [
+    "experiments/round2_verse/phase2b_rev5/__pycache__"
+  ],
+  "delivery_archive_sha256": "03f79e04ebf60945f03d9401a93d20e93fac49a5e1c8274bfa7ba7d99a14f991",
+  "all_scientific_payload_or_log_deletions_followed_complete_CLI_SHA_and_member_verification": true,
+  "finished_unix": 1797149962.848635
+}

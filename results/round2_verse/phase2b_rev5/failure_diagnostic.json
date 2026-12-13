@@ -1,0 +1,240 @@
+{
+  "status": "failed",
+  "failed_gate": "2B-1",
+  "no_automatic_rerun": true,
+  "probe_models": [
+    {
+      "model": "qwen4-max",
+      "mandatory": true,
+      "planned_dialogs": 20,
+      "attempted_dialogs": 20,
+      "closed_loop_rate": 1.0,
+      "censored_by_other_dialog": 0,
+      "long_stress_passed": true,
+      "failed_dialogs": [],
+      "call_failures": [],
+      "full_synthetic_failure_contexts": "private whole-CLI/member-verified worker archive",
+      "boundary_summary": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1537,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1580,
+            "total_tokens": 3132,
+            "completion_tokens": 1552,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 1580
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 15
+            }
+          },
+          "latency_seconds": 12.212307132780552
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9601,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9644,
+            "total_tokens": 19286,
+            "completion_tokens": 9642,
+            "prompt_tokens_details": {
+              "cached_tokens": 7680,
+              "text_tokens": 9644
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 41
+            }
+          },
+          "latency_seconds": 66.52089282125235
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32001,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32044,
+            "total_tokens": 64074,
+            "completion_tokens": 32030,
+            "prompt_tokens_details": {
+              "cached_tokens": 30720,
+              "text_tokens": 32044
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29
+            }
+          },
+          "latency_seconds": 206.89090399444103
+        }
+      ],
+      "model_group_result": true
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "mandatory": true,
+      "planned_dialogs": 20,
+      "attempted_dialogs": 20,
+      "closed_loop_rate": 0.65,
+      "censored_by_other_dialog": 0,
+      "long_stress_passed": false,
+      "failed_dialogs": [
+        {
+          "case": 1,
+          "channel": "dialog-1",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        },
+        {
+          "case": 4,
+          "channel": "dialog-4",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        },
+        {
+          "case": 7,
+          "channel": "dialog-7",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        },
+        {
+          "case": 8,
+          "channel": "dialog-8",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        },
+        {
+          "case": 14,
+          "channel": "dialog-14",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        },
+        {
+          "case": 17,
+          "channel": "dialog-17",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        },
+        {
+          "case": 18,
+          "channel": "dialog-18",
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "planned_turns": 6,
+          "attempted_turns": 2,
+          "censored_by_other_dialog": false
+        }
+      ],
+      "call_failures": [],
+      "full_synthetic_failure_contexts": "private whole-CLI/member-verified worker archive",
+      "boundary_summary": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1540,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1568,
+            "total_tokens": 3776,
+            "completion_tokens": 2208,
+            "completion_tokens_details": {
+              "reasoning_tokens": 668,
+              "text_tokens": 2208
+            }
+          },
+          "latency_seconds": 37.938545532524586
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9604,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9632,
+            "total_tokens": 20086,
+            "completion_tokens": 10454,
+            "completion_tokens_details": {
+              "reasoning_tokens": 850,
+              "text_tokens": 10454
+            }
+          },
+          "latency_seconds": 178.37137477099895
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32004,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32032,
+            "total_tokens": 64991,
+            "completion_tokens": 32959,
+            "completion_tokens_details": {
+              "reasoning_tokens": 955,
+              "text_tokens": 32959
+            }
+          },
+          "latency_seconds": 561.4890735670924
+        }
+      ],
+      "model_group_result": false
+    }
+  ],
+  "archive_evidence": [
+    {
+      "stage": "2B-0",
+      "sha256": "61a8db551f0042578d943c06ec7fd4612a135281102a070c5abfb19c7e44cd99",
+      "bytes": 1013569,
+      "members": 463,
+      "all_member_SHA_verified": true
+    },
+    {
+      "stage": "2B-1",
+      "sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc",
+      "bytes": 881681,
+      "members": 479,
+      "all_member_SHA_verified": true
+    }
+  ]
+}

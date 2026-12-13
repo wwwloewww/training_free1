@@ -1,0 +1,38 @@
+{
+  "schema": "verse-phase2b-rev5-process-shutdown/v1",
+  "status": "verified_stopped",
+  "tasks": [
+    {
+      "run_id": "verse-phase2b-rev5-probes-20261213-v1",
+      "task_id": "01a26e56ac9c608a312c40b7430895ec",
+      "official_status": "FAILED",
+      "official_checked_unix": 1797149699.914165,
+      "business_terminal": true,
+      "exit_code": 1,
+      "archive_sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc",
+      "all_member_SHA_verified": true
+    },
+    {
+      "run_id": "verse-phase2b-rev5-zero-architecture-20261213-v1",
+      "task_id": "01a26e431a8f63b35c3d4dc04ed69291",
+      "official_status": "SUCCESS",
+      "official_checked_unix": 1797147405.496337,
+      "business_terminal": true,
+      "exit_code": 0,
+      "archive_sha256": "61a8db551f0042578d943c06ec7fd4612a135281102a070c5abfb19c7e44cd99",
+      "all_member_SHA_verified": true
+    }
+  ],
+  "all_submitted_tasks_officially_terminal": true,
+  "all_own_local_experiment_or_watch_processes_exited": true,
+  "other_project_processes_killed": false,
+  "Stage2_or_Stage3_tasks_submitted": false,
+  "image_prefetch_processes_started": 0,
+  "local_model_requests_in_flight": 0,
+  "unknown_requests": 0,
+  "remaining_transient_encrypted_handoff_objects": 0,
+  "scientific_execution_stopped_at_authorized_boundary": true,
+  "scientific_execution_stopped_after_failed_gate": true,
+  "remaining_actions": "storage verification, source checks and authorized main push only",
+  "checked_unix": 1797149759.977804
+}

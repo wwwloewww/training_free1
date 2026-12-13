@@ -1,0 +1,7 @@
+{
+  "status": "not_estimable",
+  "reason": "No complete real Stage2/Stage3 workload; API-contract probe spending cannot be used as benchmark evolution cost.",
+  "estimated_tokens": null,
+  "estimated_wall_seconds": null,
+  "phase2c_launched": false
+}

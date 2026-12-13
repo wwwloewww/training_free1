@@ -1,0 +1,16 @@
+{
+  "protocol": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "plain_text_envelope_injected": false,
+  "content_fallback_parser": false,
+  "second_unescape": false,
+  "native_tools_tool_calls": true,
+  "reasoning_preserved_if_present": true,
+  "parallel_calls_id_pairing": true,
+  "legacy_84_tests_preserved_synthetic_only": true,
+  "native_specialized_tests": 20,
+  "remote_test_status": "passed",
+  "remote_codec_tests_passed": 7,
+  "remote_native_tests_passed": 20,
+  "remote_total_unit_tests": 104,
+  "worker_archive_sha256": "61a8db551f0042578d943c06ec7fd4612a135281102a070c5abfb19c7e44cd99"
+}
