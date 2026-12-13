@@ -1,0 +1,116 @@
+{
+  "schema": "verse-phase2b-rev6-native-limit-evidence/v1",
+  "checked_date": "2026-12-13",
+  "mode": "synthetic probe only; all candidates remain fail-closed for formal evolution",
+  "sources": [
+    "https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/",
+    "https://help.aliyun.com/zh/model-studio/qwen4-max",
+    "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro",
+    "https://help.aliyun.com/zh/model-studio/glm-9",
+    "https://help.aliyun.com/zh/model-studio/minimax-m2-5",
+    "https://help.aliyun.com/en/model-studio/qwen-function-calling",
+    "https://help.aliyun.com/en/model-studio/glm",
+    "https://help.aliyun.com/zh/model-studio/qwen3-7-plus",
+    "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
+  ],
+  "primary_models": [
+    "qwen4-max",
+    "qwen3.7-plus-2026-05-26",
+    "qwen3.7-plus",
+    "qwen3.8-flash"
+  ],
+  "primary_reservation": "Unchanged previously audited Qwen wire-byte upper bound plus native reasoning allowance, minimum300000.",
+  "probe_bounds": {
+    "deepseek-v4-pro": {
+      "input_upper": 1000000,
+      "reasoning_upper": 0,
+      "output_upper": 32768,
+      "request_bound": 1032768,
+      "basis": "Official Chat API max_tokens combines reasoning and answer for this model."
+    },
+    "glm-5": {
+      "input_upper": 169984,
+      "reasoning_upper": 202752,
+      "output_upper": 32768,
+      "request_bound": 405504,
+      "basis": "Reserve an entire documented context as additional reasoning, independently of the full input and requested reply allowance; older model page and current Chat API output tables differ, to be measured without silently clamping."
+    },
+    "MiniMax-M2.5": {
+      "input_upper": 196608,
+      "reasoning_upper": 204800,
+      "output_upper": 32768,
+      "request_bound": 434176,
+      "basis": "Conservatively reserve an entire documented context as additional reasoning plus full native input and requested reply; not a claim of a measured reasoning ceiling."
+    }
+  },
+  "frozen_staircase": {
+    "max_tokens": [
+      4096,
+      16384,
+      32768
+    ],
+    "synthetic_copy_target_lines": [
+      96,
+      600,
+      2000
+    ],
+    "min_measured_tokens": [
+      1,
+      4097,
+      16385
+    ],
+    "min_returned_line_fraction": 0.9,
+    "finish_reason_required": "stop",
+    "copy_fidelity_diagnostic_only": true,
+    "missing_reasoning_field_policy": "Report missing component explicitly; never manufacture zero or use it to discount measured total charge."
+  },
+  "tool_protocol": {
+    "dialogs_per_available_model": null,
+    "turns_per_dialog": 6,
+    "primary_dialog_concurrency": 5,
+    "candidate_dialog_concurrency": 1,
+    "dialogs_per_available_model_basis": "20 primary / 10 optional"
+  },
+  "zero_retries": true,
+  "no_Bedrock_or_model_fallback": true,
+  "codec_contract": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "dialog_suite": {
+    "primary": {
+      "dialogs": 20,
+      "turns": 6,
+      "minimum_closed_dialogs": 19,
+      "concurrency": 5,
+      "additional_stress_dialogs": 1,
+      "stress_turns": 12,
+      "stress_result_reported_separately": true
+    },
+    "optional": {
+      "dialogs": 10,
+      "turns": 6,
+      "concurrency": 1
+    },
+    "within_model_shared_decode_failure_cancellation": false,
+    "role_caps_preserved_by_independent_conversation_capabilities": true,
+    "model_boundary_primary_gate": "standard closure>=.95, complete uncensored batch, three boundary stairs, zero unknown primary usage, zero retries/fallback"
+  },
+  "optional_model_cap": 600000,
+  "request_bound_method": "all native wire JSON UTF8 bytes + 4096 + 1024 per message + documented reasoning allowance + requested max_tokens; reject above native input ceiling, no clipping",
+  "platform_parameters": {
+    "default": {
+      "tool_stream": "omitted"
+    },
+    "glm-5": {
+      "extra_body": {
+        "tool_stream": true
+      },
+      "condition": "stream=true and tools nonempty"
+    }
+  },
+  "registered_executor_limits": {
+    "input_upper": 983616,
+    "reasoning_upper": 262144,
+    "output_upper": 131072,
+    "request_bound": "max(300000, full_wire_JSON_bytes +4096+1024/messages +262144+requested_max_tokens)"
+  },
+  "server_parameter_normalization_note": "All client requests keep temperature=0 and thinking=true. Provider docs describe model-dependent server normalization, including qwen3.8-flash thinking-mode temperature floors; no claim that the provider exposes effective temperature telemetry."
+}

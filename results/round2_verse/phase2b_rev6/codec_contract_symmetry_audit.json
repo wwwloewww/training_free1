@@ -1,0 +1,20 @@
+{
+  "protocol": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "plain_text_envelope_injected": false,
+  "content_fallback_parser": false,
+  "second_unescape": false,
+  "native_tools_tool_calls": true,
+  "reasoning_preserved_if_present": true,
+  "parallel_calls_id_pairing": true,
+  "legacy_84_tests_preserved_synthetic_only": true,
+  "native_specialized_tests": 20,
+  "remote_test_status": "passed",
+  "remote_codec_tests_passed": 7,
+  "remote_native_tests_passed": 20,
+  "remote_total_unit_tests": 118,
+  "remote_validation_status": "pending_Gate0_Rev6",
+  "native_codec_frozen_from_commit": "3a5e94d1f6bd30fdc0ab6cf2c4c5bf1231cb5759",
+  "model_requests_in_Rev6": 0,
+  "new_ladder_tests": 14,
+  "worker_archive_sha256": "ef19e8c0793d78ae064386cb2fb33b0662e89db4c5c7b24d30fb200cbf8aec64"
+}

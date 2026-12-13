@@ -1,0 +1,11 @@
+{
+  "source_archive_sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc",
+  "ledger_member_sha256": "5507f98759d5f6fc7feb5779a0ada52d97548ed8c7f72407ae7b5156c267d6ef",
+  "prior_calls": 516,
+  "prior_confirmed_tokens": 1096331,
+  "prior_unknown_requests": 0,
+  "historical_event_rows_sha256": "b315839186905b98a66132b2125a4867f2600f58a9a674f7225a78bab69babe2",
+  "persisted_budget_policy_unchanged": true,
+  "budget_reset": false,
+  "post_run_historical_rows_unchanged": true
+}

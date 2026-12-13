@@ -1,0 +1,31 @@
+{
+  "baseline_commit": "3a5e94d1f6bd30fdc0ab6cf2c4c5bf1231cb5759",
+  "expected_core_sha256": {
+    "codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "broker.py": "0b9f2e7774c635b35222e2ed126bab1bdfe262a26684df42a1acc84e3faee775",
+    "budget.py": "6bff6ed283c3c66b6b3c40134647833d4de7e62925ea63b504e32bae67564e86",
+    "model_policy.py": null,
+    "gate_policy.py": "e827c819f70691b3173965ea55c4a8f00b361b76e6c9bdd17d008925337c279d"
+  },
+  "current_core_sha256": {
+    "codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495",
+    "model_policy.py": "16dac6efa0f941f79c9712ae5c79f7db350e464f541c48ed3f6a8b62325582cf",
+    "gate_policy.py": "40c611c8fbb7944a254cec165f8c63a1993415606496177e62ba8f722a5420ac"
+  },
+  "native_codec_frozen": true,
+  "coach_result_carried": false,
+  "coach_full_probe_required": true,
+  "changed_core_files": [
+    "broker.py",
+    "budget.py",
+    "model_policy.py",
+    "gate_policy.py"
+  ],
+  "reason": "New registered model admission, primary-vs-optional budget classification and stage authorization are proxy changes; no native codec changes. Coach must be fully re-probed."
+}

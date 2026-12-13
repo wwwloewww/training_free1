@@ -1,0 +1,66 @@
+{
+  "schema": "verse-phase2b-rev6-layered-history/v1",
+  "status": "passed",
+  "human_authorized_layered_strategy": true,
+  "baseline_commit": "3a5e94d1f6bd30fdc0ab6cf2c4c5bf1231cb5759",
+  "prior_full_read_884_receipt_sha256": "7c5f192def5c94f66fe22d55be0360e2c8b1af32e80bc854c186a91eaeaf8eb3",
+  "prior_full_read_objects": 884,
+  "prior_full_read_bytes": 261080006073,
+  "current_round_full_read_all_884": false,
+  "all_884_prior_receipt_rows_match_pinned_verified_plan": true,
+  "all_884_size_ETag_LastModified_match_prior_verified_baseline": true,
+  "all_old_metadata_rows_verified": 13206,
+  "all_old_metadata_byte_values_unchanged": true,
+  "old_metadata_sha256": "0e4318bf1c8c24207337033d2dddeee0062c1e556a6d2318161d74f662b10c7d",
+  "metadata_mismatch_count": 0,
+  "on_any_metadata_drift": "mandatory full-body CLI fallback plus fail-closed stop, even if content SHA agrees",
+  "fixed_old_samples_full_CLI_SHA_verified": 3,
+  "Rev5_archives_full_CLI_and_all_members_verified": 3,
+  "Rev2_Rev3_Rev4_archives_metadata_unchanged": true,
+  "full_read_receipts_sha256": "715432a5ace2d27bdfd555a7f20b80358b9cbdfafa43f4966515f1ff96fb79c8",
+  "full_read_evidence": [
+    {
+      "kind": "fixed_historical_sample",
+      "sha256": "33711440aeac06112159c9fefd6548afa4e853be9feba5f2d08e1494851b1803",
+      "bytes": 9545,
+      "all_members_verified": false
+    },
+    {
+      "kind": "fixed_historical_sample",
+      "sha256": "ef2b22774ef36dde2656f31d6e3456696303b6f6c284c64eb0126bc822e7cec6",
+      "bytes": 3285,
+      "all_members_verified": false
+    },
+    {
+      "kind": "fixed_historical_sample",
+      "sha256": "1f17ec735421760fc834fc8b2aa06075eecc3b8d4a5b6191b2e8b3783c99cf95",
+      "bytes": 1323,
+      "all_members_verified": false
+    },
+    {
+      "kind": "Rev5_full_archive",
+      "sha256": "61a8db551f0042578d943c06ec7fd4612a135281102a070c5abfb19c7e44cd99",
+      "bytes": 1013569,
+      "all_members_verified": true
+    },
+    {
+      "kind": "Rev5_full_archive",
+      "sha256": "d91ad3ddffc58abcf1ef9f7558bf92354551ab4efbb29b88817141719aaca5cc",
+      "bytes": 881681,
+      "all_members_verified": true
+    },
+    {
+      "kind": "Rev5_full_archive",
+      "sha256": "03f79e04ebf60945f03d9401a93d20e93fac49a5e1c8274bfa7ba7d99a14f991",
+      "bytes": 2198629,
+      "all_members_verified": true
+    }
+  ],
+  "historical_Git_files_verified": 879,
+  "LOG_append_only": true,
+  "new_objects_only_in_Rev6_prefix": true,
+  "new_object_count": 5,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "checked_unix": 1797161958.660274
+}

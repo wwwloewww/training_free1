@@ -1,0 +1,62 @@
+{
+  "protocol": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "native_OpenAI_tools_protocol_authorized": true,
+  "authorization_sha256": "1e3a4c72ae1777cc173b2d62d4a3221a9aecff991fdb2589a3632e0e9bffbac8",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "tool_choice_allowed": [
+    "auto",
+    "none"
+  ],
+  "forced_choices": "ContractError before transport; no dropping",
+  "platform_policy": {
+    "qwen4-max": {
+      "tool_stream": "omitted"
+    },
+    "qwen3.6-plus-2026-04-02": {
+      "tool_stream": "omitted"
+    },
+    "deepseek-v4-pro": {
+      "tool_stream": "omitted"
+    },
+    "MiniMax-M2.5": {
+      "tool_stream": "omitted"
+    },
+    "glm-5": {
+      "extra_body": {
+        "tool_stream": true
+      },
+      "raw_HTTP_wire": {
+        "tool_stream": true
+      },
+      "when": "stream=true and tools nonempty"
+    }
+  },
+  "official_sources": [
+    "https://help.aliyun.com/en/model-studio/qwen-function-calling",
+    "https://help.aliyun.com/en/model-studio/qwen-api-via-openai-chat-completions",
+    "https://help.aliyun.com/en/model-studio/glm"
+  ],
+  "parallel_tool_calls": "all returned index slots and IDs retained; no dependence on disabling parallel calls",
+  "reasoning_content": "preserve exactly if present; no fabricated empty field",
+  "content_tool_fallback": false,
+  "second_unescape": false,
+  "SDK_retries": 0,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "probe_comparability": {
+    "same_standard_cases_as_Rev4": true,
+    "diff_and_Unicode_note_bytes_unchanged": true,
+    "specific_forced_tool_choice_replaced_with_auto": true,
+    "long_stress_repeat_loop_avoidance": "Second/third store_diff path and second ticket cycle made distinct; exact diff/nested strings unchanged; not part of standard20x6 threshold"
+  },
+  "remote_validation_status": "passed_Gate0",
+  "remote_native_tests_passed": 20,
+  "optional_reservation_policy": "Actual all-field native wire JSON bytes +4096 +1024/message + documented conservative reasoning allowance + requested output; input ceiling enforced, reject if reservation cannot fit 600K. Full-context reference bounds are not silently used as smaller reservations.",
+  "remote_test_status": "pending_Rev6",
+  "native_codec_frozen_from_commit": "3a5e94d1f6bd30fdc0ab6cf2c4c5bf1231cb5759",
+  "model_requests_in_Rev6": 0,
+  "worker_archive_sha256": "ef19e8c0793d78ae064386cb2fb33b0662e89db4c5c7b24d30fb200cbf8aec64"
+}

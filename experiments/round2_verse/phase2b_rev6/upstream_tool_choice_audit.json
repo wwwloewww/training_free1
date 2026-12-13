@@ -1,0 +1,44 @@
+{
+  "protocol": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+  "upstream_commit": "d8ff0adab0cf82e13d7878f84ff84f823cb2f6c9",
+  "pinned_source_files": [
+    {
+      "path": "verse/evolution/intervener.py",
+      "sha256": "3e04a62134722d474c42eaa09243677692f0922d019e05939b29000412f47d4a"
+    },
+    {
+      "path": "verse/runtime/executor.py",
+      "sha256": "49c53706dfac64b6b9d8042fbce6764d1047b45babfe0cf16599675bd4b226be"
+    }
+  ],
+  "all_occurrences": [
+    {
+      "path": "verse/evolution/intervener.py",
+      "line": 548,
+      "source": "body[\"tool_choice\"] = {\"type\": \"tool\", \"name\": \"submit_proposal\"}"
+    },
+    {
+      "path": "verse/evolution/intervener.py",
+      "line": 558,
+      "source": "body.pop(\"tool_choice\", None)"
+    },
+    {
+      "path": "verse/evolution/intervener.py",
+      "line": 630,
+      "source": "\"tool_choice\": {\"type\": \"tool\","
+    },
+    {
+      "path": "verse/evolution/intervener.py",
+      "line": 637,
+      "source": "body_r.pop(\"tool_choice\", None)"
+    },
+    {
+      "path": "verse/runtime/executor.py",
+      "line": 208,
+      "source": "tc = body.get(\"tool_choice\")"
+    }
+  ],
+  "upstream_intervener_contains_forced_choices": true,
+  "active_SWE_IMO_paths_do_not_depend_on_forced_choice": true,
+  "reason": "Pinned SWE run_task omits tool_choice; IMO uses text-only request_chat; reviewed optimizer/outer role loops use default auto. Original upstream intervener is not imported, mounted or executed by these role loops. Forced requests are rejected by adapter and trusted broker."
+}

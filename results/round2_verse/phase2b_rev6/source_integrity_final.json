@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "historical_Git_files_byte_unchanged_before_LOG_append": 879,
+  "Gate0_tested_runtime_core_byte_unchanged": 17,
+  "native_codec_files_byte_identical_to_accepted_3a5e94d": 3,
+  "approved_contract_sha256": {
+    "generic_coach.txt": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+    "fixed_g_hygiene_audit.json": "806c5ed391a7fa4db81f2194b3953c150333123523fc965f08547220aee16b16",
+    "control_start_spec_v2.json": "62065fe3306f2a689054b72a5379316339c08815bcf3bdafda01bdc79f2263b9"
+  },
+  "source_AST_files": 64,
+  "Mac_experiments_API_calls_units_or_official_grading_executed": false,
+  "lightweight_source_result_files_checked": 102,
+  "credential_and_signed_capability_scan": "passed",
+  "user_attachment_touched_or_staged": false,
+  "old_scientific_artifacts_modified": false,
+  "checked_unix": 1797161897.304009
+}
