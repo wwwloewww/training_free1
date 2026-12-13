@@ -1,0 +1,24 @@
+{
+  "schema": "verse-phase2b-rev4-codec-review/v1",
+  "decoder_byte_identical_to_Rev3": true,
+  "decoder_sha256": "cef70c2ab724eb43cfd386789a2185417027d818a8f0c05b4d39e03a6bd6fb0d",
+  "assistant_history_contract": "exact text/tool_calls for block lists and strings whenever tools are enabled",
+  "multi_text_join": "original block order, no inserted separators or removed characters",
+  "user_tool_result_wrapper": "user_tool_results; optional user_text; plain text user unchanged",
+  "unchanged_safety_core_modules": [
+    "actor",
+    "runtime",
+    "coordinator",
+    "pid_isolation",
+    "broker",
+    "budget",
+    "imo_domain",
+    "visibility"
+  ],
+  "new_remote_codec_tests": 7,
+  "remote_test_status": "passed",
+  "model_calls": 0,
+  "remote_codec_tests_passed": 7,
+  "remote_total_unit_tests": 84,
+  "worker_archive_sha256": "eac2ea595b0b73b2dc10185f7d2ec2b33429b36c6fe3b936913af59454bb31c7"
+}

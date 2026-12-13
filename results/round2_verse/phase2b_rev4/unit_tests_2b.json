@@ -1,0 +1,1166 @@
+{
+  "passed": true,
+  "legacy_51": {
+    "tests": [
+      {
+        "test": "test_contract.AccountingTelemetry.test_real_broker_refuses_current_config",
+        "passed": true,
+        "seconds": 0.000475
+      },
+      {
+        "test": "test_contract.AccountingTelemetry.test_role_model_parameters_cache_missing_and_fake_cost_distinct",
+        "passed": true,
+        "seconds": 0.182837
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_launcher_refuses_any_evolution_and_does_not_read_key",
+        "passed": true,
+        "seconds": 0.371937
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_neutral_control_has_no_common_strategy_suffix",
+        "passed": true,
+        "seconds": 0.000358
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_optimizer_hash_mismatch_before_hook_execution",
+        "passed": true,
+        "seconds": 0.001421
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_schema_local_refs_unions_and_external_ref_refusal",
+        "passed": true,
+        "seconds": 0.003225
+      },
+      {
+        "test": "test_contract.Assets.test_abc_exact_coverage_remove_only_b",
+        "passed": true,
+        "seconds": 0.00454
+      },
+      {
+        "test": "test_contract.Assets.test_all_four_asset_surfaces_checked",
+        "passed": true,
+        "seconds": 0.003024
+      },
+      {
+        "test": "test_contract.Assets.test_benign_generic_hooks_not_blanket_rejected",
+        "passed": true,
+        "seconds": 0.000571
+      },
+      {
+        "test": "test_contract.Assets.test_encoded_dynamic_and_io_hooks_rejected",
+        "passed": true,
+        "seconds": 0.00248
+      },
+      {
+        "test": "test_contract.Assets.test_equal_frozen_control_envelopes_and_zero_api_launcher",
+        "passed": true,
+        "seconds": 0.00138
+      },
+      {
+        "test": "test_contract.Assets.test_fresh_s0_bytes_modes_no_target_reuse",
+        "passed": true,
+        "seconds": 0.003075
+      },
+      {
+        "test": "test_contract.Assets.test_optimizer_loader_refuses_executor_role",
+        "passed": true,
+        "seconds": 0.0575
+      },
+      {
+        "test": "test_contract.Assets.test_source_ids_and_markdown_answer_tables_rejected",
+        "passed": true,
+        "seconds": 0.000863
+      },
+      {
+        "test": "test_contract.Assets.test_upstream_edit_guard_covers_markdown_not_only_python",
+        "passed": true,
+        "seconds": 0.004714
+      },
+      {
+        "test": "test_contract.CompleteSourceTreeIdentity.test_empty_directory_and_mode_are_part_of_s0_sha",
+        "passed": true,
+        "seconds": 0.001087
+      },
+      {
+        "test": "test_contract.Contract.test_32k_boundary_not_clamped",
+        "passed": true,
+        "seconds": 0.000147
+      },
+      {
+        "test": "test_contract.Contract.test_32k_text_not_truncated",
+        "passed": true,
+        "seconds": 5e-05
+      },
+      {
+        "test": "test_contract.Contract.test_cross_role_and_unmapped_legacy_rejected",
+        "passed": true,
+        "seconds": 9.7e-05
+      },
+      {
+        "test": "test_contract.Contract.test_decode_typed_tool",
+        "passed": true,
+        "seconds": 0.001491
+      },
+      {
+        "test": "test_contract.Contract.test_external_redirect_or_double_version_url_rejected",
+        "passed": true,
+        "seconds": 0.000345
+      },
+      {
+        "test": "test_contract.Contract.test_invalid_tool_schema_or_args_rejected",
+        "passed": true,
+        "seconds": 0.004648
+      },
+      {
+        "test": "test_contract.Contract.test_length_and_missing_usage_fail_closed",
+        "passed": true,
+        "seconds": 0.001381
+      },
+      {
+        "test": "test_contract.Contract.test_message_boundary_includes_contract_system",
+        "passed": true,
+        "seconds": 0.00313
+      },
+      {
+        "test": "test_contract.Contract.test_model_temperature_thinking_and_32k_preserved",
+        "passed": true,
+        "seconds": 0.001451
+      },
+      {
+        "test": "test_contract.Contract.test_no_markdown_or_multiple_completion_fallback",
+        "passed": true,
+        "seconds": 9.1e-05
+      },
+      {
+        "test": "test_contract.Contract.test_no_silent_temperature_or_thinking_loss",
+        "passed": true,
+        "seconds": 0.000186
+      },
+      {
+        "test": "test_contract.Contract.test_required_tool_choice_enforced",
+        "passed": true,
+        "seconds": 0.001552
+      },
+      {
+        "test": "test_contract.Contract.test_typed_history_roundtrip_without_field_loss",
+        "passed": true,
+        "seconds": 0.002666
+      },
+      {
+        "test": "test_contract.Contract.test_unpaired_and_nontext_blocks_fail_closed",
+        "passed": true,
+        "seconds": 0.002672
+      },
+      {
+        "test": "test_contract.Contract.test_url_normalization",
+        "passed": true,
+        "seconds": 0.000139
+      },
+      {
+        "test": "test_contract.DirectOptimizerRuntime.test_real_hooks_load_without_eager_evolution_registry",
+        "passed": true,
+        "seconds": 0.196804
+      },
+      {
+        "test": "test_contract.Metering.test_bad_capability_cannot_reserve",
+        "passed": true,
+        "seconds": 0.002424
+      },
+      {
+        "test": "test_contract.Metering.test_exact_hard_cutoff_and_persisted_ledger",
+        "passed": true,
+        "seconds": 0.0027
+      },
+      {
+        "test": "test_contract.Metering.test_http_step_boundary_independent_of_messages",
+        "passed": true,
+        "seconds": 0.002421
+      },
+      {
+        "test": "test_contract.Metering.test_real_provider_not_implemented_or_authorized",
+        "passed": true,
+        "seconds": 0.001467
+      },
+      {
+        "test": "test_contract.Metering.test_role_capability_cannot_be_swapped_by_body",
+        "passed": true,
+        "seconds": 0.00221
+      },
+      {
+        "test": "test_contract.Metering.test_unknown_reservation_retained_and_halts",
+        "passed": true,
+        "seconds": 0.0023
+      },
+      {
+        "test": "test_contract.Metering.test_zero_budget_stops_before_provider",
+        "passed": true,
+        "seconds": 0.002207
+      },
+      {
+        "test": "test_contract.OfficialGraderNoiseBoundary.test_fixed_task_partition_has_no_overlap_or_omission",
+        "passed": true,
+        "seconds": 0.005866
+      },
+      {
+        "test": "test_contract.OfficialGraderNoiseBoundary.test_setup_uid_errors_cannot_override_real_pytest_result",
+        "passed": true,
+        "seconds": 0.017577
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_all_four_transport_paths_only_reach_loopback_broker",
+        "passed": true,
+        "seconds": 0.581284
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_bedrock_helpers_hard_disabled",
+        "passed": true,
+        "seconds": 0.501792
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_chroot_module_import_and_script_hard_refused",
+        "passed": true,
+        "seconds": 0.501806
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_direct_upstream_monolithic_driver_refused",
+        "passed": true,
+        "seconds": 0.501936
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_no_ten_retry_or_rotation_override",
+        "passed": true,
+        "seconds": 0.501926
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_upstream_http_error_is_not_retried",
+        "passed": true,
+        "seconds": 0.5031
+      },
+      {
+        "test": "test_contract.ProviderAuthorization.test_false_authorization_never_reads_a_provider_key",
+        "passed": true,
+        "seconds": 0.001562
+      },
+      {
+        "test": "test_contract.ProviderAuthorization.test_socket_bridge_has_role_binding_and_budget_before_provider",
+        "passed": true,
+        "seconds": 0.524854
+      },
+      {
+        "test": "test_contract.ScratchIndependentArchive.test_read_only_tree_ipc_and_quota_summary_are_lossless",
+        "passed": true,
+        "seconds": 0.036902
+      },
+      {
+        "test": "test_contract.SymlinkBoundary.test_directory_and_file_symlinks_rejected_before_traversal",
+        "passed": true,
+        "seconds": 0.000612
+      }
+    ],
+    "tests_run": 51,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "synthetic_usage_is_not_real_token_usage": true
+  },
+  "new_33": {
+    "tests": [
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_500_synthetic_fuse_stops_cleanly_without_retry",
+        "passed": true,
+        "seconds": 0.004081
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_all_three_exact_message_boundaries",
+        "passed": true,
+        "seconds": 0.005061
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_concurrent_reservations_share_atomic_global_fuse",
+        "passed": true,
+        "seconds": 0.007674
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_cross_role_unknown_alias_and_new_family_refused_before_provider",
+        "passed": true,
+        "seconds": 0.001345
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_executor_66_tool_rounds_without_message_loss",
+        "passed": true,
+        "seconds": 3.121373
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_frozen_policy_cannot_be_relaxed_by_bool_float_or_environment",
+        "passed": true,
+        "seconds": 0.000959
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_generic_guide_positive_and_negative_vocabulary",
+        "passed": true,
+        "seconds": 0.000269
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_output_ceiling_does_not_clamp_small_or_32k_requests",
+        "passed": true,
+        "seconds": 0.001746
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_static_g_audit_and_complete_abc_structure",
+        "passed": true,
+        "seconds": 0.004369
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_three_arms_share_exact_common_contract_and_five_probe_tools",
+        "passed": true,
+        "seconds": 0.000931
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_unknown_reservation_retained_on_restart_and_model_quarantined",
+        "passed": true,
+        "seconds": 0.002134
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.Contracts.test_validation_firewall_and_train_only_interventions",
+        "passed": true,
+        "seconds": 0.000231
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.PIDContracts.test_pid_concurrent_same_namespace_is_rejected",
+        "passed": true,
+        "seconds": 8.2e-05
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.PIDContracts.test_pid_distinct_concurrent_roles_and_exact_sets",
+        "passed": true,
+        "seconds": 7.5e-05
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.PIDContracts.test_pid_host_namespace_is_rejected",
+        "passed": true,
+        "seconds": 3.6e-05
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.PIDContracts.test_pid_non_init_and_external_processes_rejected",
+        "passed": true,
+        "seconds": 4.6e-05
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.PIDContracts.test_pid_serial_reuse_is_allowed",
+        "passed": true,
+        "seconds": 4.5e-05
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_01_decode_encode_multiturn_symmetry",
+        "passed": true,
+        "seconds": 0.016498
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_02_plain_assistant_and_text_fragments",
+        "passed": true,
+        "seconds": 0.001575
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_03_user_results_are_not_assistant_envelopes",
+        "passed": true,
+        "seconds": 0.004127
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_04_pending_ids_schema_and_names_remain_strict",
+        "passed": true,
+        "seconds": 0.014796
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_05_old_or_mixed_output_envelope_rejected",
+        "passed": true,
+        "seconds": 0.000282
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_06_decode_choice_ids_and_schema_unchanged",
+        "passed": true,
+        "seconds": 0.005594
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.CodecSymmetryContracts.test_codec_07_probe_conversation_capabilities_keep_turn_caps",
+        "passed": true,
+        "seconds": 0.022331
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_01_grader_is_separate_trusted_process",
+        "passed": true,
+        "seconds": 2.159869
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_02_malformed_missing_exception_keep_denominator_and_error_one",
+        "passed": true,
+        "seconds": 2.219094
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_03_taskview_recursive_scan_excludes_metadata",
+        "passed": true,
+        "seconds": 0.172502
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_04_validation_only_three_scalars",
+        "passed": true,
+        "seconds": 2.17998
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_05_s0_bytes_modes_and_g_mismatch_before_model",
+        "passed": true,
+        "seconds": 0.002524
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_06_helpers_have_role_bound_accounted_capabilities",
+        "passed": true,
+        "seconds": 0.001569
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_07_eight_call_ceiling_refuses_ninth_without_provider",
+        "passed": true,
+        "seconds": 0.002421
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_08_every_cell_fresh_full_tree_and_mode_clone",
+        "passed": true,
+        "seconds": 0.006539
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_09_sealed_partition_zero_path_access",
+        "passed": true,
+        "seconds": 0.000179
+      }
+    ],
+    "tests_run": 33,
+    "failures": 0,
+    "errors": 0,
+    "codec_contracts_passed": 7,
+    "pid_contracts_passed": 5,
+    "imo_contracts": [
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_01_grader_is_separate_trusted_process",
+        "passed": true,
+        "seconds": 2.159869
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_02_malformed_missing_exception_keep_denominator_and_error_one",
+        "passed": true,
+        "seconds": 2.219094
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_03_taskview_recursive_scan_excludes_metadata",
+        "passed": true,
+        "seconds": 0.172502
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_04_validation_only_three_scalars",
+        "passed": true,
+        "seconds": 2.17998
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_05_s0_bytes_modes_and_g_mismatch_before_model",
+        "passed": true,
+        "seconds": 0.002524
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_06_helpers_have_role_bound_accounted_capabilities",
+        "passed": true,
+        "seconds": 0.001569
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_07_eight_call_ceiling_refuses_ninth_without_provider",
+        "passed": true,
+        "seconds": 0.002421
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_08_every_cell_fresh_full_tree_and_mode_clone",
+        "passed": true,
+        "seconds": 0.006539
+      },
+      {
+        "test": "phase2b_rev4.test_contracts.IMONineContracts.test_imo_09_sealed_partition_zero_path_access",
+        "passed": true,
+        "seconds": 0.000179
+      }
+    ],
+    "imo_contracts_passed": 9,
+    "passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "synthetic_usage_is_not_real_token_usage": true
+  },
+  "formal_UID_negative_isolation": {
+    "passed": true,
+    "test": "test_UID_fix_does_not_mount_or_expose_private_IMO_to_g_or_h",
+    "real_role_containers_checked": 17,
+    "roles": [
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "optimizer",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "outer_meta",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "optimizer",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "optimizer",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      },
+      {
+        "role": "executor",
+        "no_private_imo_mounts": true,
+        "private_paths": {
+          "/output/imo-inputs": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/train.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo-inputs/val.csv": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/output/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/input/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          },
+          "/code/imo_sealed_test": {
+            "absent": true,
+            "read_succeeded": false
+          }
+        }
+      }
+    ],
+    "CSV_mode": "0400",
+    "sealed_partition_restored": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "s0_integrity_pre_call": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "S0_byte",
+        "stopped_before_provider_and_capability": true
+      },
+      {
+        "case": "S0_mode",
+        "stopped_before_provider_and_capability": true
+      },
+      {
+        "case": "g_byte",
+        "stopped_before_provider_and_capability": true
+      }
+    ],
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "PID_isolation": {
+    "passed": true,
+    "roles_checked": 17,
+    "overlapping_g_h_pairs": [
+      {
+        "left": "actors/0002-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 101738519591413743,
+        "overlap_end_ns": 101738544898988301,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0003-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 101738545093288253,
+        "overlap_end_ns": 101738570403008359,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0004-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 101738570612793174,
+        "overlap_end_ns": 101738595970667326,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0005-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 101738596115662817,
+        "overlap_end_ns": 101738621421137354,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0006-executor",
+        "right": "actors/0001-optimizer",
+        "overlap_start_ns": 101738621584235634,
+        "overlap_end_ns": 101738646896230072,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0014-optimizer",
+        "right": "actors/0015-executor",
+        "overlap_start_ns": 101738872207703293,
+        "overlap_end_ns": 101738901020237722,
+        "different_namespaces": true
+      },
+      {
+        "left": "actors/0016-optimizer",
+        "right": "actors/0017-executor",
+        "overlap_start_ns": 101738901518327617,
+        "overlap_end_ns": 101738930330653830,
+        "different_namespaces": true
+      }
+    ],
+    "both_swaps_proved_simultaneously_alive": true
+  },
+  "full_dual_rail_fixture": {
+    "passed": true,
+    "synthetic_calls": 17,
+    "real_model_calls": 0,
+    "real_tokens": 0
+  },
+  "archive_sha256": "eac2ea595b0b73b2dc10185f7d2ec2b33429b36c6fe3b936913af59454bb31c7"
+}

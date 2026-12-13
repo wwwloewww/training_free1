@@ -1,0 +1,10 @@
+{
+  "status": "not_run",
+  "reason": "Prior mandatory gate failed: 2B-1",
+  "planned_questions": 10,
+  "completed_questions": 0,
+  "metrics": null,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "sealed_tasks_accessed": false
+}

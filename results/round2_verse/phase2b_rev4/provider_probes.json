@@ -1,0 +1,460 @@
+{
+  "status": "failed",
+  "models": [
+    {
+      "model": "qwen4-max",
+      "mandatory": true,
+      "passed": true,
+      "closed_loop_rate": 1.0,
+      "planned_dialogs": 20,
+      "attempted_dialogs": 20,
+      "censored_by_other_dialog": 0,
+      "single_step_decode_valid_rate": 1.0,
+      "long_stress_passed": true,
+      "unknown_requests": 0,
+      "model_identity_mismatch": false,
+      "calls": 135,
+      "boundary_summary": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1537,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1580,
+            "total_tokens": 3142,
+            "completion_tokens": 1562,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 1580
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 25
+            }
+          },
+          "latency_seconds": 11.238333120942116
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9601,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9644,
+            "total_tokens": 19284,
+            "completion_tokens": 9640,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536,
+              "text_tokens": 9644
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 39
+            }
+          },
+          "latency_seconds": 64.36679655313492
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32001,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32044,
+            "total_tokens": 64134,
+            "completion_tokens": 32090,
+            "prompt_tokens_details": {
+              "cached_tokens": 9472,
+              "text_tokens": 32044
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 89
+            }
+          },
+          "latency_seconds": 202.2490176036954
+        }
+      ],
+      "formal_evolution": "primary_only",
+      "native_limit_evidence_sha256": "9903c41ff85f82c0fb1e730db712d229839636cdc07eb016329d08fc7380a13e",
+      "status": "passed",
+      "dialogs_started": 20,
+      "dialog_count_required": 20,
+      "turns_required_per_dialog": 6,
+      "dialogs_completed": 20,
+      "legal_tool_steps": 120,
+      "dialog_failures": [],
+      "probe_error_type": null,
+      "all_standard_dialogs_reached_own_terminal_state": true,
+      "long_stress": {
+        "case": 20,
+        "channel": "stress",
+        "passed": true,
+        "steps": [
+          {
+            "turn": 0,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 1,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 2,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 3,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 4,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 5,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 6,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 7,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 8,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 9,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 10,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 11,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          }
+        ],
+        "planned_turns": 12,
+        "attempted_turns": 12,
+        "censored_by_other_dialog": false,
+        "latency_seconds": 26.14614263176918
+      },
+      "suite_step_decode_statistics": {
+        "standard": {
+          "admitted_provider_calls": 120,
+          "responses_received": 120,
+          "valid_decoded_responses": 120,
+          "valid_decode_rate_per_admitted_call": 1.0,
+          "valid_decode_rate_per_received_response": 1.0,
+          "local_history_encode_errors": 0,
+          "broker_guard_or_transport_errors": 0,
+          "remote_contract_error_modes": []
+        },
+        "long_stress": {
+          "admitted_provider_calls": 12,
+          "responses_received": 12,
+          "valid_decoded_responses": 12,
+          "valid_decode_rate_per_admitted_call": 1.0,
+          "valid_decode_rate_per_received_response": 1.0,
+          "local_history_encode_errors": 0,
+          "broker_guard_or_transport_errors": 0,
+          "remote_contract_error_modes": []
+        }
+      },
+      "uncensored_measurement_complete": true,
+      "budget_guard_blocked_requests": 0,
+      "private_report_member": "output/model-0/result/probe_summary.json"
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "mandatory": true,
+      "passed": false,
+      "closed_loop_rate": 0.75,
+      "planned_dialogs": 20,
+      "attempted_dialogs": 20,
+      "censored_by_other_dialog": 0,
+      "single_step_decode_valid_rate": 1.0,
+      "long_stress_passed": true,
+      "unknown_requests": 0,
+      "model_identity_mismatch": false,
+      "calls": 121,
+      "boundary_summary": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1540,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1568,
+            "total_tokens": 3799,
+            "completion_tokens": 2231,
+            "completion_tokens_details": {
+              "reasoning_tokens": 691,
+              "text_tokens": 2231
+            }
+          },
+          "latency_seconds": 38.298221699893475
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9604,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9632,
+            "total_tokens": 19866,
+            "completion_tokens": 10234,
+            "completion_tokens_details": {
+              "reasoning_tokens": 630,
+              "text_tokens": 10234
+            }
+          },
+          "latency_seconds": 174.58107893168926
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32004,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32032,
+            "total_tokens": 64611,
+            "completion_tokens": 32579,
+            "completion_tokens_details": {
+              "reasoning_tokens": 575,
+              "text_tokens": 32579
+            }
+          },
+          "latency_seconds": 554.9099321514368
+        }
+      ],
+      "formal_evolution": "primary_only",
+      "native_limit_evidence_sha256": "9903c41ff85f82c0fb1e730db712d229839636cdc07eb016329d08fc7380a13e",
+      "status": "failed",
+      "dialogs_started": 20,
+      "dialog_count_required": 20,
+      "turns_required_per_dialog": 6,
+      "dialogs_completed": 15,
+      "legal_tool_steps": 101,
+      "dialog_failures": [
+        {
+          "case": 1,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "completed_steps": 4
+        },
+        {
+          "case": 5,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "completed_steps": 1
+        },
+        {
+          "case": 6,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "completed_steps": 1
+        },
+        {
+          "case": 9,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "completed_steps": 4
+        },
+        {
+          "case": 11,
+          "error_type": "ValueError",
+          "error_message": "Tool arguments changed or extra call",
+          "completed_steps": 1
+        }
+      ],
+      "probe_error_type": null,
+      "all_standard_dialogs_reached_own_terminal_state": true,
+      "long_stress": {
+        "case": 20,
+        "channel": "stress",
+        "passed": true,
+        "steps": [
+          {
+            "turn": 0,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 1,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 2,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 3,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 4,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 5,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 6,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 7,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 8,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 9,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 10,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          },
+          {
+            "turn": 11,
+            "tool_decode_valid": true,
+            "arguments_exact": true
+          }
+        ],
+        "planned_turns": 12,
+        "attempted_turns": 12,
+        "censored_by_other_dialog": false,
+        "latency_seconds": 247.98382010310888
+      },
+      "suite_step_decode_statistics": {
+        "standard": {
+          "admitted_provider_calls": 106,
+          "responses_received": 106,
+          "valid_decoded_responses": 106,
+          "valid_decode_rate_per_admitted_call": 1.0,
+          "valid_decode_rate_per_received_response": 1.0,
+          "local_history_encode_errors": 0,
+          "broker_guard_or_transport_errors": 0,
+          "remote_contract_error_modes": []
+        },
+        "long_stress": {
+          "admitted_provider_calls": 12,
+          "responses_received": 12,
+          "valid_decoded_responses": 12,
+          "valid_decode_rate_per_admitted_call": 1.0,
+          "valid_decode_rate_per_received_response": 1.0,
+          "local_history_encode_errors": 0,
+          "broker_guard_or_transport_errors": 0,
+          "remote_contract_error_modes": []
+        }
+      },
+      "uncensored_measurement_complete": true,
+      "budget_guard_blocked_requests": 0,
+      "private_report_member": "output/model-1/result/probe_summary.json"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mandatory": false,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed",
+      "planned_dialogs": 10,
+      "dialog_count_required": 10,
+      "turns_required_per_dialog": 6,
+      "dialogs_started": 0,
+      "dialogs_completed": 0,
+      "reason": "not_started_after_mandatory_primary_model_boundary_failure"
+    },
+    {
+      "model": "glm-5",
+      "mandatory": false,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed",
+      "planned_dialogs": 10,
+      "dialog_count_required": 10,
+      "turns_required_per_dialog": 6,
+      "dialogs_started": 0,
+      "dialogs_completed": 0,
+      "reason": "not_started_after_mandatory_primary_model_boundary_failure"
+    },
+    {
+      "model": "MiniMax-M2.5",
+      "mandatory": false,
+      "status": "not_probed",
+      "calls": 0,
+      "formal_evolution": "fail_closed",
+      "planned_dialogs": 10,
+      "dialog_count_required": 10,
+      "turns_required_per_dialog": 6,
+      "dialogs_started": 0,
+      "dialogs_completed": 0,
+      "reason": "not_started_after_mandatory_primary_model_boundary_failure"
+    }
+  ],
+  "criteria": {
+    "qwen_json_closure_at_least_95pct": false,
+    "qwen_zero_unknown": true,
+    "qwen_safe_output_bounds": true,
+    "zero_fallback_and_retries": true,
+    "budget_within_caps": true
+  },
+  "transport_failures": [],
+  "automatic_provider_retries": 0,
+  "Bedrock_fallbacks": 0,
+  "archive_sha256": "0becae556e80406b782a3ab925a9a9da78d2ec584bf9bd223e6e100f7afdae48",
+  "full_failure_cases_and_outputs": "private OSS worker archive; never published in Git",
+  "optional_only_bounded_worker_failure_quarantined": false,
+  "candidate_failures_block_Qwen_continuation": false,
+  "new_families_formal_evolution_authorized": false,
+  "argument_fidelity_diagnostic": "argument_fidelity_diagnostic.json"
+}

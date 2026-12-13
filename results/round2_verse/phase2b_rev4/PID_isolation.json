@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "roles_checked": 17,
+  "all_private_PID1_only": true,
+  "overlapping_g_h_pairs_checked": 7,
+  "concurrent_swaps": [
+    {
+      "group": "swap-swe-13",
+      "both_roles_alive": true,
+      "ready_monotonic_ns": 101738879505460838,
+      "executor_run": "actors/0015-executor",
+      "optimizer_run": "actors/0014-optimizer",
+      "executor_namespace": "pid:[4026536285]",
+      "optimizer_namespace": "pid:[4026536196]",
+      "different_namespaces": true,
+      "additional_model_calls": 0
+    },
+    {
+      "group": "swap-imo_grading-15",
+      "both_roles_alive": true,
+      "ready_monotonic_ns": 101738908800474905,
+      "executor_run": "actors/0017-executor",
+      "optimizer_run": "actors/0016-optimizer",
+      "executor_namespace": "pid:[4026536285]",
+      "optimizer_namespace": "pid:[4026536196]",
+      "different_namespaces": true,
+      "additional_model_calls": 0
+    }
+  ],
+  "namespace_identifier_reuse_between_disjoint_lifetimes_permitted": true
+}

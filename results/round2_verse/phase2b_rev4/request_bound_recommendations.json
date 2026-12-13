@@ -1,0 +1,199 @@
+{
+  "status": "incomplete_failed_gate",
+  "models": [
+    {
+      "model": "qwen4-max",
+      "probe_status": "passed",
+      "observed_reservation_min": 300000,
+      "observed_reservation_max": 300000,
+      "measured_boundaries": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1537,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1580,
+            "total_tokens": 3142,
+            "completion_tokens": 1562,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 1580
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 25
+            }
+          },
+          "latency_seconds": 11.238333120942116
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9601,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9644,
+            "total_tokens": 19284,
+            "completion_tokens": 9640,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536,
+              "text_tokens": 9644
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 39
+            }
+          },
+          "latency_seconds": 64.36679655313492
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32001,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32044,
+            "total_tokens": 64134,
+            "completion_tokens": 32090,
+            "prompt_tokens_details": {
+              "cached_tokens": 9472,
+              "text_tokens": 32044
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 89
+            }
+          },
+          "latency_seconds": 202.2490176036954
+        }
+      ],
+      "policy": "inherited audited Qwen wire upper bound; minimum reservation 300000",
+      "formal_evolution": "eligible_only_after_all_primary_gate_criteria_pass",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "qwen3.6-plus-2026-04-02",
+      "probe_status": "failed",
+      "observed_reservation_min": 300000,
+      "observed_reservation_max": 300000,
+      "measured_boundaries": [
+        {
+          "max_tokens": 4096,
+          "passed": true,
+          "expected_lines": 96,
+          "exact_copy_complete": true,
+          "returned_lines": 96,
+          "measured_tokens": 1540,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 1568,
+            "total_tokens": 3799,
+            "completion_tokens": 2231,
+            "completion_tokens_details": {
+              "reasoning_tokens": 691,
+              "text_tokens": 2231
+            }
+          },
+          "latency_seconds": 38.298221699893475
+        },
+        {
+          "max_tokens": 16384,
+          "passed": true,
+          "expected_lines": 600,
+          "exact_copy_complete": true,
+          "returned_lines": 600,
+          "measured_tokens": 9604,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 9632,
+            "total_tokens": 19866,
+            "completion_tokens": 10234,
+            "completion_tokens_details": {
+              "reasoning_tokens": 630,
+              "text_tokens": 10234
+            }
+          },
+          "latency_seconds": 174.58107893168926
+        },
+        {
+          "max_tokens": 32768,
+          "passed": true,
+          "expected_lines": 2000,
+          "exact_copy_complete": true,
+          "returned_lines": 2000,
+          "measured_tokens": 32004,
+          "measurement_basis": "answer_excluding_reported_reasoning",
+          "usage": {
+            "prompt_tokens": 32032,
+            "total_tokens": 64611,
+            "completion_tokens": 32579,
+            "completion_tokens_details": {
+              "reasoning_tokens": 575,
+              "text_tokens": 32579
+            }
+          },
+          "latency_seconds": 554.9099321514368
+        }
+      ],
+      "policy": "inherited audited Qwen wire upper bound; minimum reservation 300000",
+      "formal_evolution": "eligible_only_after_all_primary_gate_criteria_pass",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "probe_status": "not_probed",
+      "observed_reservation_min": null,
+      "observed_reservation_max": null,
+      "measured_boundaries": [],
+      "policy": {
+        "input_upper": 1000000,
+        "reasoning_upper": 0,
+        "output_upper": 32768,
+        "request_bound": 1032768,
+        "basis": "Official Chat API max_tokens combines reasoning and answer for this model."
+      },
+      "formal_evolution": "fail_closed_pending_human_review",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "glm-5",
+      "probe_status": "not_probed",
+      "observed_reservation_min": null,
+      "observed_reservation_max": null,
+      "measured_boundaries": [],
+      "policy": {
+        "input_upper": 169984,
+        "reasoning_upper": 202752,
+        "output_upper": 32768,
+        "request_bound": 405504,
+        "basis": "Reserve an entire documented context as additional reasoning, independently of the full input and requested reply allowance; older model page and current Chat API output tables differ, to be measured without silently clamping."
+      },
+      "formal_evolution": "fail_closed_pending_human_review",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    },
+    {
+      "model": "MiniMax-M2.5",
+      "probe_status": "not_probed",
+      "observed_reservation_min": null,
+      "observed_reservation_max": null,
+      "measured_boundaries": [],
+      "policy": {
+        "input_upper": 196608,
+        "reasoning_upper": 204800,
+        "output_upper": 32768,
+        "request_bound": 434176,
+        "basis": "Conservatively reserve an entire documented context as additional reasoning plus full native input and requested reply; not a claim of a measured reasoning ceiling."
+      },
+      "formal_evolution": "fail_closed_pending_human_review",
+      "no_lowering_reservations_to_fit_remaining_budget": true
+    }
+  ],
+  "official_limits_evidence_sha256": "9903c41ff85f82c0fb1e730db712d229839636cdc07eb016329d08fc7380a13e"
+}

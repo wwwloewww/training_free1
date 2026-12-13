@@ -1,0 +1,23 @@
+{
+  "schema": "verse-phase2b-rev4-approval/v1",
+  "baseline_commit": "c2230a8fd8fd8aa5077199e2c1629e3d0e8c8375",
+  "authority": "Explicit user Phase2B-Rev4 authorization",
+  "authority_document_sha256": "95f42a798d6a125c3da22999b0f5fe89471088792b8d2f24da430cd10b695750",
+  "rev3_accepted_and_permanently_readonly": true,
+  "only_engineering_changes": [
+    "symmetric V2 assistant history and isolated user tool results; strict decode unchanged",
+    "uncensored model-level probe batches with20x6+1x12 primary and10x6 optional"
+  ],
+  "approved_artifact_SHA256": {
+    "generic_coach.txt": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+    "fixed_g_hygiene_audit.json": "806c5ed391a7fa4db81f2194b3953c150333123523fc965f08547220aee16b16",
+    "control_start_spec_v2.json": "62065fe3306f2a689054b72a5379316339c08815bcf3bdafda01bdc79f2263b9"
+  },
+  "image_prefetch_authorized": false,
+  "old_884_layered_history_authorized": true,
+  "hard_token_budget_phase2b": 20000000,
+  "stage1c_authorized": false,
+  "verse_full_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false,
+  "sdk_retries": 0
+}

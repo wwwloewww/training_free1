@@ -1,0 +1,6 @@
+{
+  "status": "not_run_for_real_g1",
+  "reason": "No legal real g1 available",
+  "gate0_synthetic_concurrent_swap_passed": true,
+  "additional_model_calls": 0
+}

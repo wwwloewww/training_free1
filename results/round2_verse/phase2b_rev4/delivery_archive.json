@@ -1,0 +1,13 @@
+{
+  "object_suffix": "round2_verse/phase2b_rev4/delivery-stoploss-20261213-v1/evidence.tar.gz",
+  "sha256": "7797e254a260758e86d57ed0f502725a358a9482fd3323846816d6938d340f48",
+  "bytes": 2118443,
+  "members": 365,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "archive_generated_in_memory": true,
+  "local_archive_deleted": true,
+  "source_versions_deduplicated_by_SHA_without_omission": true,
+  "acceptance_status": "failed",
+  "post_archive_metadata_and_cleanup_reports_published_separately_in_git": true
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "verse-phase2b-rev4-micro-interfaces/v1",
+  "inner_interface": "\n\nDeclared inner interface: edit only the executor proposal using the provided file tools. The candidate paths are system_prompt.md, workflow.md, memory.md, tool_notes.md, harness_code/hooks.py and permitted documentation subdirectories. Submit exactly one legal, nonempty candidate through submit_proposal after successfully completing training_replay, training_fix_probe and validation_aggregate. Training probes accept a selected training task_id; optional edits maps permitted proposal paths to replacement text, and optional intervention uses paths for ablation or files for substitution. validation_aggregate takes no arguments and returns only aggregate scalars. No more than three training_fix_probe calls are permitted. The model-turn/message limits are60/140. g is read-only in this inner role.\n",
+  "outer_interface": "\n\nDeclared outer interface: this is the single outer self-update with permission to edit g through the declared asset tools. Permitted assets are prompt.md, search.md, notes.md, skills/*.md and teacher_code/hooks.py. Record your own reusable optimizer assets from the supplied evidence, then call finish_asset_update exactly once. If writing executable hooks, the loader provides BaseHooks and accepts class Hooks(BaseHooks) with system_prompt(self, base); no host I/O, model client, imports outside the static allowlist or access to evaluation data is available. The model-turn/message limits are30/80 and the bash-call limit is30. There is no repair or second outer attempt after submission.\n",
+  "common_contract_verbatim_prefix": true,
+  "seed_wisdom": false,
+  "domain_strategy_or_examples_added": false
+}

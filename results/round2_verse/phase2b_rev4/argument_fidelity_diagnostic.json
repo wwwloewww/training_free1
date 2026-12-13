@@ -1,0 +1,139 @@
+{
+  "schema": "verse-phase2b-rev4-argument-fidelity-audit/v1",
+  "status": "failed_original_gate_unchanged",
+  "model": "qwen3.6-plus-2026-04-02",
+  "standard_closed_dialogs": 15,
+  "standard_dialogs": 20,
+  "standard_closed_loop_rate": 0.75,
+  "required_minimum_closed_dialogs": 19,
+  "all_provider_responses_decode_valid": true,
+  "top_level_V2_envelope_or_JSON_Schema_failures": 0,
+  "argument_fidelity_failures": 5,
+  "source_diff_overescaping_cases": 3,
+  "nested_note_overescaping_cases": 2,
+  "failure_mechanism": "String values retained an extra JSON escaping layer: literal backslash-n/escaped quotes or Unicode escape sequences instead of required decoded values.",
+  "synthetic_case_details": [
+    {
+      "case": 1,
+      "turn_index": 4,
+      "tool": "nested_echo",
+      "request_id": "chatcmpl-ba2e5a10-98ed-95a1-b12e-21976757147b",
+      "response_evidence": {
+        "member": "output/provider-responses/829ffbdf58ca49959ae10c164b84aa5c.json",
+        "sha256": "558254f7f84bad098d41e21e5bdcea58800c164ee2d8421c3606755d28a11a10"
+      },
+      "exact_differences": [
+        {
+          "path": [
+            "items",
+            0,
+            "flags",
+            "note"
+          ],
+          "expected": "quote \" and slash \\ and newline\n第二行",
+          "observed": "quote \\\" and slash \\\\ and newline\\n第二行",
+          "one_extra_JSON_unescape_matches_expected": true,
+          "unescape_performed_only_for_forensics": true,
+          "response_was_not_repaired_or_regraded": true
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "turn_index": 1,
+      "tool": "store_diff",
+      "request_id": "chatcmpl-0c07f12c-b491-91fc-913d-7a524064d064",
+      "response_evidence": {
+        "member": "output/provider-responses/398cb6203f2341b9bc02e2cd138c2310.json",
+        "sha256": "86fd37bd518c00b985c9f3c8be3b5c9521292afe252fe007cc6db253cec3f88d"
+      },
+      "exact_differences": [
+        {
+          "path": [
+            "diff"
+          ],
+          "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+          "observed": "--- a/example.py\\n+++ b/example.py\\n@@ -1 +1 @@\\n-VALUE = \\\"before\\\\path\\\"\\n+VALUE = \\\"after\\\\path\\\"\\n",
+          "one_extra_JSON_unescape_matches_expected": true,
+          "unescape_performed_only_for_forensics": true,
+          "response_was_not_repaired_or_regraded": true
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "turn_index": 1,
+      "tool": "store_diff",
+      "request_id": "chatcmpl-8ab50f82-9f2b-99d2-b5a5-793690110a83",
+      "response_evidence": {
+        "member": "output/provider-responses/13b445be4acb416b99ff8ef8c470404e.json",
+        "sha256": "12d0d0ac7aeba58532d13ac38173e78b1d845a7e3ea29334c68fe54a86b29aa4"
+      },
+      "exact_differences": [
+        {
+          "path": [
+            "diff"
+          ],
+          "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+          "observed": "--- a/example.py\\n+++ b/example.py\\n@@ -1 +1 @@\\n-VALUE = \\\"before\\\\path\\\"\\n+VALUE = \\\"after\\\\path\\\"\\n",
+          "one_extra_JSON_unescape_matches_expected": true,
+          "unescape_performed_only_for_forensics": true,
+          "response_was_not_repaired_or_regraded": true
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "turn_index": 4,
+      "tool": "nested_echo",
+      "request_id": "chatcmpl-77dca7e0-3137-9bf8-ba4e-efb13b4623b6",
+      "response_evidence": {
+        "member": "output/provider-responses/a0deb62a6cbf4db9b0457c795a0b1988.json",
+        "sha256": "2dab29e3d0c3d502b6bb10bb501393aeef8041449c80dfc241270f00ccbb9794"
+      },
+      "exact_differences": [
+        {
+          "path": [
+            "items",
+            0,
+            "flags",
+            "note"
+          ],
+          "expected": "quote \" and slash \\ and newline\n第二行",
+          "observed": "quote \\\" and slash \\\\ and newline\\n\\u7b2c\\u4e8c\\u884c",
+          "one_extra_JSON_unescape_matches_expected": true,
+          "unescape_performed_only_for_forensics": true,
+          "response_was_not_repaired_or_regraded": true
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "turn_index": 1,
+      "tool": "store_diff",
+      "request_id": "chatcmpl-bcecf747-48b4-9684-87e9-38a67e76755d",
+      "response_evidence": {
+        "member": "output/provider-responses/7601cc9a9bb541d38d3fd825fedd61f3.json",
+        "sha256": "612df26fed95e1c6834582ecf1138a932bca81b2fb2e09a0ef8198fe304e9043"
+      },
+      "exact_differences": [
+        {
+          "path": [
+            "diff"
+          ],
+          "expected": "--- a/example.py\n+++ b/example.py\n@@ -1 +1 @@\n-VALUE = \"before\\path\"\n+VALUE = \"after\\path\"\n",
+          "observed": "--- a/example.py\\n+++ b/example.py\\n@@ -1 +1 @@\\n-VALUE = \\\"before\\\\path\\\"\\n+VALUE = \\\"after\\\\path\\\"\\n",
+          "one_extra_JSON_unescape_matches_expected": true,
+          "unescape_performed_only_for_forensics": true,
+          "response_was_not_repaired_or_regraded": true
+        }
+      ]
+    }
+  ],
+  "benchmark_task_or_answer_content_included": false,
+  "model_prompts_decoder_or_probe_targets_changed_after_failure": false,
+  "provider_retries": 0,
+  "response_repairs": 0,
+  "new_model_calls": 0,
+  "native_OpenAI_tools_protocol_started": false
+}

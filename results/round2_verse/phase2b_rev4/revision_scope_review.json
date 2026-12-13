@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "baseline_commit": "c2230a8fd8fd8aa5077199e2c1629e3d0e8c8375",
+  "unchanged_safety_core_modulo_revision_namespace": [
+    "actor.py",
+    "runtime.py",
+    "coordinator.py",
+    "pid_isolation.py",
+    "budget.py",
+    "broker.py",
+    "imo_domain.py",
+    "visibility.py",
+    "g_loader.py",
+    "prompts.py",
+    "rpc.py"
+  ],
+  "strict_decoder_byte_identical": true,
+  "measured_engineering_changes": [
+    "V2 symmetric encoding and separated user results",
+    "20x6+12 and10x6 uncensored probe suite"
+  ],
+  "future_stage_entrypoints_source_prepared_but_not_executed": true,
+  "historical_ledger_SHA_copy_not_budget_reset": true,
+  "no_post_failure_prompt_decoder_or_probe_repair": true,
+  "created_unix": 1797143199.930188
+}
