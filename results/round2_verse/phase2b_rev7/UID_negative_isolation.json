@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "roles_checked": 17,
+  "executor_optimizer_outer_meta_covered": true,
+  "private_IMO_paths_absent_unreadable_unmounted": true,
+  "CSV_mode": "0400",
+  "sealed_partition_restored": false
+}

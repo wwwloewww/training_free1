@@ -1,0 +1,51 @@
+{
+  "schema": "verse-phase2b-rev7-process-shutdown/v1",
+  "status": "verified_stopped",
+  "tasks": [
+    {
+      "run_id": "verse-phase2b-rev7-calibration-20261214-v1",
+      "task_id": "01a27056971b1f468a79bb8f42f4a558",
+      "official_status": "FAILED",
+      "official_checked_unix": 1797181777.8410518,
+      "business_terminal": true,
+      "exit_code": 1,
+      "archive_sha256": "4ceb9b6e5ddae22c975b2329ac601cdbdc46ad2bd9e8675217a46162a1459253",
+      "all_member_SHA_verified": true,
+      "postarchive_status_recovered_without_model_rerun": false
+    },
+    {
+      "run_id": "verse-phase2b-rev7-probes-20261214-v1",
+      "task_id": "01a270329d1559a6802ef3e547bc93f6",
+      "official_status": "FAILED",
+      "official_checked_unix": 1797181779.925735,
+      "business_terminal": true,
+      "exit_code": 0,
+      "archive_sha256": "0b67758374b4989d3a7ab391a0edf7e7ce7f615a73e4963054b5fa54e033a157",
+      "all_member_SHA_verified": true,
+      "postarchive_status_recovered_without_model_rerun": true
+    },
+    {
+      "run_id": "verse-phase2b-rev7-zero-architecture-20261213-v1",
+      "task_id": "01a27020240be5a843da780446f6b3d4",
+      "official_status": "SUCCESS",
+      "official_checked_unix": 1797181782.0357308,
+      "business_terminal": true,
+      "exit_code": 0,
+      "archive_sha256": "103db31198e322488dd204fddeaecbcf2ba0526e33f7023b14b91da06ec2dc1a",
+      "all_member_SHA_verified": true,
+      "postarchive_status_recovered_without_model_rerun": false
+    }
+  ],
+  "all_submitted_tasks_officially_terminal": true,
+  "all_own_local_experiment_or_watch_processes_exited": true,
+  "other_project_processes_killed": false,
+  "Stage2_or_Stage3_tasks_submitted": true,
+  "image_prefetch_processes_started": 0,
+  "local_model_requests_in_flight": 0,
+  "unknown_requests": 1,
+  "remaining_transient_encrypted_handoff_objects": 0,
+  "scientific_execution_stopped_at_authorized_boundary": true,
+  "scientific_execution_stopped_after_failed_gate": true,
+  "remaining_actions": "storage verification, source checks and authorized main push only",
+  "checked_unix": 1797181782.084637
+}

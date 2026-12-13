@@ -1,0 +1,26 @@
+{
+  "schema": "verse-phase2b-rev7-postarchive-status-recovery/v1",
+  "task_id": "01a270329d1559a6802ef3e547bc93f6",
+  "official_platform_status": "FAILED",
+  "platform_failure_after_archive_upload": true,
+  "error_type": "AttributeError: __enter__",
+  "root_cause": "Status closure RLock name lock was rebound to the carried solver-lock dict; final status callback failed after successful artifact PUT.",
+  "worker_scientific_exit_code": 0,
+  "primary_gate_reported_by_original_worker": true,
+  "original_status_local_normalized_sha256": "ada41db5a089119daa41d06d78fb0e819ec7d36ac8ef2b05446ea64b356cdcce",
+  "artifact": {
+    "sha256": "0b67758374b4989d3a7ab391a0edf7e7ce7f615a73e4963054b5fa54e033a157",
+    "bytes": 954697,
+    "members": 392
+  },
+  "full_OSS_CLI_readback_verified": true,
+  "all_member_SHA_verified": true,
+  "entire_executed_source_snapshot_matches_submitted_manifest": true,
+  "historical_885_rows_and_300K_reservation_preserved": true,
+  "observed_new_provider_requests": 135,
+  "model_requests_replayed": 0,
+  "model_responses_or_scores_or_ledger_rows_modified": false,
+  "original_OSS_status_object_replaced": false,
+  "local_receipt_only_reconstructed_from_original_verified_worker_summary": true,
+  "recovered_unix": 1797180655.903198
+}

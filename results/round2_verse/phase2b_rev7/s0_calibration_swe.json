@@ -1,0 +1,22 @@
+{
+  "status": "incomplete_failed_gate",
+  "planned_questions": 10,
+  "completed_questions": 0,
+  "attempted_questions": 1,
+  "partial_observations": {
+    "officially_graded_questions": 0,
+    "infrastructure_or_protocol_faults": 1,
+    "model_calls": 0,
+    "confirmed_tokens": 0,
+    "unknown_requests": 0,
+    "prompt_tokens_reported": 0,
+    "cached_tokens_reported": 0,
+    "cache_telemetry_missing_requests": 0,
+    "cache_hit_rate_if_complete": null,
+    "full_frozen10_score": null
+  },
+  "metrics": null,
+  "worker_archive_sha256": "4ceb9b6e5ddae22c975b2329ac601cdbdc46ad2bd9e8675217a46162a1459253",
+  "private_outputs_not_published": true,
+  "agent_completed_questions": 0
+}

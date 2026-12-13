@@ -1,0 +1,12 @@
+{
+  "source_archive_sha256": "064228bff7acfa55bb34ead6ac5b78c0c8a986ec437582d1efa512eace619841",
+  "ledger_member_sha256": "6533f93ade0846a5d5f41183c2e3dc67e461e6adb86d252a35f4aad0c5ed541a",
+  "prior_calls": 885,
+  "prior_confirmed_tokens": 1974025,
+  "prior_unknown_requests": 1,
+  "prior_unknown_reservations": 300000,
+  "historical_event_rows_sha256": "1d549960fac78eac0d905a97389619f51ee208cf8a0824760c2eaedc7b9268f2",
+  "persisted_budget_policy_unchanged": true,
+  "budget_reset": false,
+  "post_run_historical_rows_unchanged": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "not_run",
+  "reason": "Prior mandatory gate failed: 2B-2",
+  "rounds": 0,
+  "candidates": 0,
+  "outer_update_attempts": 0,
+  "g1": null,
+  "empty_diff_is_unexecuted_delivery_placeholder": true
+}
