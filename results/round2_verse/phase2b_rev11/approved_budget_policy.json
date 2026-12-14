@@ -1,0 +1,43 @@
+{
+  "approved": true,
+  "approved_attachment_sha256": "bc5e58b625171f94030a91cf6df034d15418e8b921f4027fa2a327a269797109",
+  "baseline_commit": "5faab22355f694dec6d69ad80b0e4f8014576c98",
+  "global_limit": 50000000,
+  "subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 14500000,
+    "2B-3": 35000000
+  },
+  "prior_calls": 1721,
+  "prior_confirmed_tokens": 14585042,
+  "historical_permanent_unknown_tokens": 300000,
+  "prior_calibration_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7",
+  "prior_ledger_member_sha256": "79b838d9af645685d8f2b92536f180b39fefe92ddcad7f607efe99d71fd977f0",
+  "historical_row_writes_authorized": false,
+  "swe_headroom_waiver": true,
+  "frozen_core_sha256": {
+    "codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "frozen_grader_and_split_sha256": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62"
+  },
+  "authorization_sequence": [
+    "2B-0 zero-Token",
+    "2B-1 verified carry",
+    "2B-2 IMO only",
+    "2B-3 one micro round"
+  ],
+  "sdk_retries": 0,
+  "sealed_test_evaluation_authorized": false,
+  "image_prefetch_authorized": false,
+  "stage1c_authorized": false,
+  "full_evolution_authorized": false,
+  "phase2c_execution_authorized": false
+}

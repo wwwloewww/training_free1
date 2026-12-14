@@ -1,0 +1,23 @@
+{
+  "status": "verified_stop_loss",
+  "failed_gate": "2B-3",
+  "stage": "single_inner_outer_round",
+  "error_type": "TimeoutExpired",
+  "cause": "Inner optimizer exceeded its 1,800-second role wall-clock limit before producing an actor result",
+  "role": "optimizer",
+  "configured_wall_limit_seconds": 1800,
+  "observed_role_seconds_including_cleanup": 1818.257688211,
+  "role_produced_result": false,
+  "outer_update_started": false,
+  "completed_swe_episodes": 11,
+  "completed_train_baselines": 3,
+  "completed_validation_baselines": 3,
+  "g_diff_bytes": 0,
+  "g_diff_represents_completed_outer_update": false,
+  "new_model_calls": 323,
+  "new_confirmed_tokens": 4009692,
+  "new_unknown_requests": 0,
+  "worker_archive_sha256": "b65b729b98624560f66321ad35b0e5d293ba7666fea35a7030291f982b85b401",
+  "verified_role_lifetimes_member_sha256": "1026e5dc73a17e2c75741cf7e1bf7a5876ee2e1bf48770017ce0f3682c55113b",
+  "automatic_rerun": false
+}

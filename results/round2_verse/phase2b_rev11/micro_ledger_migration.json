@@ -1,0 +1,48 @@
+{
+  "prior_calls": 1721,
+  "prior_confirmed_tokens": 14585042,
+  "historical_reserved_tokens": 300000,
+  "prior_ledger_member_sha256": "c0f65d775e8ac6e0cadca4baa82ac3621a80dfaf0cbc9e65beb6548c380e6099",
+  "before_rows_sha256": "e1db1f2e43a5ccfaa79e676d03368399fda4358d8228854c878ed784d706d1b9",
+  "after_rows_sha256": "e1db1f2e43a5ccfaa79e676d03368399fda4358d8228854c878ed784d706d1b9",
+  "original_1721_row_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd",
+  "carried_rev11_2b2_rows": 10,
+  "historical_rows_byte_exact": true,
+  "policy_before": {
+    "limit": 50000000,
+    "optional_model_cap": 600000,
+    "simulation_only": false,
+    "subcaps": {
+      "2B-0": 0,
+      "2B-1": 4000000,
+      "2B-2": 14500000,
+      "2B-3": 35000000
+    }
+  },
+  "rev9_approved_policy": {
+    "limit": 50000000,
+    "subcaps": {
+      "2B-0": 0,
+      "2B-1": 4000000,
+      "2B-2": 13000000,
+      "2B-3": 35000000
+    },
+    "simulation_only": false,
+    "optional_model_cap": 600000
+  },
+  "policy_after": {
+    "limit": 50000000,
+    "subcaps": {
+      "2B-0": 0,
+      "2B-1": 4000000,
+      "2B-2": 14500000,
+      "2B-3": 35000000
+    },
+    "simulation_only": false,
+    "optional_model_cap": 600000
+  },
+  "approval_sha256": "82d9a3e6578062025a585f3509f2601f8cfe9b5da13e167c66af4aaaa24ec5fc",
+  "stopped_flag_unchanged": true,
+  "historical_database_modified": false,
+  "initial_2b2_remaining_tokens": 2114197
+}

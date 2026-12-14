@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "swaps": [
+    {
+      "domain": "swe",
+      "s0_tree_sha256": "5ae2fde56278e797f1a110a2b91afb8f49ed10432663f304f0fb5dc58fcf1d1f",
+      "same_fresh_s0_bytes_and_modes": true,
+      "both_roles_alive": true,
+      "different_PID_namespaces": true,
+      "new_model_calls": 0
+    },
+    {
+      "domain": "imo_grading",
+      "s0_tree_sha256": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+      "same_fresh_s0_bytes_and_modes": true,
+      "both_roles_alive": true,
+      "different_PID_namespaces": true,
+      "new_model_calls": 0
+    }
+  ],
+  "exact_three_line_imo_prompt": true,
+  "no_imo_candidate_or_swe_native_code_mount": true,
+  "pre_capability_byte_mode_guard": true,
+  "synthetic_requests": 1,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

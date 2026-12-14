@@ -1,0 +1,29 @@
+{
+  "status": "verified_terminal",
+  "tasks": [
+    {
+      "stage": "2B-0",
+      "task_id": "01a27513af388e6bdcaf4e1644f781b6",
+      "platform_status": "SUCCESS",
+      "worker_exit_code": 0,
+      "verified_worker_archive_sha256": "417a938dc97196285831c902a24ef93d6d817cce046c9acbe27950fce0f5d11e"
+    },
+    {
+      "stage": "2B-2",
+      "task_id": "01a2752b967fb9d66a6bbbdd424fa739",
+      "platform_status": "SUCCESS",
+      "worker_exit_code": 0,
+      "verified_worker_archive_sha256": "834081885b63ea4416af51715b0f5c8b4a56ee9611a20e28013f81349b98e56c"
+    },
+    {
+      "stage": "2B-3",
+      "task_id": "01a27542bcbe7bd46d0a7ed9479ca44c",
+      "platform_status": "FAILED",
+      "worker_exit_code": 1,
+      "verified_worker_archive_sha256": "b65b729b98624560f66321ad35b0e5d293ba7666fea35a7030291f982b85b401"
+    }
+  ],
+  "temporary_credential_objects_remaining": 0,
+  "stage1c_launched": false,
+  "phase2c_launched": false
+}

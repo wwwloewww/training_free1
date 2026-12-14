@@ -1,0 +1,88 @@
+{
+  "status": "verified",
+  "source_worker_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7",
+  "episodes": 10,
+  "exact_label_shapes": 1,
+  "invalid_label_shapes": 9,
+  "diagnostic_categories_can_overlap": true,
+  "explanatory_prose_rule": "Nonlabel with at least six alphabetic words",
+  "shape_counts": {
+    "mentions_testbed": 0,
+    "mentions_unavailable_tools": 0,
+    "contains_explanatory_prose": 9,
+    "contains_markdown": 9,
+    "contains_json": 0,
+    "contains_punctuation": 9,
+    "contains_numeric_score": 2
+  },
+  "usage_by_ordinal": [
+    {
+      "ordinal": 1,
+      "completion_tokens": 6813,
+      "reasoning_tokens": 6171
+    },
+    {
+      "ordinal": 2,
+      "completion_tokens": 12060,
+      "reasoning_tokens": 11333
+    },
+    {
+      "ordinal": 3,
+      "completion_tokens": 11197,
+      "reasoning_tokens": 10710
+    },
+    {
+      "ordinal": 4,
+      "completion_tokens": 16217,
+      "reasoning_tokens": 15528
+    },
+    {
+      "ordinal": 5,
+      "completion_tokens": 973,
+      "reasoning_tokens": 969
+    },
+    {
+      "ordinal": 6,
+      "completion_tokens": 14824,
+      "reasoning_tokens": 14186
+    },
+    {
+      "ordinal": 7,
+      "completion_tokens": 5995,
+      "reasoning_tokens": 5355
+    },
+    {
+      "ordinal": 8,
+      "completion_tokens": 4134,
+      "reasoning_tokens": 3627
+    },
+    {
+      "ordinal": 9,
+      "completion_tokens": 13633,
+      "reasoning_tokens": 13084
+    },
+    {
+      "ordinal": 10,
+      "completion_tokens": 2458,
+      "reasoning_tokens": 1909
+    }
+  ],
+  "completion_token_distribution": {
+    "reported": 10,
+    "missing": 0,
+    "min": 973,
+    "max": 16217,
+    "median": 9005.0,
+    "sum": 88304
+  },
+  "reasoning_token_distribution": {
+    "reported": 10,
+    "missing": 0,
+    "min": 969,
+    "max": 15528,
+    "median": 8440.5,
+    "sum": 82872
+  },
+  "new_model_calls": 0,
+  "new_tokens": 0
+}

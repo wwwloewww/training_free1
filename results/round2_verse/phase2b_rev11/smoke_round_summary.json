@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "criteria": {
+    "worker_completed_and_platform_succeeded": false,
+    "disjoint_three_by_three_frozen_slice": true,
+    "single_round_single_candidate": false,
+    "probe_and_candidate_submission_passed": false,
+    "static_and_structural_g_check": false,
+    "real_substantive_asset_review_complete": false,
+    "two_isolated_zero_call_swaps": false,
+    "locked_models_and_one_second_pacing": true,
+    "within_50M_35M_and_zero_new_unknown": true,
+    "no_firewall_rejections": true
+  },
+  "worker_archive_sha256": "b65b729b98624560f66321ad35b0e5d293ba7666fea35a7030291f982b85b401",
+  "round": {},
+  "asset_review": {
+    "worker_archive_sha256": "b65b729b98624560f66321ad35b0e5d293ba7666fea35a7030291f982b85b401",
+    "diff_member": "output/smoke_g.diff",
+    "g_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "h_and_g_changes_reviewed": false,
+    "nonempty_substantive_g": false,
+    "private_data_absent": true,
+    "frozen_contracts_preserved": true,
+    "observations": [
+      "The exact reviewed public payload is an empty byte string with no changed asset entries.",
+      "Verified role lifetimes recorded no outer updater. The interrupted optimizer did not produce a final actor result.",
+      "The exact bundled coordinator used a 1,800-second default for this inner role."
+    ]
+  },
+  "new_model_calls": 323,
+  "new_confirmed_tokens": 4009692
+}

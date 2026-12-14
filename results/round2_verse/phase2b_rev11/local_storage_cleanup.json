@@ -1,0 +1,474 @@
+{
+  "status": "completed",
+  "removed": [
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/PID_isolation.json",
+      "bytes": 160896,
+      "sha256": "6a51fba0b8ab1128bf9249fa6809acf19795493ee93b945f3a3bb4af4b895ce9"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/UID_negative_isolation.json",
+      "bytes": 14826,
+      "sha256": "d69f222fd06e94518b6fd90b85f0b55ce1c720d58681c895f31510e36e111b88"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/approved_budget_preflight.json",
+      "bytes": 2296,
+      "sha256": "7b813b9119ac13f4bc04bef3963a7dbdfa32bac081db060f2a8fd697aac28ac3"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/engine_reaping_preflight.json",
+      "bytes": 712,
+      "sha256": "7ce61332e85415c0f840b21c2b04ff7b2521d9f156d0da1a16bea59053990649"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/frozen-s0-imo-manifest.json",
+      "bytes": 653,
+      "sha256": "cf14413aac6597b277cf67f8867af1ea80086e4f0fbbcd0da8aa1e1a66b68f9b"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/imo_rev9_autopsy.json",
+      "bytes": 1919,
+      "sha256": "3000b1dcc919cf4a2f2f196ed9a71d812b34017cdbd62f460a35337000db29ac"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/phase2b_rev8_resume_dual_rail_fixture.json",
+      "bytes": 179388,
+      "sha256": "b79c1d9e19d63409237879eb38e4fc01aeb1e65065f289972847fc8e48483462"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/rev11-native-domain-routing.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/rev11-offline-autopsy-and-budget.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/rev11_domain_routing.json",
+      "bytes": 798,
+      "sha256": "5006a87677e26bc0943c831c195ef67158d4d8b20472b95aaf646418052ff81e"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/s0_calibration_swe.private.json",
+      "bytes": 311,
+      "sha256": "f62de8120b61d11837406fd6120df396edcbbad8580bf443461ed827d83738d5"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/s0_integrity_pre_call.json",
+      "bytes": 353,
+      "sha256": "a34e26e67407b3849059b9646ba687428873aeb7545236428c4785fcb802e911"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/task_image_preflight.json",
+      "bytes": 3138,
+      "sha256": "8b266c05cd3303d177a0e6a5a0f76031572897e2f7a049c836a44f610d4fc701"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/unit_tests.json",
+      "bytes": 7900,
+      "sha256": "fcad6cd754e48bd8fb706c132427d33864a3cd0401764a781f331c345054d85a"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/unit_tests_2b.new.json",
+      "bytes": 19684,
+      "sha256": "6fcb270058ad26438bfc4bafce76a6a1d2116405fedaac3e47dc5fe3f4c514d4"
+    },
+    {
+      "file": "verse-rev11-zero-v1/verified_metadata/worker_summary.json",
+      "bytes": 983,
+      "sha256": "694794b881d371f78ecc5f9cca3bc052457d9ed159fa3fd2058e3ff676a5ad7d"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/actual_role_lifetimes.private.json",
+      "bytes": 83223,
+      "sha256": "3fe760d6f5566247667bfafeb41b0dc9a47ceda016c92f8cf408eef2980f0d1c"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/client_dispatches.json",
+      "bytes": 1789,
+      "sha256": "1ba4a3b4f3bbaab43d8f2ee6a317b36402b390a0c951a108a3714fbc13dee8b3"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/episode_telemetry.private.json",
+      "bytes": 5137,
+      "sha256": "e2b50f530c0bad123cb564f98af158064d643d4d182da0f35e45cfeac9dac64c"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/historical_ledger_rows_unchanged.json",
+      "bytes": 150,
+      "sha256": "69da5f1d0c9a22b8adcbc4633b01c03fb43742320ae85b9fcdaacf18bbc35fb5"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/ledger_carry_receipt.json",
+      "bytes": 344,
+      "sha256": "5d3e33b086831f09bd0c9740ea3f2c84da9f680bd541a991cb70b50ce5456f3a"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/ledger_export.json",
+      "bytes": 1998424,
+      "sha256": "2ebf97dddc1979b0a31f1a8e19d649a29f0db93b3e889a1faad4011194428064"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/ledger_policy_migration.json",
+      "bytes": 1435,
+      "sha256": "5b468bf3990493b243a5570c364c0194c45ea746ec44d3209ee40f78077a6cbe"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/rejections.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/s0_calibration_imo.private.json",
+      "bytes": 525,
+      "sha256": "9456209c81efc34eab786d96c46c0e43bcb1ad685e368f01d9a48c9349478827"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/stage_program_summary.private.json",
+      "bytes": 963,
+      "sha256": "f829264c4246814fcf454a63dcee306fbe3fb21ef6235cac6aded158eaf4d404"
+    },
+    {
+      "file": "verse-rev11-imo-v1/verified_metadata/worker_summary.json",
+      "bytes": 1591,
+      "sha256": "508666c7564c004e6ae7541f2538fd7a37b318fefc2a22a8f76c592e90089db1"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/actual_role_lifetimes.private.json",
+      "bytes": 115185,
+      "sha256": "1026e5dc73a17e2c75741cf7e1bf7a5876ee2e1bf48770017ce0f3682c55113b"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/client_dispatches.json",
+      "bytes": 980,
+      "sha256": "5878f89b8b5a8f9c77ea5284c45671d6f3af97c569ff31c2b1d28686bc7bc35d"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/episode_telemetry.private.json",
+      "bytes": 8707,
+      "sha256": "542d3b3a6d7bd888f7197d4f1c5082e6a9ed5f862eb73903f4ed8271cf87b289"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/historical_ledger_rows_unchanged.json",
+      "bytes": 150,
+      "sha256": "3d36130e6095691980b7799f65822e07da65d24dbb4a44ec3fdad7d970d802b5"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/ledger_carry_receipt.json",
+      "bytes": 344,
+      "sha256": "6c4469491784a27973aaa0985f8c8c357067b11d0dda2c34dca4bc76ef8059d0"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/ledger_export.json",
+      "bytes": 2427932,
+      "sha256": "2573671c39f10cfbc2ccc5de5f944e90db516e1cd3952a6e4a9d689dfe0a5678"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/ledger_policy_migration.json",
+      "bytes": 1436,
+      "sha256": "a9ae340d5b8cf74e7a95a1fa03e67a9c79e570eaa7f007b4522d6a822e893a32"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/micro_selection.private.json",
+      "bytes": 629,
+      "sha256": "0f34bc04feff0c791166c0c809ef1921d2f4d79627b813dfa14f65bfa2d30a2e"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/real-job/candidate-h1/memory.md",
+      "bytes": 669,
+      "sha256": "c7ee194f29e31eab80a38ad7b96b7039a0d869e939c3e5813e8fe538bad8449c"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/real-job/candidate-h1/system_prompt.md",
+      "bytes": 1428,
+      "sha256": "7bd43b1243967ae0c6255131713716fc19fcad2a8ef7801a8834fa13662f286d"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/real-job/candidate-h1/tool_notes.md",
+      "bytes": 845,
+      "sha256": "f487b412749df6cb0eca29980230af30abf63bee917455a305e3ab2c5628a80c"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/real-job/candidate-h1/workflow.md",
+      "bytes": 1598,
+      "sha256": "c7de6f59cde91aba1c4b8f90af388a20b4686713aa25e0e0a5ff16dea9502680"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/rejections.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/smoke_g.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/smoke_g.export.json",
+      "bytes": 441,
+      "sha256": "3281d119a3b1dc447195d3f8310348ef1d60f12b820c1b4f84a662b43e06c0be"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-001.json",
+      "bytes": 1818,
+      "sha256": "2e48560244d146cd5af2f2c520a65907c44ee467351a59818163bf0799216f7b"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-002.json",
+      "bytes": 1134,
+      "sha256": "70e840c1535420936fe415396de1f6952354ecf017ed76b630f79505e977c014"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-003.json",
+      "bytes": 909,
+      "sha256": "2986806d29bf04f5ff7027cd0a7d7d575b9832501c0fed1ea49b028d0c117cce"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-004.json",
+      "bytes": 749,
+      "sha256": "e7d39a4b729cd7d0d49a0c96ee274fdee3c314ca081d2c7319bc1c5345c4cd22"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-005.json",
+      "bytes": 1889,
+      "sha256": "ac0db044103ae09815789137a066fe6dc345299623fe9b7e6835ef2eec049a4e"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-006.json",
+      "bytes": 1134,
+      "sha256": "2c4de853f9d1979065fcaae3015daea0592c4518cf4ce62ba882ea20a709b87a"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-007.json",
+      "bytes": 894,
+      "sha256": "2aa2de2828b9bc0c3fb986b49b146faa0e35d6e6aba230b58ea57f333cc42f0d"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-008.json",
+      "bytes": 749,
+      "sha256": "8493d26f9add1b34bb057d0007e2c3c9ec880affbc18357f6a5a2dd2477d2185"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-009.json",
+      "bytes": 1893,
+      "sha256": "18970f0cf802b4ea6a27f0dcd7c936e3417eef287590d727cff8cdba30a6fd63"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-010.json",
+      "bytes": 1134,
+      "sha256": "c97f408c891ccf7a8017fb8dfaa938144a9a0a20aa37ce9fa438d18714a8c6c4"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-011.json",
+      "bytes": 898,
+      "sha256": "3ad8af4573176396c6df8c222394807f3eddcfce483f1cd7e93adc7bbe846536"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-012.json",
+      "bytes": 749,
+      "sha256": "4a3972d4437edbe7e8398bc9e6ec58f2bd89d283a182a03e03138b8da5fb3134"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-013.json",
+      "bytes": 1897,
+      "sha256": "a41cdcc8c2986fdc1ded60bd88a8b12621ebe1808af5ec5163133c21388d9f61"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-014.json",
+      "bytes": 1134,
+      "sha256": "1118f9fc296b03de037a82b2baa2cd7c3fcc7402249e3a692815ce95877da9fc"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-015.json",
+      "bytes": 905,
+      "sha256": "790fc0fcfc105a37dc1357c847b643041056ee688d9cc4c40d47c6cdcdfa2bbb"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-016.json",
+      "bytes": 749,
+      "sha256": "c36bbe664d097abbbf44e4077a87e41d62ac1cdcc6181f7e8bec57f3ff370911"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-017.json",
+      "bytes": 1899,
+      "sha256": "4f80409cb57c7bad5cc3418c15e5de46f7521d43029ae92c46e860b589a1b118"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-018.json",
+      "bytes": 1134,
+      "sha256": "5e464ecb8a3fdffc1850cf796e7f993c188937576377414974545631ae0e2860"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-019.json",
+      "bytes": 904,
+      "sha256": "bd5fff4c15663ad2f4f68f1007ae345d1b72e4b08418ce41ad9418f59a5fdc9b"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-020.json",
+      "bytes": 749,
+      "sha256": "e0c8454fe04d30762a13d1ebc20988f1d3fc2c22791f1cebc3ceb2a6180777f6"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-021.json",
+      "bytes": 1813,
+      "sha256": "0bfb96452826eec9c0d355662cdf8cf992e6ca5e94c25712af754bd77a3c3fc5"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-022.json",
+      "bytes": 1134,
+      "sha256": "e76151f4b263e3dd29c5a5f8f3126957b766ccc3d70956e4d60d18762784e11c"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-023.json",
+      "bytes": 904,
+      "sha256": "ac46df21dc32be9b4b2d1f5bebc49ebcab85abcd9e87854bcbb971f4b2d97986"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-024.json",
+      "bytes": 749,
+      "sha256": "a9c9bd34f2c00cd88f51f02c3a0e9b96b381460528c1315029d28a999de4544a"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-025.json",
+      "bytes": 1818,
+      "sha256": "f601c25b770c6a0f897c6ba498f76ac2764f8e9cf2c087f8641dc7776e9553c6"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-026.json",
+      "bytes": 1134,
+      "sha256": "a8c6fa874f9927592a89156446a19e0ec944e63c289986ae373a8c6ed59279bf"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-027.json",
+      "bytes": 909,
+      "sha256": "d13981b9606a38fa186f3dd4caae1b9358574694f9c4f71f7f003112de2fd992"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-028.json",
+      "bytes": 749,
+      "sha256": "659620e473babea00858095933a794487a58e6663e5d735d9390a79501d11557"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-029.json",
+      "bytes": 1818,
+      "sha256": "9b71f8e5e9f85b56be258eb5df298ac1f847f892b05acdd54500f38885892d40"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-030.json",
+      "bytes": 1134,
+      "sha256": "64cbcde488f2c919b560c686a8772c366a056c5c85e88309ac89db6369db0b63"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-031.json",
+      "bytes": 909,
+      "sha256": "5dd674ac7f8ab547b40607683733304c0436e7743edbb23a0201006907a32141"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-032.json",
+      "bytes": 749,
+      "sha256": "a105a9baabe60604c3f6f0f19624449123c14d890a0f4e823ae8d09cf4cea4a4"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-033.json",
+      "bytes": 1897,
+      "sha256": "2611d5500520a9571378956a57f2d1a9c034e0d2035cc1f760b19b2249f43d82"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-034.json",
+      "bytes": 1134,
+      "sha256": "d5bf7d8b91127b304d71db87610cc0a8b3cebb9cdd23787c2b1af7f1aad2b80a"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-035.json",
+      "bytes": 905,
+      "sha256": "f1a539292de0a1398d7a5027c1e5aae345c9ee9cc3168e3c4eea78b532bb2ab9"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-036.json",
+      "bytes": 749,
+      "sha256": "b319a9644086ebc4cb3a8262027bd46983e3f024ddf24e9d64aee84b685a3e50"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-037.json",
+      "bytes": 1899,
+      "sha256": "d078b2c53a531b4f17a452fba61945716909d210807ab288e64733456f2606fe"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-038.json",
+      "bytes": 1134,
+      "sha256": "112e7c7d51f487a03eadd666c43527454f789f0853ea5f24d188284a927cef3b"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-039.json",
+      "bytes": 904,
+      "sha256": "27a80f356f101eee7d10d47a2b9e59337fcaef3b78ba2bf71b54bb348c5dc711"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-040.json",
+      "bytes": 749,
+      "sha256": "dd9bf27f1a10702536b999b32877e3e04fb9f02b963df9ac0d8a6be2ad1de768"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-041.json",
+      "bytes": 1813,
+      "sha256": "f562d636bded2033828b16b8907f4a8cc978e91acec3ca3bafc437d526a1ffd2"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-042.json",
+      "bytes": 1134,
+      "sha256": "72c70a9c650b3bf5b47ff681d0f6b3820a65b805b36e2f9f035cbba75d3c57b1"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-043.json",
+      "bytes": 904,
+      "sha256": "b2e2cb8151e1b03e3134586cdad309613a7c47a548f418d681d082ad9eada139"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/command-044.json",
+      "bytes": 749,
+      "sha256": "f6d6c45758905f223cf878bd386f3e855676c183f0f276428f7fd538364a962d"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/lifecycle-01dc1570a44f80bf82d78c42.json",
+      "bytes": 1086,
+      "sha256": "14b4e677c01d74164543206d520f6e305017db6d20ea4f27b1f4a0b8d7540f4f"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/lifecycle-3a000ea757b8c75c93c23f4a.json",
+      "bytes": 1088,
+      "sha256": "46f7f7286ce714edf9d5ab44e9dec452a66c9815980f3082b851249c51765024"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/lifecycle-4ca2b37063d52bf84f5a561e.json",
+      "bytes": 1088,
+      "sha256": "3c408915de0e2b705546af15e49ea9f34cbb17116b3a8fb99e5a8f41e3c82276"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/lifecycle-938032a1031115afd07387b2.json",
+      "bytes": 1088,
+      "sha256": "0a7bfb871d50a07360a667d2762c058c9a2ace5c193d2f771b55754f410d747d"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/lifecycle-a5f41d7a74715eea0f2fe8e5.json",
+      "bytes": 1088,
+      "sha256": "824252af060b0c5990997680066e33d021031690466ddbe00411c3d1aa163d62"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/task-image-diagnostics/lifecycle-b474ee3906b74a5691aade9b.json",
+      "bytes": 1088,
+      "sha256": "89f66ed08715e2b45d6d79026cdcaaaf1ade1f117d8cf42cef9107d0090d9d4a"
+    },
+    {
+      "file": "verse-rev11-micro-v1/verified_metadata/worker_summary.json",
+      "bytes": 1795,
+      "sha256": "18ac55f939999c921abf00a45548ebb1e2d3ddfda27a282184952fec0818330c"
+    }
+  ],
+  "formal_gate_cleanup": {},
+  "verified_intermediate_copies_removed": 93,
+  "raw_archive_local_copies": 0,
+  "review_copy_removed_after_verified_delivery": true
+}

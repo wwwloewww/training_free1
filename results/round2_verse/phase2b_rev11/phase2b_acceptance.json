@@ -1,0 +1,269 @@
+{
+  "status": "failed",
+  "model_API_key_read": true,
+  "substage_status": {
+    "2B-0": "passed",
+    "2B-1": "passed",
+    "2B-2": "passed",
+    "2B-3": "failed"
+  },
+  "gates": {
+    "2B-0": {
+      "schema": "verse-phase2b-rev8-resume-gate/v1",
+      "status": "passed",
+      "substage": "2B-0",
+      "config_sha256": "6f22af3eb2b7d17a4b0a6a4a33d047e1defd8acff002e9d6ffd8ddfbf8630c22",
+      "rev11_budget_approval_sha256": "82d9a3e6578062025a585f3509f2601f8cfe9b5da13e167c66af4aaaa24ec5fc",
+      "oss_cli_full_readback_verified": true,
+      "worker_archive_sha256": "417a938dc97196285831c902a24ef93d6d817cce046c9acbe27950fce0f5d11e",
+      "criteria": {
+        "PID_private_and_concurrent_isolation": true,
+        "Rev8_image_cache_status_lock_full_carry_contracts": true,
+        "UID_private_inputs_isolation": true,
+        "codec_history_symmetry_and_strict_rejection": true,
+        "dual_rail_fixture_cycle": true,
+        "fixed_g_hygiene": true,
+        "frozen_five_SHA_carry_and_pacing_epoch_unknown_contracts": true,
+        "historical_integrity": true,
+        "imo_nine_contracts": true,
+        "legacy_51_regression": true,
+        "native_tools_stream_history_and_strict_rejection": true,
+        "private_engine_reaping_stress_and_original256_role": true,
+        "real_zero_token_SWE_image_lifecycle": true,
+        "registered_executor_ladder_and_coach_SHA_policy": true,
+        "rev11_dual_neutral_s0_and_50M_14p5M_35M_migration": true,
+        "role_message_caps": true,
+        "s0_integrity_pre_call": true,
+        "synthetic_budget_fuse": true
+      },
+      "model_api_calls": 0,
+      "api_tokens": 0,
+      "legacy_tests_passed": 51,
+      "imo_contract_tests_passed": 9,
+      "history_rows_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd"
+    },
+    "2B-1": {
+      "schema": "verse-phase2b-rev8-resume-gate/v1",
+      "status": "passed",
+      "substage": "2B-1",
+      "config_sha256": "6f22af3eb2b7d17a4b0a6a4a33d047e1defd8acff002e9d6ffd8ddfbf8630c22",
+      "rev11_budget_approval_sha256": "82d9a3e6578062025a585f3509f2601f8cfe9b5da13e167c66af4aaaa24ec5fc",
+      "oss_cli_full_readback_verified": true,
+      "worker_archive_sha256": "417a938dc97196285831c902a24ef93d6d817cce046c9acbe27950fce0f5d11e",
+      "criteria": {
+        "bounded_cross_family_diagnostics_completed": true,
+        "budget_within_caps": true,
+        "coach_proactive_pacing_verified": true,
+        "five_frozen_core_and_verified_carry": true,
+        "qwen_json_closure_at_least_95pct": true,
+        "qwen_safe_output_bounds": true,
+        "qwen_zero_unknown": true,
+        "registered_executor_locked": true,
+        "zero_fallback_and_retries": true
+      },
+      "model_api_calls": 0,
+      "api_tokens": 0,
+      "solver_lock": {
+        "candidate": "E1",
+        "model": "qwen3.7-plus-2026-05-26",
+        "response_model_id": "qwen3.7-plus-2026-05-26",
+        "gate_facts": {
+          "model": "qwen3.7-plus-2026-05-26",
+          "candidate": "E1",
+          "role": "executor",
+          "mandatory": true,
+          "folder": "model-1",
+          "closed_loop_rate": 1.0,
+          "planned_dialogs": 20,
+          "attempted_dialogs": 20,
+          "dialogs_completed": 20,
+          "all_standard_dialogs_reached_own_terminal_state": true,
+          "censored_by_other_dialog": 0,
+          "uncensored_measurement_complete": true,
+          "budget_guard_blocked_requests": 0,
+          "single_step_decode_valid_rate": 1.0,
+          "long_stress_passed": true,
+          "unknown_requests": 0,
+          "model_identity_mismatch": false,
+          "response_model_id": "qwen3.7-plus-2026-05-26",
+          "automatic_retries": 0,
+          "fallbacks": 0,
+          "calls": 135,
+          "confirmed_tokens": 305735,
+          "boundary_summary": [
+            {
+              "max_tokens": 4096,
+              "passed": true,
+              "expected_lines": 96,
+              "exact_copy_complete": true,
+              "returned_lines": 96,
+              "measured_tokens": 1538,
+              "measurement_basis": "answer_excluding_reported_reasoning",
+              "usage": {
+                "prompt_tokens": 1568,
+                "total_tokens": 3700,
+                "completion_tokens": 2132,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 1568
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 594,
+                  "text_tokens": 2132
+                }
+              },
+              "latency_seconds": 35.246793910861015
+            },
+            {
+              "max_tokens": 16384,
+              "passed": true,
+              "expected_lines": 600,
+              "exact_copy_complete": true,
+              "returned_lines": 600,
+              "measured_tokens": 9602,
+              "measurement_basis": "answer_excluding_reported_reasoning",
+              "usage": {
+                "prompt_tokens": 9632,
+                "total_tokens": 20215,
+                "completion_tokens": 10583,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "text_tokens": 9632
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 981,
+                  "text_tokens": 10583
+                }
+              },
+              "latency_seconds": 170.1390497982502
+            },
+            {
+              "max_tokens": 32768,
+              "passed": true,
+              "expected_lines": 2000,
+              "exact_copy_complete": true,
+              "returned_lines": 2000,
+              "measured_tokens": 32002,
+              "measurement_basis": "answer_excluding_reported_reasoning",
+              "usage": {
+                "prompt_tokens": 32032,
+                "total_tokens": 65242,
+                "completion_tokens": 33210,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 32032
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 1208,
+                  "text_tokens": 33210
+                }
+              },
+              "latency_seconds": 532.9660026729107
+            }
+          ],
+          "formal_evolution": "registered_Qwen_only",
+          "native_limit_evidence_sha256": "298ad58153e5eee4718d51ca4f6f0737c27d4c2dd268c352d7236b89fa0240dc",
+          "passed": true,
+          "status": "passed"
+        }
+      }
+    },
+    "2B-2": {
+      "schema": "verse-phase2b-rev8-resume-gate/v1",
+      "status": "passed",
+      "substage": "2B-2",
+      "config_sha256": "6f22af3eb2b7d17a4b0a6a4a33d047e1defd8acff002e9d6ffd8ddfbf8630c22",
+      "rev11_budget_approval_sha256": "82d9a3e6578062025a585f3509f2601f8cfe9b5da13e167c66af4aaaa24ec5fc",
+      "oss_cli_full_readback_verified": true,
+      "worker_archive_sha256": "834081885b63ea4416af51715b0f5c8b4a56ee9611a20e28013f81349b98e56c",
+      "criteria": {
+        "SWE_no_infrastructure_collapse": true,
+        "SWE_real_failure_headroom": true,
+        "both_domains_nonzero_unsaturated_and_valid_labels": true,
+        "both_offline_graders_normal": true,
+        "budget_within_caps": true,
+        "no_systemic_runtime_or_codec_fault": true,
+        "rev11_clean_imo10_offline_and_swe8_human_waiver": true,
+        "zero_firewall_violations": true
+      },
+      "new_model_calls": 10,
+      "api_tokens": 61520,
+      "human_headroom_waiver": true,
+      "swe_officially_graded": 8,
+      "imo": {
+        "n": 10,
+        "valid_label_rate": 1.0,
+        "exact_label_accuracy": 0.6,
+        "normalized_MAE": 0.34285714285714286,
+        "grader_llm_calls": 0,
+        "offline_grader": true,
+        "new_calls": 10,
+        "unknown_requests": 0,
+        "confirmed_tokens": 61520,
+        "firewall_violations": 0,
+        "protocol_violations": 0,
+        "swe_model_calls": 0,
+        "all_new_fresh_S0": true,
+        "calibration_task_concurrency": 1,
+        "solver": "qwen3.7-plus-2026-05-26",
+        "mean_tokens": 6152,
+        "max_tokens": 9587,
+        "mean_wall_seconds": 70.1226373579353,
+        "passed": true
+      },
+      "verified_ledger_member_sha256": "c0f65d775e8ac6e0cadca4baa82ac3621a80dfaf0cbc9e65beb6548c380e6099",
+      "all_ledger_rows_sha256": "e1db1f2e43a5ccfaa79e676d03368399fda4358d8228854c878ed784d706d1b9"
+    }
+  },
+  "micro": {
+    "status": "failed",
+    "criteria": {
+      "worker_completed_and_platform_succeeded": false,
+      "disjoint_three_by_three_frozen_slice": true,
+      "single_round_single_candidate": false,
+      "probe_and_candidate_submission_passed": false,
+      "static_and_structural_g_check": false,
+      "real_substantive_asset_review_complete": false,
+      "two_isolated_zero_call_swaps": false,
+      "locked_models_and_one_second_pacing": true,
+      "within_50M_35M_and_zero_new_unknown": true,
+      "no_firewall_rejections": true
+    },
+    "worker_archive_sha256": "b65b729b98624560f66321ad35b0e5d293ba7666fea35a7030291f982b85b401",
+    "round": {},
+    "asset_review": {
+      "worker_archive_sha256": "b65b729b98624560f66321ad35b0e5d293ba7666fea35a7030291f982b85b401",
+      "diff_member": "output/smoke_g.diff",
+      "g_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "h_and_g_changes_reviewed": false,
+      "nonempty_substantive_g": false,
+      "private_data_absent": true,
+      "frozen_contracts_preserved": true,
+      "observations": [
+        "The exact reviewed public payload is an empty byte string with no changed asset entries.",
+        "Verified role lifetimes recorded no outer updater. The interrupted optimizer did not produce a final actor result.",
+        "The exact bundled coordinator used a 1,800-second default for this inner role."
+      ]
+    },
+    "new_model_calls": 323,
+    "new_confirmed_tokens": 4009692
+  },
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-3",
+    "reason": "Inner optimizer exceeded its 1,800-second role wall-clock limit before producing an actor result",
+    "failed_criteria": [
+      "worker_completed_and_platform_succeeded",
+      "single_round_single_candidate",
+      "probe_and_candidate_submission_passed",
+      "static_and_structural_g_check",
+      "real_substantive_asset_review_complete",
+      "two_isolated_zero_call_swaps"
+    ],
+    "no_rerun": true,
+    "checked_unix": 1797268933.4769201
+  },
+  "new_model_calls": 333,
+  "new_confirmed_tokens": 4071212,
+  "stop_after_main_push": true
+}

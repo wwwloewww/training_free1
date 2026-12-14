@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "global_limit": 50000000,
+  "subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 14500000,
+    "2B-3": 35000000
+  },
+  "migration": {
+    "prior_calls": 1721,
+    "prior_confirmed_tokens": 14585042,
+    "historical_reserved_tokens": 300000,
+    "prior_ledger_member_sha256": "79b838d9af645685d8f2b92536f180b39fefe92ddcad7f607efe99d71fd977f0",
+    "before_rows_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd",
+    "after_rows_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd",
+    "original_1721_row_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd",
+    "carried_rev11_2b2_rows": 0,
+    "historical_rows_byte_exact": true,
+    "policy_before": {
+      "limit": 20000000,
+      "optional_model_cap": 600000,
+      "simulation_only": false,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 13000000,
+        "2B-3": 11000000
+      }
+    },
+    "rev9_approved_policy": {
+      "limit": 50000000,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 13000000,
+        "2B-3": 35000000
+      },
+      "simulation_only": false,
+      "optional_model_cap": 600000
+    },
+    "policy_after": {
+      "limit": 50000000,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 14500000,
+        "2B-3": 35000000
+      },
+      "simulation_only": false,
+      "optional_model_cap": 600000
+    },
+    "approval_sha256": "82d9a3e6578062025a585f3509f2601f8cfe9b5da13e167c66af4aaaa24ec5fc",
+    "stopped_flag_unchanged": true,
+    "historical_database_modified": false,
+    "initial_2b2_remaining_tokens": 2114197
+  },
+  "stops_tested": [
+    "2B-2 remaining balance",
+    "cross-stage route",
+    "35M 2B-3",
+    "50M shared"
+  ],
+  "continuation": {
+    "source_file_sha256": "ff16ad784fa2c977918344ed8262adb75b4c44f067a67d18812e1d8686b6529d",
+    "before_rows_sha256": "1ed6392331b936da8f8e2560c60391a1c21c46c5ffc00da57b2d0f78d32d2117",
+    "carried_rows": 1731,
+    "settled_synthetic_2b2_rows": 10,
+    "rows_exact": true,
+    "2b3_reservation_succeeded": true,
+    "2b2_reservation_rejected": true,
+    "ledger_connections_closed": true
+  },
+  "zero_new_calls": true,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}
