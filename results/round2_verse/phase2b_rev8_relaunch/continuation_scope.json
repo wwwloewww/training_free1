@@ -1,0 +1,9 @@
+{
+  "user_goal": "\u7ee7\u7eed\u63a8\u8fdb\u9644\u4ef6\uff0c\u4fee\u590d\u9a8c\u8bc1\u5f52\u6863\u540e\u91cd\u65b0\u542f\u52a8\u6b63\u5f0f\u9636\u6bb5",
+  "attachment_sha256": "daf375407c94082b7954c9325433f334aee48f472f8193daa7d166ae53a5255e",
+  "baseline_commit": "c43bbe648aebaf71ccda0593b8ca53ff6feba70f",
+  "prior_stop_loss_sha256": "871e1d83a9e92f384e812693d2898b073101e791c9683f54bd052840beaa7b9f",
+  "preserved_prior_gate_failure": true,
+  "approved_budget_policy_sha256": "6fe7446d84ebe741a2969b1e8b41544034c136838892d18e10daf3c8003fd5e0",
+  "repair_worker_archive_sha256": "c47a5692e86bf7ab16d0c63181096ea583091b372cf6585b473cd67aee96e907"
+}

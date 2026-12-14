@@ -1,0 +1,29 @@
+{
+  "status": "stopped_by_local_budget_admission",
+  "worker_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7",
+  "local_role_broker_HTTP_status": 402,
+  "actor_stop_evidence": [
+    {
+      "source_member": "output/real-job/actors/0019-executor/output/actor_result.json",
+      "source_member_sha256": "a95ec50ed2b3b75fde4052d7259b4367c7cf0538f7212e0f4c2cd0372fe147e3",
+      "role": "executor",
+      "status": "stopped",
+      "error_type": "TransportHardStop",
+      "local_role_broker_HTTP_status": 402
+    }
+  ],
+  "new_calls": 486,
+  "new_confirmed_tokens": 8744333,
+  "new_unsettled_or_unknown": 0,
+  "stage_2B2_cap": 13000000,
+  "stage_2B2_charged": 12385803,
+  "stage_2B2_unallocated_tokens": 614197,
+  "last_admitted_call_reserved_tokens": 660853,
+  "denied_call_exact_reservation_logged": false,
+  "swe_attempted": 9,
+  "swe_officially_graded": 8,
+  "swe_official_passes": 4,
+  "swe_full_10_score": null,
+  "imo_executed": 10,
+  "imo_official_score_emitted": false
+}

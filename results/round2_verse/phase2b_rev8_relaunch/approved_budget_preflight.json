@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "name": "approved_config_and_five_frozen_SHA",
+      "passed": true
+    },
+    {
+      "name": "new_copy_policy_migration_preserves_all1235_rows_and300K",
+      "passed": true,
+      "migration": {
+        "migration_applied": true,
+        "scope": "new verified worker ledger copy only",
+        "approval_sha256": "6fe7446d84ebe741a2969b1e8b41544034c136838892d18e10daf3c8003fd5e0",
+        "original_ledger_member_sha256": "b25eb4a2e40726f606a988a5eef4807848ee8e1400dc8cdb3dc68a27691bf258",
+        "policy_before": {
+          "limit": 20000000,
+          "subcaps": {
+            "2B-0": 0,
+            "2B-1": 4000000,
+            "2B-2": 5000000,
+            "2B-3": 11000000
+          },
+          "simulation_only": false,
+          "optional_model_cap": 600000
+        },
+        "policy_after": {
+          "limit": 20000000,
+          "subcaps": {
+            "2B-0": 0,
+            "2B-1": 4000000,
+            "2B-2": 13000000,
+            "2B-3": 11000000
+          },
+          "simulation_only": false,
+          "optional_model_cap": 600000
+        },
+        "prior_calls": 1235,
+        "prior_confirmed_tokens": 5840709,
+        "permanent_unknown_reserved_tokens": 300000,
+        "all_event_row_byte_values_unchanged": true,
+        "before_event_rows_sha256": "c5acb0cb4596c9f0e3663695938dccb9d365da2d709e8caa2e543921c086453b",
+        "after_event_rows_sha256": "c5acb0cb4596c9f0e3663695938dccb9d365da2d709e8caa2e543921c086453b",
+        "stopped_flag_not_cleared": true,
+        "budget_reset": false,
+        "model_api_calls": 0
+      }
+    },
+    {
+      "name": "production_history_plus_bound_fuse_no_fake_event_created",
+      "passed": true
+    },
+    {
+      "name": "exact13M_stage_boundary_and_next_token_rejected",
+      "passed": true
+    },
+    {
+      "name": "shared20M_global_fuse_overrides_nominal28M_subcap_sum",
+      "passed": true
+    },
+    {
+      "name": "concurrent_reservations_atomic_7M_plus7M_cannot_exceed13M",
+      "passed": true
+    },
+    {
+      "name": "unknown_reservation_never_released_or_retried",
+      "passed": true
+    }
+  ],
+  "tests_passed": 7,
+  "global_limit": 20000000,
+  "subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 13000000,
+    "2B-3": 11000000
+  },
+  "production_prior_calls": 1235,
+  "production_new_calls": 0,
+  "permanent_unknown_reserved_tokens": 300000,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "synthetic_tests_use_separate_simulation_databases": true,
+  "approval_sha256": "6fe7446d84ebe741a2969b1e8b41544034c136838892d18e10daf3c8003fd5e0",
+  "config_sha256": "cd6fdd25196b55ef15ecf92adb09a1abf1ce0806811f1b80d2ba0cce34e4c717"
+}

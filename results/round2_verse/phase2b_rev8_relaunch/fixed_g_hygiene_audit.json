@@ -1,0 +1,376 @@
+{
+  "schema": "verse-fixed-g-hygiene/v1",
+  "source_commit": "d8ff0adab0cf82e13d7878f84ff84f823cb2f6c9",
+  "source_sha256": {
+    "verse/evolution/driver.py": "6472c052ef000e9f477b1f90ee9ca91548852f71cb6a5f1668779afd41d7107d",
+    "verse/evolution/meta_teacher.py": "07590bb9150bd9cea0af114013c337128d752892979203fc102a80cc16dc3004"
+  },
+  "review_kind": "explicit source and prompt-text review; not a claim of semantic proof by a regex",
+  "native_fixed_g_budget_only_return_not_used_to_hide_seed_guides": true,
+  "native_self_modification_sections_removed_for_fixed_g": true,
+  "read_only_guides_retained_verbatim": true,
+  "common_contract_sha256": "1dc5b030ea651218f0cec2362ede040fdc827999392cd9802405301c8fc3e3cc",
+  "generic_coach_sha256": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+  "line_review": [
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 1,
+      "text": "You are the harness engineer for a frozen coding agent (the \"executor\"). The",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 2,
+      "text": "executor failed a number of software tasks under its current harness. Your job this round:",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 3,
+      "text": "diagnose WHY it fails and improve the harness so it succeeds more.",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 4,
+      "text": "",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 5,
+      "text": "## The harness you may edit (submit via submit_proposal)",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 6,
+      "text": "Its current files are under workspace/ in the run directory. Components:",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 7,
+      "text": "  system_prompt.md | workflow.md | tool_notes/*.md | skills/*.md | middleware/*.md |",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 8,
+      "text": "  subagents/*.md | memory.md{code_component}",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 9,
+      "text": "Your edits must be GENERAL: task ids rotate; memorized answers will not transfer. Every",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 10,
+      "text": "round's edit is applied and measured on held-back validation tasks; the best round wins.",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 11,
+      "text": "Branching: submit_proposal accepts base_round=N — your edits then apply on round N's state",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 12,
+      "text": "instead of the current head (0 = original harness). Only kept rounds (or 0) are valid bases.",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 13,
+      "text": "{code_section}",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 14,
+      "text": "## Your notes from previous rounds",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 15,
+      "text": "{notes}",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 16,
+      "text": "",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 17,
+      "text": "## Your previous proposals and outcomes",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 18,
+      "text": "{history}",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 19,
+      "text": "",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 20,
+      "text": "## Evidence",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_TASK_BRIEF_SELF",
+      "line": 21,
+      "text": "{evidence}",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 1,
+      "text": "",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 2,
+      "text": "## The executable layer (harness_code/hooks.py)",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 3,
+      "text": "Besides the markdown components you may write executable Python that runs inside the",
+      "classification": "history_or_evidence_or_read_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 4,
+      "text": "executor's agent loop. Submit it as a normal edit with path `harness_code/hooks.py`.",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 5,
+      "text": "Reference: executor_source/ in the run dir contains the actual loop it mounts into",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 6,
+      "text": "(executor.py) and the hook runtime contract (hooks_runtime.py).",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "_CODE_SECTION_SELF",
+      "line": 7,
+      "text": "{hooks_api}",
+      "classification": "executor_interface_or_edit_contract",
+      "fixed_g_disposition": "not injected; the shared neutral contract supplies the interface"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 670,
+      "fragment_line": 1,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 670,
+      "fragment_line": 2,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 670,
+      "fragment_line": 3,
+      "text": "## Your self-authored teaching equipment (teacher_ws/)",
+      "classification": "self_edit_inducement",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 669,
+      "fragment_line": 1,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 669,
+      "fragment_line": 2,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 681,
+      "fragment_line": 1,
+      "text": "(empty — you have not written any equipment yet; the meta-episode at this round's end is where you do)",
+      "classification": "self_edit_inducement",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 684,
+      "fragment_line": 1,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 684,
+      "fragment_line": 2,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 671,
+      "fragment_line": 1,
+      "text": "prompt.md",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 677,
+      "fragment_line": 1,
+      "text": "notes.md",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 679,
+      "fragment_line": 1,
+      "text": "### Your notes",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 658,
+      "fragment_line": 1,
+      "text": "### execution budget this round: ",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 659,
+      "fragment_line": 1,
+      "text": " runs — ONE shared pool across probe calls (each fix_probe target / ablate / substitute / replay costs one) and run_episode calls",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 662,
+      "fragment_line": 1,
+      "text": ", including your meta-episode",
+      "classification": "self_edit_inducement",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 664,
+      "fragment_line": 1,
+      "text": "### run_episode budget this round: ",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 665,
+      "fragment_line": 1,
+      "text": " runs",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 666,
+      "fragment_line": 1,
+      "text": " (shared with your meta-episode — spend deliberately)",
+      "classification": "self_edit_inducement",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 676,
+      "fragment_line": 1,
+      "text": "### Skill: ",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    },
+    {
+      "component": "meta_teacher._equipment_prompt.literal",
+      "source_line": 676,
+      "fragment_line": 1,
+      "text": "",
+      "classification": "existing_guide_or_budget_text",
+      "fixed_g_disposition": "entire native meta section omitted; exact approved guides injected separately as read-only"
+    }
+  ],
+  "runtime_assembly_tests": {
+    "status": "passed",
+    "scope": "actual prompt assembly and generic vocabulary unit contracts in offline rootless CPU image; complete Phase2B gate still failed",
+    "test_names": [
+      "test_three_arms_share_exact_common_contract_and_five_probe_tools",
+      "test_generic_guide_positive_and_negative_vocabulary"
+    ],
+    "verified_worker_archive_sha256": "cb2ac3b25c329e15b0da597c9ff4e432882965a54fd2e7faf5a31a30383f9d1f",
+    "initial_source_review_record_sha256": "d863417690c7d25b06d7608762916b68d97c9e00541aed541f68e04707f56b86"
+  },
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

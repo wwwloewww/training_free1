@@ -1,0 +1,42 @@
+{
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-2",
+    "reason": "Role stopped; preserve private actor result",
+    "failed_criteria": [
+      "both_offline_graders_normal",
+      "no_systemic_runtime_or_codec_fault",
+      "SWE_real_failure_headroom",
+      "SWE_no_infrastructure_collapse",
+      "both_domains_nonzero_unsaturated_and_valid_labels"
+    ],
+    "no_rerun_or_prompt_change": true,
+    "created_unix": 1797239629.281116
+  },
+  "tasks": [
+    {
+      "stage": "2B-0",
+      "task_id": "01a2735b350cae94610834144937b582",
+      "platform_status": "SUCCESS",
+      "worker_exit_code": 0,
+      "verified_worker_archive_sha256": "362704073b261319a62d67f42136b84290f6c655a6709d255ea51a959458d15e"
+    },
+    {
+      "stage": "2B-2",
+      "task_id": "01a27372a4d0dc92f55d1bb6407d9a0b",
+      "platform_status": "FAILED",
+      "worker_exit_code": 1,
+      "verified_worker_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7"
+    }
+  ],
+  "evidence": {
+    "task_id": "01a27372a4d0dc92f55d1bb6407d9a0b",
+    "platform_status": "FAILED",
+    "worker_exit_code": 1,
+    "worker_error_type": "RuntimeError",
+    "worker_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7",
+    "worker_archive_object_suffix": "round2_verse/phase2b_rev8_relaunch/verse-phase2b-rev8-relaunch-calibration-20261214-v1/results.tar.gz",
+    "verified_diagnostics": [],
+    "new_unsettled_or_violated_requests": []
+  }
+}

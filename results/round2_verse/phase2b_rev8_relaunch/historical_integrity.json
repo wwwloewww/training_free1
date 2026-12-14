@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "historical_Git_files_verified": 1383,
+  "all_old_metadata_rows_verified": 13234,
+  "historical_884_anchor_verified": true,
+  "full_cli_checks": 19,
+  "full_member_verification_checks": 16,
+  "fixed_samples": 3,
+  "archive_receipts_sha256": "8e3dab001bcdfcb751258795900cf1cd842258f6c99ea75aefb89c6f9b9d3568",
+  "old_metadata_sha256": "3440f1b0ddcbfdad86f54ea8cec1930164b4858d866b41af5a24d232d334cc78",
+  "model_calls": 0
+}

@@ -1,0 +1,94 @@
+{
+  "status": "incomplete_measurement",
+  "measured_costs": {
+    "2B-2": {
+      "total": {
+        "calls": 486,
+        "confirmed_tokens": 8744333,
+        "charged_tokens": 8744333,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 8564804,
+        "cached_tokens_reported": 7842112,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.9156207194000002
+      },
+      "by_domain": {
+        "swe": {
+          "calls": 476,
+          "confirmed_tokens": 8620797,
+          "charged_tokens": 8620797,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 8529572,
+          "cached_tokens_reported": 7842112,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": 0.9194027554958208,
+          "attempted_episodes": 9,
+          "completed_episodes": 8,
+          "mean_tokens_per_attempt": 957866.3333333334,
+          "mean_attempt_wall_seconds": 619.1246621823973
+        },
+        "imo_grading": {
+          "calls": 10,
+          "confirmed_tokens": 123536,
+          "charged_tokens": 123536,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 35232,
+          "cached_tokens_reported": 0,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": 0.0,
+          "attempted_episodes": 10,
+          "completed_episodes": 10,
+          "mean_tokens_per_attempt": 12353.6,
+          "mean_attempt_wall_seconds": 176.79622817132622
+        }
+      },
+      "by_role": {
+        "executor": {
+          "calls": 486,
+          "confirmed_tokens": 8744333,
+          "charged_tokens": 8744333,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 8564804,
+          "cached_tokens_reported": 7842112,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": 0.9156207194000002
+        },
+        "optimizer": {
+          "calls": 0,
+          "confirmed_tokens": 0,
+          "charged_tokens": 0,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 0,
+          "cached_tokens_reported": 0,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": null
+        },
+        "outer_meta": {
+          "calls": 0,
+          "confirmed_tokens": 0,
+          "charged_tokens": 0,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 0,
+          "cached_tokens_reported": 0,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": null
+        }
+      },
+      "worker_wall_seconds": 5946.644317150116
+    }
+  },
+  "six_round_same_workload": null,
+  "matrix_cost_formula": "sum over arms, seeds, cells: baseline + 6 \u00d7 per-round role costs + final evaluations",
+  "full_matrix_estimate_tokens": null,
+  "full_matrix_missing_inputs": [
+    "frozen episode counts by arm and matrix cell",
+    "pinned cross-family model choices and shared rate allocations",
+    "multilingual compatibility and final splits"
+  ],
+  "observed_job_resources": {
+    "cpu": 12,
+    "gpu": 0,
+    "calibration_domain_workers": 2
+  },
+  "phase2c_launched": false
+}
