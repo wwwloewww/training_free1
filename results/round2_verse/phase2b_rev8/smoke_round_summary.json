@@ -1,0 +1,9 @@
+{
+  "status": "not_run",
+  "reason": "[Errno 2] No such file or directory: '/checkpoint/binary/train_package/output/real-job/actors/0014-executor/output/actor_result.json'",
+  "rounds": 0,
+  "candidates": 0,
+  "outer_update_attempts": 0,
+  "g1": null,
+  "empty_diff_is_unexecuted_delivery_placeholder": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "incomplete_failed_gate",
+  "planned_questions": 10,
+  "completed_questions": 3,
+  "agent_completed_questions": 3,
+  "attempted_questions": 4,
+  "partial_observations": {
+    "officially_graded_questions": 3,
+    "infrastructure_or_protocol_faults": 1,
+    "model_calls": 205,
+    "confirmed_tokens": 3493853,
+    "unknown_requests": 0,
+    "prompt_tokens_reported": 3445148,
+    "cached_tokens_reported": 3188224,
+    "cache_telemetry_missing_requests": 0,
+    "cache_hit_rate_if_complete": 0.9254243939592726,
+    "full_frozen10_score": null,
+    "successfully_graded_subset_passes": 2,
+    "successfully_graded_subset_failures": 1,
+    "subset_score_not_full_frozen10": 0.6666666666666666,
+    "fault_count_scope": "episode telemetry; primary container-start failure and secondary admission-stop described in calibration_failure_diagnostic.json"
+  },
+  "metrics": null,
+  "worker_archive_sha256": "d3b3ffd5ac37d2f59fd020c54d8fd7656aec532eaf4a8b449cb5df2b40b6c606",
+  "private_outputs_not_published": true
+}

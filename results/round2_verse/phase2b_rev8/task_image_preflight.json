@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "case_id": "3a000ea757b8c75c93c23f4a",
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "model_key_read": false,
+  "public_registry_access": false,
+  "context": "TwoDomainBackend + runtime_environment, same as2B2",
+  "network_policy": "only exact signed OSS GET; every task container network=none/pull=never",
+  "trusted_task_tmp": {
+    "path": "/checkpoint/binary/train_package/output/image-preflight-job/trusted-task-staging/tmp",
+    "exists": true,
+    "uid": 20001,
+    "gid": 20001,
+    "mode": "0o700",
+    "bytes": 4096,
+    "available_bytes": 102435995648,
+    "free_inodes": 220723393
+  },
+  "actual_lifecycle_operations": [
+    [
+      "load",
+      null
+    ],
+    [
+      "image",
+      "inspect"
+    ],
+    [
+      "rmi",
+      null
+    ],
+    [
+      "image",
+      "prune"
+    ]
+  ],
+  "image_id": "sha256:0aed834576011306ac86a265ec3aa6eebc7105cbb3af467fa82bd87c5e293783",
+  "source_receipt": {
+    "case_id": "3a000ea757b8c75c93c23f4a",
+    "source_sha256": "b92dcc178da8a08d6978614ac3de3b889eb842df234e16cd340d53ec99742803",
+    "bytes": 1274798080,
+    "registry_contacted": false,
+    "automatic_retries": 0,
+    "whole_source_SHA_verified": true,
+    "tar_stat_before_load": {
+      "path": "/checkpoint/binary/train_package/engine-runtime/podman-tmp/image-inputs/transient-image-3a000ea757b8c75c93c23f4a.tar",
+      "exists": true,
+      "uid": 20001,
+      "gid": 20001,
+      "mode": "0o600",
+      "bytes": 1274798080,
+      "available_bytes": 101161144320,
+      "free_inodes": 220723394
+    },
+    "TMPDIR": {
+      "path": "/checkpoint/binary/train_package/engine-runtime/podman-tmp",
+      "exists": true,
+      "uid": 20001,
+      "gid": 20001,
+      "mode": "0o700",
+      "bytes": 4096,
+      "available_bytes": 101161144320,
+      "free_inodes": 220723394
+    },
+    "image_id": "sha256:0aed834576011306ac86a265ec3aa6eebc7105cbb3af467fa82bd87c5e293783",
+    "original_prior_CLI_verified_object_reused": true,
+    "load_and_inspect_passed": true,
+    "archive_deleted_after_load": true,
+    "tar_exists_after_cleanup": false
+  },
+  "session_start_execute_true_close": true,
+  "temporary_tar_deleted": true,
+  "image_removed_and_pruned": true,
+  "rootless_verified": true,
+  "untrusted_role_UID_permissions_and_mounts_unchanged": true,
+  "wall_seconds": 105.49318385124207,
+  "independent_OSS_receipt_audit": {
+    "passed": true,
+    "image_operations_verified": 4,
+    "all_image_and_container_command_returncodes_zero": true,
+    "actual_task_container_network_none": true,
+    "engine_scratch_uid_gid_mode": "20001:20001 /0700",
+    "image_tar_uid_gid_mode": "20001:20001 /0600",
+    "source_SHA_matches_frozen_first_validation_case": true,
+    "tar_removed_after_lifecycle": true,
+    "worker_archive_sha256": "1e0e881847894927db1f0477b4b28b4f39a8c8a1f1a80f4325f12b1d5982a3e2",
+    "new_model_calls": 0
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "verse-phase2b-rev8-budget-projection/v1",
+  "status": "not_estimable_failed_mandatory_gate",
+  "measured_costs": {
+    "2B-2": {
+      "total": {
+        "calls": 215,
+        "confirmed_tokens": 3641470,
+        "charged_tokens": 3641470,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 3480714,
+        "cached_tokens_reported": 3188224,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.9159683903934652
+      },
+      "by_role": {
+        "executor": {
+          "calls": 215,
+          "confirmed_tokens": 3641470,
+          "charged_tokens": 3641470,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 3480714,
+          "cached_tokens_reported": 3188224,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": 0.9159683903934652
+        },
+        "optimizer": {
+          "calls": 0,
+          "confirmed_tokens": 0,
+          "charged_tokens": 0,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 0,
+          "cached_tokens_reported": 0,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": null
+        },
+        "outer_meta": {
+          "calls": 0,
+          "confirmed_tokens": 0,
+          "charged_tokens": 0,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 0,
+          "cached_tokens_reported": 0,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": null
+        }
+      },
+      "by_domain": {
+        "swe": {
+          "calls": 205,
+          "confirmed_tokens": 3493853,
+          "charged_tokens": 3493853,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 3445148,
+          "cached_tokens_reported": 3188224,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": 0.9254243939592726,
+          "attempted_episodes": 4,
+          "completed_without_error": 3,
+          "mean_tokens_per_attempt": 873463.25,
+          "mean_wall_seconds_per_attempt": 513.4575530029833
+        },
+        "imo_grading": {
+          "calls": 9,
+          "confirmed_tokens": 141157,
+          "charged_tokens": 141157,
+          "unknown_requests": 0,
+          "prompt_tokens_reported": 31384,
+          "cached_tokens_reported": 0,
+          "cache_telemetry_missing_requests": 0,
+          "cache_hit_rate_if_complete": 0.0,
+          "attempted_episodes": 10,
+          "completed_without_error": 9,
+          "mean_tokens_per_attempt": 14115.7,
+          "mean_wall_seconds_per_attempt": 203.76300865411758
+        }
+      },
+      "worker_wall_seconds": 2455.9127402305603,
+      "archive_sha256": "d3b3ffd5ac37d2f59fd020c54d8fd7656aec532eaf4a8b449cb5df2b40b6c606"
+    }
+  },
+  "conditional_micro_projections": null,
+  "full_six_round_and_3D_matrix_estimated_tokens": null,
+  "full_matrix_cells": [
+    {
+      "cell": "1_in_domain_new_split",
+      "estimated_tokens": null,
+      "estimated_wall_seconds": null,
+      "reason": "New unseen SWE population and per-arm evaluation/probe schedule are not frozen."
+    },
+    {
+      "cell": "2_cross_domain_imo",
+      "estimated_tokens": null,
+      "estimated_wall_seconds": null,
+      "reason": "Full-size train/validation counts and per-arm evolution/probe schedules are not frozen."
+    },
+    {
+      "cell": "near_domain_multilingual",
+      "estimated_tokens": null,
+      "estimated_wall_seconds": null,
+      "reason": "SWE217 compatibility and partitioning explicitly deferred; no image prefetch."
+    },
+    {
+      "cell": "3a_cross_executor",
+      "estimated_tokens": null,
+      "estimated_wall_seconds": null,
+      "reason": "Optional models remain fail_closed_pending_human_review; no admitted replacement executor."
+    },
+    {
+      "cell": "3b_cross_coach",
+      "estimated_tokens": null,
+      "estimated_wall_seconds": null,
+      "reason": "Optional models remain fail_closed_pending_human_review; no admitted replacement coach."
+    }
+  ],
+  "missing_parameters": [
+    "final train/validation/test population per cell",
+    "candidate and probe schedule per round/arm",
+    "formal cross-family model admission",
+    "shared rate-limit allocation"
+  ],
+  "formula": "sum over cells,seeds,arms: baseline_cost + 6*(coach_role_cost + executor_episode_count*domain_episode_cost) + final_evaluation_cost",
+  "concurrency_recommendation": {
+    "CPU_per_worker": 12,
+    "GPU_per_worker": 0,
+    "calibration_domain_pipelines": 2,
+    "coach_min_dispatch_seconds": 1.0,
+    "full_matrix_parallel_workers": null,
+    "reason": "Future quota and rate-limit allocation require a fresh check; current in-flight bounds and caps remain binding."
+  },
+  "unmeasured_scores_or_costs_fabricated": false,
+  "phase2c_launched": false,
+  "stage1c_launched": false
+}

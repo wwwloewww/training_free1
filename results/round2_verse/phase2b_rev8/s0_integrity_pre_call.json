@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "S0_byte",
+      "stopped_before_provider_and_capability": true
+    },
+    {
+      "case": "S0_mode",
+      "stopped_before_provider_and_capability": true
+    },
+    {
+      "case": "g_byte",
+      "stopped_before_provider_and_capability": true
+    }
+  ],
+  "model_api_calls": 0,
+  "api_tokens": 0
+}
