@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "historical_Git_files_verified": 1460,
+  "all_old_metadata_rows_verified": 13242,
+  "full_cli_checks": 24,
+  "full_member_verification_checks": 21,
+  "fixed_samples": 3,
+  "archive_receipts_sha256": "ccea9d6a8e7b19f1fe730403ababc7dbddd6c7e71b061ea03c786ddc381b900c",
+  "baseline_commit": "7378b7bcd9779c5711b8f1e8181ff6ecf19a4e24",
+  "older_884_carried_from_verified_b45de92_anchor": true,
+  "rev9_archives_full_verified": 2,
+  "model_calls": 0,
+  "verified_new_worker_archives": [
+    "cdb947c755d436578e6d6ce24a24b6273281ec0d6929483c5edd4172ca85e888"
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "verse-phase2b/v1",
+  "phase2a_accepted": true,
+  "phase2a_commit": "a90efa653a8416812845e5d8b11dccb2eb0eb45b",
+  "spec_commit": "d8551e91946ae6cd19aa1c4d9bdb0e85c6bc3a2c",
+  "upstream_commit": "d8ff0adab0cf82e13d7878f84ff84f823cb2f6c9",
+  "stage1c_authorized": false,
+  "verse_phase2b_smoke_authorized": true,
+  "verse_full_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false,
+  "hard_token_budget_phase2b": 20000000,
+  "substage_token_caps": {
+    "2B-0": 0,
+    "2B-1": 2500000,
+    "2B-2": 5500000,
+    "2B-3": 12000000
+  },
+  "native_driver_direct_execution_allowed": false,
+  "chroot_enabled": false,
+  "sdk_retries": 0,
+  "stop_after_phase2b_push": true,
+  "cpu": 12,
+  "memory_MB": 24576,
+  "gpu": 0,
+  "weights": [],
+  "role_message_caps_including_system": {
+    "executor": 220,
+    "optimizer": 140,
+    "outer_meta": 80
+  },
+  "role_max_turns": {
+    "executor": 100,
+    "optimizer": 60,
+    "outer_meta": 30
+  },
+  "max_output_tokens": 32768,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "sample_seed": 42,
+  "micro_rounds": 1,
+  "micro_candidates": 1,
+  "outer_updates": 1,
+  "micro_training_tasks": 3,
+  "micro_validation_tasks": 3,
+  "micro_fix_probe_max": 3,
+  "outer_meta_bash_cap": 30,
+  "solver_max_calls_per_imo_question": 8,
+  "probe_capabilities": [
+    "validation_aggregate",
+    "training_replay",
+    "training_ablate",
+    "training_substitute",
+    "training_fix_probe"
+  ],
+  "allowed_imo_roles": [
+    "imo_swap_train",
+    "imo_swap_validation"
+  ],
+  "training_fallback": "Only if the first three tasks all pass: follow the preregistered permutation until at least two S0 failures are collected; retain the full selection log.",
+  "TB16_status": "appendix_small_sample_diagnostics_only_excluded_from_main_swap_matrix",
+  "extended_SWE_scope": "trusted zero-model technical compatibility only; no test task or exclusion identity in public outputs or role mounts",
+  "cross_family_formal_evolution_status": "fail_closed_pending_human_review_of_probes_and_request_bounds",
+  "shared_phase2b_template": {
+    "hard_token_budget_total": 20000000,
+    "substage_token_caps": {
+      "2B-0": 0,
+      "2B-1": 2500000,
+      "2B-2": 5500000,
+      "2B-3": 12000000
+    },
+    "rounds": 1,
+    "candidates_per_round": 1,
+    "sample_seed": 42,
+    "executor_max_turns": 100,
+    "optimizer_max_turns": 60,
+    "outer_meta_max_turns": 30,
+    "outer_meta_bash_cap": 30,
+    "message_caps_including_system": {
+      "executor": 220,
+      "optimizer": 140,
+      "outer_meta": 80
+    },
+    "max_output_tokens": 32768,
+    "temperature": 0,
+    "thinking_enabled": true,
+    "sdk_retries": 0,
+    "probe_capabilities": [
+      "validation_aggregate",
+      "training_replay",
+      "training_ablate",
+      "training_substitute",
+      "training_fix_probe"
+    ],
+    "fix_probe_max": 3,
+    "history": "identical scalars and lineage; deterministic up to five training failures; no validation item information",
+    "target_reset": "fresh byte-and-mode S0 clone before every target or candidate evaluation",
+    "no_dummy_calls_or_unused_budget_spending": true
+  },
+  "arms": {
+    "I0_aware_verse": {
+      "self_edit": true,
+      "seed_wisdom": false,
+      "meta_teacher_section_present": false,
+      "task_brief": "shared_neutral_contract",
+      "code_section": "declared_executor_interface_only",
+      "shared_template": {
+        "hard_token_budget_total": 20000000,
+        "substage_token_caps": {
+          "2B-0": 0,
+          "2B-1": 2500000,
+          "2B-2": 5500000,
+          "2B-3": 12000000
+        },
+        "rounds": 1,
+        "candidates_per_round": 1,
+        "sample_seed": 42,
+        "executor_max_turns": 100,
+        "optimizer_max_turns": 60,
+        "outer_meta_max_turns": 30,
+        "outer_meta_bash_cap": 30,
+        "message_caps_including_system": {
+          "executor": 220,
+          "optimizer": 140,
+          "outer_meta": 80
+        },
+        "max_output_tokens": 32768,
+        "temperature": 0,
+        "thinking_enabled": true,
+        "sdk_retries": 0,
+        "probe_capabilities": [
+          "validation_aggregate",
+          "training_replay",
+          "training_ablate",
+          "training_substitute",
+          "training_fix_probe"
+        ],
+        "fix_probe_max": 3,
+        "history": "identical scalars and lineage; deterministic up to five training failures; no validation item information",
+        "target_reset": "fresh byte-and-mode S0 clone before every target or candidate evaluation",
+        "no_dummy_calls_or_unused_budget_spending": true
+      },
+      "common_contract_sha256": "1dc5b030ea651218f0cec2362ede040fdc827999392cd9802405301c8fc3e3cc",
+      "guide_read_only": false
+    },
+    "I_textbook_verse_seed": {
+      "self_edit": false,
+      "seed_wisdom": true,
+      "meta_teacher_section_present": false,
+      "task_brief": "shared_neutral_contract",
+      "code_section": "declared_executor_interface_only",
+      "shared_template": {
+        "hard_token_budget_total": 20000000,
+        "substage_token_caps": {
+          "2B-0": 0,
+          "2B-1": 2500000,
+          "2B-2": 5500000,
+          "2B-3": 12000000
+        },
+        "rounds": 1,
+        "candidates_per_round": 1,
+        "sample_seed": 42,
+        "executor_max_turns": 100,
+        "optimizer_max_turns": 60,
+        "outer_meta_max_turns": 30,
+        "outer_meta_bash_cap": 30,
+        "message_caps_including_system": {
+          "executor": 220,
+          "optimizer": 140,
+          "outer_meta": 80
+        },
+        "max_output_tokens": 32768,
+        "temperature": 0,
+        "thinking_enabled": true,
+        "sdk_retries": 0,
+        "probe_capabilities": [
+          "validation_aggregate",
+          "training_replay",
+          "training_ablate",
+          "training_substitute",
+          "training_fix_probe"
+        ],
+        "fix_probe_max": 3,
+        "history": "identical scalars and lineage; deterministic up to five training failures; no validation item information",
+        "target_reset": "fresh byte-and-mode S0 clone before every target or candidate evaluation",
+        "no_dummy_calls_or_unused_budget_spending": true
+      },
+      "common_contract_sha256": "1dc5b030ea651218f0cec2362ede040fdc827999392cd9802405301c8fc3e3cc",
+      "guide_read_only": true
+    },
+    "I_textbook_generic": {
+      "self_edit": false,
+      "seed_wisdom": false,
+      "meta_teacher_section_present": false,
+      "task_brief": "shared_neutral_contract",
+      "code_section": "declared_executor_interface_only",
+      "shared_template": {
+        "hard_token_budget_total": 20000000,
+        "substage_token_caps": {
+          "2B-0": 0,
+          "2B-1": 2500000,
+          "2B-2": 5500000,
+          "2B-3": 12000000
+        },
+        "rounds": 1,
+        "candidates_per_round": 1,
+        "sample_seed": 42,
+        "executor_max_turns": 100,
+        "optimizer_max_turns": 60,
+        "outer_meta_max_turns": 30,
+        "outer_meta_bash_cap": 30,
+        "message_caps_including_system": {
+          "executor": 220,
+          "optimizer": 140,
+          "outer_meta": 80
+        },
+        "max_output_tokens": 32768,
+        "temperature": 0,
+        "thinking_enabled": true,
+        "sdk_retries": 0,
+        "probe_capabilities": [
+          "validation_aggregate",
+          "training_replay",
+          "training_ablate",
+          "training_substitute",
+          "training_fix_probe"
+        ],
+        "fix_probe_max": 3,
+        "history": "identical scalars and lineage; deterministic up to five training failures; no validation item information",
+        "target_reset": "fresh byte-and-mode S0 clone before every target or candidate evaluation",
+        "no_dummy_calls_or_unused_budget_spending": true
+      },
+      "common_contract_sha256": "1dc5b030ea651218f0cec2362ede040fdc827999392cd9802405301c8fc3e3cc",
+      "guide_read_only": true
+    }
+  },
+  "initial_prompt_assembly": {
+    "implementation": "experiments/round2_verse/phase2b/prompts.py",
+    "common_contract_sha256": "1dc5b030ea651218f0cec2362ede040fdc827999392cd9802405301c8fc3e3cc",
+    "generic_coach_sha256": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+    "seed_wisdom": {
+      "prompt.md": "d7a69cca821b5734dd4b4cb0a599cfe12f8cc6fcaf81107e655c7b554f19d08e",
+      "search.md": "66e07d2dfc8390f2d27b0af6591541efee1dfb0a4cc459d83a98156e0ed3cdb0"
+    }
+  },
+  "phase2a_source_and_result_files_modified": false
+}

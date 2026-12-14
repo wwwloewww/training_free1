@@ -1,0 +1,15 @@
+{
+  "status": "verified_terminal",
+  "tasks": [
+    {
+      "stage": "2B-0",
+      "task_id": "01a274b2c1d16dfda2d9572943248e04",
+      "platform_status": "FAILED",
+      "worker_exit_code": 1,
+      "verified_worker_archive_sha256": "cdb947c755d436578e6d6ce24a24b6273281ec0d6929483c5edd4172ca85e888"
+    }
+  ],
+  "temporary_credential_objects_remaining": 0,
+  "stage1c_launched": false,
+  "phase2c_launched": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "removed": [
+    {
+      "file": "verse-rev10-zero-v1/verified_metadata/imo_rev9_autopsy.json",
+      "bytes": 1919,
+      "sha256": "3000b1dcc919cf4a2f2f196ed9a71d812b34017cdbd62f460a35337000db29ac"
+    },
+    {
+      "file": "verse-rev10-zero-v1/verified_metadata/rev10-offline-autopsy-and-budget.log",
+      "bytes": 1341,
+      "sha256": "32a63bc5b5ca272b5b857a3fdbc0c5a2cd922a8fee4389afb233654742f9b7b7"
+    },
+    {
+      "file": "verse-rev10-zero-v1/verified_metadata/s0_calibration_swe.private.json",
+      "bytes": 311,
+      "sha256": "f62de8120b61d11837406fd6120df396edcbbad8580bf443461ed827d83738d5"
+    },
+    {
+      "file": "verse-rev10-zero-v1/verified_metadata/worker_summary.json",
+      "bytes": 579,
+      "sha256": "1cf936fc861a9eae05067aec9c99e272ccf238c9a30898e931205a6d74a81abe"
+    }
+  ],
+  "formal_gate_cleanup": {},
+  "verified_intermediate_copies_removed": 4,
+  "raw_archive_local_copies": 0
+}

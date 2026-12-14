@@ -1,0 +1,21 @@
+{
+  "model_API_key_read": false,
+  "substage_status": {
+    "2B-0": "failed",
+    "2B-1": "not_admitted",
+    "2B-2": "not_admitted",
+    "2B-3": "not_admitted"
+  },
+  "status": "failed",
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-0",
+    "reason": "Rev10 budget preflight closed the SQLite connection before its context manager exited",
+    "no_automatic_rerun": true,
+    "worker_archive_sha256": "cdb947c755d436578e6d6ce24a24b6273281ec0d6929483c5edd4172ca85e888",
+    "checked_unix": 1797254594.9826891
+  },
+  "new_model_calls": 0,
+  "new_confirmed_tokens": 0,
+  "stop_after_main_push": true
+}

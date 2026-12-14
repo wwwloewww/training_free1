@@ -1,0 +1,18 @@
+{
+  "stage": "2B-0",
+  "operation": "rev10-offline-autopsy-and-budget",
+  "root_cause": "Rev10 budget preflight closed the SQLite connection before its context manager exited",
+  "verified_log_member": "output/rev10-offline-autopsy-and-budget.log",
+  "verified_log_sha256": "32a63bc5b5ca272b5b857a3fdbc0c5a2cd922a8fee4389afb233654742f9b7b7",
+  "worker_archive_sha256": "cdb947c755d436578e6d6ce24a24b6273281ec0d6929483c5edd4172ca85e888",
+  "platform_status": "FAILED",
+  "autopsy_completed": true,
+  "budget_preflight_certified": false,
+  "new_150_test_run_reached": false,
+  "local_fix_applied": "contextlib.closing owns the connection lifetime; explicit SQL COMMIT and ROLLBACK retained",
+  "corrected_source_nebula_verified": false,
+  "automatic_rerun": false,
+  "model_api_key_read": false,
+  "new_model_calls": 0,
+  "new_tokens": 0
+}
