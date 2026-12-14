@@ -1,0 +1,15 @@
+{
+  "swe_frozen_total": 10,
+  "swe_officially_graded": 8,
+  "swe_official_passes": 4,
+  "bounded_full10_range": [
+    0.4,
+    0.6
+  ],
+  "human_headroom_waiver": true,
+  "swe_full10_score": null,
+  "new_calls": 0,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "source_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7"
+}

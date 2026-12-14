@@ -1,0 +1,13 @@
+{
+  "n": 10,
+  "exact_label_accuracy": 0.1,
+  "valid_label_rate": 0.1,
+  "normalized_MAE": 0.9,
+  "offline_grader": true,
+  "grader_llm_calls": 0,
+  "passed": false,
+  "source_archive_sha256": "ed180a13f6f5e68f8b92d196a0291022f20f75785cb969f8b2f0ec4ceb195ff7",
+  "original_frozen_outputs_only": true,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

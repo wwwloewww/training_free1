@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "tests": {
+    "historical_1721_rows_and_unknown_reserve_preserved": true,
+    "frozen_budget_methods_reused": true,
+    "exact_50M_global_boundary": true,
+    "exact_35M_micro_boundary": true,
+    "concurrent_atomic_reserve": true,
+    "bounded_probe_admission_and_no_validation_targets": true
+  },
+  "tests_passed": 6,
+  "migration": {
+    "prior_calls": 1721,
+    "prior_confirmed_tokens": 14585042,
+    "historical_reserved_tokens": 300000,
+    "prior_ledger_member_sha256": "79b838d9af645685d8f2b92536f180b39fefe92ddcad7f607efe99d71fd977f0",
+    "before_rows_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd",
+    "after_rows_sha256": "ba7a348b305708588a1d17bbab98afdcd104bcd87fbb0a711814a95fc6643edd",
+    "historical_rows_byte_exact": true,
+    "policy_before": {
+      "limit": 20000000,
+      "optional_model_cap": 600000,
+      "simulation_only": false,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 13000000,
+        "2B-3": 11000000
+      }
+    },
+    "policy_after": {
+      "limit": 50000000,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 13000000,
+        "2B-3": 35000000
+      },
+      "simulation_only": false,
+      "optional_model_cap": 600000
+    },
+    "approval_sha256": "6e61e724d76d9415ff7601fd23e4882eef82706334ecf3b63c7c1cd369bacc28",
+    "stopped_flag_unchanged": true,
+    "historical_database_modified": false
+  },
+  "global_limit": 50000000,
+  "subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 13000000,
+    "2B-3": 35000000
+  },
+  "probe_caps": {
+    "validation_aggregate": 2,
+    "training_replay": 1,
+    "training_fix_probe": 3,
+    "training_ablate": 1,
+    "training_substitute": 1
+  },
+  "production_new_calls": 0,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

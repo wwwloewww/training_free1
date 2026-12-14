@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-2",
+    "reason": "Frozen IMO valid-label rate below 100%",
+    "observed_valid_label_rate": 0.1,
+    "required_valid_label_rate": 1.0,
+    "observed_accuracy": 0.1,
+    "normalized_MAE": 0.9,
+    "worker_archive_sha256": "6fba05d16421b26bc82a96805fd43f3c478fbaf609edf3e99c8ad21b942bdfb7",
+    "new_calls": 0,
+    "new_confirmed_tokens": 0,
+    "checked_unix": 1797251100.1639092
+  },
+  "substage_status": {
+    "2B-0": "passed",
+    "2B-1": "passed",
+    "2B-2": "failed",
+    "2B-3": "not_run_failed_prior_gate"
+  },
+  "platform_official_status_of_combined_zero_worker": "FAILED",
+  "stage2b3_admission_issued": false,
+  "model_API_key_read": false,
+  "new_model_calls": 0
+}

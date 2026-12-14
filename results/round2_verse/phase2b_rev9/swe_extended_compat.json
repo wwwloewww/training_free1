@@ -1,0 +1,13 @@
+{
+  "status": "deferred_by_explicit_human_authorization",
+  "pool_size": 217,
+  "compatibility_evaluations_executed": 0,
+  "language_compatibility_counts": null,
+  "image_prefetch_started": false,
+  "deferred_until": "Phase2C-0",
+  "TB16": "appendix_only",
+  "TB_qualified": 16,
+  "TB_train": 13,
+  "TB_validation": 3,
+  "sealed_or_expanded_tasks_exposed_to_models": 0
+}

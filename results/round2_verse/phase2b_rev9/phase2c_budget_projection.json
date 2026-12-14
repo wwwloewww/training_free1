@@ -1,0 +1,109 @@
+{
+  "status": "micro_not_measured_or_incomplete",
+  "observed_calibration": {
+    "total": {
+      "calls": 486,
+      "confirmed_tokens": 8744333,
+      "charged_tokens": 8744333,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 8564804,
+      "cached_tokens_reported": 7842112,
+      "cache_telemetry_missing_requests": 0,
+      "cache_hit_rate_if_complete": 0.9156207194000002
+    },
+    "by_domain": {
+      "swe": {
+        "calls": 476,
+        "confirmed_tokens": 8620797,
+        "charged_tokens": 8620797,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 8529572,
+        "cached_tokens_reported": 7842112,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.9194027554958208,
+        "attempted_episodes": 9,
+        "completed_episodes": 8,
+        "mean_tokens_per_attempt": 957866.3333333334,
+        "mean_attempt_wall_seconds": 619.1246621823973
+      },
+      "imo_grading": {
+        "calls": 10,
+        "confirmed_tokens": 123536,
+        "charged_tokens": 123536,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 35232,
+        "cached_tokens_reported": 0,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.0,
+        "attempted_episodes": 10,
+        "completed_episodes": 10,
+        "mean_tokens_per_attempt": 12353.6,
+        "mean_attempt_wall_seconds": 176.79622817132622
+      }
+    },
+    "by_role": {
+      "executor": {
+        "calls": 486,
+        "confirmed_tokens": 8744333,
+        "charged_tokens": 8744333,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 8564804,
+        "cached_tokens_reported": 7842112,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.9156207194000002
+      },
+      "optimizer": {
+        "calls": 0,
+        "confirmed_tokens": 0,
+        "charged_tokens": 0,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 0,
+        "cached_tokens_reported": 0,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": null
+      },
+      "outer_meta": {
+        "calls": 0,
+        "confirmed_tokens": 0,
+        "charged_tokens": 0,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 0,
+        "cached_tokens_reported": 0,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": null
+      }
+    },
+    "worker_wall_seconds": 5946.644317150116
+  },
+  "calibration_aggregate_sha256": "68127a521d7ecce798edb63b45f5058eb72b2fa83245f8794a72bf6ffbaf8ce8",
+  "calibration_swe_scope": "8 graded; 9 incurred cost",
+  "calibration_imo_scope": "10 executed; zero-token grading in Rev9",
+  "phase2c_launched": false,
+  "rounds": 6,
+  "seeds": 3,
+  "observed_micro": null,
+  "conditional_projection": null,
+  "three_dimension_matrix": {
+    "dimensions": {
+      "new_split": [
+        "SWE-Python"
+      ],
+      "domain": [
+        "IMO",
+        "multilingual SWE if later admitted"
+      ],
+      "cross_model": [
+        "executor substitution",
+        "coach substitution"
+      ]
+    },
+    "tokens_formula": "sum over cells, arms and seeds of baseline_tokens + 6*(executor_episodes*mean_executor_episode_tokens + optimizer_calls*mean_optimizer_call_tokens + outer_calls*mean_outer_call_tokens) + final_eval_tokens",
+    "wall_formula": "sum of measured serial cell wall times, or critical path over independent workers under approved CPU and provider quotas; each cell uses baseline wall + 6*round_wall + final_eval wall",
+    "exact_full_matrix_total": null,
+    "unmeasured_inputs": [
+      "final frozen task counts by cell",
+      "alternate model costs",
+      "independent cell time under joint quotas"
+    ]
+  }
+}
