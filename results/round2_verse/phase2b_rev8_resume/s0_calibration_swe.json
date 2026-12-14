@@ -1,0 +1,9 @@
+{
+  "status": "not_run",
+  "reason": "phase2b_rev8_resume-fixture-cycle failed; preserve original private evidence, no rerun",
+  "planned_questions": 10,
+  "completed_questions": 0,
+  "metrics": null,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

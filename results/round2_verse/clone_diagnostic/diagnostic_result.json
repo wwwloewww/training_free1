@@ -1,0 +1,70 @@
+{
+  "status": "root_cause_reproduced_and_intervention_verified",
+  "model_calls": 0,
+  "api_tokens": 0,
+  "model_credentials_read": false,
+  "original_Rev8_modified": false,
+  "original_failure": {
+    "name": "clone-diag-role-28",
+    "limit": 256,
+    "started_unix": 1797224383.8591988,
+    "returncode": 126,
+    "result_present": false,
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\nError: OCI runtime error: crun: clone: Resource temporarily unavailable\n",
+    "finished_unix": 1797224388.6002626
+  },
+  "same_crun_clone_EAGAIN_reproduced": true,
+  "counterfactual_512_before_reaping": {
+    "name": "clone-diag-role-29",
+    "limit": 512,
+    "started_unix": 1797224388.6341932,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        512,
+        512
+      ],
+      "started_unix": 1797224392.6897943,
+      "model_calls": 0,
+      "finished_unix": 1797224394.1902387
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224415.2360044
+  },
+  "original_synthetic_exec_commands": 208,
+  "original_engine_UID_tasks": 239,
+  "original_engine_UID_zombies": 237,
+  "after_reaping_engine_UID_zombies": 0,
+  "same_256_after_reaping": {
+    "name": "clone-diag-role-30",
+    "limit": 256,
+    "started_unix": 1797224416.2478583,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224420.1677437,
+      "model_calls": 0,
+      "finished_unix": 1797224421.668069
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224442.6974847
+  },
+  "fixed_synthetic_exec_commands": 416,
+  "fixed_final_engine_UID_zombies": 0,
+  "reaper_count": {
+    "reaped": 669
+  },
+  "same_engine_namespace_throughout": true,
+  "task_cleanup_returncode": 0
+}

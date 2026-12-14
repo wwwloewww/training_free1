@@ -1,0 +1,9 @@
+{
+  "status": "not_run",
+  "reason": "phase2b_rev8_resume-fixture-cycle failed; preserve original private evidence, no rerun",
+  "rounds": 0,
+  "candidates": 0,
+  "outer_update_attempts": 0,
+  "g1": null,
+  "empty_diff_is_unexecuted_delivery_placeholder": true
+}

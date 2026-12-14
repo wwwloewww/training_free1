@@ -1,0 +1,5 @@
+{
+  "status": "not_run",
+  "passed": false,
+  "reason": "Gate0 stopped before this check"
+}

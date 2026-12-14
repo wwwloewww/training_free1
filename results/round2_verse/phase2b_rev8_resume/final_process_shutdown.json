@@ -1,0 +1,51 @@
+{
+  "schema": "verse-phase2b-rev8-resume-process-shutdown/v1",
+  "status": "verified_stopped",
+  "tasks": [
+    {
+      "run_id": "verse-phase2b-rev8-resume-approved-budget-20261214-v1",
+      "task_id": "01a2731861d694672632033844a18287",
+      "official_status": "SUCCESS",
+      "official_checked_unix": 1797228449.542301,
+      "business_terminal": true,
+      "exit_code": 0,
+      "archive_sha256": "a8007fda8b937dcd35a8292bdba71a3cfb1e9c6a0bf41b22c5f550e50b986600",
+      "all_member_SHA_verified": true,
+      "postarchive_status_recovered_without_model_rerun": false
+    },
+    {
+      "run_id": "verse-phase2b-rev8-resume-zero-architecture-20261214-v1",
+      "task_id": "01a2730ad1c66b15921f548b410db0a1",
+      "official_status": "FAILED",
+      "official_checked_unix": 1797228451.6292071,
+      "business_terminal": true,
+      "exit_code": 1,
+      "archive_sha256": "9e011df2e65f42e3893c391ba184341040ae45d9ab20fddc168e3b15395f9255",
+      "all_member_SHA_verified": true,
+      "postarchive_status_recovered_without_model_rerun": false
+    },
+    {
+      "run_id": "verse-phase2b-rev8-resume-zero-architecture-20261214-v2",
+      "task_id": "01a273233a03b74f79402b9e4f498c00",
+      "official_status": "KILLED",
+      "official_checked_unix": 1797228453.702487,
+      "withdrawn_after_failed_gate": true,
+      "scientific_gate_claimed_passed": false,
+      "worker_archive": "not_observed_no_fabricated_archive",
+      "model_api_calls": 0
+    }
+  ],
+  "all_submitted_tasks_officially_terminal": true,
+  "all_own_local_experiment_or_watch_processes_exited": true,
+  "other_project_processes_killed": false,
+  "Stage2_or_Stage3_tasks_submitted": false,
+  "image_prefetch_processes_started": 0,
+  "local_model_requests_in_flight": 0,
+  "unknown_requests": 0,
+  "remaining_transient_encrypted_handoff_objects": 0,
+  "scientific_execution_stopped_at_authorized_boundary": false,
+  "boundary_oversight_corrected_by_withdrawing_v2": true,
+  "scientific_execution_stopped_after_failed_gate": true,
+  "remaining_actions": "storage verification, source checks and authorized main push only",
+  "checked_unix": 1797228453.751633
+}

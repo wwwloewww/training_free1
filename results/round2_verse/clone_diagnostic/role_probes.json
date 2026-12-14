@@ -1,0 +1,914 @@
+[
+  {
+    "name": "clone-diag-role-1",
+    "limit": 256,
+    "started_unix": 1797223665.5370727,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536113]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223673.1081102,
+      "model_calls": 0,
+      "finished_unix": 1797223674.6085737
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223696.3294473
+  },
+  {
+    "name": "clone-diag-role-2",
+    "limit": 256,
+    "started_unix": 1797223665.5419688,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536289]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223673.116359,
+      "model_calls": 0,
+      "finished_unix": 1797223674.6167428
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223696.3827004
+  },
+  {
+    "name": "clone-diag-role-3",
+    "limit": 256,
+    "started_unix": 1797223701.2047987,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536289]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223705.0909784,
+      "model_calls": 0,
+      "finished_unix": 1797223706.5913925
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223727.592584
+  },
+  {
+    "name": "clone-diag-role-4",
+    "limit": 256,
+    "started_unix": 1797223728.5580072,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536289]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223732.4179227,
+      "model_calls": 0,
+      "finished_unix": 1797223733.918249
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223754.892908
+  },
+  {
+    "name": "clone-diag-role-5",
+    "limit": 256,
+    "started_unix": 1797223755.8419902,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536289]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223759.7384627,
+      "model_calls": 0,
+      "finished_unix": 1797223761.2388163
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223782.2846484
+  },
+  {
+    "name": "clone-diag-role-6",
+    "limit": 256,
+    "started_unix": 1797223783.2422187,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536289]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223787.2175243,
+      "model_calls": 0,
+      "finished_unix": 1797223788.7178807
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223809.7328074
+  },
+  {
+    "name": "clone-diag-role-7",
+    "limit": 256,
+    "started_unix": 1797223810.6841757,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223814.6769311,
+      "model_calls": 0,
+      "finished_unix": 1797223816.1772857
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223837.0718803
+  },
+  {
+    "name": "clone-diag-role-8",
+    "limit": 256,
+    "started_unix": 1797223838.0457728,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223842.0762901,
+      "model_calls": 0,
+      "finished_unix": 1797223843.5766742
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223864.5842257
+  },
+  {
+    "name": "clone-diag-role-9",
+    "limit": 256,
+    "started_unix": 1797223865.4328744,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223869.3878536,
+      "model_calls": 0,
+      "finished_unix": 1797223870.888251
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223891.8660135
+  },
+  {
+    "name": "clone-diag-role-10",
+    "limit": 256,
+    "started_unix": 1797223892.727523,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223896.628692,
+      "model_calls": 0,
+      "finished_unix": 1797223898.1290827
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223919.108971
+  },
+  {
+    "name": "clone-diag-role-11",
+    "limit": 256,
+    "started_unix": 1797223920.0518124,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223923.9431517,
+      "model_calls": 0,
+      "finished_unix": 1797223925.4435918
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223946.4433603
+  },
+  {
+    "name": "clone-diag-role-12",
+    "limit": 256,
+    "started_unix": 1797223947.3994534,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536088]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223951.2369673,
+      "model_calls": 0,
+      "finished_unix": 1797223952.7373471
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797223973.7423587
+  },
+  {
+    "name": "clone-diag-role-13",
+    "limit": 256,
+    "started_unix": 1797223974.6888144,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797223978.5479488,
+      "model_calls": 0,
+      "finished_unix": 1797223980.0484161
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224001.0194752
+  },
+  {
+    "name": "clone-diag-role-14",
+    "limit": 256,
+    "started_unix": 1797224001.9152985,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224005.7355664,
+      "model_calls": 0,
+      "finished_unix": 1797224007.2359552
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224028.1998007
+  },
+  {
+    "name": "clone-diag-role-15",
+    "limit": 256,
+    "started_unix": 1797224029.0917256,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224032.859424,
+      "model_calls": 0,
+      "finished_unix": 1797224034.3597617
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224055.266288
+  },
+  {
+    "name": "clone-diag-role-16",
+    "limit": 256,
+    "started_unix": 1797224056.2199354,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224059.977474,
+      "model_calls": 0,
+      "finished_unix": 1797224061.4778206
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224082.3968325
+  },
+  {
+    "name": "clone-diag-role-17",
+    "limit": 256,
+    "started_unix": 1797224083.3625298,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224087.2870207,
+      "model_calls": 0,
+      "finished_unix": 1797224088.7874303
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224109.7573106
+  },
+  {
+    "name": "clone-diag-role-18",
+    "limit": 256,
+    "started_unix": 1797224110.7274184,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224114.5904064,
+      "model_calls": 0,
+      "finished_unix": 1797224116.0907621
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224137.063615
+  },
+  {
+    "name": "clone-diag-role-19",
+    "limit": 256,
+    "started_unix": 1797224138.0179083,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224141.8686354,
+      "model_calls": 0,
+      "finished_unix": 1797224143.3690076
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224164.3979564
+  },
+  {
+    "name": "clone-diag-role-20",
+    "limit": 256,
+    "started_unix": 1797224165.3491225,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224169.2698743,
+      "model_calls": 0,
+      "finished_unix": 1797224170.7702675
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224191.733863
+  },
+  {
+    "name": "clone-diag-role-21",
+    "limit": 256,
+    "started_unix": 1797224192.652896,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224196.4554741,
+      "model_calls": 0,
+      "finished_unix": 1797224197.9558382
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224218.885064
+  },
+  {
+    "name": "clone-diag-role-22",
+    "limit": 256,
+    "started_unix": 1797224219.8144958,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224223.6042178,
+      "model_calls": 0,
+      "finished_unix": 1797224225.1045725
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224246.0395303
+  },
+  {
+    "name": "clone-diag-role-23",
+    "limit": 256,
+    "started_unix": 1797224246.967454,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224250.7533274,
+      "model_calls": 0,
+      "finished_unix": 1797224252.2536876
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224273.2520623
+  },
+  {
+    "name": "clone-diag-role-24",
+    "limit": 256,
+    "started_unix": 1797224274.216389,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224278.0804334,
+      "model_calls": 0,
+      "finished_unix": 1797224279.580795
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224300.5553653
+  },
+  {
+    "name": "clone-diag-role-25",
+    "limit": 256,
+    "started_unix": 1797224301.5636065,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224305.5085423,
+      "model_calls": 0,
+      "finished_unix": 1797224307.0090075
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224327.9511995
+  },
+  {
+    "name": "clone-diag-role-26",
+    "limit": 256,
+    "started_unix": 1797224328.9521408,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224332.7734623,
+      "model_calls": 0,
+      "finished_unix": 1797224334.273822
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224355.2938027
+  },
+  {
+    "name": "clone-diag-role-27",
+    "limit": 256,
+    "started_unix": 1797224356.344861,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224360.3163295,
+      "model_calls": 0,
+      "finished_unix": 1797224361.816679
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224382.8442664
+  },
+  {
+    "name": "clone-diag-role-28",
+    "limit": 256,
+    "started_unix": 1797224383.8591988,
+    "returncode": 126,
+    "result_present": false,
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\nError: OCI runtime error: crun: clone: Resource temporarily unavailable\n",
+    "finished_unix": 1797224388.6002626
+  },
+  {
+    "name": "clone-diag-role-29",
+    "limit": 512,
+    "started_unix": 1797224388.6341932,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        512,
+        512
+      ],
+      "started_unix": 1797224392.6897943,
+      "model_calls": 0,
+      "finished_unix": 1797224394.1902387
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224415.2360044
+  },
+  {
+    "name": "clone-diag-role-30",
+    "limit": 256,
+    "started_unix": 1797224416.2478583,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224420.1677437,
+      "model_calls": 0,
+      "finished_unix": 1797224421.668069
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224442.6974847
+  },
+  {
+    "name": "clone-diag-role-31",
+    "limit": 256,
+    "started_unix": 1797224450.2317808,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224457.834139,
+      "model_calls": 0,
+      "finished_unix": 1797224459.3344347
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224481.185277
+  },
+  {
+    "name": "clone-diag-role-32",
+    "limit": 256,
+    "started_unix": 1797224450.2359421,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536365]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224457.836282,
+      "model_calls": 0,
+      "finished_unix": 1797224459.3366058
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224481.245264
+  },
+  {
+    "name": "clone-diag-role-33",
+    "limit": 256,
+    "started_unix": 1797224489.2689059,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224496.7785037,
+      "model_calls": 0,
+      "finished_unix": 1797224498.2832432
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224520.0683134
+  },
+  {
+    "name": "clone-diag-role-34",
+    "limit": 256,
+    "started_unix": 1797224489.273177,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536365]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224496.7824326,
+      "model_calls": 0,
+      "finished_unix": 1797224498.2828708
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224520.127773
+  },
+  {
+    "name": "clone-diag-role-35",
+    "limit": 256,
+    "started_unix": 1797224527.948283,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224535.5097468,
+      "model_calls": 0,
+      "finished_unix": 1797224537.010141
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224558.8064847
+  },
+  {
+    "name": "clone-diag-role-36",
+    "limit": 256,
+    "started_unix": 1797224527.9527264,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536365]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224535.5096586,
+      "model_calls": 0,
+      "finished_unix": 1797224537.0100641
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224558.8656332
+  },
+  {
+    "name": "clone-diag-role-37",
+    "limit": 256,
+    "started_unix": 1797224566.5767627,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224574.028614,
+      "model_calls": 0,
+      "finished_unix": 1797224575.529042
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224597.333848
+  },
+  {
+    "name": "clone-diag-role-38",
+    "limit": 256,
+    "started_unix": 1797224566.5806918,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536364]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224574.012419,
+      "model_calls": 0,
+      "finished_unix": 1797224575.512844
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224597.3961933
+  },
+  {
+    "name": "clone-diag-role-39",
+    "limit": 256,
+    "started_unix": 1797224605.5205488,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224613.1370273,
+      "model_calls": 0,
+      "finished_unix": 1797224614.63744
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224636.4086297
+  },
+  {
+    "name": "clone-diag-role-40",
+    "limit": 256,
+    "started_unix": 1797224605.524574,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536365]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224613.142585,
+      "model_calls": 0,
+      "finished_unix": 1797224614.6429183
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224636.4689593
+  },
+  {
+    "name": "clone-diag-role-41",
+    "limit": 256,
+    "started_unix": 1797224644.576271,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224652.0204048,
+      "model_calls": 0,
+      "finished_unix": 1797224653.5208974
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224675.329913
+  },
+  {
+    "name": "clone-diag-role-42",
+    "limit": 256,
+    "started_unix": 1797224644.5803578,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536365]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224652.0215971,
+      "model_calls": 0,
+      "finished_unix": 1797224653.5220006
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224675.3874447
+  },
+  {
+    "name": "clone-diag-role-43",
+    "limit": 256,
+    "started_unix": 1797224679.3434734,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224687.0626698,
+      "model_calls": 0,
+      "finished_unix": 1797224688.5630193
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224710.353899
+  },
+  {
+    "name": "clone-diag-role-44",
+    "limit": 256,
+    "started_unix": 1797224679.3477654,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536310]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224687.0590272,
+      "model_calls": 0,
+      "finished_unix": 1797224688.5594106
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224710.4221146
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "status": "failed",
+  "failed_gate": "2B-0",
+  "reason": "phase2b_rev8_resume-fixture-cycle failed; preserve original private evidence, no rerun",
+  "no_automatic_rerun": true,
+  "Gate1_entirely_carried": false,
+  "original_Rev7_platform_FAILED_and_recovery_human_accepted": true,
+  "worker_evidence": [
+    {
+      "stage": "2B-0",
+      "archive_sha256": "a8007fda8b937dcd35a8292bdba71a3cfb1e9c6a0bf41b22c5f550e50b986600",
+      "archive_bytes": 210202,
+      "members": 29,
+      "full_CLI_and_member_SHA_verified": true,
+      "scientific_exit_code": 0,
+      "error_type": null,
+      "error_message": null,
+      "image_operation_diagnostics": [],
+      "actor_stop_metadata": []
+    },
+    {
+      "stage": "2B-0",
+      "archive_sha256": "9e011df2e65f42e3893c391ba184341040ae45d9ab20fddc168e3b15395f9255",
+      "archive_bytes": 1117126,
+      "members": 372,
+      "full_CLI_and_member_SHA_verified": true,
+      "scientific_exit_code": 1,
+      "error_type": "RuntimeError",
+      "error_message": "phase2b_rev8_resume-fixture-cycle failed; preserve original private evidence, no rerun",
+      "image_operation_diagnostics": [],
+      "actor_stop_metadata": []
+    }
+  ]
+}

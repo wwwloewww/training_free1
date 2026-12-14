@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "objective": "Determine the container clone failure mechanism with causal reproduction",
+  "exact_old_crun_stderr_reproduced": true,
+  "nproc512_counterfactual_passed_before_reaping": true,
+  "same256_recovered_after_live_reaping": true,
+  "original_exec_commands": 208,
+  "fixed_exec_commands": 416,
+  "zombies_at_failure": 237,
+  "zombies_after_reaping_and_stress": 0,
+  "actual_overlapping_role_pairs": 8,
+  "model_calls": 0,
+  "api_tokens": 0,
+  "official_task_terminal": "SUCCESS",
+  "own_local_diagnostic_processes": 0,
+  "old_Git_files_byte_exact": 1211,
+  "old_OSS_metadata_rows_unchanged": 13223,
+  "both_new_archives_full_CLI_and_all_members_verified": true,
+  "local_raw_intermediates_removed": true,
+  "scientific_calibration_resumed": false,
+  "original_Rev8_fault_instant_telemetry_missing_explicitly_disclosed": true,
+  "checked_unix": 1797224902.7309
+}

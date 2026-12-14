@@ -1,0 +1,18 @@
+{
+  "status": "approved_policy_tests_passed_but_runtime_Gate0_failed",
+  "original_stage2_cap": 5000000,
+  "historical_stage2_tokens": 3641470,
+  "remaining_stage2_tokens": 1358530,
+  "global_cap": 20000000,
+  "historical_charged_tokens": 6140709,
+  "remaining_global_tokens": 13859291,
+  "new_Stage2_request_sent": false,
+  "budget_will_not_be_reset_or_raised_without_explicit_authorization": true,
+  "past_partial_results_will_not_be_spliced_into_a_claimed_fresh10plus10": true,
+  "observed_prior_new_calibration_tokens": 3635010,
+  "observed_prior_officially_graded_SWE_questions": 3,
+  "full_future_cost_not_guaranteed_from_partial_observations": true,
+  "approved_stage2_cap": 13000000,
+  "remaining_stage2_if_activated": 9358530,
+  "policy_activated_for_model_execution": false
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "AST_only": true,
+  "original_Rev8_role_runtime_exact": true,
+  "source_manifest_exact": true,
+  "no_model_or_benchmark_entrypoints_in_bundle": true,
+  "only_namespace_change": "dormant trusted SIGUSR1 activates reaping; no intervention during baseline",
+  "global_platform_limits_unchanged": true,
+  "new_scientific_stage_started": false,
+  "synthetic_commands_only": true,
+  "model_keys_read": false,
+  "prior_Git_files_pinned": 1211,
+  "prior_OSS_objects_pinned": 13223,
+  "checked_unix": 1797223140.069603
+}

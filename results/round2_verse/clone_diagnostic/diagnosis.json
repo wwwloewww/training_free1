@@ -1,0 +1,186 @@
+{
+  "status": "root_cause_reproduced_and_intervention_verified",
+  "task_id": "01a272d7d8cf28cb3f0a783f4a9e9f88",
+  "baseline_commit": "2a7260bc345b6767bff417b8e65f24f223eb0986",
+  "model_calls": 0,
+  "api_tokens": 0,
+  "model_credentials_read": false,
+  "primary_implementation_defect": "Private engine namespace PID1 used signal.pause without waitpid or SIGCHLD reaping; orphan conmon processes accumulated as zombies.",
+  "demonstrated_failure_mechanism": "Accumulated engine UID20001 tasks hit the effective process-count boundary during crun clone with original nproc=256; changing only diagnostic nproc to512 succeeds before reaping, and original256 succeeds after reaping in the same namespace.",
+  "original_Rev8_forensic_limit": "No fault-instant process/cgroup snapshot was retained by Rev8. This is a same-source/configuration synthetic causal reproduction, not recovered telemetry from the old task.",
+  "exact_reproduced_stderr": "Resource limits are not supported and ignored on cgroups V1 rootless systems\nError: OCI runtime error: crun: clone: Resource temporarily unavailable\n",
+  "original_probe_returncode": 126,
+  "original_synthetic_exec_commands": 208,
+  "fixed_synthetic_exec_commands": 416,
+  "snapshot_count_interpretation": "Snapshots are taken between probes, including one after the failed probe exits. They exclude transient Podman/crun threads during launch; the snapshot task count is not itself the256 hard boundary. The limit attribution uses the512 counterfactual and same256 recovery.",
+  "baseline": {
+    "engine_UID_tasks": 2,
+    "engine_UID_zombies": 1,
+    "visible_total_threads": 60,
+    "cgroup": [
+      {
+        "path": "/sys/fs/cgroup/pids",
+        "kind": "cgroup",
+        "values": {
+          "pids.current": "60",
+          "pids.max": "max",
+          "pids.events": "max 0"
+        }
+      },
+      {
+        "path": "/sys/fs/cgroup/memory",
+        "kind": "cgroup",
+        "values": {
+          "memory.usage_in_bytes": "4964986880",
+          "memory.limit_in_bytes": "33554432000",
+          "memory.failcnt": "0"
+        }
+      }
+    ]
+  },
+  "at_failure": {
+    "engine_UID_tasks": 239,
+    "engine_UID_zombies": 237,
+    "visible_total_threads": 276,
+    "cgroup": [
+      {
+        "path": "/sys/fs/cgroup/pids",
+        "kind": "cgroup",
+        "values": {
+          "pids.current": "276",
+          "pids.max": "max",
+          "pids.events": "max 0"
+        }
+      },
+      {
+        "path": "/sys/fs/cgroup/memory",
+        "kind": "cgroup",
+        "values": {
+          "memory.usage_in_bytes": "5167419392",
+          "memory.limit_in_bytes": "33554432000",
+          "memory.failcnt": "0"
+        }
+      }
+    ]
+  },
+  "after_live_reaping": {
+    "engine_UID_tasks": 2,
+    "engine_UID_zombies": 0,
+    "visible_total_threads": 39,
+    "cgroup": [
+      {
+        "path": "/sys/fs/cgroup/pids",
+        "kind": "cgroup",
+        "values": {
+          "pids.current": "39",
+          "pids.max": "max",
+          "pids.events": "max 0"
+        }
+      },
+      {
+        "path": "/sys/fs/cgroup/memory",
+        "kind": "cgroup",
+        "values": {
+          "memory.usage_in_bytes": "5167230976",
+          "memory.limit_in_bytes": "33554432000",
+          "memory.failcnt": "0"
+        }
+      }
+    ]
+  },
+  "fixed_final": {
+    "engine_UID_tasks": 2,
+    "engine_UID_zombies": 0,
+    "visible_total_threads": 39,
+    "cgroup": [
+      {
+        "path": "/sys/fs/cgroup/pids",
+        "kind": "cgroup",
+        "values": {
+          "pids.current": "39",
+          "pids.max": "max",
+          "pids.events": "max 0"
+        }
+      },
+      {
+        "path": "/sys/fs/cgroup/memory",
+        "kind": "cgroup",
+        "values": {
+          "memory.usage_in_bytes": "5182050304",
+          "memory.limit_in_bytes": "33554432000",
+          "memory.failcnt": "0"
+        }
+      }
+    ]
+  },
+  "at_failure_zombies_by_name": {
+    "conmon": 237
+  },
+  "all_engine_zombies_parent_is_namespace_init": true,
+  "counterfactual_512_before_reaping": {
+    "name": "clone-diag-role-29",
+    "limit": 512,
+    "started_unix": 1797224388.6341932,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        512,
+        512
+      ],
+      "started_unix": 1797224392.6897943,
+      "model_calls": 0,
+      "finished_unix": 1797224394.1902387
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224415.2360044
+  },
+  "original_256_after_reaping": {
+    "name": "clone-diag-role-30",
+    "limit": 256,
+    "started_unix": 1797224416.2478583,
+    "returncode": 0,
+    "result_present": true,
+    "identity": {
+      "pid": 1,
+      "uid": 10001,
+      "pid_namespace": "pid:[4026536086]",
+      "nproc": [
+        256,
+        256
+      ],
+      "started_unix": 1797224420.1677437,
+      "model_calls": 0,
+      "finished_unix": 1797224421.668069
+    },
+    "stderr_tail": "Resource limits are not supported and ignored on cgroups V1 rootless systems\n",
+    "finished_unix": 1797224442.6974847
+  },
+  "same_engine_namespace_without_restart": true,
+  "unchanged_production_256_limit_after_reaping": true,
+  "verified_actual_concurrent_role_pairs": 8,
+  "role_PID1_UID10001_disjoint_namespaces_and_overlap_verified": true,
+  "reaper_count": {
+    "reaped": 669
+  },
+  "old_scientific_results_or_ledgers_modified": false,
+  "calibration_restarted": false,
+  "Stage3_started": false,
+  "worker_archive": {
+    "object_key": "visual-intelligence/shucaizhou/training-free1/round2_verse/clone_diagnostic/clone-diag-20261214-v1/results.tar.gz",
+    "sha256": "3409ed75b9073a2862680adf9d0316d3201276b4644e354c940914c30546037a",
+    "bytes": 49264,
+    "members": 191,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "local_archive_deleted": true,
+    "checked_unix": 1797224795.19599
+  },
+  "references": {
+    "fork": "https://man7.org/linux/man-pages/man2/fork.2.html",
+    "wait": "https://man7.org/linux/man-pages/man2/wait.2.html"
+  }
+}

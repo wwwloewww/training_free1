@@ -1,0 +1,30 @@
+{
+  "status": "corrected_by_withdrawal",
+  "specification": "EXPERIMENT_SPEC_ROUND2_PHASE2B.md Gate2B-0",
+  "exact_rule": "任一失败立即中止 Phase 2B，推送诊断报告并停机（保持 0 真实 API 消耗）。",
+  "oversight": "A corrected synthetic-fixture v2 was submitted after the failed v1 before obtaining a new post-failure review; this exceeded the hard-stop boundary.",
+  "corrective_action": "Stopped only that v2 and verified official KILLED; retained v1 failure/archive unchanged; did not activate13M or start provider calls",
+  "withdrawal": {
+    "status": "withdrawn_verified_terminal",
+    "task_id": "01a273233a03b74f79402b9e4f498c00",
+    "platform_status": "KILLED",
+    "prior_observed_status": "QUEUEING",
+    "prior_observed_checked_unix": 1797228111.110802,
+    "scientific_gate0_claimed_passed": false,
+    "worker_status_or_payload_archive_not_observed": true,
+    "model_api_calls": 0,
+    "model_credentials_authorized": false,
+    "source_constrains_model_calls_to_zero": true,
+    "reason": "Withdraw corrected zero-token build to honor Gate0 failure hard-stop; no post-failure review authorization",
+    "original_failed_v1_preserved": true,
+    "checked_unix": 1797228304.804443
+  },
+  "v2_source_fix": "fixture output directory shortened to g0; static AF_UNIX byte-length precheck added",
+  "v2_full_runtime_integration_qualified": false,
+  "prior150_unit_tests_passed": true,
+  "approved13M_budget_checks_passed": 7,
+  "model_calls": 0,
+  "Phase2B2_or_3_launched": false,
+  "further_execution_requires_new_postfailure_review": true,
+  "checked_unix": 1797228517.6802611
+}

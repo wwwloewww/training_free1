@@ -1,0 +1,16 @@
+{
+  "status": "failed_build_integration_attempt_preserved",
+  "run_id": "verse-phase2b-rev8-resume-zero-architecture-20261214-v1",
+  "source_archive_sha256": "9e011df2e65f42e3893c391ba184341040ae45d9ab20fddc168e3b15395f9255",
+  "error": "OSError: AF_UNIX path too long",
+  "phase": "synthetic fixture before real image gate",
+  "root_cause": "Expanded resume fixture work-directory name exceeded Linux Unix-domain socket address length",
+  "legacy51_passed": true,
+  "new99_passed": true,
+  "qualified_Gate0": false,
+  "model_calls": 0,
+  "model_key_read": false,
+  "original_task_or_archive_replaced": false,
+  "next_action": "Correct deterministic packaging path, statically verify byte lengths, build distinct zero-token revision; never retry model or reuse benchmark outputs",
+  "checked_unix": 1797227902.649693
+}

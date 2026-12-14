@@ -1,0 +1,72 @@
+{
+  "schema": "verse-phase2b-rev8-resume-acceptance/v1",
+  "status": "failed",
+  "failed_gate": "2B-0",
+  "substage_status": {
+    "2B-0": "failed",
+    "2B-1": "not_run_failed_prior_gate",
+    "2B-2": "not_run_failed_prior_gate",
+    "2B-3": "not_run_failed_prior_gate"
+  },
+  "gate0": {
+    "schema": "verse-phase2b-rev8-resume-gate/v1",
+    "substage": "2B-0",
+    "status": "failed",
+    "config_sha256": "802aff9b210a1e94b01ae0f31d06e63657d458856ba63fc19d0e63af6d13533c",
+    "criteria": {
+      "legacy_51_regression": true,
+      "native_tools_stream_history_and_strict_rejection": true,
+      "s0_integrity_pre_call": true,
+      "imo_nine_contracts": true,
+      "Rev8_image_cache_status_lock_full_carry_contracts": true,
+      "synthetic_budget_fuse": false,
+      "historical_integrity": true,
+      "real_zero_token_SWE_image_lifecycle": false,
+      "role_message_caps": false,
+      "codec_history_symmetry_and_strict_rejection": true,
+      "frozen_five_SHA_carry_and_pacing_epoch_unknown_contracts": false,
+      "UID_private_inputs_isolation": false,
+      "fixed_g_hygiene": false,
+      "dual_rail_fixture_cycle": false,
+      "private_engine_reaping_stress_and_original256_role": false,
+      "registered_executor_ladder_and_coach_SHA_policy": true,
+      "PID_private_and_concurrent_isolation": false
+    },
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "oss_cli_full_readback_verified": true,
+    "worker_archive_sha256": "9e011df2e65f42e3893c391ba184341040ae45d9ab20fddc168e3b15395f9255"
+  },
+  "stop_loss": {
+    "status": "failed",
+    "failed_gate": "2B-0",
+    "reason": "phase2b_rev8_resume-fixture-cycle failed; preserve original private evidence, no rerun",
+    "failed_criteria": [
+      "synthetic_budget_fuse",
+      "real_zero_token_SWE_image_lifecycle",
+      "role_message_caps",
+      "frozen_five_SHA_carry_and_pacing_epoch_unknown_contracts",
+      "UID_private_inputs_isolation",
+      "fixed_g_hygiene",
+      "dual_rail_fixture_cycle",
+      "private_engine_reaping_stress_and_original256_role",
+      "PID_private_and_concurrent_isolation"
+    ],
+    "no_rerun_or_prompt_change": true,
+    "model_calls": 0,
+    "created_unix": 1797228351.30961
+  },
+  "model_API_key_read": false,
+  "real_model_calls": 0,
+  "api_tokens": 0,
+  "cumulative_phase2b_real_model_calls": 1235,
+  "cumulative_phase2b_confirmed_tokens": 5840709,
+  "cumulative_confirmed_plus_retained_reservations": 6140709,
+  "further_experiment_requires_new_explicit_human_review": true,
+  "stop_after_main_push": true,
+  "stage1c_authorized": false,
+  "verse_full_evolution_authorized": false,
+  "sealed_test_model_evaluations": 0,
+  "image_prefetch_processes_started": 0,
+  "final_shutdown_verification": "final_process_shutdown.json"
+}

@@ -1,0 +1,11 @@
+{
+  "object_suffix": "round2_verse/clone_diagnostic/clone-diag-20261214-v1/delivery.tar.gz",
+  "sha256": "f937ab6d1fb17ca181d3489bf1376e463e9133d37cafbdac994ab4e9be0476e7",
+  "bytes": 508490,
+  "members": 35,
+  "full_OSS_CLI_readback_verified": true,
+  "all_member_SHA_verified": true,
+  "archive_created_and_verified_in_memory": true,
+  "local_archive_bytes_retained": 0,
+  "post_archive_receipts_published_separately": true
+}

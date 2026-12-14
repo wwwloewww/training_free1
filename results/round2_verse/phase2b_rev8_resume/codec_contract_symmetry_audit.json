@@ -1,0 +1,33 @@
+{
+  "status": "pending_new_zero_gate",
+  "prior_Rev8_report": {
+    "protocol": "VERSE_NATIVE_OPENAI_TOOLS_V1",
+    "plain_text_envelope_injected": false,
+    "content_fallback_parser": false,
+    "second_unescape": false,
+    "native_tools_tool_calls": true,
+    "reasoning_preserved_if_present": true,
+    "parallel_calls_id_pairing": true,
+    "legacy_84_tests_preserved_synthetic_only": true,
+    "native_specialized_tests": 20,
+    "native_codec_frozen_from_commit": "3a5e94d1f6bd30fdc0ab6cf2c4c5bf1231cb5759",
+    "new_ladder_tests": 14,
+    "remote_validation_status": "passed_Gate0",
+    "remote_test_status": "passed",
+    "native_codec_and_proxy_frozen_from_commit": "49dcb6f2ed2143cf41cceaf164e40fd7a37b9d16",
+    "authorization_sha256": "860ea964b585274a7b817196661b5b57149603c7ad9fbccd0daa9bd8c2938a82",
+    "platform_policy": {},
+    "remote_codec_tests_passed": 7,
+    "remote_native_tests_passed": 20,
+    "remote_total_unit_tests": 150,
+    "worker_archive_sha256": "1e0e881847894927db1f0477b4b28b4f39a8c8a1f1a80f4325f12b1d5982a3e2",
+    "Rev8_remote_validation": "passed_Gate0",
+    "carried_source_revision": "Rev7"
+  },
+  "new_remote_validation": "not_started",
+  "five_core_SHA_frozen": true,
+  "Rev8_remote_validation": "failed_Gate0",
+  "remote_test_status": "failed",
+  "remote_native_tests_passed": 20,
+  "worker_archive_sha256": "9e011df2e65f42e3893c391ba184341040ae45d9ab20fddc168e3b15395f9255"
+}

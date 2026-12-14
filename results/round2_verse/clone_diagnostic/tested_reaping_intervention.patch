@@ -1,0 +1,33 @@
+--- original/engine_ns.py
++++ diagnostic/engine_ns.py
+@@ -42,6 +42,30 @@
+                 # Do not retain task/platform environment or open log descriptors.
+                 os.environ.clear();os.environ['PATH']='/usr/sbin:/usr/bin:/sbin:/bin'
+                 signal.signal(signal.SIGTERM,lambda *_:os._exit(0))
++
++                # Diagnostic-only dormant hook: baseline keeps original SIGCHLD
++                # behavior until the trusted worker sends SIGUSR1. No actor can
++                # signal the root-owned namespace init across UID boundaries.
++                reaped = [0]
++                busy = [False]
++                def reap_children(*_):
++                    if busy[0]: return
++                    busy[0] = True
++                    try:
++                        while True:
++                            try:
++                                dead, _status = os.waitpid(-1, os.WNOHANG)
++                            except ChildProcessError:
++                                break
++                            if dead == 0: break
++                            reaped[0] += 1
++                        (root/'reaper-count.json').write_text(json.dumps({'reaped':reaped[0]}))
++                    finally:
++                        busy[0] = False
++                def enable_reaping(*_):
++                    signal.signal(signal.SIGCHLD, reap_children)
++                    reap_children()
++                signal.signal(signal.SIGUSR1, enable_reaping)
+                 with open('/dev/null','rb') as f:os.dup2(f.fileno(),0)
+                 with open('/dev/null','ab') as f:os.dup2(f.fileno(),1);os.dup2(f.fileno(),2)
+                 while True:signal.pause()

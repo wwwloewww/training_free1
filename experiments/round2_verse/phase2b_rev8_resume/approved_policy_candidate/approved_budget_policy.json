@@ -1,0 +1,33 @@
+{
+  "schema": "verse-phase2b-rev8-resume-explicit-budget-approval/v1",
+  "approved": true,
+  "source": "user async reply to call_ad0d37d1ddde4290b55f49cf826f0922",
+  "exact_user_reply": "批准：2B-2 为 13M，总预算仍为 20M，其余子上限不变",
+  "approved_unix": 1797227127.492566,
+  "reviewed_proposal_sha256": "745339ccaf765f17636bfca253065c1831a3818c75fdf5374d0e331e6e522fa8",
+  "global_limit": 20000000,
+  "old_subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 5000000,
+    "2B-3": 11000000
+  },
+  "new_subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 13000000,
+    "2B-3": 11000000
+  },
+  "prior_calls": 1235,
+  "prior_confirmed_tokens": 5840709,
+  "permanent_unknown_reserved_tokens": 300000,
+  "prior_ledger_member_sha256": "b25eb4a2e40726f606a988a5eef4807848ee8e1400dc8cdb3dc68a27691bf258",
+  "frozen_five_sha256": {
+    "codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "all_other_scientific_settings_unchanged": true
+}

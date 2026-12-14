@@ -1,0 +1,194 @@
+{
+  "schema": "verse-phase2b-rev8-resume-local-cleanup/v1",
+  "status": "completed",
+  "scope": "new Rev8 resume artifacts only",
+  "model_weights_created_or_downloaded": false,
+  "Mac_image_or_raw_dataset_payloads_retained": 0,
+  "worker_or_delivery_readback_tar_copies_remaining": 0,
+  "new_extracted_worker_intermediate_copies_remaining": 0,
+  "new_prefix_model_response_ledger_copies_remaining_on_Mac": 0,
+  "encrypted_handoff_objects_remaining_in_OSS": 0,
+  "historical_objects_or_files_deleted": false,
+  "source_and_lightweight_receipts_retained": true,
+  "original_user_attachment_staged_or_modified": false,
+  "worker_and_delivery_cleanup_receipts": [
+    {
+      "source_receipt": "delivery-log-cleanup-1797228657063261000.json",
+      "files_removed": 6,
+      "bytes_removed": 8943
+    },
+    {
+      "source_receipt": "worker-log-cleanup-1797228657010908000.json",
+      "files_removed": 37,
+      "bytes_removed": 108039
+    }
+  ],
+  "other_scoped_files_deleted": [
+    {
+      "path": "carry-source/064228bff7acfa55bb34ead6ac5b78c0c8a986ec437582d1efa512eace619841/output/ledger_export.json",
+      "member": "output/ledger_export.json",
+      "bytes": 918189,
+      "sha256": "de7a11e16aaad94fbbfce3fc9b5c0a393b95156cd492f8af9bf298a77f27be15",
+      "source_archive_sha256": "064228bff7acfa55bb34ead6ac5b78c0c8a986ec437582d1efa512eace619841",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/064228bff7acfa55bb34ead6ac5b78c0c8a986ec437582d1efa512eace619841/output/provider_probes.private.json",
+      "member": "output/provider_probes.private.json",
+      "bytes": 19751,
+      "sha256": "09899a4cb51cb954bcf864cf0318d97147075f4e98daf49b9609c4357c5e1dcc",
+      "source_archive_sha256": "064228bff7acfa55bb34ead6ac5b78c0c8a986ec437582d1efa512eace619841",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/0b67758374b4989d3a7ab391a0edf7e7ce7f615a73e4963054b5fa54e033a157/output/ledger_export.json",
+      "member": "output/ledger_export.json",
+      "bytes": 1076698,
+      "sha256": "df2320a6bf51594c12e62f9ccbac7e426996b940a147b39c39589ea098216ae0",
+      "source_archive_sha256": "0b67758374b4989d3a7ab391a0edf7e7ce7f615a73e4963054b5fa54e033a157",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/0b67758374b4989d3a7ab391a0edf7e7ce7f615a73e4963054b5fa54e033a157/output/provider_probes.private.json",
+      "member": "output/provider_probes.private.json",
+      "bytes": 25099,
+      "sha256": "e15d96728847bfc43ce2c3a1b7bbfbf1b8efb7d101fe7007907110e8e290004b",
+      "source_archive_sha256": "0b67758374b4989d3a7ab391a0edf7e7ce7f615a73e4963054b5fa54e033a157",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b/light_results/native_flight_audit.json",
+      "member": "light_results/native_flight_audit.json",
+      "bytes": 1006,
+      "sha256": "786b826b57fdbbedc0df52715e697c348447b0a6b0860ee1ea5933134dec2b5d",
+      "source_archive_sha256": "3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b/light_results/phase2b_acceptance.json",
+      "member": "light_results/phase2b_acceptance.json",
+      "bytes": 10485,
+      "sha256": "98a3e60654b5e94f2610d8ee74886bd5713c70e21c34c3fbcba20448085c16b9",
+      "source_archive_sha256": "3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b/light_results/provider_probes.json",
+      "member": "light_results/provider_probes.json",
+      "bytes": 33146,
+      "sha256": "6313c68bfbb39c844121b0b6f280055ece1edaee767edaae0fce8bbfbdd3c1ef",
+      "source_archive_sha256": "3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b/light_results/request_bound_recommendations.json",
+      "member": "light_results/request_bound_recommendations.json",
+      "bytes": 13430,
+      "sha256": "976988de351dafa9b3c004dc851f449264ff2be285f72c7c97707869b777115f",
+      "source_archive_sha256": "3abb3a146590338b90b2bbb4441587b2ce590781b90811d52c4bba8909042a4b",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/4ceb9b6e5ddae22c975b2329ac601cdbdc46ad2bd9e8675217a46162a1459253/output/ledger_export.json",
+      "member": "output/ledger_export.json",
+      "bytes": 1077993,
+      "sha256": "9ab36e42aefe7bdbc41bdfed1dd2d411533959bab048c551f77d745badcffdea",
+      "source_archive_sha256": "4ceb9b6e5ddae22c975b2329ac601cdbdc46ad2bd9e8675217a46162a1459253",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152/light_results/artifact_status_recovery.json",
+      "member": "light_results/artifact_status_recovery.json",
+      "bytes": 1263,
+      "sha256": "df88b2b6662cccf9f5281283bde8bca3f6c3c3d744cc23b19a35b9e7a335fd80",
+      "source_archive_sha256": "d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152/light_results/native_flight_audit.json",
+      "member": "light_results/native_flight_audit.json",
+      "bytes": 1813,
+      "sha256": "bdb54d2fe4b446b74903c87f7eb5323a15bc65a9742983bfc3b1fb43feda2a33",
+      "source_archive_sha256": "d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152/light_results/phase2b_acceptance.json",
+      "member": "light_results/phase2b_acceptance.json",
+      "bytes": 18248,
+      "sha256": "fd921cea4019d40ee2d5116f64d75a8940d951b3d617d191f86bea02bedd726f",
+      "source_archive_sha256": "d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152/light_results/provider_probes.json",
+      "member": "light_results/provider_probes.json",
+      "bytes": 29153,
+      "sha256": "b830cecddbeccc87437abf300b063df481655cfb8001f59ff0f31b88d41e8676",
+      "source_archive_sha256": "d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "carry-source/d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152/light_results/request_bound_recommendations.json",
+      "member": "light_results/request_bound_recommendations.json",
+      "bytes": 24549,
+      "sha256": "176a8424a5ef8fa6973de590e9d5649e38b05daf33445c2ad40cb6dae555cf5e",
+      "source_archive_sha256": "d7df4311fd144f319fb5393c8478de902916050812e12161f1b91a668fdb1152",
+      "kind": "verified new-revision selected historical cache"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-approved-budget-20261214-v1/bundle/private-offline.json",
+      "bytes": 1341,
+      "sha256": "16ba714befe38056febd10a8d59f11bd13b69106259a5077587160dc26924066",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-approved-budget-20261214-v1/resource-queries.private.json",
+      "bytes": 13556,
+      "sha256": "4c300ab169706284f1209f3e6dee9211b88df17c6d67eb06caa3cd5ec53297e4",
+      "kind": "archived resource query"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-zero-architecture-20261214-v1/bundle/private-offline.json",
+      "bytes": 1603,
+      "sha256": "48fb16bac693179b69c8a11a543135624d128981055aac59c6b4d63f71eb8d56",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-zero-architecture-20261214-v1/bundle/private-transfer.json",
+      "bytes": 1242,
+      "sha256": "abde5c8a8f5acca96ea199c2b04fc4d175be5958c60fdc2c0d099ca947348a29",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-zero-architecture-20261214-v1/pre-submit-resources.private.json",
+      "bytes": 11142,
+      "sha256": "bfaa26901d85cdcd7fe5e0506831289df8a401b206eca1c0083c0da72ac4f08d",
+      "kind": "archived resource query"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-zero-architecture-20261214-v2/bundle/private-offline.json",
+      "bytes": 1593,
+      "sha256": "d442e5b463508e977cdd00ec10454f17f866fce63a3feb11a4794db4043ecb62",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-zero-architecture-20261214-v2/bundle/private-transfer.json",
+      "bytes": 1244,
+      "sha256": "834263ad1201d0d1a8017fc16fc9d9314b9530f1f58aa5b9264c72ffcf62c1ec",
+      "kind": "run-scoped transport capabilities; excluded from scientific archives and Git"
+    },
+    {
+      "path": "verse-phase2b-rev8-resume-zero-architecture-20261214-v2/pre-submit-resources.private.json",
+      "bytes": 10525,
+      "sha256": "24e125d99b91f19b921ca3409e0615c0a02a1ac1e59fbf2a813be60c89bb09da",
+      "kind": "archived resource query"
+    }
+  ],
+  "regenerable_bytecode_directories_removed": [
+    "experiments/round2_verse/phase2b_rev8_resume/__pycache__"
+  ],
+  "delivery_archive_sha256": "ba88ee120ffedecacf7f57ca353c263f5424d10b4bc41934b20e53f6304c9302",
+  "all_scientific_payload_or_log_deletions_followed_complete_CLI_SHA_and_member_verification": true,
+  "finished_unix": 1797228657.1060321
+}
