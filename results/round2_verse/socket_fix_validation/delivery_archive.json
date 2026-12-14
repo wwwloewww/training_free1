@@ -1,0 +1,9 @@
+{
+  "object_suffix": "round2_verse/socket_fix_validation/verse-socket-fixcheck-20261214-v1/delivery.tar.gz",
+  "sha256": "13885e222ca6df635706c75223d36e645c7bb2a06ee02c233cb0ac85f91dade0",
+  "bytes": 95427,
+  "members": 11,
+  "full_OSS_CLI_readback_verified": true,
+  "all_member_SHA_verified": true,
+  "local_archive_bytes_retained": 0
+}
