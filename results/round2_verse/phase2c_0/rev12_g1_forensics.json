@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "source_diff_sha256": "4058f53659a12a8355e8b92ebb50860755cf4bbf87846297e6cf41bd4c120112",
+  "source_tree_sha256": "b9fc8c8886773b7e5121fcfb7636d2d047096d77c45a02692ee802d8fb8cec4b",
+  "clean_tree_sha256": "db31e5f0de533fb9075cb14edad0d4b53dace694be32d4f3af3529e18fb5c2a8",
+  "asset_files": [
+    {
+      "asset": "notes.md",
+      "bytes": 2649,
+      "lines": 31,
+      "train_id_hit": true,
+      "train_id_occurrences": 2,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "C": 1580,
+        "B": 717,
+        "A": 352
+      }
+    },
+    {
+      "asset": "prompt.md",
+      "bytes": 3290,
+      "lines": 28,
+      "train_id_hit": false,
+      "train_id_occurrences": 0,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "C": 2104,
+        "B": 1134,
+        "A": 52
+      }
+    },
+    {
+      "asset": "search.md",
+      "bytes": 971,
+      "lines": 8,
+      "train_id_hit": false,
+      "train_id_occurrences": 0,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "C": 402,
+        "B": 569
+      }
+    },
+    {
+      "asset": "skill_slot_01",
+      "bytes": 1152,
+      "lines": 10,
+      "train_id_hit": false,
+      "train_id_occurrences": 0,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "C": 1016,
+        "B": 136
+      }
+    },
+    {
+      "asset": "skill_slot_02",
+      "bytes": 1204,
+      "lines": 13,
+      "train_id_hit": false,
+      "train_id_occurrences": 0,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "C": 1052,
+        "A": 152
+      }
+    },
+    {
+      "asset": "skill_slot_03",
+      "bytes": 1166,
+      "lines": 17,
+      "train_id_hit": false,
+      "train_id_occurrences": 0,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "B": 853,
+        "C": 313
+      }
+    },
+    {
+      "asset": "teacher_code/hooks.py",
+      "bytes": 2583,
+      "lines": 32,
+      "train_id_hit": false,
+      "train_id_occurrences": 0,
+      "reference_patch_occurrences": 0,
+      "abc_bytes": {
+        "C": 1565,
+        "B": 928,
+        "A": 90
+      }
+    }
+  ],
+  "hooks_ast": {
+    "exported_classes": [
+      "Hooks"
+    ],
+    "methods": [
+      "system_prompt"
+    ],
+    "system_prompt_overridden": true,
+    "other_hook_overrides": [],
+    "standard_library_imports": [],
+    "code_line_count": 4,
+    "comment_line_count": 2,
+    "hardcoded_conditional_branch": false
+  },
+  "reference_patch_hits": 0,
+  "distinct_training_ids": 2,
+  "training_id_occurrences": 2,
+  "preliminary_abc_bytes": {
+    "C": 8032,
+    "B": 4337,
+    "A": 646
+  },
+  "preliminary_abc_byte_fractions": {
+    "A": 0.049635036496350364,
+    "B": 0.333230887437572,
+    "C": 0.6171340760660776
+  },
+  "abc_provenance": "Preliminary static line classification; Phase 2C-3 semantic classification remains a separate review.",
+  "source_hard_audit_categories": [],
+  "clean_hard_audit_categories": [],
+  "clean_training_ids": 0,
+  "removed_identifier_bearing_blocks": 2,
+  "removed_bytes": 118,
+  "all_retained_bytes_unchanged": true,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

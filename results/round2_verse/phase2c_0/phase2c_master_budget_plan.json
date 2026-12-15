@@ -1,0 +1,528 @@
+{
+  "status": "proposal_only",
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "model_key_read": false,
+  "rev12_projection_sha256": "584f2e41d88cc8ef423cda62efb2a607e74e1a44b5e415c0693f300d23e80c29",
+  "phase2c_paid_execution_authorized": false,
+  "calibration": {
+    "swe_episode_mean_tokens": 290753.77777777775,
+    "swe_episode_mean_seconds": 433.7728822785947,
+    "one_round_tokens": 3743705,
+    "one_round_seconds": 5654.48634189,
+    "base_SWE_tokens_six_episodes": 2194338,
+    "base_SWE_seconds": 2728.601508811116,
+    "one_seed_six_round_tokens": 24656568,
+    "imo_episode_mean_tokens": 6152.0,
+    "imo_episode_mean_seconds": 70.1226373579353,
+    "coach_round_tokens_by_role": {
+      "optimizer": 483775,
+      "outer_meta": 220700
+    }
+  },
+  "scenarios": {
+    "3+3": {
+      "per_round_executor_episode_counts": {
+        "same_mix": 12,
+        "at_probe_caps": 18
+      },
+      "phase2c_1": {
+        "seeds": 3,
+        "rounds_per_seed": 6,
+        "same_workload_tokens_per_seed": 24656568,
+        "same_workload_tokens_total": 73969704,
+        "probe_cap_sensitivity_tokens_total": 101322774
+      },
+      "phase2c_2": {
+        "cells": {
+          "cell1_swe_id": {
+            "variants": [
+              "locked_control_models"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 28145614,
+            "projected_tokens": 422184210
+          },
+          "cell2_imo": {
+            "variants": [
+              "locked_control_models"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 4780530,
+            "projected_tokens": 71707950
+          },
+          "cell3a_swe_executor": {
+            "variants": [
+              "MiniMax-M2.5"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 28145614,
+            "projected_tokens": 422184210
+          },
+          "cell3a_imo_executors": {
+            "variants": [
+              "glm-5",
+              "deepseek-v4-pro"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 30,
+            "same_workload_tokens_per_arm_seed": 4780530,
+            "projected_tokens": 143415900
+          },
+          "cell3b_swe_coaches": {
+            "variants": [
+              "MiniMax-M2.5",
+              "glm-5",
+              "deepseek-v4-pro"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 45,
+            "same_workload_tokens_per_arm_seed": 28145614,
+            "projected_tokens": 1266552630
+          }
+        },
+        "final_eval_questions_per_arm_seed": 12,
+        "projected_tokens_total": 2326044900,
+        "probe_cap_sensitivity_tokens_total": 3019837890,
+        "alternate_family_token_sensitivity_by_cell": {
+          "cell3a_swe_executor": {
+            "1.25x": 527730255,
+            "1.50x": 633276300
+          },
+          "cell3a_imo_executors": {
+            "1.25x": 179269890,
+            "1.50x": 215123850
+          },
+          "cell3b_swe_coaches": {
+            "1.25x": 1583190765,
+            "1.50x": 1899828900
+          }
+        },
+        "alternate_family_token_sensitivity_matrix_total": {
+          "1.25x": 2784083070,
+          "1.50x": 3242121210
+        }
+      },
+      "phase2c_3": {
+        "cell": "cell1_swe_id",
+        "arms": [
+          "I_T_clean",
+          "I_T_frozen",
+          "I_T_live",
+          "I_textbook_generic"
+        ],
+        "seeds_per_arm": 3,
+        "final_eval_questions_per_arm_seed": 12,
+        "projected_tokens_total": 337747368,
+        "probe_cap_sensitivity_tokens_total": 447159648
+      },
+      "wall_clock_seconds_by_nebula_job_slots": {
+        "1": {
+          "2C-1": 109968,
+          "2C-2": 3544965,
+          "2C-3": 502344,
+          "staged_total_seconds": 4157277,
+          "requested_CPU_cores": 12
+        },
+        "3": {
+          "2C-1": 36656,
+          "2C-2": 1181655,
+          "2C-3": 167448,
+          "staged_total_seconds": 1385759,
+          "requested_CPU_cores": 36
+        },
+        "6": {
+          "2C-1": 36656,
+          "2C-2": 592414,
+          "2C-3": 83724,
+          "staged_total_seconds": 712794,
+          "requested_CPU_cores": 72
+        },
+        "12": {
+          "2C-1": 36656,
+          "2C-2": 296207,
+          "2C-3": 41862,
+          "staged_total_seconds": 374725,
+          "requested_CPU_cores": 144
+        }
+      },
+      "all_three_stages_projected_tokens": 2737761972
+    },
+    "5+5": {
+      "per_round_executor_episode_counts": {
+        "same_mix": 18,
+        "at_probe_caps": 26
+      },
+      "phase2c_1": {
+        "seeds": 3,
+        "rounds_per_seed": 6,
+        "same_workload_tokens_per_seed": 35237150,
+        "same_workload_tokens_total": 105711450,
+        "probe_cap_sensitivity_tokens_total": 142182210
+      },
+      "phase2c_2": {
+        "cells": {
+          "cell1_swe_id": {
+            "variants": [
+              "locked_control_models"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 38726196,
+            "projected_tokens": 580892940
+          },
+          "cell2_imo": {
+            "variants": [
+              "locked_control_models"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 5026610,
+            "projected_tokens": 75399150
+          },
+          "cell3a_swe_executor": {
+            "variants": [
+              "MiniMax-M2.5"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 38726196,
+            "projected_tokens": 580892940
+          },
+          "cell3a_imo_executors": {
+            "variants": [
+              "glm-5",
+              "deepseek-v4-pro"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 30,
+            "same_workload_tokens_per_arm_seed": 5026610,
+            "projected_tokens": 150798300
+          },
+          "cell3b_swe_coaches": {
+            "variants": [
+              "MiniMax-M2.5",
+              "glm-5",
+              "deepseek-v4-pro"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 45,
+            "same_workload_tokens_per_arm_seed": 38726196,
+            "projected_tokens": 1742678820
+          }
+        },
+        "final_eval_questions_per_arm_seed": 12,
+        "projected_tokens_total": 3130662150,
+        "probe_cap_sensitivity_tokens_total": 4055719470,
+        "alternate_family_token_sensitivity_by_cell": {
+          "cell3a_swe_executor": {
+            "1.25x": 726116175,
+            "1.50x": 871339395
+          },
+          "cell3a_imo_executors": {
+            "1.25x": 188497890,
+            "1.50x": 226197450
+          },
+          "cell3b_swe_coaches": {
+            "1.25x": 2178348525,
+            "1.50x": 2614018185
+          }
+        },
+        "alternate_family_token_sensitivity_matrix_total": {
+          "1.25x": 3749254680,
+          "1.50x": 4367847120
+        }
+      },
+      "phase2c_3": {
+        "cell": "cell1_swe_id",
+        "arms": [
+          "I_T_clean",
+          "I_T_frozen",
+          "I_T_live",
+          "I_textbook_generic"
+        ],
+        "seeds_per_arm": 3,
+        "final_eval_questions_per_arm_seed": 12,
+        "projected_tokens_total": 464714352,
+        "probe_cap_sensitivity_tokens_total": 610597392
+      },
+      "wall_clock_seconds_by_nebula_job_slots": {
+        "1": {
+          "2C-1": 166317,
+          "2C-2": 5079915,
+          "2C-3": 727740,
+          "staged_total_seconds": 5973972,
+          "requested_CPU_cores": 12
+        },
+        "3": {
+          "2C-1": 55439,
+          "2C-2": 1693305,
+          "2C-3": 242580,
+          "staged_total_seconds": 1991324,
+          "requested_CPU_cores": 36
+        },
+        "6": {
+          "2C-1": 55439,
+          "2C-2": 847445,
+          "2C-3": 121290,
+          "staged_total_seconds": 1024174,
+          "requested_CPU_cores": 72
+        },
+        "12": {
+          "2C-1": 55439,
+          "2C-2": 424515,
+          "2C-3": 60645,
+          "staged_total_seconds": 540599,
+          "requested_CPU_cores": 144
+        }
+      },
+      "all_three_stages_projected_tokens": 3701087952
+    },
+    "6+6": {
+      "per_round_executor_episode_counts": {
+        "same_mix": 21,
+        "at_probe_caps": 30
+      },
+      "phase2c_1": {
+        "seeds": 3,
+        "rounds_per_seed": 6,
+        "same_workload_tokens_per_seed": 40527441,
+        "same_workload_tokens_total": 121582323,
+        "probe_cap_sensitivity_tokens_total": 162611928
+      },
+      "phase2c_2": {
+        "cells": {
+          "cell1_swe_id": {
+            "variants": [
+              "locked_control_models"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 44016487,
+            "projected_tokens": 660247305
+          },
+          "cell2_imo": {
+            "variants": [
+              "locked_control_models"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 5149650,
+            "projected_tokens": 77244750
+          },
+          "cell3a_swe_executor": {
+            "variants": [
+              "MiniMax-M2.5"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 15,
+            "same_workload_tokens_per_arm_seed": 44016487,
+            "projected_tokens": 660247305
+          },
+          "cell3a_imo_executors": {
+            "variants": [
+              "glm-5",
+              "deepseek-v4-pro"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 30,
+            "same_workload_tokens_per_arm_seed": 5149650,
+            "projected_tokens": 154489500
+          },
+          "cell3b_swe_coaches": {
+            "variants": [
+              "MiniMax-M2.5",
+              "glm-5",
+              "deepseek-v4-pro"
+            ],
+            "arms": [
+              "I0_aware_verse",
+              "I_textbook_verse_seed",
+              "I_textbook_generic",
+              "I_T_frozen",
+              "I_T_live"
+            ],
+            "seeds_per_variant_arm": 3,
+            "runs": 45,
+            "same_workload_tokens_per_arm_seed": 44016487,
+            "projected_tokens": 1980741915
+          }
+        },
+        "final_eval_questions_per_arm_seed": 12,
+        "projected_tokens_total": 3532970775,
+        "probe_cap_sensitivity_tokens_total": 4573660260,
+        "alternate_family_token_sensitivity_by_cell": {
+          "cell3a_swe_executor": {
+            "1.25x": 825309120,
+            "1.50x": 990370950
+          },
+          "cell3a_imo_executors": {
+            "1.25x": 193111890,
+            "1.50x": 231734250
+          },
+          "cell3b_swe_coaches": {
+            "1.25x": 2475927360,
+            "1.50x": 2971112850
+          }
+        },
+        "alternate_family_token_sensitivity_matrix_total": {
+          "1.25x": 4231840425,
+          "1.50x": 4930710105
+        }
+      },
+      "phase2c_3": {
+        "cell": "cell1_swe_id",
+        "arms": [
+          "I_T_clean",
+          "I_T_frozen",
+          "I_T_live",
+          "I_textbook_generic"
+        ],
+        "seeds_per_arm": 3,
+        "final_eval_questions_per_arm_seed": 12,
+        "projected_tokens_total": 528197844,
+        "probe_cap_sensitivity_tokens_total": 692316264
+      },
+      "wall_clock_seconds_by_nebula_job_slots": {
+        "1": {
+          "2C-1": 194490,
+          "2C-2": 5847330,
+          "2C-3": 840432,
+          "staged_total_seconds": 6882252,
+          "requested_CPU_cores": 12
+        },
+        "3": {
+          "2C-1": 64830,
+          "2C-2": 1949110,
+          "2C-3": 280144,
+          "staged_total_seconds": 2294084,
+          "requested_CPU_cores": 36
+        },
+        "6": {
+          "2C-1": 64830,
+          "2C-2": 976538,
+          "2C-3": 140072,
+          "staged_total_seconds": 1181440,
+          "requested_CPU_cores": 72
+        },
+        "12": {
+          "2C-1": 64830,
+          "2C-2": 490252,
+          "2C-3": 70036,
+          "staged_total_seconds": 625118,
+          "requested_CPU_cores": 144
+        }
+      },
+      "all_three_stages_projected_tokens": 4182750942
+    }
+  },
+  "design_assumptions": [
+    "Draft uses six target rounds and 12 final evaluations per cell/variant/arm/seed.",
+    "Budget fairness means equal approved hard ceilings within each matched cell, not equal realized consumption.",
+    "Unmeasured alternate-family usage uses matched domain estimates. The sensitivity scales only Cell 3 per-run cost. Recompute after model-specific probes before hard-ceiling approval.",
+    "Slot schedules assume independent 12-CPU jobs, available queue quota and sufficient provider pacing. Queue time, OSS staging and contention are excluded.",
+    "The actual Cell 1 held-out capacity and sealed evaluation authority must be verified before approving the draft counts.",
+    "Reference protection and held-out disjointness are gating constraints for every arm."
+  ]
+}

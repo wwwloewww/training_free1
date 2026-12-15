@@ -1,0 +1,124 @@
+{
+  "project": "my_project",
+  "status": "preflight_completed",
+  "admission_status": "fail_closed_pending_human_review",
+  "platform_egress_switch": {
+    "visible_in_project_and_cli_start_config": false,
+    "administrator_policy": "unverified",
+    "evidence": "project settings and ROCK CLI 2.8.0 / SDK 1.11.0 checked in the Agent-RSI workflow; process isolation tested live"
+  },
+  "network_preflight": {
+    "connections_allowed_before": 9,
+    "connection_attempts_before": 9,
+    "connections_allowed_after": 0,
+    "connection_attempts_after": 18,
+    "uid_gid_dropped": true,
+    "loopback_only": true,
+    "root_restore_denied": true,
+    "host_namespace_denied": true,
+    "child_inherited_denial": true,
+    "all_capabilities_cleared": true,
+    "no_new_privileges": true,
+    "control_command_and_file_verified": true,
+    "resources_observed": {
+      "cpu_max": "400000 100000",
+      "memory_max_bytes": 4294967296,
+      "requested_cpus": 2,
+      "requested_memory_gib": 4,
+      "requested_auto_clear_seconds": 810
+    },
+    "passed": true
+  },
+  "swe_controls": {
+    "requested": 3,
+    "completed": 1,
+    "slots": [
+      {
+        "slot": "1",
+        "controls": [
+          0,
+          1,
+          1
+        ],
+        "passed": true,
+        "expected_controls": [
+          0,
+          1,
+          1
+        ],
+        "pinned_image_digest_matches": true,
+        "image_digest": "sha256:a365fe9d839a35706a8f86b6babc20a1d8a39c3a734dcd8c1b9f77e55d5148a7",
+        "head_matches": true,
+        "isolation_probe_output": "65534\nCapEff:\t0000000000000000\nNoNewPrivs:\t1\n",
+        "same_image_network_namespace_and_uid_confirmed": true,
+        "status": "compared",
+        "pull_stage": "success",
+        "docker_hub_rate_limit": false,
+        "last_observed_state": "running",
+        "last_observed_alive": true,
+        "runtime_digest_exposed": false
+      },
+      {
+        "slot": "2",
+        "controls": [],
+        "passed": false,
+        "expected_controls": [
+          0,
+          1,
+          1
+        ],
+        "status": "pinned_image_unavailable_within_window",
+        "pull_stage": "failed",
+        "docker_hub_rate_limit": true,
+        "last_observed_state": "pending",
+        "last_observed_alive": false,
+        "runtime_digest_exposed": false
+      },
+      {
+        "slot": "3",
+        "controls": [],
+        "passed": false,
+        "expected_controls": [
+          0,
+          1,
+          1
+        ],
+        "pinned_image_digest_matches": true,
+        "image_digest": "sha256:f92f5a67f5969d66673214adf32fcf8bfa9971344374a8f814bb36c80db016e3",
+        "head_matches": true,
+        "isolation_probe_output": "65534\nCapEff:\t0000000000000000\nNoNewPrivs:\t1\n",
+        "same_image_network_namespace_and_uid_confirmed": true,
+        "status": "unresolved",
+        "error_type": "JSONDecodeError",
+        "pull_stage": "success",
+        "docker_hub_rate_limit": false,
+        "last_observed_state": "running",
+        "last_observed_alive": true,
+        "runtime_digest_exposed": false
+      }
+    ]
+  },
+  "project_limits": {
+    "maximum_sandbox_lifetime_seconds": null,
+    "maximum_cpu_per_sandbox": null,
+    "maximum_memory_gib_per_sandbox": null,
+    "concurrent_execution_quota": null,
+    "quota_verification": "Project maxima were unavailable in the verified CLI/project evidence.",
+    "peak_allocated_or_pending_observed": 4,
+    "observed_cpu_memory": {
+      "cpu_max": "400000 100000",
+      "memory_max_bytes": 4294967296,
+      "requested_cpus": 2,
+      "requested_memory_gib": 4,
+      "requested_auto_clear_seconds": 810
+    }
+  },
+  "remaining_active_instances": 0,
+  "cleanup_scope": "this isolated ROCK experiment, running and pending",
+  "elapsed_seconds": 753.02,
+  "timebox_seconds": 900,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "model_key_read": false,
+  "nebula_results_changed_by_rock": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "draft_complete_with_transfer_exclusions",
+  "source_swe": {
+    "train": 73,
+    "val": 37
+  },
+  "cell1_target": {
+    "train": 36,
+    "val": 14,
+    "eval": 23
+  },
+  "domain": "SWE-Python ID test110",
+  "partition_algorithm": "Within each language, sort by SHA-256 of frozen seed, language, and official ID. Assign floor(50%) to train, floor(20%) to validation, and the rest to isolated evaluation.",
+  "zero_overlap_check": "Require uniqueness within each partition, pairwise disjointness by official instance ID, and no overlap with any original Phase 2A SWE record or deferred OOD pool.",
+  "zero_overlap_verified": true,
+  "source_freeze_sha256": "2360f1402864d9e0089fdfe0927bc6884d46a96ec161a7cd2477aaff158108ca",
+  "private_split_sha256": "d8bd8f6085e9b06a20f03c38f523b7ff9fbca5bd20797f19de33c551db9a545f",
+  "compatibility_eligibility": "Official single-container 0/1/1 only. No model scores inform partitioning.",
+  "evaluation_vault_design": {
+    "store": "Separate private read-only object and grader-only mount for each held-out partition.",
+    "actor_or_optimizer_access": false,
+    "draft_partition_usable_for_execution": false
+  },
+  "actual_evaluation_authorized": false,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "extension_cases_source_transfer_excluded": 27
+}

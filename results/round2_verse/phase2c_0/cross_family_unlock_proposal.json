@@ -1,0 +1,177 @@
+{
+  "status": "proposal_only",
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "model_key_read": false,
+  "sources_sha256": {
+    "results/round2_verse/phase2b_rev6/token_summary.json": "fd6c4e7425f115ff15975d0acb8ed01c477cbf91f31c28483c657172e238dee8",
+    "results/round1/stage1a_rev2/REPORT.md": "341c8efb546bc9163db31a74cd208b509fc82567361c5f38325f8f41f0249d64",
+    "results/round2_verse/phase2b_rev6/provider_probes.json": "6313c68bfbb39c844121b0b6f280055ece1edaee767edaae0fce8bbfbdd3c1ef",
+    "results/round2_verse/phase2b_rev6/request_bound_recommendations.json": "976988de351dafa9b3c004dc851f449264ff2be285f72c7c97707869b777115f",
+    "results/round2_verse/phase2b_rev7/provider_probes.json": "b830cecddbeccc87437abf300b063df481655cfb8001f59ff0f31b88d41e8676",
+    "results/round2_verse/phase2b_rev7/request_bound_recommendations.json": "176a8424a5ef8fa6973de590e9d5649e38b05daf33445c2ad40cb6dae555cf5e",
+    "results/round2_verse/phase2b_rev8/provider_probes.json": "6f43bf70d4650bd927e18bb0b3ccbd67286c5f327f86ca1380408efa227143cc",
+    "results/round2_verse/phase2b_rev8/request_bound_recommendations.json": "306a6a1745febeb7100e2e1013f2f95ef0c58de3cae54215c7d4f1650c777fc9"
+  },
+  "probe_provenance": {
+    "measured_revision": "Rev6",
+    "carried_revisions": [
+      "Rev7",
+      "Rev8"
+    ]
+  },
+  "cell_3a_executor": [
+    {
+      "model": "MiniMax-M2.5",
+      "candidate_target_domain": "swe",
+      "rev6_native_closed_dialogs": 9,
+      "rev6_native_dialogs": 10,
+      "rev6_cached_input_fraction_if_complete": 0.4586302573008364,
+      "historical_reservation_max_by_revision": {
+        "Rev6": 355982,
+        "Rev7": 355982,
+        "Rev8": 355982
+      },
+      "stage1a_rev2_imo_offline": null,
+      "historical_observed_reservation_max": 355982,
+      "proposed_minimum_request_reservation": 360000,
+      "request_bound_rule": "Use max(observed rounded floor, verified wire upper + verified native reasoning ceiling + requested output); deny oversize requests before transport.",
+      "recommended_after_approval": "Priority SWE candidate. Repeat actual native tool dialogs including lossless write and results before admission.",
+      "current_disposition": "fail_closed_pending_human_review"
+    },
+    {
+      "model": "glm-5",
+      "candidate_target_domain": "imo_grading",
+      "rev6_native_closed_dialogs": 0,
+      "rev6_native_dialogs": 10,
+      "rev6_cached_input_fraction_if_complete": 0.25595886375403953,
+      "historical_reservation_max_by_revision": {
+        "Rev6": 353927,
+        "Rev7": 353927,
+        "Rev8": 353927
+      },
+      "stage1a_rev2_imo_offline": {
+        "correct": 33,
+        "n": 50,
+        "valid_labels": 50
+      },
+      "historical_observed_reservation_max": 353927,
+      "proposed_minimum_request_reservation": 360000,
+      "request_bound_rule": "Use max(observed rounded floor, verified wire upper + verified native reasoning ceiling + requested output); deny oversize requests before transport.",
+      "recommended_after_approval": "Priority IMO no-tool candidate. Its final Stage 1A label evidence supports a small offline-scored repeat under the frozen independent S0.",
+      "current_disposition": "fail_closed_pending_human_review"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "candidate_target_domain": "imo_grading",
+      "rev6_native_closed_dialogs": 0,
+      "rev6_native_dialogs": 10,
+      "rev6_cached_input_fraction_if_complete": 0.35287880394443855,
+      "historical_reservation_max_by_revision": {
+        "Rev6": 151185,
+        "Rev7": 151185,
+        "Rev8": 151185
+      },
+      "stage1a_rev2_imo_offline": {
+        "correct": 26,
+        "n": 50,
+        "valid_labels": 44
+      },
+      "historical_observed_reservation_max": 151185,
+      "proposed_minimum_request_reservation": 160000,
+      "request_bound_rule": "Use max(observed rounded floor, verified wire upper + verified native reasoning ceiling + requested output); deny oversize requests before transport.",
+      "recommended_after_approval": "Keep gated until the strict-label repeat clears 100 percent. Prior no-tool labels were 44/50 and native dialog closure was 0/10.",
+      "current_disposition": "fail_closed_pending_human_review"
+    }
+  ],
+  "cell_3b_coach": {
+    "models": [
+      "MiniMax-M2.5",
+      "glm-5",
+      "deepseek-v4-pro"
+    ],
+    "scope": "coach tool-closure qualification, independent of prior diff-tool solver probes",
+    "reserved_plus_confirmed_global_fuse_tokens": 1000000,
+    "per_model_fuse_tokens": 400000,
+    "max_concurrent_provider_requests": 1,
+    "maximum_model_calls": 24,
+    "dialogs_per_model": 2,
+    "maximum_calls_per_dialog": 4,
+    "proposed_max_completion_tokens": 2048,
+    "temperature": 0,
+    "thinking_enabled": true,
+    "sdk_retries": 0,
+    "allowed_contract": {
+      "optimizer": [
+        "read_executor_file",
+        "write_executor_file",
+        "bash",
+        "training_replay",
+        "training_fix_probe",
+        "validation_aggregate",
+        "submit_proposal"
+      ],
+      "outer_meta": [
+        "read_asset",
+        "write_asset",
+        "delete_asset",
+        "bash",
+        "finish_asset_update"
+      ]
+    },
+    "fixture_steps": [
+      "Optimizer reads one synthetic file, sends an exact whole-file update retaining final LF and Unicode, then receives a scoped bash receipt.",
+      "Optimizer calls replay, fix and validation against synthetic records, receives typed aggregate results and submits one proposal.",
+      "Outer_meta performs an exact whole-file asset write and closes one update. Include multi-call native output and tool-result correlation."
+    ],
+    "fixture_closure_schedule": [
+      {
+        "dialog": "optimizer",
+        "packets": [
+          [
+            "read_executor_file",
+            "write_executor_file"
+          ],
+          [
+            "bash",
+            "training_replay"
+          ],
+          [
+            "training_fix_probe",
+            "validation_aggregate"
+          ],
+          [
+            "submit_proposal"
+          ]
+        ]
+      },
+      {
+        "dialog": "outer_meta",
+        "packets": [
+          [
+            "read_asset"
+          ],
+          [
+            "write_asset",
+            "bash"
+          ],
+          [
+            "read_asset"
+          ],
+          [
+            "finish_asset_update"
+          ]
+        ]
+      }
+    ],
+    "admission_requirements": [
+      "All packet closures and native call/result IDs preserved",
+      "Strict full-file content, Unicode and terminal newline round trip",
+      "No retries, fallback, store_diff, model identity mismatch or unresolved usage",
+      "Lease only synthetic no-network task and asset fixtures; no actual SWE solver during this probe",
+      "A separate human approval and fresh pinned native-bound proof before any model request"
+    ],
+    "fuse_semantics": "Reserve the evidence-derived upper bound on each request. If a ceiling or aggregate has insufficient room, stop admission and record the incomplete denominator.",
+    "current_disposition": "fail_closed_pending_human_review"
+  }
+}

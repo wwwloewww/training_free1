@@ -1,0 +1,11 @@
+{
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "legacy_tests": 51,
+  "inherited_additional_tests": 99,
+  "total_tests": 162,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

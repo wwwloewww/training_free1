@@ -1,0 +1,142 @@
+{
+  "status": "verified_terminal",
+  "nebula_tasks": [
+    {
+      "operation": "forensics_and_tests",
+      "task_id": "01a2783eaf5476ef26ce9b45413f8e35",
+      "status": "SUCCESS",
+      "private_archive_sha256": "de73f4c6e041447c901cacce709115045e1f01bc163c2a19af5db4966e1b31d2"
+    },
+    {
+      "operation": "id110_sources",
+      "task_id": "01a2783b02442e09f3e754ca412dad0f",
+      "status": "SUCCESS",
+      "private_archive_sha256": "67e58d1c9f525e0e53ec806c674f4446b63506d26492650da1e9139a50074503"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a2789b43380c651a16950740bd9e2d",
+      "status": "SUCCESS",
+      "private_archive_sha256": "96721cdbccf57fe603fdd565aeee71a73229fa701c36d208321f63eecc7f7f51"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a278aa73efabfceabab5ac4933b6a8",
+      "status": "SUCCESS",
+      "private_archive_sha256": "630bab434f0539cda062c8822edab4ad403019fc0ab75ff0317ad2f1a528d688"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a279ec6a5d4ef80fb8172540478f1f",
+      "status": "SUCCESS",
+      "private_archive_sha256": "2eac7600b9d980bb66c9789898c74b5b961fc31df7a8a95771dc0d67f9a16bf9"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a279fb0118aec9fbdb8e3743beb524",
+      "status": "SUCCESS",
+      "private_archive_sha256": "79a567cafd3558bbd21c036c06e760559e4b88825bf468385ad506b8827df8c7"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a05bf4e44ac66e5ace7454c83c3",
+      "status": "SUCCESS",
+      "private_archive_sha256": "2e5cf893b99ad1e66ce39a107908c33e5adfd413d7f167ca5015379d868fcfa9"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a0ddf4696a25016db1242eab741",
+      "status": "SUCCESS",
+      "private_archive_sha256": "791d6e4471ba50c8b55b045bd9a57e121db7fa76d740b407bcf890e88bc25802"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a1d4bf3e4f98c47c3394aa1b62c",
+      "status": "SUCCESS",
+      "private_archive_sha256": "89168d08a2c67318409836c17b39a52b4e3e35ca1b51036ae8f9633d3b4bbfeb"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a237a00aea79c4db12c4423942f",
+      "status": "SUCCESS",
+      "private_archive_sha256": "a4b759192c123fde99720487bc564af94a76f23075e4573c712f7b63d54ef5c3"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a2e01165ec9b6b2083940088e71",
+      "status": "SUCCESS",
+      "private_archive_sha256": "0ce7cef582cd0ac311dfcf532486dcbb97c14f4dc3608fc122d2573cc68fc41e"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a381eb9ecf7b4704ab349369e3f",
+      "status": "SUCCESS",
+      "private_archive_sha256": "fd092b6c4f5d8f518d8e38c3e40a2a1ca8729eca1733451bacfc3d17dd4ab808"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a4c612960f4f56782dc464db6fd",
+      "status": "SUCCESS",
+      "private_archive_sha256": "c0cdf96173112369b9f848e677768d19dc622460193a09afa4ae5fff4028ad48"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a5a4f172ffe8f81ce6e44cf84ca",
+      "status": "SUCCESS",
+      "private_archive_sha256": "fddc2fa361bf67ea1bef3be4957637a6e381bffc6d6d9905357b2bf7f826e548"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a6ceab525cf8f98a8ad445887c9",
+      "status": "SUCCESS",
+      "private_archive_sha256": "23521ae0c1decc2ba285d374e48f07f7f76bd7e15e7693c67d82632f5062ee3b"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a78ad2c84d86df41a5e42fc8c3d",
+      "status": "SUCCESS",
+      "private_archive_sha256": "294ea8b0a5fdd30a05f7343e492fefd3f131b70f4e6757ba1ca3de6be76f578a"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a8036372ef6f288a84445d895a7",
+      "status": "SUCCESS",
+      "private_archive_sha256": "f1464d3f86644a36aefbfb49743201679e7b7d59ba3c1b8af1345c06a5975ddf"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a8f6fa973e2499733c74c3b9470",
+      "status": "SUCCESS",
+      "private_archive_sha256": "f0a20fd59074ad0a782edfd9042514595eb228bd0390ddfa6dff0e3133db8bde"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27a9969548ab2907c529145afaa4b",
+      "status": "SUCCESS",
+      "private_archive_sha256": "060a9a544c545f5c4b7ce9a9afcd223f85932c8e7c81663e9c62075d8adb3807"
+    },
+    {
+      "operation": "id110_compatibility",
+      "task_id": "01a27aa589c451bc73333eb846adadbc",
+      "status": "SUCCESS",
+      "private_archive_sha256": "3157da6d3d41997aea9c195f040e6b6d8d5bc4901a1cde27569e8008b9e83453"
+    },
+    {
+      "operation": "oss_cli_readback_probe",
+      "task_id": "01a278623bdb9d23268d10544ab0a7c3",
+      "status": "FAILED",
+      "private_archive_sha256": "c3dad432da8feb73be4c666eb2f759be8ae52c1cf5099e81f3f0c215af17b4f1"
+    },
+    {
+      "operation": "oss_cli_readback_probe",
+      "task_id": "01a27869b58a80d990168de44ed2adac",
+      "status": "SUCCESS",
+      "private_archive_sha256": "a1ee23177e60e4dc572e791a56d12df7f9dd47578aed2d68bb678c840993b218"
+    }
+  ],
+  "model_calls": 0,
+  "new_tokens": 0,
+  "model_key_read": false,
+  "local_image_workers_running": 0,
+  "incomplete_oss_image_uploads": 32
+}
