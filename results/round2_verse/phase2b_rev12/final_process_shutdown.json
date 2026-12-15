@@ -1,0 +1,22 @@
+{
+  "status": "verified_terminal",
+  "tasks": [
+    {
+      "stage": "2B-0",
+      "task_id": "01a277869b7df09c604064b3429181e2",
+      "platform_status": "SUCCESS",
+      "worker_exit_code": 0,
+      "verified_worker_archive_sha256": "be943b99e3ce9717866971927322d2caf1912e4295689135439e2265a8be676d"
+    },
+    {
+      "stage": "2B-3",
+      "task_id": "01a277a07298395fb0f6f469470c856a",
+      "platform_status": "FAILED",
+      "worker_exit_code": 1,
+      "verified_worker_archive_sha256": "5abe7072c8445a65a454d5050400c97d9c87713c1e316e0cfabc9d8c1db5eb01"
+    }
+  ],
+  "temporary_credential_objects_remaining": 0,
+  "stage1c_launched": false,
+  "phase2c_launched": false
+}

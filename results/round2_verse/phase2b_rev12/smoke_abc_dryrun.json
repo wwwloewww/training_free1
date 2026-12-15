@@ -1,0 +1,8 @@
+{
+  "status": "private_verified",
+  "performed": true,
+  "structural_passed": true,
+  "archive_member": "output/real-job/smoke_abc_dryrun.private.json",
+  "archive_member_sha256": "bcc581be0f8520966fedb9b5d576658719a7920548b139f393f3843838a88b56",
+  "semantic_abc_approval": false
+}

@@ -1,0 +1,178 @@
+{
+  "status": "completed",
+  "removed": [
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/PID_isolation.json",
+      "bytes": 160896,
+      "sha256": "de3ee44ca94363406380fc8968b2e944f693e95c3d47b67ab633cbfc650b71dd"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/UID_negative_isolation.json",
+      "bytes": 14826,
+      "sha256": "d69f222fd06e94518b6fd90b85f0b55ce1c720d58681c895f31510e36e111b88"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/approved_budget_preflight.json",
+      "bytes": 1666,
+      "sha256": "1c3cda956554d37d7b25e975a5c2e4922a5437f48b922537607fcb1c5bdae6e3"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/engine_reaping_preflight.json",
+      "bytes": 712,
+      "sha256": "e75d6f948d009f9b153fe38cd0ff4b0d725f8e61eec2b683935f98eced4caa31"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/frozen-s0-imo-manifest.json",
+      "bytes": 653,
+      "sha256": "cf14413aac6597b277cf67f8867af1ea80086e4f0fbbcd0da8aa1e1a66b68f9b"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/imo_rev9_autopsy.json",
+      "bytes": 1919,
+      "sha256": "3000b1dcc919cf4a2f2f196ed9a71d812b34017cdbd62f460a35337000db29ac"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/rev12-native-domain-routing.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/rev12-offline-autopsy-and-budget.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/rev12_domain_routing.json",
+      "bytes": 798,
+      "sha256": "5006a87677e26bc0943c831c195ef67158d4d8b20472b95aaf646418052ff81e"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/rev12_timeouts_preflight.json",
+      "bytes": 193,
+      "sha256": "be7472c242414a64ac8ba881bb6424d0805b79ef3f42bec642e425a0544d5511"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/s0_calibration_swe.private.json",
+      "bytes": 311,
+      "sha256": "f62de8120b61d11837406fd6120df396edcbbad8580bf443461ed827d83738d5"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/task_image_preflight.json",
+      "bytes": 3138,
+      "sha256": "b4d9cf17a4fb9bd5889b8679bbcdff887bf0a6e619c611807c5dc733bff399be"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/unit_tests.json",
+      "bytes": 7898,
+      "sha256": "64156b4b882a1f986160e622d10ebb29e330144525ab4b565dbdb5cb7e0132d1"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/unit_tests_2b.new.json",
+      "bytes": 19690,
+      "sha256": "90a858c223bc010ec3ff872a072508b06e65f053cde7550c1ec30f2b9aa00f57"
+    },
+    {
+      "file": "verse-rev12-zero-v1/verified_metadata/worker_summary.json",
+      "bytes": 982,
+      "sha256": "e6608338811aae8469720f521d0ceded9cc5c76b1571d540c1b9654176a4bad7"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/actual_role_lifetimes.private.json",
+      "bytes": 208818,
+      "sha256": "d5868658101e276b9da96de4b99a083ec63189de9195c9f5201883c7c3847ff8"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/client_dispatches.json",
+      "bytes": 2982,
+      "sha256": "0e76c1773bf715103faf2171f5e6541f31a757e0b9d86ab44c269c62b8c09149"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/episode_telemetry.private.json",
+      "bytes": 14225,
+      "sha256": "733282de870bf36e3050610f1f8c437244051922de70959ff853d460c5a8bef6"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/h1_aggregate.json",
+      "bytes": 260,
+      "sha256": "c83ba8e075108b503a4b2fc7f053a0934e42010bf68bdd70c2b92941207dcc87"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/historical_ledger_rows_unchanged.json",
+      "bytes": 150,
+      "sha256": "dd9e04b1450275ae6ba2c4ed2704692d6cee1c9ada0a0a6914549092572bb9c3"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/ledger_carry_receipt.json",
+      "bytes": 344,
+      "sha256": "e88c2a740a40b38add03398e1c0a6170f44ab1c1a6b88eb9cf4e0822fe6c2667"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/ledger_export.json",
+      "bytes": 3037179,
+      "sha256": "754ab6b5ae222963b707479e5dc0165724383df2cf0015e76bc0cc01b26a2f20"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/ledger_policy_migration.json",
+      "bytes": 1152,
+      "sha256": "554870e15bd9509a337de893032aa5aec9a70c4a0a174593e013550beed1bd13"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/micro_selection.private.json",
+      "bytes": 630,
+      "sha256": "a31fbf8047410b27389de5b1f10e63b93d7dfb5d88722dda4f708cdcc975e73b"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/real-job/candidate-h1/memory.md",
+      "bytes": 1074,
+      "sha256": "b6dc0a591c70d6ff2bffdad3cee114fc25769c976e33bc3f198de06cbb602436"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/real-job/candidate-h1/system_prompt.md",
+      "bytes": 2496,
+      "sha256": "c0f47fb232b2ad9db74372ca898512d30b64e7dc1a77e6763993d4bb416737c1"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/real-job/candidate-h1/tool_notes.md",
+      "bytes": 864,
+      "sha256": "7cacf0df403c93fc9cfd876bf39b44cb7e8a6ab9d903578a478cf5aa621af805"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/real-job/candidate-h1/workflow.md",
+      "bytes": 1626,
+      "sha256": "f8388eec07705cc7f61f52e0f645d538dad332d3ff32915f10f8f75f4713eeb4"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/rejections.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/smoke_g.diff",
+      "bytes": 14058,
+      "sha256": "4058f53659a12a8355e8b92ebb50860755cf4bbf87846297e6cf41bd4c120112"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/smoke_g.export.json",
+      "bytes": 2073,
+      "sha256": "1de4fef5f433ed9045ff982d1d287a9d68a30a2c2122e26554293f192a7ba04c"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/smoke_round_summary.private.json",
+      "bytes": 752,
+      "sha256": "e092d5639f4cecad49a6ebc0bfca2d36e2e211ff9f5e011b494263f87e11ab77"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/stage_program_summary.private.json",
+      "bytes": 911,
+      "sha256": "3e8f0dabe8173ef33a3f3042cf8cf38516c32da7714eafb41abce2856c1123ca"
+    },
+    {
+      "file": "verse-rev12-micro-v1/verified_metadata/worker_summary.json",
+      "bytes": 1639,
+      "sha256": "d5a3c2fd2706772cd0d93f62523ebada9935bd1b80ff363197f6b8a43d25296c"
+    }
+  ],
+  "formal_gate_cleanup": {},
+  "verified_intermediate_copies_removed": 34,
+  "raw_archive_local_copies": 0
+}

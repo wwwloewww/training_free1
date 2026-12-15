@@ -1,0 +1,833 @@
+{
+  "passed": true,
+  "legacy_51": {
+    "tests": [
+      {
+        "test": "test_contract.AccountingTelemetry.test_real_broker_refuses_current_config",
+        "passed": true,
+        "seconds": 0.000522
+      },
+      {
+        "test": "test_contract.AccountingTelemetry.test_role_model_parameters_cache_missing_and_fake_cost_distinct",
+        "passed": true,
+        "seconds": 0.140757
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_launcher_refuses_any_evolution_and_does_not_read_key",
+        "passed": true,
+        "seconds": 0.279301
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_neutral_control_has_no_common_strategy_suffix",
+        "passed": true,
+        "seconds": 0.000318
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_optimizer_hash_mismatch_before_hook_execution",
+        "passed": true,
+        "seconds": 0.001199
+      },
+      {
+        "test": "test_contract.AdditionalBoundaries.test_schema_local_refs_unions_and_external_ref_refusal",
+        "passed": true,
+        "seconds": 0.002326
+      },
+      {
+        "test": "test_contract.Assets.test_abc_exact_coverage_remove_only_b",
+        "passed": true,
+        "seconds": 0.003437
+      },
+      {
+        "test": "test_contract.Assets.test_all_four_asset_surfaces_checked",
+        "passed": true,
+        "seconds": 0.002178
+      },
+      {
+        "test": "test_contract.Assets.test_benign_generic_hooks_not_blanket_rejected",
+        "passed": true,
+        "seconds": 0.000401
+      },
+      {
+        "test": "test_contract.Assets.test_encoded_dynamic_and_io_hooks_rejected",
+        "passed": true,
+        "seconds": 0.001708
+      },
+      {
+        "test": "test_contract.Assets.test_equal_frozen_control_envelopes_and_zero_api_launcher",
+        "passed": true,
+        "seconds": 0.000824
+      },
+      {
+        "test": "test_contract.Assets.test_fresh_s0_bytes_modes_no_target_reuse",
+        "passed": true,
+        "seconds": 0.002157
+      },
+      {
+        "test": "test_contract.Assets.test_optimizer_loader_refuses_executor_role",
+        "passed": true,
+        "seconds": 0.042386
+      },
+      {
+        "test": "test_contract.Assets.test_source_ids_and_markdown_answer_tables_rejected",
+        "passed": true,
+        "seconds": 0.000629
+      },
+      {
+        "test": "test_contract.Assets.test_upstream_edit_guard_covers_markdown_not_only_python",
+        "passed": true,
+        "seconds": 0.00353
+      },
+      {
+        "test": "test_contract.CompleteSourceTreeIdentity.test_empty_directory_and_mode_are_part_of_s0_sha",
+        "passed": true,
+        "seconds": 0.000762
+      },
+      {
+        "test": "test_contract.Contract.test_32k_boundary_not_clamped",
+        "passed": true,
+        "seconds": 0.000118
+      },
+      {
+        "test": "test_contract.Contract.test_32k_text_not_truncated",
+        "passed": true,
+        "seconds": 3.9e-05
+      },
+      {
+        "test": "test_contract.Contract.test_cross_role_and_unmapped_legacy_rejected",
+        "passed": true,
+        "seconds": 7.1e-05
+      },
+      {
+        "test": "test_contract.Contract.test_decode_typed_tool",
+        "passed": true,
+        "seconds": 0.001027
+      },
+      {
+        "test": "test_contract.Contract.test_external_redirect_or_double_version_url_rejected",
+        "passed": true,
+        "seconds": 0.00022
+      },
+      {
+        "test": "test_contract.Contract.test_invalid_tool_schema_or_args_rejected",
+        "passed": true,
+        "seconds": 0.003136
+      },
+      {
+        "test": "test_contract.Contract.test_length_and_missing_usage_fail_closed",
+        "passed": true,
+        "seconds": 0.000943
+      },
+      {
+        "test": "test_contract.Contract.test_message_boundary_includes_contract_system",
+        "passed": true,
+        "seconds": 0.001933
+      },
+      {
+        "test": "test_contract.Contract.test_model_temperature_thinking_and_32k_preserved",
+        "passed": true,
+        "seconds": 0.000903
+      },
+      {
+        "test": "test_contract.Contract.test_no_markdown_or_multiple_completion_fallback",
+        "passed": true,
+        "seconds": 6.5e-05
+      },
+      {
+        "test": "test_contract.Contract.test_no_silent_temperature_or_thinking_loss",
+        "passed": true,
+        "seconds": 9.5e-05
+      },
+      {
+        "test": "test_contract.Contract.test_required_tool_choice_enforced",
+        "passed": true,
+        "seconds": 0.000987
+      },
+      {
+        "test": "test_contract.Contract.test_typed_history_roundtrip_without_field_loss",
+        "passed": true,
+        "seconds": 0.001867
+      },
+      {
+        "test": "test_contract.Contract.test_unpaired_and_nontext_blocks_fail_closed",
+        "passed": true,
+        "seconds": 0.001812
+      },
+      {
+        "test": "test_contract.Contract.test_url_normalization",
+        "passed": true,
+        "seconds": 0.000105
+      },
+      {
+        "test": "test_contract.DirectOptimizerRuntime.test_real_hooks_load_without_eager_evolution_registry",
+        "passed": true,
+        "seconds": 0.140938
+      },
+      {
+        "test": "test_contract.Metering.test_bad_capability_cannot_reserve",
+        "passed": true,
+        "seconds": 0.002032
+      },
+      {
+        "test": "test_contract.Metering.test_exact_hard_cutoff_and_persisted_ledger",
+        "passed": true,
+        "seconds": 0.00195
+      },
+      {
+        "test": "test_contract.Metering.test_http_step_boundary_independent_of_messages",
+        "passed": true,
+        "seconds": 0.001773
+      },
+      {
+        "test": "test_contract.Metering.test_real_provider_not_implemented_or_authorized",
+        "passed": true,
+        "seconds": 0.001063
+      },
+      {
+        "test": "test_contract.Metering.test_role_capability_cannot_be_swapped_by_body",
+        "passed": true,
+        "seconds": 0.001616
+      },
+      {
+        "test": "test_contract.Metering.test_unknown_reservation_retained_and_halts",
+        "passed": true,
+        "seconds": 0.001687
+      },
+      {
+        "test": "test_contract.Metering.test_zero_budget_stops_before_provider",
+        "passed": true,
+        "seconds": 0.001665
+      },
+      {
+        "test": "test_contract.OfficialGraderNoiseBoundary.test_fixed_task_partition_has_no_overlap_or_omission",
+        "passed": true,
+        "seconds": 0.004153
+      },
+      {
+        "test": "test_contract.OfficialGraderNoiseBoundary.test_setup_uid_errors_cannot_override_real_pytest_result",
+        "passed": true,
+        "seconds": 0.013014
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_all_four_transport_paths_only_reach_loopback_broker",
+        "passed": true,
+        "seconds": 0.557827
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_bedrock_helpers_hard_disabled",
+        "passed": true,
+        "seconds": 0.501526
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_chroot_module_import_and_script_hard_refused",
+        "passed": true,
+        "seconds": 0.501498
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_direct_upstream_monolithic_driver_refused",
+        "passed": true,
+        "seconds": 0.501906
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_no_ten_retry_or_rotation_override",
+        "passed": true,
+        "seconds": 0.50171
+      },
+      {
+        "test": "test_contract.PatchedUpstream.test_upstream_http_error_is_not_retried",
+        "passed": true,
+        "seconds": 0.502577
+      },
+      {
+        "test": "test_contract.ProviderAuthorization.test_false_authorization_never_reads_a_provider_key",
+        "passed": true,
+        "seconds": 0.001264
+      },
+      {
+        "test": "test_contract.ProviderAuthorization.test_socket_bridge_has_role_binding_and_budget_before_provider",
+        "passed": true,
+        "seconds": 0.518099
+      },
+      {
+        "test": "test_contract.ScratchIndependentArchive.test_read_only_tree_ipc_and_quota_summary_are_lossless",
+        "passed": true,
+        "seconds": 0.031413
+      },
+      {
+        "test": "test_contract.SymlinkBoundary.test_directory_and_file_symlinks_rejected_before_traversal",
+        "passed": true,
+        "seconds": 0.000672
+      }
+    ],
+    "tests_run": 51,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "synthetic_usage_is_not_real_token_usage": true
+  },
+  "new_99": {
+    "tests": [
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_500_synthetic_fuse_stops_cleanly_without_retry",
+        "passed": true,
+        "seconds": 0.004824
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_all_three_exact_message_boundaries",
+        "passed": true,
+        "seconds": 0.003823
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_concurrent_reservations_share_atomic_global_fuse",
+        "passed": true,
+        "seconds": 0.006327
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_cross_role_unknown_alias_and_new_family_refused_before_provider",
+        "passed": true,
+        "seconds": 0.00106
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_executor_66_tool_rounds_without_message_loss",
+        "passed": true,
+        "seconds": 2.236713
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_frozen_policy_cannot_be_relaxed_by_bool_float_or_environment",
+        "passed": true,
+        "seconds": 0.000719
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_generic_guide_positive_and_negative_vocabulary",
+        "passed": true,
+        "seconds": 0.000198
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_output_ceiling_does_not_clamp_small_or_32k_requests",
+        "passed": true,
+        "seconds": 0.00142
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_static_g_audit_and_complete_abc_structure",
+        "passed": true,
+        "seconds": 0.002869
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_three_arms_share_exact_common_contract_and_five_probe_tools",
+        "passed": true,
+        "seconds": 0.000658
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_unknown_reservation_retained_on_restart_and_model_quarantined",
+        "passed": true,
+        "seconds": 0.001549
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.Contracts.test_validation_firewall_and_train_only_interventions",
+        "passed": true,
+        "seconds": 0.00017
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.PIDContracts.test_pid_concurrent_same_namespace_is_rejected",
+        "passed": true,
+        "seconds": 6.4e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.PIDContracts.test_pid_distinct_concurrent_roles_and_exact_sets",
+        "passed": true,
+        "seconds": 5.6e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.PIDContracts.test_pid_host_namespace_is_rejected",
+        "passed": true,
+        "seconds": 2.9e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.PIDContracts.test_pid_non_init_and_external_processes_rejected",
+        "passed": true,
+        "seconds": 3.5e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.PIDContracts.test_pid_serial_reuse_is_allowed",
+        "passed": true,
+        "seconds": 3.1e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_01_decode_encode_multiturn_symmetry",
+        "passed": true,
+        "seconds": 0.011066
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_02_plain_assistant_and_text_fragments",
+        "passed": true,
+        "seconds": 0.001107
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_03_user_results_are_not_assistant_envelopes",
+        "passed": true,
+        "seconds": 0.002842
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_04_pending_ids_schema_and_names_remain_strict",
+        "passed": true,
+        "seconds": 0.009789
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_05_old_or_mixed_output_envelope_rejected",
+        "passed": true,
+        "seconds": 0.000207
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_06_decode_choice_ids_and_schema_unchanged",
+        "passed": true,
+        "seconds": 0.003916
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.CodecSymmetryContracts.test_codec_07_probe_conversation_capabilities_keep_turn_caps",
+        "passed": true,
+        "seconds": 0.016015
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_01_grader_is_separate_trusted_process",
+        "passed": true,
+        "seconds": 1.832578
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_02_malformed_missing_exception_keep_denominator_and_error_one",
+        "passed": true,
+        "seconds": 1.757621
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_03_taskview_recursive_scan_excludes_metadata",
+        "passed": true,
+        "seconds": 0.125655
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_04_validation_only_three_scalars",
+        "passed": true,
+        "seconds": 1.720045
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_05_s0_bytes_modes_and_g_mismatch_before_model",
+        "passed": true,
+        "seconds": 0.001679
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_06_helpers_have_role_bound_accounted_capabilities",
+        "passed": true,
+        "seconds": 0.00132
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_07_eight_call_ceiling_refuses_ninth_without_provider",
+        "passed": true,
+        "seconds": 0.001702
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_08_every_cell_fresh_full_tree_and_mode_clone",
+        "passed": true,
+        "seconds": 0.004098
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_09_sealed_partition_zero_path_access",
+        "passed": true,
+        "seconds": 0.000135
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_01_exact_definition_no_text_envelope",
+        "passed": true,
+        "seconds": 0.001895
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_02_multiline_nested_exact_decode",
+        "passed": true,
+        "seconds": 0.002597
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_03_parallel_pairing_history_reasoning",
+        "passed": true,
+        "seconds": 0.008282
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_04_absent_reasoning_not_fabricated",
+        "passed": true,
+        "seconds": 0.004127
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_05_out_of_order_fragment_stream",
+        "passed": true,
+        "seconds": 0.003536
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_06_required_and_function_forced_rejected",
+        "passed": true,
+        "seconds": 0.004107
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_07_content_never_parsed_as_calls",
+        "passed": true,
+        "seconds": 0.003251
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_08_no_second_unescape",
+        "passed": true,
+        "seconds": 0.002441
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_09_invalid_arguments_json",
+        "passed": true,
+        "seconds": 0.004882
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_10_schema_unknown_missing_duplicate_ids",
+        "passed": true,
+        "seconds": 0.008042
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_11_missing_usage_and_length_rejected",
+        "passed": true,
+        "seconds": 6.8e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_12_none_rejects_tools_and_finish_mismatch",
+        "passed": true,
+        "seconds": 0.004854
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_13_order_and_missing_pair_refused",
+        "passed": true,
+        "seconds": 0.018395
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_14_native_66_rounds_lossless",
+        "passed": true,
+        "seconds": 0.276339
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_15_pinned_active_paths_no_forced_choice",
+        "passed": true,
+        "seconds": 0.000457
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_16_stream_absent_reasoning_no_fake_empty",
+        "passed": true,
+        "seconds": 8.1e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_17_stream_missing_finish_or_usage_rejected",
+        "passed": true,
+        "seconds": 8.8e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_18_model_platform_policy_is_explicit",
+        "passed": true,
+        "seconds": 0.000105
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_19_authorized_ledger_migration_rows_unchanged",
+        "passed": true,
+        "seconds": 0.005636
+      },
+      {
+        "test": "phase2b_rev8_resume.test_native.NativeContracts.test_native_20_optional_fuse_does_not_stop_primary",
+        "passed": true,
+        "seconds": 0.001043
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_01_same_core_and_verified_archive_carry",
+        "passed": true,
+        "seconds": 0.00015
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_02_any_core_difference_forces_full_coach_probe",
+        "passed": true,
+        "seconds": 0.000125
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_03_missing_evidence_or_hash_never_carries",
+        "passed": true,
+        "seconds": 3.7e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_04_E1_snapshot_preferred",
+        "passed": true,
+        "seconds": 2.9e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_05_E1_only_alias_fallback_and_ambiguity",
+        "passed": true,
+        "seconds": 2.9e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_06_E2_unique_latest_snapshot_else_alias",
+        "passed": true,
+        "seconds": 5.6e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_07_E1_pass_locks_and_skips_E2",
+        "passed": true,
+        "seconds": 0.000302
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_08_E1_failure_then_E2_success_exact_order",
+        "passed": true,
+        "seconds": 9e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_09_both_fail_allow_diagnostics_never_stage2",
+        "passed": true,
+        "seconds": 4.9e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_10_stress_and_95pct_are_mandatory",
+        "passed": true,
+        "seconds": 4.4e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_11_unknown_identity_retry_fallback_censor_refused",
+        "passed": true,
+        "seconds": 6.4e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_12_only_registered_Qwen_no_retired_or_coach_solver",
+        "passed": true,
+        "seconds": 5.1e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_13_primary_not_optional_600K_and_bounds_cover_reasoning",
+        "passed": true,
+        "seconds": 0.000908
+      },
+      {
+        "test": "phase2b_rev8_resume.test_ladder.LadderContracts.test_ladder_14_real_codec_SHA_frozen_and_changed_proxy_cannot_carry",
+        "passed": true,
+        "seconds": 0.000392
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_01_actual_five_SHA_and_archives_carry",
+        "passed": true,
+        "seconds": 0.000919
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_02_any_byte_drift_requires_full_E1",
+        "passed": true,
+        "seconds": 0.000393
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_03_missing_archive_or_member_proof_refuses_carry",
+        "passed": true,
+        "seconds": 0.000382
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_04_coach_never_carried_and_optional_failclosed",
+        "passed": true,
+        "seconds": 0.000327
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_05_bad_E1_or_optional_evidence_refuses_carry",
+        "passed": true,
+        "seconds": 0.000944
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_06_pacing_configuration_exact",
+        "passed": true,
+        "seconds": 6.2e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_07_dispatch_gap_coach_only_and_no_retry",
+        "passed": true,
+        "seconds": 5.7e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_08_thirty_second_cooldown_no_model_calls",
+        "passed": true,
+        "seconds": 4.5e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_09_qualification_unknown_scope_not_history",
+        "passed": true,
+        "seconds": 3.7e-05
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_10_historical_unknown_remains_and_new_coach_can_run",
+        "passed": true,
+        "seconds": 0.002425
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_11_aggregate_historical_cost_cannot_reset",
+        "passed": true,
+        "seconds": 0.001909
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_12_substage_cap_counts_historical_reservation",
+        "passed": true,
+        "seconds": 0.002132
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_13_new_unknown_blocks_new_model_and_cannot_settle_old",
+        "passed": true,
+        "seconds": 0.002506
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_14_concurrent_reservation_is_atomic",
+        "passed": true,
+        "seconds": 2.003279
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_15_next_stage_restores_same_epoch_rows_and_unknown",
+        "passed": true,
+        "seconds": 0.004492
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_16_failed_mirror_never_authorizes_provider_or_loses_reserve",
+        "passed": true,
+        "seconds": 0.002246
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_17_parallel_episode_attribution_is_disjoint",
+        "passed": true,
+        "seconds": 0.003508
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_18_two_domain_overlap_and_fault_closes_admission",
+        "passed": true,
+        "seconds": 0.00096
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev7.Rev7Contracts.test_rev7_19_inflight_reservation_waits_without_provider_retry",
+        "passed": true,
+        "seconds": 0.008193
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_01_TMPDIR_override_even_after_runtime_environment",
+        "passed": true,
+        "seconds": 0.001986
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_02_failure_diagnostic_bounded_redacted_and_stat",
+        "passed": true,
+        "seconds": 0.001829
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_03_timeout_diagnostics_preserve_stderr",
+        "passed": true,
+        "seconds": 0.000963
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_04_failed_load_always_deletes_tar",
+        "passed": true,
+        "seconds": 0.001512
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_05_tar_owner_readability_and_successful_cleanup",
+        "passed": true,
+        "seconds": 0.001341
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_06_wrong_source_SHA_never_loads_and_deletes",
+        "passed": true,
+        "seconds": 0.001939
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_07_release_exact_rmi_prune",
+        "passed": true,
+        "seconds": 0.000867
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_08_actual_both_worker_terminal_callbacks_with_solver_dict",
+        "passed": true,
+        "seconds": 0.008995
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_09_state_lock_never_rebound_and_all_state_writes_locked",
+        "passed": true,
+        "seconds": 0.012576
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_10_entire_Gate1_carry_and_historical300K",
+        "passed": true,
+        "seconds": 0.000663
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_11_all_four_archives_mandatory",
+        "passed": true,
+        "seconds": 0.002221
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_12_recovery_and_human_approval_mandatory",
+        "passed": true,
+        "seconds": 0.001402
+      },
+      {
+        "test": "phase2b_rev8_resume.test_rev8.Rev8Contracts.test_rev8_13_core_or_coach_drift_fails_without_retest",
+        "passed": true,
+        "seconds": 0.000573
+      }
+    ],
+    "tests_run": 99,
+    "failures": 0,
+    "errors": 0,
+    "rev8_contracts_passed": 13,
+    "rev7_contracts_passed": 19,
+    "ladder_contracts_passed": 14,
+    "native_contracts_passed": 20,
+    "codec_contracts_passed": 7,
+    "pid_contracts_passed": 5,
+    "imo_contracts": [
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_01_grader_is_separate_trusted_process",
+        "passed": true,
+        "seconds": 1.832578
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_02_malformed_missing_exception_keep_denominator_and_error_one",
+        "passed": true,
+        "seconds": 1.757621
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_03_taskview_recursive_scan_excludes_metadata",
+        "passed": true,
+        "seconds": 0.125655
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_04_validation_only_three_scalars",
+        "passed": true,
+        "seconds": 1.720045
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_05_s0_bytes_modes_and_g_mismatch_before_model",
+        "passed": true,
+        "seconds": 0.001679
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_06_helpers_have_role_bound_accounted_capabilities",
+        "passed": true,
+        "seconds": 0.00132
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_07_eight_call_ceiling_refuses_ninth_without_provider",
+        "passed": true,
+        "seconds": 0.001702
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_08_every_cell_fresh_full_tree_and_mode_clone",
+        "passed": true,
+        "seconds": 0.004098
+      },
+      {
+        "test": "phase2b_rev8_resume.test_contracts.IMONineContracts.test_imo_09_sealed_partition_zero_path_access",
+        "passed": true,
+        "seconds": 0.000135
+      }
+    ],
+    "imo_contracts_passed": 9,
+    "passed": true,
+    "model_api_calls": 0,
+    "api_tokens": 0,
+    "synthetic_usage_is_not_real_token_usage": true
+  },
+  "total": 150,
+  "private_roles": 17,
+  "overlapping_g_h_pairs": 7,
+  "worker_archive_sha256": "be943b99e3ce9717866971927322d2caf1912e4295689135439e2265a8be676d"
+}

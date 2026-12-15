@@ -1,0 +1,8 @@
+{
+  "optimizer": 14400,
+  "outer_meta": 3600,
+  "validation_aggregate_RPC_seconds": 10800,
+  "executor_swe_seconds": 3300,
+  "executor_imo_seconds": 1800,
+  "only_targeted_RPC_changed": true
+}

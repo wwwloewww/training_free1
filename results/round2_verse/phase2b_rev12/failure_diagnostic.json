@@ -1,0 +1,18 @@
+{
+  "status": "verified_stop_loss",
+  "failed_gate": "2B-3",
+  "error_type": "RuntimeError",
+  "optimizer_role_observed": true,
+  "outer_role_observed": true,
+  "cause": "Outer asset rejected because it contains a training-task literal",
+  "literal_audit_categories": [
+    "source_task_or_reference_literal"
+  ],
+  "dual_domain_swap_executed": false,
+  "g_diff_bytes": 14058,
+  "completed_official_offline_grades": 18,
+  "new_model_calls": 458,
+  "new_confirmed_tokens": 5938043,
+  "new_unknown_requests": 0,
+  "worker_archive_sha256": "5abe7072c8445a65a454d5050400c97d9c87713c1e316e0cfabc9d8c1db5eb01"
+}

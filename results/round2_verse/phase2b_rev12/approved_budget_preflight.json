@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "global_limit": 50000000,
+  "subcaps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 14500000,
+    "2B-3": 35000000
+  },
+  "migration": {
+    "prior_calls": 2054,
+    "prior_confirmed_tokens": 18656254,
+    "historical_reserved_tokens": 300000,
+    "prior_charged_tokens": 18956254,
+    "prior_ledger_member_sha256": "6415ff942e36689f71930610e668feb564eb0bc00f909318f3a938e6f3380fff",
+    "before_rows_sha256": "301a8710b136255b9e8bfa894f68659b9d8385ec5d884e45961ab05e0cf4a86d",
+    "after_rows_sha256": "301a8710b136255b9e8bfa894f68659b9d8385ec5d884e45961ab05e0cf4a86d",
+    "historical_rows_byte_exact": true,
+    "policy_before": {
+      "limit": 50000000,
+      "optional_model_cap": 600000,
+      "simulation_only": false,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 14500000,
+        "2B-3": 35000000
+      }
+    },
+    "policy_after": {
+      "limit": 50000000,
+      "optional_model_cap": 600000,
+      "simulation_only": false,
+      "subcaps": {
+        "2B-0": 0,
+        "2B-1": 4000000,
+        "2B-2": 14500000,
+        "2B-3": 35000000
+      }
+    },
+    "stopped_flag_unchanged": true,
+    "historical_database_modified": false,
+    "prior_2b3_charged_tokens": 4009692,
+    "initial_2b3_remaining_tokens": 30990308,
+    "approval_sha256": "7e51587577088d3ad1e24b75da05bf5831e12e0563ce97c7b55fe7f907642755"
+  },
+  "exact_remaining_2b3_admitted": 30990308,
+  "one_token_over_remaining_2b3_rejected": 30990309,
+  "2b2_new_request_rejected": true,
+  "history_rows_unchanged": true,
+  "ledger_connections_closed": true,
+  "zero_new_calls": true,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

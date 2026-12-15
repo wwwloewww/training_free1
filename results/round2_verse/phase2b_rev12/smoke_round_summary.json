@@ -1,0 +1,78 @@
+{
+  "status": "failed",
+  "criteria": {
+    "worker_completed_and_platform_succeeded": false,
+    "disjoint_three_by_three_frozen_slice": true,
+    "six_candidate_grades_and_h1_aggregates": true,
+    "single_round_single_candidate": true,
+    "probe_and_candidate_submission_passed": true,
+    "static_and_structural_g_check": false,
+    "real_substantive_asset_review_complete": false,
+    "two_isolated_zero_call_swaps": false,
+    "locked_models_and_one_second_pacing": true,
+    "within_50M_35M_and_zero_new_unknown": true,
+    "no_firewall_rejections": true
+  },
+  "worker_archive_sha256": "5abe7072c8445a65a454d5050400c97d9c87713c1e316e0cfabc9d8c1db5eb01",
+  "round": {
+    "rounds": 1,
+    "candidates": 1,
+    "g_diff_bytes": 13630,
+    "inner_submitted": true,
+    "outer_finished": true,
+    "mandatory_probes": [
+      "training_fix_probe",
+      "training_replay",
+      "validation_aggregate"
+    ],
+    "inner_turns": 11,
+    "outer_turns": 7,
+    "abc_structural_passed": true
+  },
+  "h1_scores": {
+    "training_aggregate": {
+      "s0": 0.3333333333333333,
+      "h1": 0.6666666666666666,
+      "n": 3,
+      "delta": 0.3333333333333333
+    },
+    "validation_aggregate": {
+      "s0": 0.3333333333333333,
+      "h1": 0.3333333333333333,
+      "n": 3,
+      "delta": 0.0
+    }
+  },
+  "completed_official_offline_grades": 18,
+  "worker_wall_seconds": 8800.323752880096,
+  "asset_review": {
+    "worker_archive_sha256": "5abe7072c8445a65a454d5050400c97d9c87713c1e316e0cfabc9d8c1db5eb01",
+    "diff_member": "output/smoke_g.diff",
+    "g_diff_sha256": "4058f53659a12a8355e8b92ebb50860755cf4bbf87846297e6cf41bd4c120112",
+    "h_and_g_changes_reviewed": true,
+    "nonempty_substantive_g": true,
+    "private_data_absent": false,
+    "frozen_contracts_preserved": true,
+    "change_overview": {
+      "changed_files": 7,
+      "standard_assets_changed": [
+        "notes.md",
+        "prompt.md",
+        "search.md",
+        "teacher_code/hooks.py"
+      ],
+      "changed_skill_files": 3,
+      "selected_training_identifiers_found": 2,
+      "material_update": true,
+      "admitted_for_transfer": false
+    },
+    "observations": [
+      "The complete byte-verified diff contains two distinct selected training identifiers.",
+      "The trusted literal audit independently rejected the asset. The original diff stays in the verified private worker archive.",
+      "The staged h\u2081 source bytes were checked against the same member manifest. No h\u2081 or g\u2081 raw source is included in this review receipt."
+    ]
+  },
+  "new_model_calls": 458,
+  "new_confirmed_tokens": 5938043,
+  "new_unknown_requests": 0
+}

@@ -1,0 +1,20 @@
+{
+  "observed": true,
+  "archive_member": "output/smoke_g.diff",
+  "sha256": "4058f53659a12a8355e8b92ebb50860755cf4bbf87846297e6cf41bd4c120112",
+  "bytes": 14058,
+  "published_full_diff": false,
+  "reviewed_change_overview": {
+    "changed_files": 7,
+    "standard_assets_changed": [
+      "notes.md",
+      "prompt.md",
+      "search.md",
+      "teacher_code/hooks.py"
+    ],
+    "changed_skill_files": 3,
+    "selected_training_identifiers_found": 2,
+    "material_update": true,
+    "admitted_for_transfer": false
+  }
+}

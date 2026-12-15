@@ -1,0 +1,200 @@
+{
+  "hard_limit": 50000000,
+  "substage_caps": {
+    "2B-0": 0,
+    "2B-1": 4000000,
+    "2B-2": 14500000,
+    "2B-3": 35000000
+  },
+  "historical_calls": 2054,
+  "historical_confirmed_tokens": 18656254,
+  "historical_permanent_unknown_reserve": 300000,
+  "total": {
+    "calls": 2512,
+    "confirmed_tokens": 24594297,
+    "confirmed_plus_retained_reservations": 24894297,
+    "unknown_requests": 1,
+    "prompt_tokens_reported": 23338955,
+    "completion_tokens_reported": 1255342,
+    "cached_tokens_reported": 19626496,
+    "cache_telemetry_missing_requests": 275,
+    "input_cache_hit_rate_if_complete": null,
+    "reasoning_tokens_reported": 481420,
+    "reasoning_telemetry_missing_requests": 162
+  },
+  "new": {
+    "calls": 458,
+    "confirmed_tokens": 5938043,
+    "confirmed_plus_retained_reservations": 5938043,
+    "unknown_requests": 0,
+    "prompt_tokens_reported": 5829089,
+    "completion_tokens_reported": 108954,
+    "cached_tokens_reported": 4948800,
+    "cache_telemetry_missing_requests": 19,
+    "input_cache_hit_rate_if_complete": null,
+    "reasoning_tokens_reported": 28767,
+    "reasoning_telemetry_missing_requests": 0
+  },
+  "by_substage": {
+    "2B-1": {
+      "calls": 1020,
+      "confirmed_tokens": 2199239,
+      "confirmed_plus_retained_reservations": 2499239,
+      "unknown_requests": 1,
+      "prompt_tokens_reported": 1487551,
+      "completion_tokens_reported": 711688,
+      "cached_tokens_reported": 543808,
+      "cache_telemetry_missing_requests": 219,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 167678,
+      "reasoning_telemetry_missing_requests": 162
+    },
+    "2B-2": {
+      "calls": 711,
+      "confirmed_tokens": 12447323,
+      "confirmed_plus_retained_reservations": 12447323,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 12080260,
+      "completion_tokens_reported": 367063,
+      "cached_tokens_reported": 11030336,
+      "cache_telemetry_missing_requests": 0,
+      "input_cache_hit_rate_if_complete": 0.9130876322198364,
+      "reasoning_tokens_reported": 261326,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "2B-3": {
+      "calls": 781,
+      "confirmed_tokens": 9947735,
+      "confirmed_plus_retained_reservations": 9947735,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 9771144,
+      "completion_tokens_reported": 176591,
+      "cached_tokens_reported": 8052352,
+      "cache_telemetry_missing_requests": 56,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 52416,
+      "reasoning_telemetry_missing_requests": 0
+    }
+  },
+  "by_model": {
+    "MiniMax-M2.5": {
+      "calls": 58,
+      "confirmed_tokens": 152424,
+      "confirmed_plus_retained_reservations": 152424,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 100194,
+      "completion_tokens_reported": 52230,
+      "cached_tokens_reported": 45952,
+      "cache_telemetry_missing_requests": 0,
+      "input_cache_hit_rate_if_complete": 0.4586302573008364,
+      "reasoning_tokens_reported": 7293,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "deepseek-v4-pro": {
+      "calls": 23,
+      "confirmed_tokens": 100856,
+      "confirmed_plus_retained_reservations": 100856,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 56586,
+      "completion_tokens_reported": 44270,
+      "cached_tokens_reported": 19968,
+      "cache_telemetry_missing_requests": 0,
+      "input_cache_hit_rate_if_complete": 0.35287880394443855,
+      "reasoning_tokens_reported": 1910,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "glm-5": {
+      "calls": 23,
+      "confirmed_tokens": 102735,
+      "confirmed_plus_retained_reservations": 102735,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 56009,
+      "completion_tokens_reported": 46726,
+      "cached_tokens_reported": 14336,
+      "cache_telemetry_missing_requests": 0,
+      "input_cache_hit_rate_if_complete": 0.25595886375403953,
+      "reasoning_tokens_reported": 3685,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "qwen3.6-plus-2026-04-02": {
+      "calls": 218,
+      "confirmed_tokens": 510572,
+      "confirmed_plus_retained_reservations": 510572,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 296425,
+      "completion_tokens_reported": 214147,
+      "cached_tokens_reported": 0,
+      "cache_telemetry_missing_requests": 218,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 113723,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "qwen3.7-plus-2026-05-26": {
+      "calls": 1603,
+      "confirmed_tokens": 21792167,
+      "confirmed_plus_retained_reservations": 21792167,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 21201484,
+      "completion_tokens_reported": 590683,
+      "cached_tokens_reported": 18453888,
+      "cache_telemetry_missing_requests": 56,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 320512,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "qwen4-max": {
+      "calls": 587,
+      "confirmed_tokens": 1935543,
+      "confirmed_plus_retained_reservations": 2235543,
+      "unknown_requests": 1,
+      "prompt_tokens_reported": 1628257,
+      "completion_tokens_reported": 307286,
+      "cached_tokens_reported": 1092352,
+      "cache_telemetry_missing_requests": 1,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 34297,
+      "reasoning_telemetry_missing_requests": 162
+    }
+  },
+  "by_role": {
+    "executor": {
+      "calls": 1925,
+      "confirmed_tokens": 22658754,
+      "confirmed_plus_retained_reservations": 22658754,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 21710698,
+      "completion_tokens_reported": 948056,
+      "cached_tokens_reported": 18534144,
+      "cache_telemetry_missing_requests": 274,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 447123,
+      "reasoning_telemetry_missing_requests": 0
+    },
+    "optimizer": {
+      "calls": 580,
+      "confirmed_tokens": 1714843,
+      "confirmed_plus_retained_reservations": 2014843,
+      "unknown_requests": 1,
+      "prompt_tokens_reported": 1414849,
+      "completion_tokens_reported": 299994,
+      "cached_tokens_reported": 913664,
+      "cache_telemetry_missing_requests": 1,
+      "input_cache_hit_rate_if_complete": null,
+      "reasoning_tokens_reported": 31277,
+      "reasoning_telemetry_missing_requests": 162
+    },
+    "outer_meta": {
+      "calls": 7,
+      "confirmed_tokens": 220700,
+      "confirmed_plus_retained_reservations": 220700,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 213408,
+      "completion_tokens_reported": 7292,
+      "cached_tokens_reported": 178688,
+      "cache_telemetry_missing_requests": 0,
+      "input_cache_hit_rate_if_complete": 0.8373069425701004,
+      "reasoning_tokens_reported": 3020,
+      "reasoning_telemetry_missing_requests": 0
+    }
+  }
+}

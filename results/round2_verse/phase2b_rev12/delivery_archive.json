@@ -1,0 +1,9 @@
+{
+  "object_suffix": "round2_verse/phase2b_rev12/delivery-20261214/evidence.tar.gz",
+  "sha256": "9c7a12f1ba0bddf0e411b4b29f5293b78b9b5435e4b1bd90fa00bfd6b12c7135",
+  "bytes": 652857,
+  "members": 67,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "local_archive_bytes_retained": 0
+}

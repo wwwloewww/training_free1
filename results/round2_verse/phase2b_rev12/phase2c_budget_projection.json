@@ -1,0 +1,184 @@
+{
+  "status": "conditional_projection_from_observed_round",
+  "calibration_reference": {
+    "swe_human_waiver": true,
+    "imo_archived_confirmed_tokens": 61520,
+    "new_calibration_calls": 0,
+    "new_calibration_tokens": 0
+  },
+  "phase2c_launched": false,
+  "rounds": 6,
+  "seeds": 3,
+  "observed_micro": {
+    "total": {
+      "calls": 458,
+      "confirmed_tokens": 5938043,
+      "charged_tokens": 5938043,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 5829089,
+      "cached_tokens_reported": 4948800,
+      "cache_telemetry_missing_requests": 19,
+      "cache_hit_rate_if_complete": null
+    },
+    "by_domain": {
+      "swe": {
+        "calls": 440,
+        "confirmed_tokens": 5233568,
+        "charged_tokens": 5233568,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 5139741,
+        "cached_tokens_reported": 4361024,
+        "cache_telemetry_missing_requests": 19,
+        "cache_hit_rate_if_complete": null,
+        "attempted_episodes": 18,
+        "completed_episodes": 18,
+        "mean_tokens_per_attempt": 290753.77777777775,
+        "mean_attempt_wall_seconds": 433.7728822785947
+      },
+      "imo_grading": {
+        "calls": 0,
+        "confirmed_tokens": 0,
+        "charged_tokens": 0,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 0,
+        "cached_tokens_reported": 0,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": null,
+        "attempted_episodes": 0,
+        "completed_episodes": 0,
+        "mean_tokens_per_attempt": null,
+        "mean_attempt_wall_seconds": null
+      }
+    },
+    "by_role": {
+      "executor": {
+        "calls": 440,
+        "confirmed_tokens": 5233568,
+        "charged_tokens": 5233568,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 5139741,
+        "cached_tokens_reported": 4361024,
+        "cache_telemetry_missing_requests": 19,
+        "cache_hit_rate_if_complete": null
+      },
+      "optimizer": {
+        "calls": 11,
+        "confirmed_tokens": 483775,
+        "charged_tokens": 483775,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 475940,
+        "cached_tokens_reported": 409088,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.8595369164180359
+      },
+      "outer_meta": {
+        "calls": 7,
+        "confirmed_tokens": 220700,
+        "charged_tokens": 220700,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 213408,
+        "cached_tokens_reported": 178688,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.8373069425701004
+      }
+    },
+    "worker_wall_seconds": 8800.323752880096
+  },
+  "conditional_projection": {
+    "baseline": {
+      "calls": 180,
+      "confirmed_tokens": 2194338,
+      "charged_tokens": 2194338,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 2159558,
+      "cached_tokens_reported": 1797696,
+      "cache_telemetry_missing_requests": 13,
+      "cache_hit_rate_if_complete": null
+    },
+    "baseline_wall_seconds": 2728.601508811116,
+    "one_round": {
+      "calls": 278,
+      "confirmed_tokens": 3743705,
+      "charged_tokens": 3743705,
+      "unknown_requests": 0,
+      "prompt_tokens_reported": 3669531,
+      "cached_tokens_reported": 3151104,
+      "cache_telemetry_missing_requests": 6,
+      "cache_hit_rate_if_complete": null
+    },
+    "one_round_seconds": 5654.48634189,
+    "g1_admitted_for_transfer": false,
+    "one_round_by_role": {
+      "executor": {
+        "calls": 260,
+        "confirmed_tokens": 3039230,
+        "charged_tokens": 3039230,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 2980183,
+        "cached_tokens_reported": 2563328,
+        "cache_telemetry_missing_requests": 6,
+        "cache_hit_rate_if_complete": null
+      },
+      "optimizer": {
+        "calls": 11,
+        "confirmed_tokens": 483775,
+        "charged_tokens": 483775,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 475940,
+        "cached_tokens_reported": 409088,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.8595369164180359
+      },
+      "outer_meta": {
+        "calls": 7,
+        "confirmed_tokens": 220700,
+        "charged_tokens": 220700,
+        "unknown_requests": 0,
+        "prompt_tokens_reported": 213408,
+        "cached_tokens_reported": 178688,
+        "cache_telemetry_missing_requests": 0,
+        "cache_hit_rate_if_complete": 0.8373069425701004
+      }
+    },
+    "one_seed_six_round_tokens": 24656568,
+    "one_seed_six_round_wall_seconds": 36655.51956015112,
+    "three_seed_six_round_tokens": 73969704,
+    "three_seed_serial_wall_seconds": 109966.55868045337,
+    "matrix_reference": {
+      "assumption": "One equivalent micro-shape cell per dimension, three seeds per cell, one arm; excludes target transfer and final held-out evaluation",
+      "cells": 3,
+      "seeds_per_cell": 3,
+      "tokens": 221909112,
+      "serial_wall_seconds": 329899.67604136013,
+      "parallel_cell_wall_lower_bound_seconds": 36655.51956015112
+    },
+    "assumptions": [
+      "same per-round task counts and probe mix",
+      "same role models and cache telemetry",
+      "same baseline per seed"
+    ]
+  },
+  "three_dimension_matrix": {
+    "dimensions": {
+      "new_split": [
+        "SWE-Python"
+      ],
+      "domain": [
+        "IMO",
+        "multilingual SWE if later admitted"
+      ],
+      "cross_model": [
+        "executor substitution",
+        "coach substitution"
+      ]
+    },
+    "tokens_formula": "sum over cells, arms and seeds of baseline_tokens + 6*(executor_episodes*mean_executor_episode_tokens + optimizer_calls*mean_optimizer_call_tokens + outer_calls*mean_outer_call_tokens) + final_eval_tokens",
+    "wall_formula": "sum of measured serial cell wall times, or critical path over independent workers under approved CPU and provider quotas; each cell uses baseline wall + 6*round_wall + final_eval wall",
+    "exact_full_matrix_total": null,
+    "unmeasured_inputs": [
+      "final frozen task counts by cell",
+      "alternate model costs",
+      "independent cell time under joint quotas"
+    ]
+  }
+}
