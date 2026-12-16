@@ -32,7 +32,7 @@ def run(root, output, cfg, progress):
     assert read(output / 'unit_tests_2b.new.json')['tests_run'] == 99
     assert read(output / 'unit_tests_2b.new.json')['passed']
     units = unit_report()
-    assert units == 17
+    assert units == 24
     result = smoke(root, output, progress)
     write(output / 'phase2c1_orchestrator_preflight.json',
           {**result, 'status': 'passed', 'historical_regression_passed': 162, 'new_local_contract_tests': units - 12})

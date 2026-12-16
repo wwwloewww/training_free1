@@ -1,0 +1,24 @@
+{
+  "status": "stop_loss_failed",
+  "rounds_planned": 6,
+  "rounds_completed": 0,
+  "historical_regression_passed": 162,
+  "new_local_contract_tests": 9,
+  "failed_gate": "Global namespace uniqueness across non-overlapping lifetimes",
+  "prior_mount_and_git_errors_reproduced": false,
+  "roles": {
+    "actor_results": 14,
+    "all_completed": true,
+    "all_pid1_only": true,
+    "synthetic_events_settled": 30,
+    "synthetic_unknown": 0,
+    "executor_events_during_optimizer": 14,
+    "sequential_reuse_observed": true,
+    "concurrent_executor_ids_differ_from_optimizer": true,
+    "monotonic_interval_trace_available": false,
+    "completed_checkpoints": 0
+  },
+  "post_fix_local_tests_passed": 24,
+  "model_calls": 0,
+  "model_key_read": false
+}

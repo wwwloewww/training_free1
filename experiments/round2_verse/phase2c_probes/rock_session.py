@@ -3,6 +3,7 @@
 from contextlib import AbstractContextManager
 from hashlib import sha256
 import re
+import time
 import shlex
 import threading
 import uuid
@@ -16,7 +17,8 @@ _ISOLATE = ('unshare --net -- /bin/sh -c ' + shlex.quote(
 _PROBE = (
     'set -eu; test "$(id -u)" -eq 65534; test "$(id -g)" -eq 65534; '
     'test "$(id -G)" = 65534; cat /proc/self/status; cat /proc/net/route; '
-    'ls -1 /sys/class/net'
+    'test "$(awk -F: \'NR>2 {gsub(/ /,"",$1); print $1}\' /proc/net/dev)" = lo; '
+    'test "$(awk \'NR>1 && NF {n++} END {print n+0}\' /proc/net/route)" = 0; echo lo'
 )
 
 
@@ -37,12 +39,20 @@ class ROCKContainerSession(AbstractContextManager):
         self.ready = False
         self.lock = threading.RLock()
         self.receipts = []
+        self.step = 'initial'
+        self.started = None
+        self.command_failure = None
 
     def _exec(self, command, *, require_success=True):
         result = self.api.execute(self.sid, command, timeout=self.timeout)
         if type(result.get('exit_code')) is not int or not all(isinstance(result.get(k), str) for k in ('stdout', 'stderr')):
             raise RuntimeError('ROCK response schema mismatch')
         if require_success and result['exit_code']:
+            self.command_failure = {'code': result['exit_code'],
+                                    'stderr_sha256': sha256(result['stderr'].encode()).hexdigest(),
+                                    'category': next((tag for tag in ('dubious ownership', 'Permission denied',
+                                        'Operation not permitted', 'not found', 'already exists', 'failed to add',
+                                        'No space left', 'Author identity unknown') if tag in result['stderr']), None)}
             raise RuntimeError(f'ROCK command exited with code {result["exit_code"]}')
         return result
 
@@ -54,16 +64,22 @@ class ROCKContainerSession(AbstractContextManager):
                 raise TimeoutError('ROCK host concurrency limit reached')
             self.allocated = True
             try:
+                self.started = time.monotonic()
+                self.step = 'startup'
                 status = self.api.start(self.experiment, self.image, self.lifetime)
+                self.step = 'lifecycle'
                 self.sid = status['sandboxId']
                 if (status['namespace'] != 'my_project' or status['experimentId'] != self.experiment
                         or status['image'] != self.image or status['state'] != 'running'
                         or status['isAlive'] is not True or (status['auto_clear_seconds'] or 0) < 3600):
                     raise PermissionError('ROCK lifecycle or image evidence mismatched')
-                if self._exec('git -C /testbed rev-parse HEAD')['stdout'].strip() != self.head:
+                self.step = 'head'
+                if self._exec('git -c safe.directory=/testbed -C /testbed rev-parse HEAD')['stdout'].strip() != self.head:
                     raise PermissionError('ROCK base commit mismatch')
+                self.step = 'ownership'
                 self._exec('install -d -m 700 -o 65534 -g 65534 /tmp/swe-home && '
                            'mkdir -m 700 /opt/phase2c-logs && chown -Rh 65534:65534 /testbed')
+                self.step = 'isolation'
                 probe = self._exec(_ISOLATE + ' /bin/sh -c ' + shlex.quote(_PROBE))['stdout']
                 fields = dict(re.findall(r'^(Cap\w+|NoNewPrivs):\s*(\w+)\s*$', probe, re.MULTILINE))
                 if (fields.get('NoNewPrivs') != '1'
@@ -76,8 +92,10 @@ class ROCKContainerSession(AbstractContextManager):
                 script = ('set -eu; cd /testbed; rm -rf -- .git; git init -q; '
                           'git config user.email fixture@local; git config user.name executor; '
                           'git add -A; git commit -qm baseline')
+                self.step = 'git_baseline'
                 if self.scrub_git:
                     self._exec(_ISOLATE + ' /bin/sh -c ' + shlex.quote(script))
+                self.step = 'ready'
                 self.ready = True
                 return True
             except BaseException:

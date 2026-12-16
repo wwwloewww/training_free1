@@ -1,0 +1,122 @@
+{
+  "v4_regression": {
+    "rounds_completed": 0,
+    "historical_regression_passed": 162,
+    "additional_tests_passed": 8,
+    "first_optimizer_launched": true,
+    "failed_synthetic_http_status": 503,
+    "synthetic_settled": 5,
+    "synthetic_unknown": 1,
+    "model_calls": 0,
+    "executor_preparations": 3,
+    "executor_results": 0,
+    "replay": {
+      "matched_request_hashes": 6,
+      "legacy_git_only_rejection": true,
+      "clean_candidate_issues": 0,
+      "synthetic_step_overflow": 6
+    },
+    "post_fix_local_tests_passed": 21
+  },
+  "initial_rock_states": [
+    [
+      [
+        "running",
+        "alive",
+        "2026-12-16T09:55:55+08:00"
+      ],
+      [
+        "stopped",
+        "stop",
+        "2026-12-16T10:03:48+08:00"
+      ],
+      [
+        "deleted",
+        "delete",
+        "2026-12-16T10:04:00+08:00"
+      ]
+    ],
+    [
+      [
+        "stopped",
+        "stop",
+        "2026-12-16T10:03:27+08:00"
+      ],
+      [
+        "deleted",
+        "delete",
+        "2026-12-16T10:03:29+08:00"
+      ]
+    ],
+    [
+      [
+        "running",
+        "alive",
+        "2026-12-16T09:55:57+08:00"
+      ],
+      [
+        "stopped",
+        "stop",
+        "2026-12-16T09:56:09+08:00"
+      ],
+      [
+        "deleted",
+        "delete",
+        "2026-12-16T09:56:20+08:00"
+      ]
+    ]
+  ],
+  "v3_rock_sessions": [
+    {
+      "slot": 1,
+      "startup": true,
+      "step": "isolation_readback",
+      "elapsed_seconds": 95.67,
+      "state": "running",
+      "isAlive": true,
+      "auto_clear_seconds": 4206,
+      "pull_status": null,
+      "pull_rate_limited": false,
+      "runtime_digest_exposed": false,
+      "image_match": true,
+      "scope_match": true,
+      "write": true,
+      "readback": true
+    },
+    {
+      "slot": 2,
+      "startup": true,
+      "step": "isolation_readback",
+      "elapsed_seconds": 95.76,
+      "state": "running",
+      "isAlive": true,
+      "auto_clear_seconds": 4209,
+      "pull_status": null,
+      "pull_rate_limited": false,
+      "runtime_digest_exposed": false,
+      "image_match": true,
+      "scope_match": true,
+      "write": true,
+      "readback": false,
+      "error_type": "RuntimeError",
+      "diagnostic": "ROCK independent file or patch mismatch"
+    },
+    {
+      "slot": 3,
+      "startup": true,
+      "step": "isolation_readback",
+      "elapsed_seconds": 95.84,
+      "state": "running",
+      "isAlive": true,
+      "auto_clear_seconds": 4200,
+      "pull_status": null,
+      "pull_rate_limited": false,
+      "runtime_digest_exposed": false,
+      "image_match": true,
+      "scope_match": true,
+      "write": true,
+      "readback": true
+    }
+  ],
+  "v4_rock_status": "passed"
+}

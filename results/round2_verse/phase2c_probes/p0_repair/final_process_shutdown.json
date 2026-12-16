@@ -1,0 +1,40 @@
+{
+  "all_nebula_terminal": true,
+  "nebula_tasks": [
+    {
+      "task_id": "01a27cac40c81f2129edcd8f414da370",
+      "status": "FAILED",
+      "checked_unix": 1797388830.4983091,
+      "exit_code": 0,
+      "run": "p0-regression-v4",
+      "worker_archive_sha256": "79831958c02eab88f3a0e23a89228f5dbb1ba034501952d86135e938154c84b3",
+      "members": 160
+    },
+    {
+      "task_id": "01a27ca751ee58b4ab8f74684e9ab0d7",
+      "status": "SUCCESS",
+      "checked_unix": 1797388188.872303,
+      "exit_code": 0,
+      "run": "p0-rock-gate-v3",
+      "worker_archive_sha256": "944095fe5f53416817ceb363c2b74c2fecd12016c2cbea516056da1456d3fe5f",
+      "members": 6
+    },
+    {
+      "task_id": "01a27cb0db02989bd104a0224c22855f",
+      "status": "SUCCESS",
+      "checked_unix": 1797388803.744619,
+      "exit_code": 0,
+      "run": "p0-rock-gate-v4",
+      "worker_archive_sha256": "ad248709c7d4d864992ec80156adec9f2cd0f00c1eede495d20ef03f2f40525d",
+      "members": 6
+    }
+  ],
+  "remaining_rock_instances": 0,
+  "remaining_temporary_credential_objects": 0,
+  "model_key_read": false,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "paid_stages_started": [],
+  "phase2c_1_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false
+}

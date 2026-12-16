@@ -40,14 +40,40 @@ def freeze_source_split(rows):
 
 def digest_tree(root):
     root = Path(root)
+    if root.is_symlink() or not root.is_dir():
+        raise PermissionError('Invalid checkpoint directory')
     manifest = {}
     for node in sorted(root.rglob('*')):
-        if node.is_symlink() or not (node.is_file() or node.is_dir()):
+        if node.name == '.git' or node.is_symlink() or not (node.is_file() or node.is_dir()):
             raise PermissionError('Unexpected checkpoint node')
         relative = node.relative_to(root).as_posix()
         manifest[relative] = [node.stat().st_mode & 0o777,
                               sha256(node.read_bytes()).hexdigest() if node.is_file() else None]
     return sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+
+
+def stage_role_trees(stage, number, h, g):
+    """Fresh direct children for rootless bind mounts. Never mount checkpoints."""
+    project = Path(tempfile.mkdtemp(dir=stage, prefix=f'r{number}-'))
+    # The rootless engine traverses this directory as another UID.
+    project.chmod(0o711)
+    for source, name in ((h, 'h'), (g, 'g')):
+        before = digest_tree(source)
+        target = shutil.copytree(source, project / name, symlinks=True)
+        if digest_tree(target) != before:
+            raise PermissionError('Role staging changed candidate')
+    return project
+
+
+def transfer_candidate(source, target):
+    """Move one sealed actor output back to the still uncommitted transaction."""
+    expected = digest_tree(source)
+    if target.is_symlink() or not target.is_dir() or target.name != source.name:
+        raise PermissionError('Invalid candidate transfer')
+    shutil.rmtree(target)
+    source.rename(target)
+    if digest_tree(target) != expected:
+        raise PermissionError('Candidate changed during transfer')
 
 
 def evaluate_cases(items, evaluate, *, backend, rock_capacity):
@@ -86,7 +112,14 @@ def run_seed(root, *, seed, split, h0, g0, baseline_score, runtime, audits):
     for round_number in range(1, ROUNDS + 1):
         checkpoint = root / f'round-{round_number}'
         if checkpoint.exists():
+            if checkpoint.is_symlink() or (checkpoint / 'receipt.json').is_symlink():
+                raise PermissionError('Invalid checkpoint path')
             record = json.loads((checkpoint / 'receipt.json').read_bytes())
+            candidate = scalar(record['candidate_score'])
+            if (record['admitted'] is not (candidate > score)
+                    or scalar(record['validation_score']) != max(score, candidate)
+                    or (not record['admitted'] and record['h_sha256'] != record['h_previous'])):
+                raise PermissionError('Invalid checkpoint decision')
             if (record['round'] != round_number or record['lineage'] != lineage
                     or record['prior_score'] != score or record['h_previous'] != digest_tree(h)
                     or record['g_previous'] != digest_tree(g) or record['h_sha256'] != digest_tree(checkpoint / 'h')

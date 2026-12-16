@@ -22,6 +22,8 @@ class RockAPI:
     def __init__(self, key, user_id, cluster='vpc-sg-a'):
         if not key or not str(user_id).isdigit():
             raise ValueError('Missing scoped ROCK project credential or operator ID')
+        self.created = {}
+        self.observations = {}
         self.key, self.user_id = key, str(user_id)
         self.headers = {'XRL-Authorization': 'Bearer ' + key, 'X-Cluster': cluster,
                         'X-User-Id': self.user_id, 'ROUTE-KEY': uuid.uuid4().hex}
@@ -74,8 +76,8 @@ class RockAPI:
         def field(*names, default=None):
             return next((result[k] for k in names if k in result), default)
 
-        metadata = field('metadata', default={})
-        spec = field('spec', 'config', default={})
+        metadata = field('metadata') or {}
+        spec = field('spec', 'config') or {}
         lifetime = field('auto_clear_seconds', 'autoClearSeconds')
         if lifetime is None:
             lifetime = spec.get('auto_clear_seconds', spec.get('autoClearSeconds'))
@@ -94,22 +96,27 @@ class RockAPI:
                 'state': str(field('state', default='')).lower(),
                 'isAlive': field('is_alive', 'isAlive', 'alive', default=False),
                 'auto_clear_seconds': lifetime,
-                'runtime_digest_exposed': any(name in result for name in ('imageDigest', 'imageId', 'image_digest'))}
+                'runtime_digest_exposed': any(result.get(name) for name in ('imageDigest', 'imageId', 'image_digest')),
+                'pull_status': ((metadata.get('stages') or {}).get('image_pull') or {}).get('status'),
+                'pull_rate_limited': any(token in str(metadata).lower() for token in
+                                         ('toomanyrequests', 'rate limit', '429 too many'))}
 
     def start(self, experiment, image, lifetime):
         if self.list_active(experiment):
             raise PermissionError('New ROCK experiment is not empty')
         data = {'image': image, 'auto_clear_time': lifetime // 60, 'auto_clear_time_minutes': lifetime // 60,
-                'auto_delete_seconds': 0, 'startup_timeout': 540, 'memory': '4g', 'cpus': 2,
+                'auto_delete_seconds': 0, 'startup_timeout': 720, 'memory': '4g', 'cpus': 2,
                 'image_os': 'linux', 'use_kata_runtime': False, 'disk': '50g'}
         headers = {**self.headers, 'X-Experiment-Id': experiment}
         result = self._request('start_async', data, headers=headers)
         sid = result.get('sandboxId') or result.get('sandbox_id')
         if not sid:
             raise RuntimeError('ROCK start did not return a sandbox identity')
-        deadline = time.monotonic() + 510
+        self.created[experiment] = sid
+        deadline = time.monotonic() + 750
         while time.monotonic() < deadline:
             status = self.status(sid)
+            self.observations[experiment] = status
             if status['state'] == 'running' and status['isAlive'] is True:
                 return status
             if status['state'] in self.TERMINAL:
@@ -125,6 +132,7 @@ class RockAPI:
         self._request('write_file', {'sandbox_id': sid, 'path': path, 'content': content, 'encoding': 'utf-8'})
 
     def close_experiment(self, experiment, sid=None):
+        sid = sid or self.created.get(experiment)
         deadline = time.monotonic() + 120
         consecutive_empty = 0
         while time.monotonic() < deadline:

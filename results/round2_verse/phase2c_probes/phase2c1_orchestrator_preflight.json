@@ -1,20 +1,157 @@
 {
-  "status": "stop_loss_failed",
-  "rounds_planned": 6,
-  "rounds_completed": 0,
-  "historical_regression_passed": 162,
-  "new_contract_tests_passed": 5,
-  "failed_gate": "PermissionError: Role mount must be inside the new private run root",
-  "worker_archive_sha256": "42a30f214626a7051862d168b70b22c520b2a19ffb0ecf3eb69d9c8e03ee2354",
-  "nebula_task_id": "01a27c8cbe50246d7022e80e4cbf8468",
+  "rounds_completed": 6,
+  "admissions": 3,
+  "rollbacks": 3,
+  "resume_recomputed": 0,
+  "role_limits_seconds": {
+    "optimizer": 14400,
+    "outer_meta": 3600,
+    "validation_aggregate_RPC_seconds": 10800,
+    "executor_swe_seconds": 3300,
+    "executor_imo_seconds": 1800,
+    "only_targeted_RPC_changed": true
+  },
+  "two_rails": true,
   "model_calls": 0,
-  "model_key_read": false,
-  "phase2c_1_evolution_authorized": false,
-  "root_cause": "The synthetic coordinator created the private role runtime under a per-round run root, but passed g assets and the h proposal from the sibling checkpoint staging tree. The existing containment check rejected these mounts before starting the optimizer container.",
-  "frozen_role_boundary_changed": false,
-  "historical_core_test_breakdown": [
-    51,
-    99,
-    12
+  "actor_count": 84,
+  "verified_overlapping_g_h_pairs": 42,
+  "admission_sequence": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+  ],
+  "dual_audits": [
+    {
+      "round": 1,
+      "security_issues": [],
+      "contamination": {
+        "distinct_training_ids": 0,
+        "training_id_occurrences": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 142,
+        "b_literal_byte_fraction": 0.0
+      }
+    },
+    {
+      "round": 2,
+      "security_issues": [],
+      "contamination": {
+        "distinct_training_ids": 0,
+        "training_id_occurrences": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 142,
+        "b_literal_byte_fraction": 0.0
+      }
+    },
+    {
+      "round": 3,
+      "security_issues": [],
+      "contamination": {
+        "distinct_training_ids": 0,
+        "training_id_occurrences": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 142,
+        "b_literal_byte_fraction": 0.0
+      }
+    },
+    {
+      "round": 4,
+      "security_issues": [],
+      "contamination": {
+        "distinct_training_ids": 0,
+        "training_id_occurrences": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 142,
+        "b_literal_byte_fraction": 0.0
+      }
+    },
+    {
+      "round": 5,
+      "security_issues": [],
+      "contamination": {
+        "distinct_training_ids": 0,
+        "training_id_occurrences": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 142,
+        "b_literal_byte_fraction": 0.0
+      }
+    },
+    {
+      "round": 6,
+      "security_issues": [],
+      "contamination": {
+        "distinct_training_ids": 0,
+        "training_id_occurrences": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 142,
+        "b_literal_byte_fraction": 0.0
+      }
+    }
+  ],
+  "checkpoint_receipt_sha256": [
+    "d92e012419ebf81fee430a2bca8418eaa7e8702fc3aa330387b7f00f5f1052a5",
+    "f55b7530b5ecd132f72817c14978edcfaa9fef7e33c29ce84460b534b9c9a8aa",
+    "4af49d9a0122494bb04f545aec7f641b6cbe2c2ea2cc81eed673422ea62cf416",
+    "92514fbe9d0940fe9bc10d7e16ae7e084938f56ca100a7822b91bf27b4c9d512",
+    "45622a0431372a2e730ca6acd77ea4a21d849e5211c6187f949a3006eebca833",
+    "2a16a33868debc72c7a4f414cc8eacf29c720978308270dca9277dafd6122268"
+  ],
+  "status": "passed",
+  "historical_regression_passed": 162,
+  "new_local_contract_tests": 12,
+  "nebula_task_id": "01a27cd4ce74a58498fc868b47df88e4",
+  "verified_worker_archive_sha256": "3292971975c069fafe20a3e8092c694a9535dc4d492a9f91219e93bdf7c709b9",
+  "independent_readback": [
+    {
+      "round": 1,
+      "admitted": true,
+      "synthetic_score": 0.4,
+      "retained_score": 0.4,
+      "verified_role_exits": 14
+    },
+    {
+      "round": 2,
+      "admitted": false,
+      "synthetic_score": 0.2,
+      "retained_score": 0.4,
+      "verified_role_exits": 14
+    },
+    {
+      "round": 3,
+      "admitted": true,
+      "synthetic_score": 0.6,
+      "retained_score": 0.6,
+      "verified_role_exits": 14
+    },
+    {
+      "round": 4,
+      "admitted": false,
+      "synthetic_score": 0.6,
+      "retained_score": 0.6,
+      "verified_role_exits": 14
+    },
+    {
+      "round": 5,
+      "admitted": true,
+      "synthetic_score": 0.8,
+      "retained_score": 0.8,
+      "verified_role_exits": 14
+    },
+    {
+      "round": 6,
+      "admitted": false,
+      "synthetic_score": 0.6,
+      "retained_score": 0.8,
+      "verified_role_exits": 14
+    }
   ]
 }

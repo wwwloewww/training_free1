@@ -1,9 +1,9 @@
 {
-  "object_suffix": "round2_verse/phase2c_probes/delivery/evidence.tar.gz",
-  "sha256": "5743cb3692de99cfcce5cf6fd38565a54a5f37b76f1da1c9b1a10369d2071ade",
-  "members": 19,
-  "bytes": 963224,
-  "worker_archives_fully_reverified": 3,
+  "object_suffix": "round2_verse/phase2c_probes/p0-repair-v3/evidence.tar.gz",
+  "sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+  "members": 34,
+  "bytes": 2234478,
+  "worker_archives_fully_reverified": 5,
   "oss_cli_full_readback_verified": true,
   "all_member_sha256_verified": true
 }

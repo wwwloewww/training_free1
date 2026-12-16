@@ -1,0 +1,17 @@
+{
+  "p0": "passed",
+  "scope": "zero_token_preflight_only",
+  "selected_swe_backend": "rock_sandbox",
+  "paid_probes_authorized": false,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "prior_repair_archive_sha256": [
+    "4df6c715d1cba1f7ba1adf2abb7346fe072bdea598e83c6511139d86b8a74695",
+    "6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe"
+  ],
+  "verified_delivery_sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b"
+}

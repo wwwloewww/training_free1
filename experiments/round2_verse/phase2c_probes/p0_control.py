@@ -2,6 +2,8 @@
 
 import argparse
 import shutil
+import subprocess
+import sys
 
 from infra.oss import BUCKET, PREFIX
 from ..phase2b_rev12.prepare_zero import FROZEN, copy_snapshot
@@ -10,16 +12,33 @@ from ..phase2c_0.common import REV12_WORK, read, sha, sign_transfer, write
 from ..phase2c_0.prefetch import direct_store
 from .history import BASELINE, NAME, PUBLIC, WORK
 
-WITHDRAWN = WORK / 'p0-regression-v1'
-PREVIOUS = WORK / 'p0-regression-v2'
-RUN = WORK / 'p0-regression-v3'
+RUN = WORK / 'p0-regression-v6'
 SOURCE = PUBLIC.parents[2] / 'experiments/round2_verse'
 LOCAL = SOURCE / NAME
 
 
+def prior_shutdown():
+    v5 = PUBLIC / 'p0_revalidation'
+    assert read(v5 / 'delivery_archive.json')['sha256'] == (
+        '6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe')
+    assert read(v5 / 'final_process_shutdown.json')['all_nebula_terminal']
+    assert read(v5 / 'phase2c1_orchestrator_preflight.json')['status'] == 'stop_loss_failed'
+    repair = PUBLIC / 'p0_repair'
+    assert read(repair / 'delivery_archive.json')['sha256'] == (
+        '4df6c715d1cba1f7ba1adf2abb7346fe072bdea598e83c6511139d86b8a74695')
+    assert read(repair / 'diagnostic.json')['v4_regression']['replay']['matched_request_hashes'] == 6
+    assert read(repair / 'final_process_shutdown.json')['all_nebula_terminal']
+    assert read(repair / 'rock_production_gate.json')['independent_shutdown']['active_counts'] == [0, 0, 0]
+    past = read(PUBLIC / 'p0_initial/final_process_shutdown.json')
+    assert past['all_nebula_terminal'] and past['stopped_at_p0']
+    assert all(row['status'] in control.TERMINAL for row in past['nebula_tasks'])
+    prior = next(row for row in past['nebula_tasks'] if row['task_id'] == '01a27c8cbe50246d7022e80e4cbf8468')
+    assert prior['status'] == 'FAILED' and read(PUBLIC / 'p0_initial/delivery_archive.json')['sha256'] == (
+        '5743cb3692de99cfcce5cf6fd38565a54a5f37b76f1da1c9b1a10369d2071ade')
+
+
 def prepare():
-    assert read(WITHDRAWN / 'platform-check.json')['status'] == 'KILLED'
-    assert not (WITHDRAWN / 'latest-status.json').exists()
+    prior_shutdown()
     assert read(PUBLIC / 'historical_integrity.json')['status'] == 'passed'
     assert read(PUBLIC / 'oss_multipart_cleanup.json')['remaining_incomplete_uploads'] == 0
     bundle = RUN / 'bundle'
@@ -45,7 +64,7 @@ def prepare():
     (bundle / 'worker.py').write_text(base_worker.replace("'phase': '2C-0'", "'phase': '2C-P0'"))
     for name in ('orchestrator.py', 'dry_run.py', 'test_probes.py', 'rock_session.py', 'p0_regression.py'):
         shutil.copyfile(LOCAL / name, bundle / name)
-    shutil.copyfile(WORK / 'source_split.private.json', bundle / 'private-source-split.json')
+    # The synthetic fixture must not receive source identifiers.
     store = direct_store()
     prefix = PREFIX + f'round2_verse/{NAME}/{RUN.name}/'
     for name in ('status.json', 'results.tar.gz', 'setup-report.json'):
@@ -71,13 +90,24 @@ def prepare():
                              'source_manifest': manifest})
 
 
+def check_local_bundle(bundle):
+    """Run contract tests against the actual packaged modules before queueing."""
+    if sys.flags.optimize:
+        raise RuntimeError('Checks require Python assertions')
+    script = (
+        'import sys; sys.path[:0] = [".", "patched"]; '
+        'from dry_run import unit_report; '
+        'n = unit_report(); assert n == 24, n; print(n)'
+    )
+    result = subprocess.run([sys.executable, '-I', '-B', '-c', script], cwd=bundle, check=True,
+                            capture_output=True, text=True, timeout=120)
+    return int(result.stdout.strip())
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('action', choices=('prepare', 'submit', 'poll', 'poll-previous'))
+    p.add_argument('action', choices=('prepare', 'submit', 'poll'))
     action = p.parse_args().action
-    if action == 'poll-previous':
-        control.poll(PREVIOUS, read(PREVIOUS / 'plan.json'), show=True)
-        return
     if action == 'prepare':
         prepare()
         return
@@ -91,9 +121,9 @@ def main():
             assert not read(run / 'bundle/private-offline.json')['model_calls_allowed']
             assert read(PUBLIC / 'historical_integrity.json')['status'] == 'passed'
             assert read(PUBLIC / 'oss_multipart_cleanup.json')['remaining_incomplete_uploads'] == 0
-        assert read(PREVIOUS / 'platform-check.json')['status'] in control.TERMINAL
-        prior_diagnostic = read(PUBLIC / 'p0_setup_diagnostic.json')
-        assert prior_diagnostic['core_regressions_started'] is False
+        prior_shutdown()
+        checked = check_local_bundle(RUN / 'bundle')
+        write(RUN / 'local_checks.json', {'passed': checked, 'model_calls': 0})
         control.passed_gates = guard
         control.submit(RUN, plan)
 

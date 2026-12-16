@@ -2,32 +2,57 @@
   "all_nebula_terminal": true,
   "nebula_tasks": [
     {
-      "task_id": "01a27c7f8f9c835910f2384541f88b54",
-      "status": "KILLED",
-      "checked_unix": 1797385356.559794,
-      "exit_code": 0
-    },
-    {
-      "task_id": "01a27c84cc0e024a0f4049914e6db13c",
+      "task_id": "01a27cac40c81f2129edcd8f414da370",
       "status": "FAILED",
-      "checked_unix": 1797385904.4199219,
-      "exit_code": 0
+      "cli_exit_code": 0,
+      "worker_exit_code": 1,
+      "run": "p0-regression-v4",
+      "worker_archive_sha256": "79831958c02eab88f3a0e23a89228f5dbb1ba034501952d86135e938154c84b3",
+      "members": 160
     },
     {
-      "task_id": "01a27c8cbe50246d7022e80e4cbf8468",
+      "task_id": "01a27cbef3d9e71edefe36cd41dabb68",
       "status": "FAILED",
-      "checked_unix": 1797386824.7330759,
-      "exit_code": 0
+      "cli_exit_code": 0,
+      "worker_exit_code": 1,
+      "run": "p0-regression-v5",
+      "worker_archive_sha256": "5a1c8c77b0408cfa5a598d19ff05b062104d2c7008d18cbdfe8980637d016662",
+      "members": 242
     },
     {
-      "task_id": "01a27c897f98322df2820cdc4caf9e44",
+      "task_id": "01a27cd4ce74a58498fc868b47df88e4",
       "status": "SUCCESS",
-      "checked_unix": 1797386707.88449,
-      "exit_code": 0
+      "cli_exit_code": 0,
+      "worker_exit_code": 0,
+      "run": "p0-regression-v6",
+      "worker_archive_sha256": "3292971975c069fafe20a3e8092c694a9535dc4d492a9f91219e93bdf7c709b9",
+      "members": 998
+    },
+    {
+      "task_id": "01a27ca751ee58b4ab8f74684e9ab0d7",
+      "status": "SUCCESS",
+      "cli_exit_code": 0,
+      "worker_exit_code": 0,
+      "run": "p0-rock-gate-v3",
+      "worker_archive_sha256": "944095fe5f53416817ceb363c2b74c2fecd12016c2cbea516056da1456d3fe5f",
+      "members": 6
+    },
+    {
+      "task_id": "01a27cb0db02989bd104a0224c22855f",
+      "status": "SUCCESS",
+      "cli_exit_code": 0,
+      "worker_exit_code": 0,
+      "run": "p0-rock-gate-v4",
+      "worker_archive_sha256": "ad248709c7d4d864992ec80156adec9f2cd0f00c1eede495d20ef03f2f40525d",
+      "members": 6
     }
   ],
   "remaining_rock_instances": 0,
   "remaining_temporary_credential_objects": 0,
-  "stopped_at_p0": true,
-  "phase2c1_evolution_authorized": false
+  "model_key_read": false,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "paid_stages_started": [],
+  "phase2c_1_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false
 }

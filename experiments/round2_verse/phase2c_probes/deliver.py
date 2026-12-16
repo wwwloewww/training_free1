@@ -66,14 +66,16 @@ def prepare_reports(stopped):
     return counts, recommended
 
 
-def archive_evidence(runs):
+def archive_evidence(runs, *, repair=False):
     store = direct_store()
     entries = {}
     worker_entries = 0
-    for name in INPUT_METADATA:
+    for name in (('repair_history.json', 'replay.json') if repair else INPUT_METADATA):
         entries['private/' + name] = (WORK / name).read_bytes()
     for run in runs:
-        for name in SAFE_RECEIPTS:
+        extra = ('independent_shutdown.json', 'old.private.json', 'old_cli.private.json',
+                 'new_cli.private.json', 'fixture_events.private.json', 'role_ids.private.json', 'v5_evidence.json') if repair else ()
+        for name in SAFE_RECEIPTS + extra:
             path = run / name
             if path.exists():
                 entries[f'runs/{run.name}/{name}'] = path.read_bytes()
@@ -96,7 +98,8 @@ def archive_evidence(runs):
             member.size = len(data)
             tar.addfile(member, io.BytesIO(data))
     payload = gzip.compress(stream.getvalue(), mtime=0)
-    suffix = f'round2_verse/{NAME}/delivery/evidence.tar.gz'
+    directory = 'p0-repair-v3' if repair else 'delivery'
+    suffix = f'round2_verse/{NAME}/{directory}/evidence.tar.gz'
     key = PREFIX + suffix
     if not store.object_exists(key):
         store.put_object(key, payload)

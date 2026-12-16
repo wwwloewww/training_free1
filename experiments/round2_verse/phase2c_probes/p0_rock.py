@@ -51,35 +51,102 @@ def run(root, output, cfg, progress):
         api = RockAPI(read_envelope(cfg, progress), cfg['rock_user_id'])
         assert not api.list_active(cfg['run_id'])
         status['nebula_direct_rock_api'] = True
-        barrier = threading.Barrier(3)
         sessions = [ROCKContainerSession(api, row['image'], row['base_commit'], slots,
                                         auto_clear=4200, command_timeout=100) for row in inputs]
-        progress(step='starting_three_rock_sandboxes')
+        (output / 'rock_experiments.private.json').write_text(json.dumps([s.experiment for s in sessions]) + '\n')
+        progress(step='starting_three_rock_sandboxes', rock_experiments=[s.experiment for s in sessions])
+        details = [{'slot': i+1} for i in range(3)]
+        status['sessions'] = details
 
-        def verify(index):
+        def check(index, phase):
             session = sessions[index]
+            detail = details[index]
             try:
-                session.start()
-                barrier.wait(570)
-                snapshot = [api.status(item.sid) for item in sessions]
-                assert all(item['state'] == 'running' and item['isAlive'] is True for item in snapshot)
-                message = f'phase2c-qualified-{index}'
-                value = session.execute(f"printf '%s' {message} > .phase2c_probe && cat .phase2c_probe")
-                assert value == message and message in session.get_patch()
-                barrier.wait(220)
-                return snapshot[index]['auto_clear_seconds'], session.receipts
-            except BaseException:
-                barrier.abort()
-                raise
+                if phase == 'startup':
+                    session.start()
+                elif phase == 'write':
+                    session.step = 'check_ignore'
+                    # Reproduce the old hidden-file check without changing the
+                    # repository's .gitignore, index policy or patch extractor.
+                    for path, field in (('.phase2c_probe', 'legacy_marker_ignored'),
+                                        ('phase2c_probe.py', 'marker_ignored')):
+                        flag = session.execute(f'git check-ignore --no-index -q -- {path}; printf "%d" $?')
+                        if flag not in ('0', '1'):
+                            raise RuntimeError('ROCK git check-ignore failed')
+                        detail[field] = flag == '0'
+                    if detail['marker_ignored']:
+                        raise RuntimeError('ROCK probe path excluded by repository')
+                    session.step = 'write'
+                    message = f'phase2c-qualified-{index}'
+                    value = session.execute(f"test ! -e phase2c_probe.py && test ! -e .phase2c_probe && "
+                                            f"printf '%s' {message} > phase2c_probe.py && "
+                                            "cp phase2c_probe.py .phase2c_probe && cat phase2c_probe.py")
+                    if value != message:
+                        raise RuntimeError('ROCK write integrity mismatch')
+                else:
+                    session.step = 'isolation_readback'
+                    message = f'phase2c-qualified-{index}'
+                    detail['file_matches'] = session.execute('cat phase2c_probe.py') == message
+                    detail['legacy_file_matches'] = session.execute('cat .phase2c_probe') == message
+                    if not detail['file_matches'] or not detail['legacy_file_matches']:
+                        raise RuntimeError('ROCK independent file mismatch')
+                    session.step = 'patch'
+                    patch = session.get_patch()
+                    lines = patch.splitlines()
+                    detail['legacy_in_patch'] = '+++ b/.phase2c_probe' in lines
+                    detail['marker_in_patch'] = '+++ b/phase2c_probe.py' in lines
+                    if (not detail['marker_in_patch'] or '+' + message not in lines
+                            or detail['legacy_in_patch'] == detail['legacy_marker_ignored']):
+                        raise RuntimeError('ROCK patch content or ignore evidence mismatch')
+                detail[phase] = True
+            except Exception as error:
+                detail[phase] = False
+                detail['error_type'] = type(error).__name__
+                if str(error).startswith('ROCK '):
+                    detail['diagnostic'] = str(error)[:160]
+                if session.command_failure:
+                    detail['command_failure'] = session.command_failure
+            finally:
+                detail['step'] = session.step
+                if session.started is not None:
+                    detail['elapsed_seconds'] = round(time.monotonic()-session.started, 2)
+                observed = api.observations.get(session.experiment)
+                if observed:
+                    detail.update({k: observed[k] for k in ('state', 'isAlive', 'auto_clear_seconds',
+                                  'pull_status', 'pull_rate_limited', 'runtime_digest_exposed')})
+                    detail['image_match'] = observed['image'] == session.image
+                    detail['scope_match'] = (observed['namespace'] == api.PROJECT and
+                                             observed['experimentId'] == session.experiment)
+            return detail[phase]
+
+        def snapshot():
+            if len({s.sid for s in sessions}) != 3:
+                raise RuntimeError('ROCK duplicate sandbox identity')
+            states = [api.status(s.sid) for s in sessions]
+            for session, item in zip(sessions, states):
+                if not (item['sandboxId'] == session.sid and item['namespace'] == api.PROJECT
+                        and item['experimentId'] == session.experiment and item['image'] == session.image
+                        and item['state'] == 'running' and item['isAlive'] is True
+                        and (item['auto_clear_seconds'] or 0) >= 3600):
+                    raise RuntimeError('ROCK live snapshot failed')
+            return [item['auto_clear_seconds'] for item in states]
 
         with ThreadPoolExecutor(max_workers=3) as pool:
-            rows = list(pool.map(verify, range(3)))
-        status.update(three_simultaneously_alive=True, verified_auto_clear_seconds=[row[0] for row in rows],
-                      log_verification=[row[1] for row in rows])
+            for phase in ('startup', 'write', 'readback'):
+                results = list(pool.map(lambda i: check(i, phase), range(3)))
+                progress(step='rock_' + phase, slot_checks=details)
+                if not all(results):
+                    raise RuntimeError('ROCK failed at ' + phase)
+                if phase == 'startup':
+                    status['initial_auto_clear_seconds'] = snapshot()
+                    status['simultaneous_startup_verified'] = True
+        status.update(verified_auto_clear_seconds=snapshot(), three_simultaneously_alive=True,
+                      log_verification=[s.receipts for s in sessions])
     except Exception as error:
         status['diagnostic'] = str(error) if type(error) is RuntimeError and str(error).startswith('ROCK ') else type(error).__name__
     finally:
         if sessions:
+            (output / 'rock_ids.private.json').write_text(json.dumps(api.created) + '\n')
             with ThreadPoolExecutor(max_workers=3) as pool:
                 tasks = [pool.submit(session.close) for session in sessions]
                 for task in tasks:

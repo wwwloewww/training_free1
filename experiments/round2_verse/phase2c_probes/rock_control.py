@@ -17,17 +17,19 @@ from infra.oss import BUCKET, PREFIX
 from ..phase2b_rev8_relaunch import control
 from ..phase2b_rev8_resume import history_layered
 from ..phase2c_0.prefetch import direct_store
-from .history import BASELINE, NAME, ORIGINAL, PUBLIC, WORK, archived_rows, read, sha, write
+from .history import BASELINE, NAME, ORIGINAL, PUBLIC, WORK, read, sha, write
 from .p0_control import LOCAL, SOURCE
 
-RUN = WORK / 'p0-rock-gate-v2'
+RUN = WORK / 'p0-rock-gate-v4'
 
 
 def prepare(user_id):
     assert str(user_id).isdigit()
     assert read(PUBLIC / 'historical_integrity.json')['status'] == 'passed'
     assert read(PUBLIC / 'oss_multipart_cleanup.json')['remaining_incomplete_uploads'] == 0
-    original = next(row for row in archived_rows() if row['sha256'] == ORIGINAL)
+    original = read(PUBLIC.parent / 'phase2c_0/delivery_archive.json')
+    assert original['sha256'] == ORIGINAL
+    original['key'] = PREFIX + original['object_suffix']
     _, data = history_layered.full_read(original, True)
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
         rows = json.load(tar.extractfile('rock/cases.private.json'))

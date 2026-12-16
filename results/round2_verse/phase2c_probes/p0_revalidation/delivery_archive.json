@@ -1,0 +1,9 @@
+{
+  "object_suffix": "round2_verse/phase2c_probes/p0-repair-v2/evidence.tar.gz",
+  "sha256": "6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe",
+  "members": 30,
+  "bytes": 1054105,
+  "worker_archives_fully_reverified": 4,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true
+}

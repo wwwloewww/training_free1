@@ -21,6 +21,8 @@ RUN = WORK / 'paid-probes-v1'
 
 def prepare(route_path, rock_user_id=None):
     approval = read(PUBLIC / 'p0_acceptance.json')
+    if approval.get('paid_probes_authorized') is not True:
+        raise PermissionError('P0 acceptance alone cannot authorize paid probes')
     assert approval['p0'] == 'passed' and not (WORK / 'STOP_LOSS.json').exists()
     assert read(PUBLIC / 'phase2c1_orchestrator_preflight.json')['rounds_completed'] == 6
     assert read(PUBLIC / 'rock_production_gate.json')['selected_swe_backend'] == approval['selected_swe_backend']

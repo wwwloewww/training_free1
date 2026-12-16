@@ -54,7 +54,7 @@ def main():
         assert selected == 'nebula_podman_oss'
     write(PUBLIC / 'rock_production_gate.json', rock)
     gate = {
-        'p0': 'passed', 'selected_swe_backend': selected, 'max_total_tokens': 5_000_000,
+        'p0': 'passed', 'paid_probes_authorized': False, 'selected_swe_backend': selected, 'max_total_tokens': 5_000_000,
         'authorizations': {'stage1c_authorized': False, 'verse_full_evolution_authorized': False,
                            'phase2c_1_evolution_authorized': False, 'sealed_test_model_eval_authorized': False},
     }
