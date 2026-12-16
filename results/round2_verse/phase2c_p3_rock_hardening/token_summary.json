@@ -1,0 +1,19 @@
+{
+  "calls": 0,
+  "confirmed_tokens": 0,
+  "retained_reservations": 0,
+  "confirmed_plus_retained_reservations": 0,
+  "hard_limit": 3000000,
+  "stopped": false,
+  "unknown_requests": 0,
+  "bound_violations": 0,
+  "max_in_flight_reservations": 0,
+  "automatic_retries": 0,
+  "sdk_retries": 0,
+  "fallbacks": 0,
+  "response_identity_mismatches": 0,
+  "provider_records_verified": 0,
+  "settled_sse_verified": 0,
+  "sqlite_integrity_checked": true,
+  "ledger_sha256": "ad3ac87a295b9e10531f8141ea1514488ab041ab0e8e12cc2a6516c4f912203b"
+}

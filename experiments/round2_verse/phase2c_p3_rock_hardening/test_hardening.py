@@ -1,0 +1,734 @@
+"""Run from the source package or the exact submitted bundle. No live transports."""
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from importlib.util import find_spec
+import io
+import json
+from pathlib import Path
+import re
+import socket
+import sys
+import tempfile
+import threading
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+HERE = Path(__file__).resolve().parent
+BUNDLED = (HERE / 'swe_slice_plan.json').is_file()
+SNAPSHOT = HERE if BUNDLED else HERE.parents[2] / 'work/round2_verse/phase2b_rev12/verse-rev12-zero-v1/bundle'
+if not BUNDLED:
+    sys.path.append(str(HERE.parents[2]))
+sys.path.extend([str(SNAPSHOT), str(SNAPSHOT / 'patched')])
+if __package__:
+    from . import collect, deliver, envelopes, hardening_worker as worker, policy, provider, rock_api
+    from .probe_ledger import ProbeLedger, BudgetStop
+    from .rock_session import ROCKContainerSession
+else:
+    import collect
+    import deliver
+    import envelopes
+    import hardening_worker as worker
+    import policy
+    import provider
+    import rock_api
+    from probe_ledger import ProbeLedger, BudgetStop
+    from rock_session import ROCKContainerSession
+
+from phase2b_rev8_resume.codec import encode, ALIASES
+from phase2b_rev8_resume.native_executor import _EXECUTOR_TOOLS
+
+IMAGE = 'image@sha256:' + 'a' * 64
+HEAD = '1' * 40
+MODEL, STAGE = policy.MODEL, policy.STAGE
+ZERO_CAPS = ''.join(f'Cap{k}: 0000000000000000\n' for k in ('Inh', 'Prm', 'Eff', 'Bnd', 'Amb'))
+APPROVAL = {**policy.AUTH, 'p0': 'passed'}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def usage(n):
+    return dict(prompt_tokens=n-1, completion_tokens=1, total_tokens=n)
+
+
+def body(text='test'):
+    return encode('executor', ALIASES['executor'], dict(messages=[dict(role='user', content=text)],
+                                                         tools=_EXECUTOR_TOOLS, max_tokens=4096))
+
+
+def stream(n=3, model=MODEL):
+    event = dict(model=model, choices=[dict(delta=dict(content='ok'), finish_reason='stop')], usage=usage(n))
+    raw = io.BytesIO(b'data: ' + json.dumps(event).encode() + b'\n\ndata: [DONE]\n')
+    raw.status = 200
+    return raw
+
+
+class Gateway(rock_api.RockAPI):
+    """Mock the HTTP boundary, retaining real polling, session checks and log hashing."""
+    def __init__(self, states=(), bad=None):
+        super().__init__('dummy', 123)
+        self.states, self.bad = iter(states), bad
+        self.sandboxes, self.logs, self.markers = {}, {}, {}
+        self.peak, self.stopped, self.timeouts = 0, [], []
+
+    def _request(self, endpoint, data=None, *, headers=None, query=None, **kwargs):
+        with self.lock:
+            if endpoint == 'actions/search':
+                rows = [r for r in self.sandboxes.values() if r['experimentId'] == data['experimentId']
+                        and r['state'] not in self.TERMINAL]
+                return {'list': rows, 'total': len(rows)}
+            if endpoint == 'start_async':
+                self.timeouts.append(data['startup_timeout'])
+                sid = str(len(self.sandboxes))
+                state = next(self.states, 'running')
+                self.sandboxes[sid] = dict(sandboxId=sid, namespace='my_project', state=state,
+                    isAlive=state == 'running', image=data['image'], experimentId=headers['X-Experiment-Id'],
+                    auto_clear_seconds=4200, metadata={'stages': {'image_pull': {'status': 'waiting'}},
+                                                       'detail': 'private rate limit'})
+                self.peak = max(self.peak, sum(s['state'] == 'running' for s in self.sandboxes.values()))
+                return {'sandboxId': sid}
+            if endpoint == 'get_status':
+                return dict(self.sandboxes[query['sandbox_id']])
+            if endpoint == 'stop':
+                sid = data['sandbox_id']
+                self.stopped.append(sid)
+                self.sandboxes[sid].update(state='stopped', isAlive=False)
+                return {}
+            if endpoint == 'execute':
+                return self.shell(data['sandbox_id'], data['command'][-1])
+            raise AssertionError(endpoint)
+
+    def shell(self, sid, cmd):
+        code, out = 0, ''
+        if 'rev-parse HEAD' in cmd:
+            out = 'bad' if self.bad == 'head' else HEAD
+        elif 'chown -Rh' in cmd and self.bad == 'ownership':
+            code = 1
+        elif 'cat /proc/self/status' in cmd:
+            out = ZERO_CAPS + ('NoNewPrivs: 0\nlo' if self.bad == 'isolation' else 'NoNewPrivs: 1\nlo')
+        elif 'git init -q' in cmd and self.bad == 'git_baseline':
+            code = 1
+        elif cmd.startswith('sha256sum -- '):
+            out = sha256(self.logs[cmd.split()[-1]].encode()).hexdigest()
+        elif cmd.startswith('cat -- '):
+            out = self.logs[cmd.split()[-1]]
+        elif '>/opt/phase2c-logs/' in cmd:
+            base = re.search(r'>(/opt/phase2c-logs/[0-9a-f]+)\.out', cmd)[1]
+            if 'git check-ignore' in cmd:
+                code = 0 if self.bad == 'ignore' else 1
+            elif 'which python' in cmd:
+                out = '/opt/conda/envs/testbed/bin/python\n/opt/conda/envs/testbed/bin/pytest\npytest 8.0\n'
+            elif 'printf' in cmd:
+                self.markers[sid] = re.search(r'# phase2c slot=\d+', cmd)[0]
+                out = self.markers[sid] + '\n'
+            elif 'git diff HEAD' in cmd:
+                marker = 'wrong' if self.bad == 'patch' else self.markers[sid]
+                out = 'diff --git a/x b/x\n+++ b/phase2c_native_probe.py\n+' + marker + '\n'
+            self.logs[base + '.out'], self.logs[base + '.err'] = out, ''
+            out = ''
+        return dict(exit_code=code, stdout=out, stderr='')
+
+
+class Hardening(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if find_spec('jsonschema') is None:
+            # The codec lazily imports this dependency. Only the two frozen
+            # executor schemas occur in the offline request fixtures.
+            class FixtureSchema:
+                VALIDATORS = {'type', 'properties', 'required'}
+
+                @staticmethod
+                def check_schema(schema):
+                    if schema not in [tool['input_schema'] for tool in _EXECUTOR_TOOLS]:
+                        raise ValueError('Unexpected fixture schema')
+
+                def __init__(self, schema):
+                    self.schema = schema
+
+                def validate(self, value):
+                    if not isinstance(value, dict) or any(
+                            not isinstance(value.get(k), str) for k in self.schema.get('required', [])):
+                        raise ValueError('Invalid fixture arguments')
+
+            cls.enterClassContext(patch.dict(sys.modules, jsonschema=SimpleNamespace(Draft202012Validator=FixtureSchema)))
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(dir=HERE)
+        self.addCleanup(scratch.cleanup)
+        self.path = Path(scratch.name)
+        self.dbfile = self.path / policy.AUTH['ledger']
+        self.ledger = ProbeLedger(self.dbfile)
+        self.addCleanup(self.close_db)
+        self.api = Gateway()
+        self.rock = self.session(self.api)
+        self.rock.ready = True
+        for blocker in (patch.object(socket.socket, 'connect', side_effect=AssertionError('Offline only')),
+                        patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('No HTTP')),
+                        patch.object(rock_api.time, 'sleep', return_value=None)):
+            blocker.start()
+            self.addCleanup(blocker.stop)
+
+    def close_db(self):
+        if self.ledger is not None:
+            self.ledger.close_clean()
+            self.ledger = None
+
+    def session(self, api):
+        return ROCKContainerSession(api, IMAGE, HEAD, threading.BoundedSemaphore(1), start_timeout=1e-9)
+
+    def broker(self):
+        return provider.ProbeBroker(self.ledger, stage=STAGE, model=MODEL, base_url='https://offline.aliyuncs.com',
+                                    rawdir=self.path / 'provider-responses', key='dummy', approval=APPROVAL)
+
+    def reserve(self, n=360000):
+        return self.ledger.reserve(STAGE, 'executor', MODEL, n, {})
+
+    def context(self):
+        cases = [str(i) for i in range(12)]
+        cfg = dict(gate12_cases=cases, swe_cases=['a', 'b', 'c'], rock_images={k: IMAGE for k in cases},
+                   base_url='https://offline.aliyuncs.com')
+        return SimpleNamespace(rock=self.api, output=self.path, root=SNAPSHOT, ledger=self.ledger,
+                               cfg=cfg, key='dummy', approval=APPROVAL)
+
+    def test_pending_reclaim_then_success(self):
+        api = Gateway(['pending', 'running'])
+        with self.session(api) as s:
+            self.assertTrue(s.start())
+            self.assertEqual(api.stopped, ['0'])
+            self.assertEqual(len(set(api.all_experiments)), 2)
+            self.assertTrue(s.startup_attempts[0]['reclaimed_verified_zero'])
+            self.assertEqual(api.timeouts, [360, 360])
+            self.assertEqual(s.startup_attempts, api.startup_attempts)
+            self.assertTrue(s.startup_attempts[0]['pull_rate_limited'])
+            self.assertNotIn('private', str(api.observations))
+            self.assertTrue(s.start())
+        self.assertEqual(api.stopped, ['0', '1'])
+        with self.assertRaises(PermissionError):
+            s.start()
+        self.assertEqual(len(api.created), 2)
+
+    def test_three_pending_stop(self):
+        api = Gateway(['pending'] * 3)
+        with self.assertRaises(TimeoutError):
+            self.session(api).start()
+        self.assertEqual(len(api.created), 3)
+        self.assertEqual(api.stopped, ['0', '1', '2'])
+        self.assertEqual(worker.check_shutdown(api)['active_counts'], [0] * 3)
+        self.assertTrue(all(r['reclaimed_verified_zero'] for r in api.startup_attempts))
+
+    def test_terminal_replacement(self):
+        api = Gateway(['failed', 'running'])
+        with self.session(api) as s:
+            s.start()
+        self.assertEqual([a['outcome'] for a in api.startup_attempts], ['terminal', 'running'])
+
+    def test_reclaim_error_blocks_retry(self):
+        api = Gateway(['pending'])
+        api.close_experiment = Mock(side_effect=RuntimeError('cleanup'))
+        with self.assertRaises(RuntimeError):
+            self.session(api).start()
+        self.assertEqual(len(api.created), 1)
+        self.assertFalse(api.startup_attempts[0]['reclaimed_verified_zero'])
+
+    def test_security_failure_no_retry(self):
+        for bad in ('head', 'ownership', 'isolation', 'git_baseline'):
+            api = Gateway(bad=bad)
+            with self.assertRaises((PermissionError, RuntimeError)):
+                self.session(api).start()
+            self.assertEqual(api.stopped, ['0'])
+            self.assertEqual(len(api.all_experiments), 1)
+
+    def test_start_after_dispatch_forbidden(self):
+        s = self.session(self.api)
+        s.model_calls = 1
+        with self.assertRaises(PermissionError):
+            s.start()
+        self.assertFalse(self.api.all_experiments)
+
+    def test_timeout_clamp_and_scope(self):
+        self.api.start('unique', IMAGE, 4200, start_timeout=900)
+        self.assertEqual(self.api.timeouts, [720])
+        with self.assertRaises(PermissionError):
+            self.api.start('unique', IMAGE, 4200)
+        self.api.close_experiment('unique')
+
+    def test_gate12(self):
+        ctx = self.context()
+        rows = {k: dict(base_commit=HEAD) for k in ctx.cfg['gate12_cases']}
+        with patch.object(worker, 'records', return_value=rows):
+            gate = worker.gate12(ctx)
+        self.assertTrue(worker.gate_passed(gate), gate)
+        self.assertEqual(len(set(self.api.markers.values())), 12)
+        self.assertEqual(self.api.peak, 12)
+        self.assertEqual(len(self.api.created), 12)
+        self.assertEqual(len(self.api.observations), 12)
+        self.assertEqual(len(set(self.api.all_experiments)), 12)
+        self.assertEqual(self.ledger.export()['events'], [])
+        deliver.public_value(gate)
+
+    def test_gate_failed_no_dispatch(self):
+        self.api.bad = 'patch'
+        ctx = self.context()
+        rows = {k: dict(base_commit=HEAD) for k in ctx.cfg['gate12_cases']}
+        with patch.object(worker, 'records', return_value=rows), patch.object(worker, 'source3') as next_step:
+            with self.assertRaises(RuntimeError):
+                worker.execute_stages(ctx, Mock())
+            next_step.assert_not_called()
+        result = read(self.path / worker.SOURCE)
+        self.assertEqual(result['status'], 'not_run_gate12_failed')
+        self.assertEqual((result['calls'], result['tokens']), (0, 0))
+        self.assertEqual(read(self.path / 'ledger_export.private.json')['events'], [])
+        self.assertEqual(read(self.path / 'sandbox_shutdown.json')['remaining_active_instances'], 0)
+        for name in (worker.TELEMETRY, 'token_summary.json', worker.GATE, 'sandbox.private.json'):
+            self.assertTrue((self.path / name).is_file())
+
+    def test_zero_call_failure_reconciliation(self):
+        ctx = self.context()
+        with patch.object(worker, 'records', side_effect=ValueError('private record')):
+            with self.assertRaises(RuntimeError):
+                worker.execute_stages(ctx, Mock())
+        self.close_db()
+        evidence = read(self.path / 'ledger_export.private.json')
+        gate = read(self.path / worker.GATE)
+        swe = read(self.path / worker.SOURCE)
+        get = Mock(side_effect=AssertionError('No raw files expected'))
+        summary = collect.audit_ledger(self.dbfile.read_bytes(), evidence, get)
+        collect.reconcile(gate, swe, evidence, get)
+        self.assertEqual(summary['max_in_flight_reservations'], 0)
+        self.assertEqual(collect.roster(swe, summary, False)['cell_3a_swe']['conclusion'], 'not_admitted')
+        self.assertNotIn('private record', str(gate))
+        get.assert_not_called()
+
+    def test_identity_error_does_not_retry(self):
+        api = Gateway()
+        status = api.status
+        api.status = lambda sid: dict(status(sid), image='unexpected')
+        with self.assertRaises(PermissionError):
+            self.session(api).start()
+        self.assertEqual(len(api.created), 1)
+        self.assertEqual(api.stopped, ['0'])
+
+    def test_reject_nonempty_start_scope(self):
+        self.api.list_active = Mock(return_value=[{'sandboxId': 'foreign'}])
+        with self.assertRaisesRegex(PermissionError, 'New ROCK experiment is not empty'):
+            self.session(self.api).start()
+        self.assertFalse(self.api.stopped)
+        self.assertFalse(self.api.created)
+
+    def test_gate_predicate(self):
+        ok = dict(status='passed', twelve_simultaneously_alive=True, remaining_active_instances=0,
+                  model_calls=0, tokens=0)
+        for k, v in dict(status='failed', twelve_simultaneously_alive=False, remaining_active_instances=1,
+                         model_calls=1, tokens=1).items():
+            self.assertFalse(worker.gate_passed({**ok, k: v}))
+
+    def test_atomic_pending_limit(self):
+        barrier = threading.Barrier(4)
+        def reserve(_):
+            barrier.wait(5)
+            try:
+                return self.reserve()
+            except BudgetStop:
+                return None
+        with ThreadPoolExecutor(4) as pool:
+            result = list(pool.map(reserve, range(4)))
+        self.assertEqual(result.count(None), 1)
+        self.assertEqual(self.ledger.export()['confirmed_plus_retained_reservations'], 1080000)
+        self.ledger.settle(next(r for r in result if r), usage(1))
+        self.assertTrue(self.reserve())
+
+    def test_unknown_quarantine(self):
+        first, second = self.reserve(), self.reserve()
+        self.ledger.unknown(first, 'TimeoutError')
+        self.ledger.settle(second, usage(2))
+        with self.assertRaises(BudgetStop):
+            self.reserve()
+        self.assertEqual(self.ledger.export()['confirmed_plus_retained_reservations'], 360002)
+
+    def test_limits(self):
+        for n in (0, 359999, 3000001):
+            with self.assertRaises(BudgetStop):
+                self.reserve(n)
+        self.ledger.settle(self.reserve(2640000), usage(2640000))
+        self.reserve()
+        with self.assertRaises(BudgetStop):
+            self.reserve()
+        self.assertEqual(self.ledger.export()['confirmed_plus_retained_reservations'], 3000000)
+
+    def test_violation_stops(self):
+        with self.assertRaises(BudgetStop):
+            self.ledger.settle(self.reserve(), usage(360001))
+        self.assertTrue(self.ledger.export()['stopped'])
+        with self.assertRaises(BudgetStop):
+            self.reserve()
+
+    def test_parallel_sse_and_audit(self):
+        broker = self.broker()
+        barrier = threading.Barrier(3)
+        def send(request, timeout):
+            barrier.wait(5)
+            return stream(int(json.loads(request.data)['messages'][-1]['content']))
+        opener = Mock(open=send)
+        def dispatch(i):
+            cap = broker.issue('executor')
+            broker.tag_capability(cap, f's-{i}')
+            return broker.dispatch(cap, body(str(i + 3)))
+        with patch('urllib.request.build_opener', return_value=opener), ThreadPoolExecutor(3) as pool:
+            replies = list(pool.map(dispatch, range(3)))
+        self.assertEqual([v['usage']['total_tokens'] for v in replies], [3, 4, 5])
+        evidence = self.ledger.export()
+        self.close_db()
+        self.assertFalse(Path(str(self.dbfile) + '-wal').exists())
+        get = lambda name: (self.path / name).read_bytes()
+        summary = collect.audit_ledger(self.dbfile.read_bytes(), evidence, get)
+        self.assertEqual(summary['max_in_flight_reservations'], 3)
+        self.assertEqual(summary['confirmed_tokens'], 12)
+        stem = self.path / 'provider-responses' / evidence['events'][0]['request_id']
+        entry = read(stem.with_suffix('.json'))
+        entry['response']['choices'][0]['message']['content'] = 'tamper'
+        worker.write(stem.with_suffix('.json'), entry)
+        with self.assertRaises(AssertionError):
+            collect.audit_ledger(self.dbfile.read_bytes(), evidence, get)
+
+    def test_native_rejections(self):
+        broker = self.broker()
+        for params in (dict(max_tokens=4097), dict(temperature=1), dict(enable_thinking=False),
+                       dict(tools=[]), dict(model='other'), dict(stream=True)):
+            with self.assertRaises((ValueError, PermissionError)):
+                broker.dispatch(broker.issue('executor'), dict(body(), **params))
+        self.assertEqual(broker.real_provider_calls, 0)
+
+    def test_identity_mismatch(self):
+        broker = self.broker()
+        with patch('urllib.request.build_opener') as build:
+            build.return_value.open.return_value = stream(model='other')
+            with self.assertRaises(PermissionError):
+                broker.dispatch(broker.issue('executor'), body())
+        self.assertTrue(broker.halted())
+        self.assertEqual(self.ledger.export()['confirmed_tokens'], 3)
+
+    def test_incomplete_sse(self):
+        broker = self.broker()
+        raw = io.BytesIO(b'data: [DONE]\n')
+        raw.status = 200
+        with patch('urllib.request.build_opener') as build:
+            build.return_value.open.return_value = raw
+            with self.assertRaises(RuntimeError):
+                broker.dispatch(broker.issue('executor'), body())
+            with self.assertRaises(BudgetStop):
+                broker.dispatch(broker.issue('executor'), body())
+            self.assertEqual(build.return_value.open.call_count, 1)
+        self.assertEqual(self.ledger.export()['unknown_requests'], 1)
+
+    def test_timeout_wrapping(self):
+        self.rock._exec=Mock(side_effect=[dict(exit_code=124)]+[dict(stdout=sha256(b'').hexdigest()),dict(stdout='')]*2)
+        self.assertIn('timed out', self.rock.execute('sleep 300'))
+        cmd=self.rock._exec.call_args_list[0].args[0]
+        for word in ('timeout -k 5 120','unshare --net','--reuid=65534','--bounding-set=-all','--no-new-privs',
+                     'env -i','/opt/conda/envs/testbed/bin','/opt/miniconda3/envs/testbed/bin'):
+            self.assertIn(word,cmd)
+        api=rock_api.RockAPI('dummy',123)
+        api._request=Mock()
+        api.execute('dummy','cmd',timeout=120)
+        self.assertEqual(api._request.call_args.kwargs['timeout'],150)
+
+    def test_patch_filters(self):
+        self.rock._logged=Mock(return_value=(0,'abc',''))
+        self.assertEqual(self.rock.get_patch(),'abc')
+        cmd=self.rock._logged.call_args.args[0]
+        for glob in ('*.pyc','**/__pycache__/**','.git/**','*.egg-info/**','**/*.so','.pytest_cache/**','build/**','dist/**'):
+            self.assertIn("':(exclude)"+glob+"'",cmd)
+        self.assertEqual(cmd.count(':(exclude)'),8)
+
+    def test_official_stderr_timeout(self):
+        self.rock.scrub_git=False
+        self.rock.api = Mock()
+        self.rock._exec=Mock(return_value={'stdout':sha256(b'x').hexdigest()})
+        self.rock._logged=Mock(return_value=(0,'out','err'))
+        self.assertEqual(self.rock.official_grade('x','x','x'),'out\nerr')
+        failed = '>>>>> Start Test Output\nFAILED test_a.py::test_a\n1 failed in 0.1s'
+        self.rock._logged.return_value = (1, failed, 'err')
+        self.assertEqual(self.rock.official_grade('x', 'x', 'x'), failed + '\nerr')
+        self.rock._logged.return_value=(124,'out','err')
+        with self.assertRaisesRegex(RuntimeError, 'Official grading timed out'):
+            self.rock.official_grade('x','x','x')
+
+    def test_preflight(self):
+        for code,interpreter in [(0,'testbed'),(128,'testbed'),(1,'base'),(1,'testbed')]:
+            prefix='/opt/conda/envs/'+interpreter+'/bin/'
+            self.rock._logged=Mock(side_effect=[(code,'',''),(0,prefix+'python\n'+prefix+'pytest\npytest 8.0','')])
+            if code==1 and interpreter=='testbed':
+                self.assertEqual(self.rock.preflight()['model_calls'],0)
+            else:
+                with self.assertRaises((PermissionError,RuntimeError)):
+                    self.rock.preflight()
+
+    def test_double_envelope(self):
+        from cryptography.hazmat.primitives import serialization
+        nonces = dict(bailian='a'*32, rock='b'*32)
+        pairs, pub = envelopes.identities(nonces)
+        codec = envelopes.transport()
+        for name, key in pairs.items():
+            self.assertEqual(serialization.load_pem_public_key(key[1]).key_size, 3072)
+            nonce = pub[name]['nonce']
+            value = codec.envelope('dummy', key[1], 'run', nonce)
+            self.assertEqual(codec.open_envelope(value, *key, 'run', nonce), 'dummy')
+            other = next(k for k in pairs if k != name)
+            with self.assertRaises(PermissionError):
+                codec.open_envelope(value, *pairs[other], 'run', nonce)
+            with self.assertRaises(PermissionError):
+                codec.open_envelope(value, *key, 'run', pub[other]['nonce'])
+        with self.assertRaises(AssertionError):
+            envelopes.identities(dict.fromkeys(nonces, 'duplicate'))
+        from urllib.error import HTTPError
+        cfg = dict(run_id='run', nonces=nonces, envelope_get={n: n for n in nonces})
+        messages = [io.BytesIO(json.dumps(codec.envelope('dummy', pairs[n][1], 'run', nonces[n])).encode())
+                    for n in nonces]
+        missing = [HTTPError(n, 404, 'deleted', {}, None) for n in nonces]
+        progress = Mock()
+        with patch.object(envelopes, 'identities', return_value=(pairs.copy(), pub)), patch('urllib.request.build_opener') as build:
+            build.return_value.open.side_effect = messages + missing
+            self.assertEqual(envelopes.receive(cfg, progress), dict.fromkeys(nonces, 'dummy'))
+            self.assertEqual(build.return_value.open.call_count, 4)
+        self.assertEqual(progress.call_args.kwargs['step'], 'both_received')
+
+    def test_public_check(self):
+        path = self.path / 'public.json'
+        worker.write(path, policy.AUTH)
+        deliver.public_check(path)
+        for bad in ({'request': 1}, 'https://offline', 'x'*181, 'a\nb', {'nested': [{'instance_id': 'x'}]}):
+            worker.write(path, bad)
+            with self.assertRaises(AssertionError):
+                deliver.public_check(path)
+
+    def test_frozen(self):
+        if not BUNDLED:
+            for file in HERE.glob('*.py'):
+                compile(file.read_bytes(), str(file), 'exec')
+        core = [k for k in policy.FROZEN if k.startswith('phase2b_rev8_resume/')]
+        self.assertEqual(len(core), 5)
+        self.assertEqual(len(policy.FROZEN), 8)
+        for name, digest in policy.FROZEN.items():
+            self.assertEqual(sha256((SNAPSHOT / name).read_bytes()).hexdigest(), digest)
+            if not BUNDLED and name in core:
+                self.assertEqual(sha256((HERE.parent / name).read_bytes()).hexdigest(), digest)
+
+    def test_scope_and_bundle(self):
+        if BUNDLED:
+            root = HERE
+        else:
+            from experiments.round2_verse.phase2c_p3_rock_hardening import control, history
+            names = list(history.MEMOS)
+            listed = '\0'.join(names).encode() + b'\0'
+            with patch.object(history, 'ROOT', self.path), patch.object(history, 'sha') as digest:
+                for name in names:
+                    (self.path / name).touch()
+                digest.side_effect = lambda p: history.MEMOS[p.name]
+                history.check_scope(Mock(side_effect=[listed, b'', b'']))
+                for unexpected, staged in ((b'other.txt', b''), (b'', names[0].encode())):
+                    with self.assertRaises(PermissionError):
+                        history.check_scope(Mock(side_effect=[listed + unexpected, b'', staged]))
+                digest.side_effect = None
+                digest.return_value = 'changed'
+                with self.assertRaises(PermissionError):
+                    history.check_scope(Mock(side_effect=[listed, b'', b'']))
+            root = self.path / 'bundle'
+            authorization = self.path / 'authorization.json'
+            worker.write(authorization, policy.AUTH)
+            template, plan = control.build_bundle(root, authorization)
+        plan = read(root / 'swe_source_plan.json')
+        cfg = dict(hard_token_budget=3000000, model_calls_allowed=True, gate12_cases=plan['final_validation'],
+                   swe_cases=plan['micro_validation3_case_ids'],
+                   record_archives_get={r['record_archive']['object_key']: 'fixture' for r in plan['cases'].values()},
+                   rock_images={case: r['rock_image'] for case, r in plan['cases'].items()})
+        if (root / 'private-offline.json').is_file():
+            cfg = read(root / 'private-offline.json')
+        self.assertEqual(worker.validate_inputs(root, cfg), (APPROVAL, plan))
+        self.assertEqual(len(plan['cases']), 14)
+        self.assertEqual(len(cfg['gate12_cases'] + cfg['swe_cases']), 15)
+        self.assertIn("'--isolation=oci','--network=none','--pull=never'", (root / 'setup_rootless.py').read_text())
+        compile((root / 'worker.py').read_text(), 'worker.py', 'exec')
+        if not BUNDLED:
+            from contextlib import redirect_stdout
+            store = Mock()
+            store.object_exists.return_value = False
+            store.sign_url.side_effect = lambda method, key, *args, **kw: 'fixture/' + key
+            route = dict(base_url='https://offline.aliyuncs.com', credential={'type': 'fixture'})
+            prefix = control.PREFIX + f'round2_verse/{policy.NAME}/{self.path.name}/'
+            with (patch.multiple(control, RUN=self.path, BUNDLE=root, AUTH_PATH=authorization,
+                                 PREFIX_RUN=prefix, WORK=self.path),
+                  patch.object(control, 'direct_store', return_value=store),
+                  patch.object(control, 'sign_transfer', return_value={}),
+                  redirect_stdout(io.StringIO()) as log):
+                control.configure(template, plan, route, '123')
+                try:
+                    control.tests()
+                except AssertionError as error:
+                    self.fail(log.getvalue() or str(error))
+                proof = read(self.path / 'unit.json')
+                self.assertEqual(proof['tests'], unittest.defaultTestLoader.loadTestsFromTestCase(Hardening).countTestCases())
+                control.gate(self.path, read(self.path / 'plan.json'))
+                store.object_exists.side_effect = [True, False, True, False]
+                control.cleanup(read(self.path / 'plan.json'))
+                self.assertEqual(store.delete_object.call_count, 2)
+                self.assertEqual(read(self.path / 'credential_cleanup.json')['encrypted_objects_remaining'], 0)
+                worker.write(root / 'private-offline.json', dict(cfg, nonces={}))
+                with self.assertRaises((KeyError, AssertionError)):
+                    control.gate(self.path, read(self.path / 'plan.json'))
+
+    def test_receipts_and_authorization_lock(self):
+        p0 = HERE / 'p0_acceptance.json' if BUNDLED else (
+            HERE.parents[2] / 'results/round2_verse/phase2c_probes/p0_acceptance.json')
+        auth = self.path / 'authorization.json'
+        worker.write(auth, policy.AUTH)
+        self.assertEqual(policy.verify(p0, auth), APPROVAL)
+        for bad in (dict(api_concurrency_cap=4), dict(automatic_retries=1), dict(reservation_floor=359999),
+                    dict(paid_p3_completion_authorized=False), dict(authorizations={})):
+            worker.write(auth, {**policy.AUTH, **bad})
+            with self.assertRaises(PermissionError):
+                policy.verify(p0, auth)
+        with self.assertRaises(PermissionError):
+            policy.verify(auth, auth)
+
+    def test_sse_raw_corruption_and_wire_tampering(self):
+        broker = self.broker()
+        with patch('urllib.request.build_opener') as build:
+            build.return_value.open.return_value = stream()
+            broker.dispatch(broker.issue('executor'), body())
+        evidence = self.ledger.export()
+        self.close_db()
+        db = self.dbfile.read_bytes()
+        def altered(name):
+            raw = (self.path / name).read_bytes()
+            return raw.replace(b'"ok"', b'"edited"') if name.endswith('.sse') else raw
+        with self.assertRaises(AssertionError):
+            collect.audit_ledger(db, evidence, altered)
+        def changed(name):
+            raw = (self.path / name).read_bytes()
+            return raw.replace(b'"test"', b'"modified"') if name.endswith('.json') else raw
+        with self.assertRaises(AssertionError):
+            collect.audit_ledger(db, evidence, changed)
+
+    def test_capability_exhaustion(self):
+        broker = self.broker()
+        cap = broker.issue('executor', 1)
+        with patch('urllib.request.build_opener') as build:
+            build.return_value.open.return_value = stream()
+            broker.dispatch(cap, body())
+            with self.assertRaises(PermissionError):
+                broker.dispatch(cap, body())
+            build.return_value.open.assert_called_once()
+        self.assertEqual(len(self.ledger.export()['events']), 1)
+
+    def test_complete_only_metrics(self):
+        rows = [dict(scored=True, passed=i != 1, normally_completed=True, elapsed_seconds=i, tokens=i*100)
+                for i in range(3)]
+        self.assertAlmostEqual(worker.metrics(rows)['pass_at_1'], 2/3)
+        self.assertEqual(worker.metrics(rows)['mean_case_tokens'], 100)
+        rows[0]['scored'] = False
+        self.assertTrue(all(v is None for v in worker.metrics(rows).values()))
+
+    def test_episode_attribution(self):
+        ctx = self.context()
+        barrier = threading.Barrier(3)
+        def one(ctx, broker, slots, pair):
+            index, _ = pair
+            cap = broker.issue('executor')
+            broker.tag_capability(cap, f's-{index}')
+            barrier.wait(5)
+            for _ in range(index + 1):
+                broker.dispatch(cap, body())
+            return dict(index=index, normally_completed=True, elapsed_seconds=1, passed=True, scored=True)
+        with patch.object(worker, 'grade_one', one), patch('urllib.request.build_opener') as build:
+            build.return_value.open.side_effect = lambda *a, **kw: stream()
+            result = worker.source3(ctx)
+        self.assertEqual([r['calls'] for r in result['source_cases']], [1, 2, 3])
+        self.assertEqual([r['tokens'] for r in result['source_cases']], [3, 6, 9])
+
+    def test_three_isolated_episodes_and_real_log_parser(self):
+        from phase2b_rev8_resume import rev12_coordinator, rev12_domains, experiment_backend
+
+        ctx = self.context()
+        ctx.swe_plan = {}
+        ctx.cfg['rock_images'].update(dict.fromkeys(ctx.cfg['swe_cases'], IMAGE))
+        snapshots = []
+        actors = threading.Barrier(3)
+        root = self.path
+        rows = {case: dict(base_commit=HEAD, instance_id=case, repo='fixture', test_patch='test',
+                           problem_statement='fixture', FAIL_TO_PASS=['test_a.py::test_a'], PASS_TO_PASS=[])
+                for case in ctx.cfg['swe_cases']}
+
+        def workspace(_, path):
+            path.mkdir()
+            return {'swe': (None, None), 'imo_grading': None}, None, None
+
+        class Actor:
+            def __init__(self, job, broker, seed, expected, g, manifest, backend, **kw):
+                self.job, self.broker, self.backend = job, broker, backend
+
+            def _actor(self, role, episode):
+                session = self.backend.sessions[episode['task_session']]
+                session.start()
+                cap = self.broker.issue(role)
+                self.broker.tag_capability(cap, episode['_host_episode_id'])
+                snapshots.append((self.job, self.serial, self.backend, self.broker, session))
+                actors.wait(5)
+                self.broker.dispatch(cap, body())
+                return dict(status='completed', patch='pass' if self.job.name == 's-0' else 'diff', turns=2,
+                            steps=[{'commands': ['true']}, {'kind': 'submit'}])
+
+            def close(self):
+                pass
+
+        def grade(session, script, model_patch, test_patch):
+            self.assertFalse(session.scrub_git)
+            self.assertEqual(session.timeout, 1800)
+            self.assertTrue(session.ready)
+            if model_patch == 'pass':
+                return '>>>>> Start Test Output\nPASSED test_a.py::test_a\n1 passed in 0.1s\n>>>>> End Test Output\n'
+            return '>>>>> Start Test Output\nFAILED test_a.py::test_a\n1 failed in 0.1s\n'
+
+        with (patch.object(rev12_domains, 'workspace', workspace),
+              patch.object(rev12_coordinator, 'Coordinator', Actor),
+              patch.object(experiment_backend, 'Backend', side_effect=lambda *a, **kw: Mock(sessions={})),
+              patch.object(worker, 'records', return_value=rows),
+              patch.object(ROCKContainerSession, 'official_grade', grade),
+              patch('urllib.request.build_opener') as build):
+            build.return_value.open.side_effect = lambda *a, **kw: stream()
+            result = worker.source3(ctx)
+        self.assertEqual(result['status'], 'completed', result)
+        self.assertEqual(result['pass_at_1'], 1 / 3)
+        self.assertTrue(all(r['scored'] for r in result['source_cases']))
+        self.assertEqual([r['passed'] for r in result['source_cases']], [True, False, False])
+        self.assertEqual(len(self.api.all_experiments), 6)
+        self.assertEqual(len(self.api.stopped), 6)
+        self.assertEqual([len(set(column)) for column in zip(*snapshots)], [3, 3, 3, 1, 3])
+        self.assertTrue(all(s[-1].model_calls == 1 for s in snapshots))
+        for row in result['source_cases']:
+            i = row['index']
+            log = root / f's-{i}/grader-{i}.private.log'
+            case = ctx.cfg['swe_cases'][i]
+            (log.parent / 'private-records').mkdir()
+            worker.write(log.parent / 'private-records' / (case + '.json'), rows[case])
+            self.assertEqual(sha256(log.read_bytes()).hexdigest(), row['grader_log_sha256'])
+        gate = dict(status='passed', model_calls=0, tokens=0, twelve_simultaneously_alive=True,
+                    remaining_active_instances=0, slots=[dict(slot=i, live=True, isolated=True,
+                    log_sha256_verified=True, preflight={'status': 'passed'}) for i in range(12)])
+        result.update(calls=3, tokens=9, confirmed_tokens=9, model=MODEL, backend='rock_sandbox')
+        collect.reconcile(gate, result, self.ledger.export(), lambda name: (root / name).read_bytes(),
+                          ctx.cfg['swe_cases'])
+        with self.assertRaises(AssertionError):
+            collect.reconcile(gate, result, self.ledger.export(), lambda name: b'tampered')
+
+    def test_replay_rejects_four_pending(self):
+        rows = [dict(request_id=i, reserved=360000, state='settled', used=1) for i in range(4)]
+        transitions = [(i, state) for state in ('pending', 'settled') for i in range(4)]
+        with self.assertRaises(AssertionError):
+            collect.replay(rows, transitions)
+
+
+if __name__ == '__main__':
+    unittest.main()

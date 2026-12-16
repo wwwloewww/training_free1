@@ -1,0 +1,96 @@
+{
+  "status": "failed",
+  "twelve_simultaneously_alive": false,
+  "slots": [
+    {
+      "slot": 0,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 1,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 2,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 3,
+      "live": false,
+      "error_type": "RuntimeError"
+    },
+    {
+      "slot": 4,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 5,
+      "live": false,
+      "error_type": "RuntimeError"
+    },
+    {
+      "slot": 6,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 7,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 8,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 9,
+      "live": false,
+      "error_type": "BrokenBarrierError"
+    },
+    {
+      "slot": 10,
+      "live": false,
+      "error_type": "TimeoutError"
+    },
+    {
+      "slot": 11,
+      "live": false,
+      "error_type": "PermissionError"
+    }
+  ],
+  "model_calls": 0,
+  "tokens": 0,
+  "experiments": 24,
+  "active_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "remaining_active_instances": 0
+}

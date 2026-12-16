@@ -1,0 +1,50 @@
+{
+  "baseline_commit": "fcf5985a4afb95acc744c352912f389128789b2c",
+  "p0_acceptance_sha256": "64e5dd24ada461550b3d1f8afa9654fb8bafef43e37ce33733b79eeaf6ba2363",
+  "p0_delivery_sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+  "paid_delivery_sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+  "paid_p3_completion_authorized": true,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "selected_swe_backend": "rock_sandbox",
+  "rock_project": "my_project",
+  "prior_waivers": {
+    "baseline": "fcf5985",
+    "human_review": true,
+    "cell_3a_imo": [
+      "deepseek-v4-pro",
+      "glm-5"
+    ],
+    "cell_3b_coach": [
+      "deepseek-v4-pro",
+      "glm-5"
+    ],
+    "coach_backup": "MiniMax-M2.5",
+    "cell_3a_swe": {
+      "model": "MiniMax-M2.5",
+      "started": 8,
+      "closed": 8,
+      "waived_synthetic_dialogs": 10
+    }
+  },
+  "max_total_tokens": 3000000,
+  "stage": "2C-P3-hardening",
+  "model": "MiniMax-M2.5",
+  "reservation_floor": 360000,
+  "rock_12_gate_capacity": 12,
+  "swe_source3_capacity": 3,
+  "api_concurrency_cap": 3,
+  "rock_start_timeout_seconds": 360,
+  "rock_max_start_attempts": 3,
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallback": false,
+  "store_diff": false,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "ledger": "phase2c-p3-hardening.sqlite"
+}
