@@ -1,0 +1,12 @@
+{
+  "confirmed_tokens": 0,
+  "confirmed_plus_retained_reservations": 0,
+  "unknown_requests": 0,
+  "hard_limit": 5000000,
+  "calls": 0,
+  "by_stage": {
+    "2C-P1": 0,
+    "2C-P2": 0,
+    "2C-P3": 0
+  }
+}

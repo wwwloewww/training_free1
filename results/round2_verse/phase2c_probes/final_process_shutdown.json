@@ -1,0 +1,33 @@
+{
+  "all_nebula_terminal": true,
+  "nebula_tasks": [
+    {
+      "task_id": "01a27c7f8f9c835910f2384541f88b54",
+      "status": "KILLED",
+      "checked_unix": 1797385356.559794,
+      "exit_code": 0
+    },
+    {
+      "task_id": "01a27c84cc0e024a0f4049914e6db13c",
+      "status": "FAILED",
+      "checked_unix": 1797385904.4199219,
+      "exit_code": 0
+    },
+    {
+      "task_id": "01a27c8cbe50246d7022e80e4cbf8468",
+      "status": "FAILED",
+      "checked_unix": 1797386824.7330759,
+      "exit_code": 0
+    },
+    {
+      "task_id": "01a27c897f98322df2820cdc4caf9e44",
+      "status": "SUCCESS",
+      "checked_unix": 1797386707.88449,
+      "exit_code": 0
+    }
+  ],
+  "remaining_rock_instances": 0,
+  "remaining_temporary_credential_objects": 0,
+  "stopped_at_p0": true,
+  "phase2c1_evolution_authorized": false
+}

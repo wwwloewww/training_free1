@@ -1,0 +1,6 @@
+{
+  "error": "Missing signed input manifest during environment setup",
+  "core_regressions_started": false,
+  "archive_sha256": "fe239944dcf73554e69cd549396d96ac5769cebb64969dabbf5be1e763180149",
+  "model_calls": 0
+}

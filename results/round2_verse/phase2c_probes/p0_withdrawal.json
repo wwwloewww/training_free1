@@ -1,0 +1,8 @@
+{
+  "task_id": "01a27c7f8f9c835910f2384541f88b54",
+  "terminal_platform_status": "KILLED",
+  "reason": "During code review, the synthetic fixture attempted to route an editable workspace to the pinned neutral IMO actor. The fixture was switched to native SWE task RPC.",
+  "worker_heartbeat_or_test_result_observed": false,
+  "model_calls_authorized": false,
+  "counts_as_acceptance_attempt": false
+}

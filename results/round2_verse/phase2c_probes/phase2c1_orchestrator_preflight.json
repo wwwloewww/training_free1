@@ -1,0 +1,20 @@
+{
+  "status": "stop_loss_failed",
+  "rounds_planned": 6,
+  "rounds_completed": 0,
+  "historical_regression_passed": 162,
+  "new_contract_tests_passed": 5,
+  "failed_gate": "PermissionError: Role mount must be inside the new private run root",
+  "worker_archive_sha256": "42a30f214626a7051862d168b70b22c520b2a19ffb0ecf3eb69d9c8e03ee2354",
+  "nebula_task_id": "01a27c8cbe50246d7022e80e4cbf8468",
+  "model_calls": 0,
+  "model_key_read": false,
+  "phase2c_1_evolution_authorized": false,
+  "root_cause": "The synthetic coordinator created the private role runtime under a per-round run root, but passed g assets and the h proposal from the sibling checkpoint staging tree. The existing containment check rejected these mounts before starting the optimizer container.",
+  "frozen_role_boundary_changed": false,
+  "historical_core_test_breakdown": [
+    51,
+    99,
+    12
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "reviewed_on": "2026-12-16",
+  "policy": "Reserve at least the historical rounded floor and the current conservative wire input ceiling plus the native reasoning allowance, requested answer cap, and a ten-token margin.",
+  "wire_ceiling": "ASCII JSON bytes plus 4096 bytes plus 1024 bytes per message",
+  "models": {
+    "MiniMax-M2.5": {
+      "input_ceiling": 196608,
+      "extra_reasoning_reserve": 204800,
+      "historical_floor": 360000,
+      "source": "https://help.aliyun.com/zh/model-studio/minimax-m2-5"
+    },
+    "glm-5": {
+      "input_ceiling": 169984,
+      "extra_reasoning_reserve": 202752,
+      "historical_floor": 360000,
+      "source": "https://help.aliyun.com/zh/model-studio/glm-9"
+    },
+    "deepseek-v4-pro": {
+      "input_ceiling": 1000000,
+      "extra_reasoning_reserve": 0,
+      "historical_floor": 160000,
+      "source": "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro",
+      "combined_answer_and_reasoning_cap": "max_tokens"
+    }
+  },
+  "reference_for_openai_parameters": "https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/",
+  "reference_for_historical_floors": "../phase2c_0/cross_family_unlock_proposal.json",
+  "sdk_retries": 0,
+  "temperature": 0,
+  "thinking_enabled": true
+}

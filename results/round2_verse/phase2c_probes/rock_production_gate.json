@@ -1,0 +1,22 @@
+{
+  "selected_swe_backend": "nebula_podman_oss",
+  "status": "fallback",
+  "model_key_read": false,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "nebula_direct_rock_api": true,
+  "three_simultaneously_alive": false,
+  "remaining_active_instances": 0,
+  "requested_auto_clear_seconds": 4200,
+  "runtime_digest_note": "A pinned image reference and matching /testbed HEAD substitute when runtime Digest is unavailable.",
+  "diagnostic": "BrokenBarrierError",
+  "verified_worker_archive_sha256": "ee068dd8d0c696e75ed66239b2051ae1cd65db7aa6ca8cece6c617c97ab6800e",
+  "nebula_task_id": "01a27c897f98322df2820cdc4caf9e44",
+  "final_active_counts": [
+    0,
+    0,
+    0
+  ],
+  "final_credential_objects_remaining": 0,
+  "qualification_note": "Nebula could reach ROCK. The three-session readiness barrier did not pass. No successful 3600-second lifetime observation was produced."
+}

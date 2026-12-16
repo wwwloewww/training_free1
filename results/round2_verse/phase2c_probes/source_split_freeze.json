@@ -1,0 +1,14 @@
+{
+  "source_manifest_sha256": "2360f1402864d9e0089fdfe0927bc6884d46a96ec161a7cd2477aaff158108ca",
+  "private_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "train_counts": {
+    "42": 5,
+    "43": 5,
+    "44": 5
+  },
+  "shared_validation_count": 5,
+  "final_validation_count": 12,
+  "train_overlap": 0,
+  "validation_overlap": 0,
+  "model_calls": 0
+}
