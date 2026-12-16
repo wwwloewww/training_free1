@@ -1,0 +1,50 @@
+{
+  "baseline_commit": "5e373b117bd961cfe6502cbf8728d82ece3cfd77",
+  "status": "passed",
+  "sealed_files": 1767,
+  "original_log_preserved": true,
+  "git_sha256": "1f71b0765c89c87f7d1715dba29f51a1312bc8ff83113c9b7a30e9a1f38db35e",
+  "oss_objects": 13416,
+  "historical_metadata_sha256": "9b2c445f8ffbd1d0ed7667644680c43673140c42898b96a836e8de959c3cb6d2",
+  "p0_archives_cli_member_verified": [
+    {
+      "sha256": "5743cb3692de99cfcce5cf6fd38565a54a5f37b76f1da1c9b1a10369d2071ade",
+      "members": 19
+    },
+    {
+      "sha256": "4df6c715d1cba1f7ba1adf2abb7346fe072bdea598e83c6511139d86b8a74695",
+      "members": 24
+    },
+    {
+      "sha256": "6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe",
+      "members": 30
+    },
+    {
+      "sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+      "members": 34
+    }
+  ],
+  "v2_archive_cli_member_verified": {
+    "sha256": "ee3a82aa3ba379b4ab6899fa064fadb9c26365f6529006ad015f3aeceb7832f5",
+    "members": 330
+  },
+  "v1_archive_cli_member_verified": {
+    "sha256": "da0c0ed9ac5759542045443169ab7b32217a0e48de3743bcb309541fc7d8e9a6",
+    "members": 329
+  },
+  "paid_archive_cli_member_verified": {
+    "sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+    "members": 330
+  },
+  "frozen_sha256": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "after_execution": true
+}
