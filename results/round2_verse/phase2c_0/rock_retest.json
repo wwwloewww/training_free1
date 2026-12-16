@@ -1,0 +1,106 @@
+{
+  "slots": [
+    {
+      "slot": "2",
+      "controls": [
+        0,
+        1,
+        1
+      ],
+      "passed": true,
+      "expected_controls": [
+        0,
+        1,
+        1
+      ],
+      "pinned_image_digest_matches": true,
+      "image_digest": "sha256:e38788776e62d44738ced2bd7dd791b7bafdab24146c6df90b02693e4c36c8b5",
+      "head_matches": true,
+      "isolation_probe_output": "65534\nCapEff:\t0000000000000000\nNoNewPrivs:\t1\n",
+      "same_image_network_namespace_and_uid_confirmed": true,
+      "verified_logs": [
+        {
+          "sha256": "a0684f7ba415c7eebe4772865bcbf9cabfff12c18eb9a57cd8cbbe2280e8bb17",
+          "bytes": 2153
+        },
+        {
+          "sha256": "96e1fe411e25c73477b8746db7c37b88fc1eee4ab4a097ce91f5d24de1ab04a9",
+          "bytes": 1408
+        },
+        {
+          "sha256": "79f52f4fee9abd13cbba2f88d6b70a6368c62bd721480f08788bd6711902a827",
+          "bytes": 1408
+        }
+      ],
+      "status": "compared",
+      "pull_stage": "success",
+      "docker_hub_rate_limit": false,
+      "last_observed_state": "running",
+      "last_observed_alive": true,
+      "runtime_digest_exposed": false
+    },
+    {
+      "slot": "3",
+      "controls": [
+        0,
+        1,
+        1
+      ],
+      "passed": true,
+      "expected_controls": [
+        0,
+        1,
+        1
+      ],
+      "pinned_image_digest_matches": true,
+      "image_digest": "sha256:f92f5a67f5969d66673214adf32fcf8bfa9971344374a8f814bb36c80db016e3",
+      "head_matches": true,
+      "isolation_probe_output": "65534\nCapEff:\t0000000000000000\nNoNewPrivs:\t1\n",
+      "same_image_network_namespace_and_uid_confirmed": true,
+      "verified_logs": [
+        {
+          "sha256": "0ddc6dfe9a780e236b1cccdb4439b6fd0ccfce4ae50eef6485062d663bfc0147",
+          "bytes": 79728
+        },
+        {
+          "sha256": "748ecad51ecf121dd38bcc979f329ae58433bd50daed2634dc92efdb8e08d899",
+          "bytes": 79444
+        },
+        {
+          "sha256": "7ad4e7ad92bca4e4e8511d6b3bccfe538d2fdee03f0489136cd1c28dbc3059b9",
+          "bytes": 79444
+        }
+      ],
+      "status": "compared",
+      "pull_stage": "success",
+      "docker_hub_rate_limit": false,
+      "last_observed_state": "running",
+      "last_observed_alive": true,
+      "runtime_digest_exposed": false
+    }
+  ],
+  "remaining": 0,
+  "elapsed": 392.0628340244293,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "project": "my_project",
+  "scope": "Supplement to rock_feasibility_preflight.json, slots 2 and 3 only",
+  "archive": {
+    "object_suffix": "round2_verse/phase2c_0/rock_retest/phase2c0-rock-retest-1797383920/evidence.tar.gz",
+    "sha256": "82002e5cfee9d84c5c5e0cb52cd7da549a8741d3b93fff4b1c019118a2abbb64",
+    "bytes": 48978,
+    "members": 19,
+    "oss_cli_full_readback_verified": true,
+    "all_member_sha256_verified": true,
+    "archive_bytes_kept_locally": 0
+  },
+  "prior_slot_1_controls": [
+    0,
+    1,
+    1
+  ],
+  "matched_cases_across_both_runs": 3,
+  "admission_status": "pending_human_review",
+  "runtime_digest_independently_verified": false,
+  "log_sha_verified_and_rescored": 6
+}
