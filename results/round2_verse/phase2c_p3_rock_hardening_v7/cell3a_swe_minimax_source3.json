@@ -1,0 +1,179 @@
+{
+  "status": "incomplete",
+  "source_cases": [
+    {
+      "index": 0,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "frames": [
+        "hardening_worker.py:278:grade_one",
+        "hardening_worker.py:196:model_episode",
+        "rev12_coordinator.py:197:_actor"
+      ],
+      "session_errors": [
+        {
+          "step": "ready",
+          "command_failure": null,
+          "error_type": "RuntimeError",
+          "frames": [
+            "hardening_worker.py:196:model_episode",
+            "rev12_coordinator.py:197:_actor"
+          ]
+        }
+      ],
+      "actor_error": "TransportHardStop",
+      "local_broker_http_status": 400,
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "71717561a6fff1122591e0db83e2184342aec84e03b465d52610dde5ea6b91c7"
+        }
+      ],
+      "elapsed_seconds": 347.964,
+      "broker_failures": [
+        {
+          "error_type": "ValueError",
+          "frames": [
+            "provider.py:142:dispatch",
+            "provider.py:177:_dispatch",
+            "provider.py:39:request_bound"
+          ],
+          "broker_HTTP_status": 400,
+          "episode_id": "s-0",
+          "provider_HTTP_status": null
+        }
+      ],
+      "calls": 25,
+      "tokens": 210095,
+      "confirmed_tokens": 210095
+    },
+    {
+      "index": 1,
+      "scored": true,
+      "normally_completed": true,
+      "passed": true,
+      "step": "completed",
+      "grader_log_sha256": "300099db0d79916cd9128012ae6feba933cf1236e78ff0169d0c3ec12d48c5f7",
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "9909cca9b252e2c00d5b2b83307024e4edcd2fd2592a7dd5a83f99f709f163dd"
+        },
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "a0a24b5a2266520739714c3ddb7b64812f73a1055cd1f3179956c219f82b70d8"
+        }
+      ],
+      "elapsed_seconds": 2357.167,
+      "broker_failures": [],
+      "calls": 33,
+      "tokens": 281383,
+      "confirmed_tokens": 281383,
+      "grader_log_sha256_verified": true
+    },
+    {
+      "index": 2,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "frames": [
+        "hardening_worker.py:278:grade_one",
+        "hardening_worker.py:196:model_episode",
+        "rev12_coordinator.py:197:_actor"
+      ],
+      "session_errors": [
+        {
+          "step": "ready",
+          "command_failure": null,
+          "error_type": "RuntimeError",
+          "frames": [
+            "hardening_worker.py:196:model_episode",
+            "rev12_coordinator.py:197:_actor"
+          ]
+        }
+      ],
+      "actor_error": "TransportHardStop",
+      "local_broker_http_status": 400,
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "a02badf622423f1a6d4af86825e9f79ced90d4dc7374935178368a3370b51f10"
+        }
+      ],
+      "elapsed_seconds": 386.513,
+      "broker_failures": [
+        {
+          "error_type": "ValueError",
+          "frames": [
+            "provider.py:142:dispatch",
+            "provider.py:177:_dispatch",
+            "provider.py:39:request_bound"
+          ],
+          "broker_HTTP_status": 400,
+          "episode_id": "s-2",
+          "provider_HTTP_status": null
+        }
+      ],
+      "calls": 28,
+      "tokens": 227771,
+      "confirmed_tokens": 227771
+    }
+  ],
+  "broker_failures": [
+    {
+      "error_type": "ValueError",
+      "frames": [
+        "provider.py:142:dispatch",
+        "provider.py:177:_dispatch",
+        "provider.py:39:request_bound"
+      ],
+      "broker_HTTP_status": 400,
+      "episode_id": "s-0",
+      "provider_HTTP_status": null
+    },
+    {
+      "error_type": "ValueError",
+      "frames": [
+        "provider.py:142:dispatch",
+        "provider.py:177:_dispatch",
+        "provider.py:39:request_bound"
+      ],
+      "broker_HTTP_status": 400,
+      "episode_id": "s-2",
+      "provider_HTTP_status": null
+    }
+  ],
+  "budget_stopped": false,
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null,
+  "wall_seconds": 2357.198,
+  "model": "MiniMax-M2.5",
+  "backend": "rock_sandbox",
+  "official_denominator": 3,
+  "calls": 86,
+  "tokens": 719249,
+  "confirmed_tokens": 719249
+}
