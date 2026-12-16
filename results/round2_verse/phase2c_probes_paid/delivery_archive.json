@@ -1,0 +1,12 @@
+{
+  "object_suffix": "round2_verse/phase2c_probes_paid/delivery/evidence.tar.gz",
+  "sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+  "bytes": 2802962,
+  "members": 330,
+  "worker_sha256": "8aab9d0e4e6232c6a997493183bc06a825d607eae2e7e5e51585f57886d9905a",
+  "worker_members": 776,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "nested_worker_members_verified": true,
+  "offline_tests_passed": 19
+}

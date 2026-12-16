@@ -1,0 +1,22 @@
+{
+  "status": "pending_human_review",
+  "cell_3a": [
+    {
+      "model": "glm-5",
+      "domain": "imo_grading",
+      "accuracy": 0.7
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "domain": "imo_grading",
+      "accuracy": 0.7
+    }
+  ],
+  "cell_3b": [],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  }
+}

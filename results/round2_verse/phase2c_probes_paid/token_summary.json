@@ -1,0 +1,36 @@
+{
+  "calls": 76,
+  "confirmed_tokens": 182390,
+  "retained_reservations": 0,
+  "confirmed_plus_retained_reservations": 182390,
+  "hard_limit": 6000000,
+  "stopped": false,
+  "unknown_requests": 0,
+  "bound_violations": 0,
+  "by_stage": {
+    "2C-P1": 29896,
+    "2C-P2": 129353,
+    "2C-P3": 23141
+  },
+  "by_stage_model": {
+    "2C-P1": {
+      "MiniMax-M2.5": 8939,
+      "glm-5": 8145,
+      "deepseek-v4-pro": 12812
+    },
+    "2C-P2": {
+      "glm-5": 61473,
+      "deepseek-v4-pro": 67880
+    },
+    "2C-P3": {
+      "MiniMax-M2.5": 23141
+    }
+  },
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "response_identity_mismatches": 0,
+  "provider_records_verified": 76,
+  "settled_sse_verified": 76,
+  "sqlite_integrity_checked": true,
+  "ledger_sha256": "d04d7967287f8bd5b8781c52b9b35f6cd5170a87a86d45c711b21e58be6cad35"
+}

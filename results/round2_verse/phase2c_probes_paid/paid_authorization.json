@@ -1,0 +1,67 @@
+{
+  "baseline_commit": "a569d1f1280a9aa716fff664ac8f27b531445c50",
+  "order_sha256": "dc8dfffa9845bea3eaa8863cb54460d8ae5ce0e14f8153a318373c201917b735",
+  "p0_acceptance_sha256": "64e5dd24ada461550b3d1f8afa9654fb8bafef43e37ce33733b79eeaf6ba2363",
+  "p0_delivery_sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+  "paid_probes_authorized": true,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "selected_swe_backend": "rock_sandbox",
+  "rock_project": "my_project",
+  "attempts": 1,
+  "stages": [
+    "2C-P1",
+    "2C-P2",
+    "2C-P3"
+  ],
+  "max_total_tokens": 6000000,
+  "stage_limits": {
+    "2C-P1": 1500000,
+    "2C-P2": 1500000,
+    "2C-P3": 3000000
+  },
+  "model_limits": {
+    "2C-P1": {
+      "MiniMax-M2.5": 550000,
+      "glm-5": 550000,
+      "deepseek-v4-pro": 400000
+    },
+    "2C-P2": {
+      "glm-5": 800000,
+      "deepseek-v4-pro": 700000
+    },
+    "2C-P3": {
+      "MiniMax-M2.5": 3000000
+    }
+  },
+  "output_limits": {
+    "2C-P1": {
+      "MiniMax-M2.5": 4096,
+      "glm-5": 4096,
+      "deepseek-v4-pro": 8192
+    },
+    "2C-P2": {
+      "glm-5": 8192,
+      "deepseek-v4-pro": 32768
+    },
+    "2C-P3": "frozen native executor"
+  },
+  "reservation_floors": {
+    "MiniMax-M2.5": 360000,
+    "glm-5": 360000,
+    "deepseek-v4-pro": 160000
+  },
+  "accounting": "confirmed_plus_retained_reservations",
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallback": false,
+  "store_diff": false,
+  "max_concurrent_provider_requests": 1,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "ledger": "phase2c-probes-paid.sqlite"
+}

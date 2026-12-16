@@ -1,0 +1,246 @@
+[
+  {
+    "model": "glm-5",
+    "requested": 10,
+    "answered": 10,
+    "episodes": [
+      {
+        "index": 1,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 39.20476407930255
+      },
+      {
+        "index": 2,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 91.4822706580162
+      },
+      {
+        "index": 3,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 36.639377515763044
+      },
+      {
+        "index": 4,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 37.24514812603593
+      },
+      {
+        "index": 5,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 47.19091014564037
+      },
+      {
+        "index": 6,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 79.7899312376976
+      },
+      {
+        "index": 7,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 42.33421893045306
+      },
+      {
+        "index": 8,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 77.30506834760308
+      },
+      {
+        "index": 9,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 43.30578111484647
+      },
+      {
+        "index": 10,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 35.87291258946061
+      }
+    ],
+    "mean_case_seconds": 53.037038274481894,
+    "error_type": null,
+    "broker_HTTP_status": 200,
+    "provider_HTTP_status": 200,
+    "finish_reason": "stop",
+    "budget_stopped": false,
+    "exact_label_accuracy": 0.7,
+    "valid_label_rate": 1.0,
+    "normalized_MAE": 0.2714285714285714,
+    "calls": 10,
+    "confirmed_tokens": 61473,
+    "unknown_requests": 0,
+    "latency_seconds_mean": 26.430947016179562,
+    "input_cache_hit_rate": 0.0,
+    "missing_cache_telemetry_count": 0
+  },
+  {
+    "model": "deepseek-v4-pro",
+    "requested": 10,
+    "answered": 10,
+    "episodes": [
+      {
+        "index": 1,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 83.35172027722001
+      },
+      {
+        "index": 2,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 163.9727634638548
+      },
+      {
+        "index": 3,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 41.26119486242533
+      },
+      {
+        "index": 4,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 119.49649852514267
+      },
+      {
+        "index": 5,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 53.4903026483953
+      },
+      {
+        "index": 6,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 204.22457307577133
+      },
+      {
+        "index": 7,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 75.0376903153956
+      },
+      {
+        "index": 8,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 102.40178487822413
+      },
+      {
+        "index": 9,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 121.15996224805713
+      },
+      {
+        "index": 10,
+        "error_type": null,
+        "broker_HTTP_status": 200,
+        "provider_HTTP_status": 200,
+        "finish_reason": "stop",
+        "budget_stopped": false,
+        "calls_in_episode": 1,
+        "elapsed_seconds": 75.67282188311219
+      }
+    ],
+    "mean_case_seconds": 104.00693121775984,
+    "error_type": null,
+    "broker_HTTP_status": 200,
+    "provider_HTTP_status": 200,
+    "finish_reason": "stop",
+    "budget_stopped": false,
+    "exact_label_accuracy": 0.7,
+    "valid_label_rate": 1.0,
+    "normalized_MAE": 0.19999999999999998,
+    "calls": 10,
+    "confirmed_tokens": 67880,
+    "unknown_requests": 0,
+    "latency_seconds_mean": 77.68661633469165,
+    "input_cache_hit_rate": 0.022839469458157378,
+    "missing_cache_telemetry_count": 0
+  }
+]
