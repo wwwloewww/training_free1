@@ -1,0 +1,259 @@
+{
+  "baseline_commit": "b5d04a28cfc54fe15b935856963adf4117595ae3",
+  "status": "passed",
+  "sealed_files": 1844,
+  "original_log_preserved": true,
+  "git_sha256": "89afeecb57a6365db22153d0ada62669293628528303cfa425eb1a548161db98",
+  "oss_objects": 13423,
+  "historical_metadata_sha256": "00e7d105cbfde8d5534585e0a20b5772a492922c48a8f413b171206be304db41",
+  "p0_archives_cli_member_verified": [
+    {
+      "sha256": "5743cb3692de99cfcce5cf6fd38565a54a5f37b76f1da1c9b1a10369d2071ade",
+      "members": 19
+    },
+    {
+      "sha256": "4df6c715d1cba1f7ba1adf2abb7346fe072bdea598e83c6511139d86b8a74695",
+      "members": 24
+    },
+    {
+      "sha256": "6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe",
+      "members": 30
+    },
+    {
+      "sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+      "members": 34
+    }
+  ],
+  "v5_archive_cli_member_verified": {
+    "sha256": "bd7d8f90b384fcf7a88c483ba58083da080412c6c2d04ead160b56e30e4005f1",
+    "members": 333,
+    "worker_members": 24
+  },
+  "v4_archive_cli_member_verified": {
+    "sha256": "48f839a3a572047f715233b39e0e7c3caf1c9f752a8b5bb6e194dea9845605cb",
+    "members": 330,
+    "platform_members": 3,
+    "submitted_files_checked": 298,
+    "bundle_pip_pin": false
+  },
+  "v3_archive_cli_member_verified": {
+    "sha256": "d703c05aeda52a630fd7f20af67c6110c245f7e684acb1b50f8f1aba9c43e833",
+    "members": 331
+  },
+  "v2_archive_cli_member_verified": {
+    "sha256": "ee3a82aa3ba379b4ab6899fa064fadb9c26365f6529006ad015f3aeceb7832f5",
+    "members": 330
+  },
+  "v1_archive_cli_member_verified": {
+    "sha256": "da0c0ed9ac5759542045443169ab7b32217a0e48de3743bcb309541fc7d8e9a6",
+    "members": 329
+  },
+  "paid_archive_cli_member_verified": {
+    "sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+    "members": 330
+  },
+  "frozen_sha256": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "after_execution": true,
+  "platform_audit": {
+    "bootstrap": {
+      "v4": {
+        "task_id": "01a27ece03f9f5b3e20f3204435ab7c4",
+        "command": "python -m pip install --upgrade pip==24.0",
+        "result": "No matching distribution found for pip==24.0",
+        "tail_requested": 1000,
+        "stderr_sha256": "93eb580a0844255cd119edf9143569a3bb74a97866133bc0e17ee08b5d2d33d8",
+        "stdout_sha256": "d41226224da14fc73c69e439d24171c855666e63398ebb7d44d1ac9d33f617e6"
+      },
+      "v6": {
+        "task_id": "01a27f00145533a6a4b949d34a4f8008",
+        "command": "python -m pip install --upgrade pip==24.0",
+        "result": "Successfully installed pip-24.0",
+        "tail_requested": 1000,
+        "stderr_sha256": "5c13db1622f9498e83297ff1c930eaad7f8a9e94328a1c705d4b11b4048ff125",
+        "stdout_sha256": "da137f6390793e3a29ad917a3e462673c8ec2678cdfb78746190b41823b5fa42"
+      }
+    },
+    "matching_jobs": 1,
+    "active_jobs": 0,
+    "replacements": 0,
+    "max_failover_times": 0,
+    "algo": "pytorch260",
+    "nebula_seconds": 2810,
+    "distinct_envelopes": 2
+  },
+  "solver_actor_stops": [
+    {
+      "index": 0,
+      "error_type": "RuntimeError",
+      "local_broker_http_status": null,
+      "actor_result_sha256": "bb7591128890f8fe916d8a27f43a52573de2aa2b6863b7c1ba753396d9b26e54"
+    },
+    {
+      "index": 1,
+      "error_type": "RuntimeError",
+      "local_broker_http_status": null,
+      "actor_result_sha256": "0cbeec16fea972cbb3aabb2efdf4863b2d601d88b67bf661d8854036b6df5d22"
+    },
+    {
+      "index": 2,
+      "error_type": "TransportHardStop",
+      "local_broker_http_status": 503,
+      "actor_result_sha256": "64fb930dedec8701ad986cb6dbc431b06d1cf059714891f7a097dcdc86a0a9e7"
+    }
+  ],
+  "rock_terminal_checks": [
+    {
+      "slot": 0,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "dca11347888b86cfeb1f1bb1db22918f2ba183a98526712dd41c17553846b7f8"
+    },
+    {
+      "slot": 3,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "a15578f5e5fd95478336c991875d58bffdadbd827f66a4e74ee3283c0b9a79d9"
+    },
+    {
+      "slot": 1,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "cc69f1b2c54f09de7f9a7829fbe0ebac37694b10c1e49b3a991f7bf5c3f9cf44"
+    },
+    {
+      "slot": 4,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "9583f874f461fa470b2496b6e4484ed09dbf776501e0d939e4182498a4f29081"
+    },
+    {
+      "slot": 2,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "d4b565b0529a8d5d03aa7fcdc2d5eed101cf5d3d3680537c6883932c9602c05f"
+    },
+    {
+      "slot": 5,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "21d1fc8f56cfbda4aaa1cdeaa184bbc95a8b49b56e4e7db7ba9f8c4cdb26ebde"
+    },
+    {
+      "slot": 5,
+      "stage": "gate",
+      "attempt": 2,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "5973ff772179fd089d4636ff7d36edcadd96bb73d3b98a60f306f9a33559ef75"
+    },
+    {
+      "slot": 7,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "0613e09dd94d134be66eece64539e48cc0281fb060fbebf9b4a85821a60e98f5"
+    },
+    {
+      "slot": 11,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "220c802aa2b63e822456549a68aab6b4f47634ec784d0202742221e6ef13ccd5"
+    },
+    {
+      "slot": 10,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "dbbd4f8c41791a32877c6baa1f1dfe2a7d8dd2fa2bedd2b13e01ff370dbfffad"
+    },
+    {
+      "slot": 8,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "4578bca114228597f197b1016a611296feb763d9898b71df88e83a905fd14dec"
+    },
+    {
+      "slot": 6,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "0b5a3867c6b12dbde54a98b6f6d2f2de8af785285f7791f6df1b6be2b6215b69"
+    },
+    {
+      "slot": 9,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "a6cd283b1cd1a0149be19a5731d34ef19cc3c226ba6b9e438a0bf48cb08f1492"
+    },
+    {
+      "slot": 2,
+      "stage": "solver",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "f3e4ff9411afa7c0dc46b028862d88416b244ae3a5690c6084a1156e1d49014b"
+    },
+    {
+      "slot": 0,
+      "stage": "solver",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "bf0738d0c1bfbe9f653014888e7b087a144b8de48be8b1ca8afb6e9699ac021e"
+    },
+    {
+      "slot": 1,
+      "stage": "solver",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "beeb56c09638490221b9dbce4e8f7e891eaeb309650b8e4c05affc87ea68462c"
+    },
+    {
+      "slot": 1,
+      "stage": "solver",
+      "attempt": 2,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "915da0417caa16a743d9bd72099a3fc7916a1a377532c77ff0dafbd4f9da4000"
+    },
+    {
+      "slot": 1,
+      "stage": "solver",
+      "attempt": 3,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "32c73ad25cb54d03952424bf992eaa2e0ed5e86321ed6e991a43919381c0df5d"
+    }
+  ]
+}

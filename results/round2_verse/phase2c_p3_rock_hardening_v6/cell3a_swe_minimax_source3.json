@@ -1,0 +1,53 @@
+{
+  "status": "incomplete",
+  "source_cases": [
+    {
+      "index": 0,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "elapsed_seconds": 228.251,
+      "calls": 0,
+      "tokens": 0,
+      "confirmed_tokens": 0
+    },
+    {
+      "index": 1,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "elapsed_seconds": 1431.308,
+      "calls": 0,
+      "tokens": 0,
+      "confirmed_tokens": 0
+    },
+    {
+      "index": 2,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "elapsed_seconds": 179.836,
+      "calls": 0,
+      "tokens": 0,
+      "confirmed_tokens": 0
+    }
+  ],
+  "budget_stopped": false,
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null,
+  "wall_seconds": 1431.334,
+  "model": "MiniMax-M2.5",
+  "backend": "rock_sandbox",
+  "official_denominator": 3,
+  "calls": 0,
+  "tokens": 0,
+  "confirmed_tokens": 0
+}
