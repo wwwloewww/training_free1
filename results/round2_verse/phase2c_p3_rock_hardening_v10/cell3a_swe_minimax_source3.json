@@ -1,0 +1,139 @@
+{
+  "status": "incomplete",
+  "source_cases": [
+    {
+      "index": 0,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "session_errors": [
+        {
+          "step": "ready",
+          "command_failure": null,
+          "error_type": "RuntimeError"
+        }
+      ],
+      "actor_error": "TransportHardStop",
+      "local_broker_http_status": 400,
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "2c21cc55078b35b4da03884290dd7d01aeff17427dc00dca59a7db40d3caa467"
+        }
+      ],
+      "elapsed_seconds": 633.728,
+      "broker_failures": [
+        {
+          "error_type": "ValueError",
+          "broker_HTTP_status": 400,
+          "episode_id": "s-0",
+          "provider_HTTP_status": null,
+          "reason": "local_input_ceiling_exceeded",
+          "input_ceiling": 196608
+        }
+      ],
+      "calls": 47,
+      "tokens": 855679,
+      "confirmed_tokens": 855679
+    },
+    {
+      "index": 1,
+      "scored": true,
+      "normally_completed": true,
+      "passed": true,
+      "step": "completed",
+      "grader_log_sha256": "af3329e524a2c63c0194fb31dbff36c3ac0569451dd425b80d93db53077a4bbc",
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "01912a11e82b7338f96460a3e5030b7267c109be5dc3dfcd3715470a3ad0dc2d"
+        },
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "598c27d9079d24e2cedf314a6c380d2ca5ff0a2dff823e011757ae7f3244502c"
+        }
+      ],
+      "elapsed_seconds": 503.894,
+      "broker_failures": [],
+      "calls": 31,
+      "tokens": 242730,
+      "confirmed_tokens": 242730,
+      "pytest_counts": {
+        "passed": 317
+      },
+      "grader_log_sha256_verified": true
+    },
+    {
+      "index": 2,
+      "scored": true,
+      "normally_completed": true,
+      "passed": false,
+      "step": "completed",
+      "grader_log_sha256": "52fefad8a458978470e9ee78aa815f00c813a70154749f9d4a41a8428e31c581",
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "75fac469f4398aec30b0d5268ca049a5907087e6e3b290b4581d75d952250109"
+        },
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "0b77f1b69f508cc19e046ad481cc44df2b7063e796e8a7281f122df74314e818"
+        }
+      ],
+      "elapsed_seconds": 549.065,
+      "broker_failures": [],
+      "calls": 40,
+      "tokens": 347423,
+      "confirmed_tokens": 347423,
+      "pytest_counts": {
+        "failed": 1,
+        "passed": 10
+      },
+      "grader_log_sha256_verified": true
+    }
+  ],
+  "broker_failures": [
+    {
+      "error_type": "ValueError",
+      "broker_HTTP_status": 400,
+      "episode_id": "s-0",
+      "provider_HTTP_status": null,
+      "reason": "local_input_ceiling_exceeded",
+      "input_ceiling": 196608
+    }
+  ],
+  "budget_stopped": false,
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null,
+  "wall_seconds": 633.767,
+  "model": "MiniMax-M2.5",
+  "backend": "rock_sandbox",
+  "official_denominator": 3,
+  "calls": 118,
+  "tokens": 1445832,
+  "confirmed_tokens": 1445832
+}

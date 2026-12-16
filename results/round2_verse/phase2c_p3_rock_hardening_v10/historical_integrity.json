@@ -1,0 +1,170 @@
+{
+  "baseline_commit": "3d39346ae5b0242621db48c8493fed059757c633",
+  "status": "passed",
+  "sealed_files": 1951,
+  "original_log_preserved": true,
+  "git_sha256": "39241740e01d253957a70a8bd7e66dd86de91f2fb3d55a57ccc6f74bcf44e343",
+  "oss_objects": 13433,
+  "historical_metadata_sha256": "e1224778bec982ed016d3a4c1a07a324ebe7d052781b3e7c2cf30517241002f0",
+  "p0_archives_cli_member_verified": [
+    {
+      "sha256": "5743cb3692de99cfcce5cf6fd38565a54a5f37b76f1da1c9b1a10369d2071ade",
+      "members": 19
+    },
+    {
+      "sha256": "4df6c715d1cba1f7ba1adf2abb7346fe072bdea598e83c6511139d86b8a74695",
+      "members": 24
+    },
+    {
+      "sha256": "6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe",
+      "members": 30
+    },
+    {
+      "sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+      "members": 34
+    }
+  ],
+  "v9_archive_cli_member_verified": {
+    "sha256": "dc0589c09a96f60e9c9af11d100b7a8f1a4d3d721447f026408c406c5b9a7ce1",
+    "members": 356,
+    "worker_members": 7,
+    "calibration_sha256": "30488f457387a5af73ed8504df5d9c27959f00aa51005098008150683e510a74",
+    "step2_attempts": 0
+  },
+  "v8_archive_cli_member_verified": {
+    "sha256": "16bd5629a38503a1a211af0b226e41ba6743af4f45df1573422ba8eff1fddb51",
+    "members": 339,
+    "platform_members": 12,
+    "calibration_sha256": "30488f457387a5af73ed8504df5d9c27959f00aa51005098008150683e510a74",
+    "step2_attempts": 0
+  },
+  "v7_archive_cli_member_verified": {
+    "sha256": "461fa347bbe9d434299ea017d069f1e918be349ee32076c6bd1bc440c313e00b",
+    "members": 336,
+    "worker_members": 393,
+    "calibrated_calls": 86,
+    "calibration_sha256": "30488f457387a5af73ed8504df5d9c27959f00aa51005098008150683e510a74"
+  },
+  "v6_archive_cli_member_verified": {
+    "sha256": "8ef5fa21e6969753c72856436488e63faeec9245cdc7c4d5c438a88e89bf7dda",
+    "members": 334,
+    "worker_members": 232,
+    "gate_sha256": "0c4d5eeff08a9e4de4cfb225782aa8412aa4a11f8a3310535cfc1b77d99fbb62"
+  },
+  "v5_archive_cli_member_verified": {
+    "sha256": "bd7d8f90b384fcf7a88c483ba58083da080412c6c2d04ead160b56e30e4005f1",
+    "members": 333,
+    "worker_members": 24
+  },
+  "v4_archive_cli_member_verified": {
+    "sha256": "48f839a3a572047f715233b39e0e7c3caf1c9f752a8b5bb6e194dea9845605cb",
+    "members": 330,
+    "platform_members": 3,
+    "submitted_files_checked": 298,
+    "bundle_pip_pin": false
+  },
+  "v3_archive_cli_member_verified": {
+    "sha256": "d703c05aeda52a630fd7f20af67c6110c245f7e684acb1b50f8f1aba9c43e833",
+    "members": 331
+  },
+  "v2_archive_cli_member_verified": {
+    "sha256": "ee3a82aa3ba379b4ab6899fa064fadb9c26365f6529006ad015f3aeceb7832f5",
+    "members": 330
+  },
+  "v1_archive_cli_member_verified": {
+    "sha256": "da0c0ed9ac5759542045443169ab7b32217a0e48de3743bcb309541fc7d8e9a6",
+    "members": 329
+  },
+  "paid_archive_cli_member_verified": {
+    "sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+    "members": 330
+  },
+  "frozen_sha256": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "after_execution": true,
+  "platform_audit": {
+    "matching_jobs": 1,
+    "active_jobs": 0,
+    "preentry_retries": 0,
+    "step2_retries": 0,
+    "previous": [],
+    "max_failover_times": 0,
+    "algo": "pytorch260",
+    "nebula_seconds": 1518,
+    "distinct_envelopes": 2,
+    "sys_env_applied": true,
+    "scheduler_log_sha256": "e80d409146e90e1ca04eb317323b1c132ed7307fb1bec546db0a865aa976beae",
+    "scheduler_extra_index_seen": true,
+    "image_sha256": "d86a72a8502b8d812be478f4ae10dd4f2f8e470534e0726061a8b4ad0795fe09",
+    "bootstrap": {
+      "scheduler": {
+        "stdout_sha256": "fb9d70a8d5956f10926807d909f3e44d4cbb75c4c711113c380913a7727bc244",
+        "pip": "24.0",
+        "tornado": "6.1"
+      },
+      "worker": {
+        "stdout_sha256": "ce7b0df799234300554be1e3157f50bfdf671495d4f19ac50f40a1440bf555e9",
+        "pip": "24.0",
+        "tornado": "6.1"
+      }
+    }
+  },
+  "solver_actor_stops": [
+    {
+      "index": 0,
+      "error_type": "TransportHardStop",
+      "local_broker_http_status": 400,
+      "actor_result_sha256": "b5d6185098a56aa722ad2bb1710968f2cea063cdbeef874af9fcef9b59fa2921"
+    }
+  ],
+  "rock_terminal_checks": [
+    {
+      "slot": 2,
+      "stage": "solver",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "2ca986939b1a501f15351d7a93cb5b0ae0a7d419b82df3aa09653e72d8b3f8e6"
+    },
+    {
+      "slot": 1,
+      "stage": "solver",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "9112c13fae2945e2353483d4d647e1ddf2a2152b2c2ea71fdfbfc289554f8fcf"
+    },
+    {
+      "slot": 0,
+      "stage": "solver",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "5b541732bf5fc10fc3304332f66a6e33e531e786cdeaf11dbbe81fe2bbbb4dc4"
+    },
+    {
+      "slot": 1,
+      "stage": "grader",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "84793692dfa26a96069bf49bf6a623b1699241458a861ba09ccaa906494daa9a"
+    },
+    {
+      "slot": 2,
+      "stage": "grader",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "795284ba1a7cf7acd039a6b1085a04154b68a9daed239adb95fa4cf4b6c1d693"
+    }
+  ]
+}
