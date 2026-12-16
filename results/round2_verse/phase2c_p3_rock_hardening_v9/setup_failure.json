@@ -1,0 +1,15 @@
+{
+  "worker_entry": true,
+  "setup_command": "nonroot_engine_info",
+  "setup_exit": 1,
+  "error": "containers-stage1a.conf: permission denied",
+  "submitted_config_mode": "0600",
+  "config_sha256": "8e54bf67bf606fac19a44ec47ffab0be604943da69de175f93c3183f6d45e1bb",
+  "stderr_sha256": "804a069f35cdae76f9ac2c6debac2c1a3fddcad238dbea878e873980901b7216",
+  "worker_seconds": 94.372,
+  "step2_attempts": 0,
+  "credential_handoffs": 0,
+  "rock_attempts": 0,
+  "model_calls": 0,
+  "tokens": 0
+}

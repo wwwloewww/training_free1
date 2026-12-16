@@ -1,0 +1,20 @@
+{
+  "calls": 0,
+  "confirmed_tokens": 0,
+  "confirmed_plus_retained_reservations": 0,
+  "retained_reservations": 0,
+  "hard_limit": 3000000,
+  "prompt_tokens": 0,
+  "cached_tokens": 0,
+  "cache_hit_rate": null,
+  "unknown_requests": 0,
+  "bound_violations": 0,
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "stopped": false,
+  "ledger_created": false,
+  "settled_sse_verified": 0,
+  "max_in_flight_reservations": 0,
+  "provider_records_verified": 0
+}
