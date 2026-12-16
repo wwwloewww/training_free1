@@ -1,0 +1,16 @@
+{
+  "v7_delivery_sha256": "461fa347bbe9d434299ea017d069f1e918be349ee32076c6bd1bc440c313e00b",
+  "count": 86,
+  "wire_ceiling_policy": "ceil(ASCII_JSON_bytes/2)+2048+64*messages",
+  "serialization": "json.dumps(req, ensure_ascii=True).encode()",
+  "reservation_policy": "max(360000, input_upper + 204800 + max_tokens + 10)",
+  "safety_ratio": {
+    "min": 2.7725034717838657,
+    "median": 3.9691086488151943,
+    "max": 5.7843478260869565
+  },
+  "max_actual_prompt_tokens": 16231,
+  "max_input_upper": 72180,
+  "under_estimates": 0,
+  "bound_violations": 0
+}

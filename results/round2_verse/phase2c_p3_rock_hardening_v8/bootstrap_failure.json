@@ -1,0 +1,63 @@
+{
+  "first_attempt": {
+    "task_id": "01a27f7bc3eac8950a71d0f3424388ec",
+    "job_name": "trainingfree1-p3-hardening-v8",
+    "status": "FAILED",
+    "seconds": 133,
+    "rounds": 1,
+    "max_failover_times": 0,
+    "scheduler_exit": 1,
+    "scheduler_error": "ERROR: No matching distribution found for pip==24.0",
+    "worker_container_exit": 143,
+    "worker_pip_installed": true,
+    "worker_entry": false,
+    "model_calls": 0,
+    "tokens": 0,
+    "rock_attempts": 0,
+    "handoff": false,
+    "oss_prefix_empty": true,
+    "logs_sha256": {
+      "worker-0_stderr": "8384029ac4d7b3ee39c23de2890b33627847bf41f2eacb1ab26f30fa5dfdec69",
+      "worker-0_stdout": "7bae38c254709ff9f151d8d9a01beefd1a09d544808c083fbdd2e07f61a60983",
+      "scheduler-0_stderr": "8e397ce0ca38cb2b11d7281482611494b599a16b695bfeeb9fdee87cfad305db",
+      "scheduler-0_stdout": "1a1deab9df58a75c6f5a24ddd9476c4afcc6d81e24a029550c7ac7fb48e49b74"
+    },
+    "records_sha256": {
+      "unit.json": "faa23bf13b28485e43ce043320904d0260567a0f032cfbff613439b75544627d",
+      "unit.log": "fa67d5baba0f05b41fc45dfc2f783068bacc5a16cdd7e60b4dcda3d6340a9447",
+      "task.json": "b30f70e66200a91649eba6197553536a0159e20d46ff4ddb3812439368e27a14",
+      "platform-check.json": "3132e90779adcb1044ea17532493deab1adff5631726717f9f13effb71f4281a",
+      "submit.intent.json": "d2243c5087f80ef284578cbf9eb689844128585523a0d50472f62c40b0c4fe16",
+      "submission.log": "72da1516f075a656396c41dc28bdf58b4b1216548deb8a57fe27a0125fd3e275",
+      "credential_cleanup.json": "1888ca211bf271e1a59dfa69a5447be10b3007d1543a439e9bb1881abef68d61",
+      "bundle/source-manifest.json": "d81103fc0265c95fb919f17c7b29ea260c19f09a941814dd571a24f902c081cc"
+    }
+  },
+  "retry": {
+    "task_id": "01a27f8035cf95e72fb09966413dbf02",
+    "job_name": "trainingfree1-p3-hardening-v8-retry1",
+    "status": "FAILED",
+    "seconds": 174,
+    "rounds": 1,
+    "max_failover_times": 0,
+    "scheduler_exit": 1,
+    "scheduler_error": "ERROR: No matching distribution found for tornado==6.1",
+    "worker_container_exit": 143,
+    "worker_entry": false,
+    "handoff": false,
+    "oss_prefix_empty": true,
+    "model_calls": 0,
+    "tokens": 0,
+    "rock_attempts": 0,
+    "logs_sha256": {
+      "worker-0_stderr": "9d015dc6b1607eb16534a89f4bea87478667595eefcf39bd0608516a3d383818",
+      "worker-0_stdout": "5455ebcd20bdede6e525db7cd48ad8d86e1b70dc850a145bc571ffaf6acb6521",
+      "scheduler-0_stderr": "a4ea906259ba817d4f98e8ccb26af06e05094457d67931736b79a3e39fabe4a3",
+      "scheduler-0_stdout": "11cac9b6faa2c656f40fe913d32259c9713c21c92f5fd19ac2c3a3264ee959b4"
+    },
+    "task_get_sha256": "b79a175f7d5548a2d90455f4e067323963fe952b7b88c52fed0b8f1f058e31c1",
+    "rounds_sha256": "74c20f1b561831f21a03986b66507a38aaeb0fdb77fff78e57674e8dc079160f"
+  },
+  "preentry_retries": 1,
+  "step2_attempts": 0
+}

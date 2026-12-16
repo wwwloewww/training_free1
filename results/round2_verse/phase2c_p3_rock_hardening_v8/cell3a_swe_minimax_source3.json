@@ -1,0 +1,53 @@
+{
+  "status": "not_started",
+  "model": "MiniMax-M2.5",
+  "backend": "rock_sandbox",
+  "source_cases": [
+    {
+      "index": 0,
+      "scored": false,
+      "passed": null,
+      "normally_completed": null,
+      "calls": 0,
+      "tokens": 0,
+      "elapsed_seconds": null,
+      "step": "not_started",
+      "pytest_counts": null,
+      "grader_log_sha256": null
+    },
+    {
+      "index": 1,
+      "scored": false,
+      "passed": null,
+      "normally_completed": null,
+      "calls": 0,
+      "tokens": 0,
+      "elapsed_seconds": null,
+      "step": "not_started",
+      "pytest_counts": null,
+      "grader_log_sha256": null
+    },
+    {
+      "index": 2,
+      "scored": false,
+      "passed": null,
+      "normally_completed": null,
+      "calls": 0,
+      "tokens": 0,
+      "elapsed_seconds": null,
+      "step": "not_started",
+      "pytest_counts": null,
+      "grader_log_sha256": null
+    }
+  ],
+  "official_denominator": 3,
+  "scored_cases": 0,
+  "calls": 0,
+  "confirmed_tokens": 0,
+  "tokens": 0,
+  "wall_seconds": null,
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null
+}

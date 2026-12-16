@@ -1,0 +1,16 @@
+{
+  "object_suffix": "round2_verse/phase2c_p3_rock_hardening_v8/delivery/evidence.tar.gz",
+  "sha256": "16bd5629a38503a1a211af0b226e41ba6743af4f45df1573422ba8eff1fddb51",
+  "bytes": 1316563,
+  "members": 339,
+  "worker_sha256": null,
+  "worker_members": null,
+  "nested_worker_members_verified": null,
+  "worker_artifact_status": "absent_before_entry",
+  "nested_platform_members_verified": true,
+  "platform_sha256": "33bcf1a1b3d390a8fc939e948bca3052af4311edb88ec847ed7f9e9eb79d07ad",
+  "platform_members": 12,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "offline_tests_passed": 59
+}

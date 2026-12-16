@@ -1,0 +1,32 @@
+{
+  "cell_3a_imo": [
+    "deepseek-v4-pro",
+    "glm-5"
+  ],
+  "cell_3b_coach": [
+    "deepseek-v4-pro",
+    "glm-5"
+  ],
+  "coach_backup": "MiniMax-M2.5",
+  "prior_human_review": "fcf5985",
+  "cell_3a_swe": {
+    "model": "MiniMax-M2.5",
+    "measured_status": "not_started",
+    "pass_at_1": null,
+    "conclusion": "not_admitted"
+  },
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "rock": {
+    "gate_source": "sealed_v6",
+    "gate_sha256": "0c4d5eeff08a9e4de4cfb225782aa8412aa4a11f8a3310535cfc1b77d99fbb62",
+    "rock_capacity": 6,
+    "disk": "20g",
+    "gate": "passed",
+    "conclusion": "passed"
+  }
+}
