@@ -1,0 +1,94 @@
+{
+  "baseline_commit": "b9af2437643870cbe9b761afb84e320703bb5367",
+  "p0_acceptance_sha256": "64e5dd24ada461550b3d1f8afa9654fb8bafef43e37ce33733b79eeaf6ba2363",
+  "p0_delivery_sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+  "paid_delivery_sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+  "paid_p3_completion_authorized": true,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "selected_swe_backend": "rock_sandbox",
+  "rock_project": "my_project",
+  "prior_waivers": {
+    "baseline": "fcf5985",
+    "human_review": true,
+    "cell_3a_imo": [
+      "deepseek-v4-pro",
+      "glm-5"
+    ],
+    "cell_3b_coach": [
+      "deepseek-v4-pro",
+      "glm-5"
+    ],
+    "coach_backup": "MiniMax-M2.5",
+    "cell_3a_swe": {
+      "model": "MiniMax-M2.5",
+      "started": 8,
+      "closed": 8,
+      "waived_synthetic_dialogs": 10
+    }
+  },
+  "max_total_tokens": 3000000,
+  "stage": "2C-P3-hardening-v4",
+  "model": "MiniMax-M2.5",
+  "reservation_floor": 360000,
+  "v3_delivery_sha256": "d703c05aeda52a630fd7f20af67c6110c245f7e684acb1b50f8f1aba9c43e833",
+  "v2_delivery_sha256": "ee3a82aa3ba379b4ab6899fa064fadb9c26365f6529006ad015f3aeceb7832f5",
+  "v1_delivery_sha256": "da0c0ed9ac5759542045443169ab7b32217a0e48de3743bcb309541fc7d8e9a6",
+  "gate_change": {
+    "slot": 11,
+    "excluded": "6d2e45d513801824726f4bf6",
+    "excluded_name": "ImperialCollegeLondon__proCAT-503",
+    "reason": "Audited upstream Environment setup changes commit above base_commit (HEAD != base_commit)",
+    "replacement": "01dc1570a44f80bf82d78c42",
+    "replacement_name": "stellarmesh__stellarmesh-51",
+    "verification": "HEAD == base_commit verified previously and required again for every fresh sandbox"
+  },
+  "head_policy": "HEAD == base_commit",
+  "rock_gate_capacity": 6,
+  "rock_waves": 2,
+  "gate_cases": [
+    "9ed9644b7ec4d433cc6f5313",
+    "ab715d6de2b304e008fd566e",
+    "e2d4d9a4de610df46d7b5267",
+    "e853391e78185ba49034a809",
+    "94d9fee8c66628212bbc2b74",
+    "99d4cd5529346fa4efc68bc4",
+    "3a000ea757b8c75c93c23f4a",
+    "ecdb5d248dc97b7135780921",
+    "172678f42fa7f1b1581222c5",
+    "0b7a40b8cb4f3c4290619b12",
+    "e1af4dc71b0bf07a2e2bc55b",
+    "01dc1570a44f80bf82d78c42"
+  ],
+  "micro_validation3_case_ids": [
+    "01dc1570a44f80bf82d78c42",
+    "3a000ea757b8c75c93c23f4a",
+    "938032a1031115afd07387b2"
+  ],
+  "rock_spec": {
+    "cpus": 2,
+    "memory": "4g",
+    "disk": "20g",
+    "cluster": "vpc-sg-a",
+    "auto_clear": 4200
+  },
+  "min_start_interval": 6.0,
+  "swe_source3_capacity": 3,
+  "api_concurrency_cap": 3,
+  "lifetime_grace_seconds": 30,
+  "lifetime_poll_seconds": 3,
+  "cleanup_seconds": 180,
+  "rock_start_timeout_seconds": 360,
+  "rock_max_start_attempts": 3,
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallback": false,
+  "store_diff": false,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "ledger": "phase2c-p3-hardening-v4.sqlite"
+}

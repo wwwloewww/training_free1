@@ -1,0 +1,11 @@
+{
+  "status": "not_run",
+  "reason": "nebula_bootstrap_pip_install_failed",
+  "waves": [],
+  "rock_capacity": 6,
+  "model_calls": 0,
+  "tokens": 0,
+  "experiments": 0,
+  "active_counts": [],
+  "remaining_active_instances": 0
+}

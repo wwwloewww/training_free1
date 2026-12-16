@@ -1,0 +1,17 @@
+{
+  "reason": "nebula_bootstrap_pip_install_failed",
+  "worker_started": false,
+  "handoff_started": false,
+  "worker_artifact": false,
+  "run_prefix_empty": true,
+  "rounds": 1,
+  "max_failover_times": 0,
+  "error": "ERROR: No matching distribution found for pip==24.0",
+  "task_id": "01a27ece03f9f5b3e20f3204435ab7c4",
+  "job_name": "trainingfree1-p3-hardening-v4",
+  "status": "FAILED",
+  "duration_seconds": 87,
+  "matching_jobs": 1,
+  "active_jobs": 0,
+  "task_get_sha256": "ec1feda071f0f1acfd5aa5e6460a5ca40d4b232f86801e08d8db86b5f55e75bf"
+}
