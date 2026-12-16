@@ -1,0 +1,14 @@
+{
+  "status": "not_run_gate12_failed",
+  "official_denominator": 3,
+  "source_cases": [],
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null,
+  "model": "MiniMax-M2.5",
+  "backend": "rock_sandbox",
+  "calls": 0,
+  "tokens": 0,
+  "confirmed_tokens": 0
+}

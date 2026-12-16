@@ -1,0 +1,108 @@
+{
+  "status": "failed",
+  "rock_capacity": 6,
+  "waves": [
+    {
+      "wave": 0,
+      "status": "failed",
+      "simultaneous_verified": 0,
+      "distinct_ids": true,
+      "slots": [
+        {
+          "slot": 0,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "auto_clear_seconds": 5175.0,
+          "disk_observed": "20g",
+          "disk_requested": "20g",
+          "step": "verify_live"
+        },
+        {
+          "slot": 1,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "auto_clear_seconds": 4633.0,
+          "disk_observed": "20g",
+          "disk_requested": "20g",
+          "step": "verify_live"
+        },
+        {
+          "slot": 2,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "auto_clear_seconds": 5166.0,
+          "disk_observed": "20g",
+          "disk_requested": "20g",
+          "step": "verify_live"
+        },
+        {
+          "slot": 3,
+          "wave": 0,
+          "live": false,
+          "error_type": "BrokenBarrierError",
+          "auto_clear_seconds": 4275.0,
+          "disk_observed": "20g",
+          "disk_requested": "20g",
+          "step": "verified_barrier"
+        },
+        {
+          "slot": 4,
+          "wave": 0,
+          "live": false,
+          "error_type": "BrokenBarrierError",
+          "auto_clear_seconds": 4222.0,
+          "disk_observed": "20g",
+          "disk_requested": "20g",
+          "step": "verified_barrier"
+        },
+        {
+          "slot": 5,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "auto_clear_seconds": 5201.0,
+          "disk_observed": "20g",
+          "disk_requested": "20g",
+          "step": "verify_live"
+        }
+      ],
+      "model_calls": 0,
+      "tokens": 0,
+      "experiments": 11,
+      "active_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "remaining_active_instances": 0
+    }
+  ],
+  "model_calls": 0,
+  "tokens": 0,
+  "experiments": 11,
+  "active_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "remaining_active_instances": 0
+}

@@ -1,0 +1,178 @@
+{
+  "baseline_commit": "6309f8db8b6dc356b35e2e4a0a677f09b0fe4c73",
+  "status": "passed",
+  "sealed_files": 1819,
+  "original_log_preserved": true,
+  "git_sha256": "3e9bb56d5a1588ae8ab543f2a9162ade5ef35ec5583574c0f8ec5b66d4eecda0",
+  "oss_objects": 13420,
+  "historical_metadata_sha256": "70b7846f62b81115189977c7976b2e0ab73d40d7b1742550b0e67ba0c592f780",
+  "p0_archives_cli_member_verified": [
+    {
+      "sha256": "5743cb3692de99cfcce5cf6fd38565a54a5f37b76f1da1c9b1a10369d2071ade",
+      "members": 19
+    },
+    {
+      "sha256": "4df6c715d1cba1f7ba1adf2abb7346fe072bdea598e83c6511139d86b8a74695",
+      "members": 24
+    },
+    {
+      "sha256": "6ea4934a6ba4c11c09170b3de4a521145f42020ce30bdc8c9e09569e9b266cfe",
+      "members": 30
+    },
+    {
+      "sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+      "members": 34
+    }
+  ],
+  "v4_archive_cli_member_verified": {
+    "sha256": "48f839a3a572047f715233b39e0e7c3caf1c9f752a8b5bb6e194dea9845605cb",
+    "members": 330,
+    "platform_members": 3,
+    "submitted_files_checked": 298,
+    "bundle_pip_pin": false
+  },
+  "v3_archive_cli_member_verified": {
+    "sha256": "d703c05aeda52a630fd7f20af67c6110c245f7e684acb1b50f8f1aba9c43e833",
+    "members": 331
+  },
+  "v2_archive_cli_member_verified": {
+    "sha256": "ee3a82aa3ba379b4ab6899fa064fadb9c26365f6529006ad015f3aeceb7832f5",
+    "members": 330
+  },
+  "v1_archive_cli_member_verified": {
+    "sha256": "da0c0ed9ac5759542045443169ab7b32217a0e48de3743bcb309541fc7d8e9a6",
+    "members": 329
+  },
+  "paid_archive_cli_member_verified": {
+    "sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+    "members": 330
+  },
+  "frozen_sha256": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "after_execution": true,
+  "platform_audit": {
+    "bootstrap": {
+      "v4": {
+        "task_id": "01a27ece03f9f5b3e20f3204435ab7c4",
+        "command": "python -m pip install --upgrade pip==24.0",
+        "result": "No matching distribution found for pip==24.0",
+        "tail_requested": 1000,
+        "stderr_sha256": "93eb580a0844255cd119edf9143569a3bb74a97866133bc0e17ee08b5d2d33d8",
+        "stdout_sha256": "d41226224da14fc73c69e439d24171c855666e63398ebb7d44d1ac9d33f617e6"
+      },
+      "v5": {
+        "task_id": "01a27eda75b7dd416891c03c47df9c9e",
+        "command": "python -m pip install --upgrade pip==24.0",
+        "result": "Successfully installed pip-24.0",
+        "tail_requested": 1000,
+        "stderr_sha256": "8bdd9d4656b8347ba9f4170bbf6c0d684ad0c1ecc3ded404a0938da977e9d9c9",
+        "stdout_sha256": "d3a3d7ea1bd965fe448f0fae6ebb4d62dc34c14aa0d35d09d93b2d138c58bd39"
+      }
+    },
+    "matching_jobs": 1,
+    "active_jobs": 0,
+    "replacements": 0,
+    "max_failover_times": 0,
+    "algo": "pytorch260",
+    "nebula_seconds": 1865,
+    "distinct_envelopes": 2
+  },
+  "rock_terminal_checks": [
+    {
+      "slot": 5,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "a3456274ee348d8e94424b63813dfdddc79a92f1b5b82b1435449dbfbc8a0cd5"
+    },
+    {
+      "slot": 0,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "cac29b9b2b274dd1d580a56e8656bd82b3dd6738bd28037ec5744286eca2f7a0"
+    },
+    {
+      "slot": 2,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "f7850f11eb253dbd9e32affc6ff2a4fdbe6721266dde3733e628ed607c3ec80b"
+    },
+    {
+      "slot": 1,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "67244f4175764f96ca32297c80e8d9cb1e6fda72ec20b2ffb1dc0599f8eedab6"
+    },
+    {
+      "slot": 3,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "610c90257af398473086e5468ce458f00d2e7a442fb9d8fe6fa4b2012a6bd28a"
+    },
+    {
+      "slot": 4,
+      "stage": "gate",
+      "attempt": 1,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "0ddefed37e015b9f90ca1f469c5fbbfefb6d134f0ed92828cdda08b89ba03ae3"
+    },
+    {
+      "slot": 1,
+      "stage": "gate",
+      "attempt": 2,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "3463fa2a1af02876137c878117ce9e00498dacec4028097df52576ae09dd037e"
+    },
+    {
+      "slot": 3,
+      "stage": "gate",
+      "attempt": 2,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "172fffb3b6716df92eace711a66cd510a2ab0c199716bcf5fe6ffad545064820"
+    },
+    {
+      "slot": 4,
+      "stage": "gate",
+      "attempt": 2,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "13d410f8bf12c209397f3752062bba4c7443ea2a72665123d2120df9d32bca81"
+    },
+    {
+      "slot": 3,
+      "stage": "gate",
+      "attempt": 3,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "04dce2726cf6d65d414cc57ac4f5ce6d98c5bd920e15213d5a69d8aa5124ee46"
+    },
+    {
+      "slot": 4,
+      "stage": "gate",
+      "attempt": 3,
+      "state": "deleted",
+      "alive": false,
+      "status_sha256": "e09b0ea7fbf488845dea7f520dfbd3bc37ea8b1cafda6b738cd0cfcd93b513e7"
+    }
+  ]
+}
