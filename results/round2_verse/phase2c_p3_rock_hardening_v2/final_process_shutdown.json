@@ -1,0 +1,32 @@
+{
+  "task_id": "01a27e7a45c698777406204246fd8d8c",
+  "nebula_status": "FAILED",
+  "terminal": true,
+  "active_nebula_jobs": 0,
+  "worker_exit": 1,
+  "engine_namespace_stopped": true,
+  "verified_worker_sha256": "6e95a3d110021fbea214b671804611af7c427cc98e224cd8bdf82929fa73242c",
+  "project": "my_project",
+  "rock_experiments": 10,
+  "active_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "remaining_rock_instances": 0,
+  "remaining_encrypted_objects": 0,
+  "both_received": true,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  }
+}

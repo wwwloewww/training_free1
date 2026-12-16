@@ -1,0 +1,88 @@
+{
+  "status": "failed",
+  "rock_capacity": 6,
+  "waves": [
+    {
+      "wave": 0,
+      "status": "failed",
+      "simultaneous_verified": 0,
+      "distinct_ids": true,
+      "slots": [
+        {
+          "slot": 0,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "step": "lifecycle"
+        },
+        {
+          "slot": 1,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "step": "lifecycle"
+        },
+        {
+          "slot": 2,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "step": "lifecycle"
+        },
+        {
+          "slot": 3,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "step": "lifecycle"
+        },
+        {
+          "slot": 4,
+          "wave": 0,
+          "live": false,
+          "error_type": "BrokenBarrierError",
+          "step": "ready_barrier"
+        },
+        {
+          "slot": 5,
+          "wave": 0,
+          "live": false,
+          "error_type": "PermissionError",
+          "step": "lifecycle"
+        }
+      ],
+      "model_calls": 0,
+      "tokens": 0,
+      "experiments": 10,
+      "active_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "remaining_active_instances": 0
+    }
+  ],
+  "model_calls": 0,
+  "tokens": 0,
+  "experiments": 10,
+  "active_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "remaining_active_instances": 0
+}
