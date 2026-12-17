@@ -1,0 +1,100 @@
+{
+  "status": "completed",
+  "source_cases": [
+    {
+      "index": 2,
+      "scored": true,
+      "normally_completed": true,
+      "passed": false,
+      "step": "completed",
+      "origin": "v13_regrade_only",
+      "grader_log_sha256": "9e8bf43b985cda4490718bf11a46bfed09b1afa62ee20c6bea23cd1ac024c29b",
+      "patch_sha256": "2a55f6f26e30a424c9be24bd196bda8886c67ef22c0991ecf1992f61b718ded8",
+      "checkpoint_sha256": "697b070fc1d370803f14c0ed2dc3e184ae146f5493aa2fb552d748e0c18a9543",
+      "oss_checkpoint_sha256": "ef985bd125d74dda29fa3a88a262597fd81b85be7bd25613be215fce4fe200c8",
+      "cleanup": "verified",
+      "session_errors": [],
+      "sessions": [
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "8fb854b37aad08c0c73adba16614fab5d35e1d50a21ee3b64f7647f9338e4f13"
+        }
+      ],
+      "elapsed_seconds": 185.258,
+      "calls": 0,
+      "tokens": 0,
+      "confirmed_tokens": 0,
+      "broker_failures": [],
+      "oss_checkpoint_cli_verified": true,
+      "pytest_counts": {
+        "failed": 1,
+        "passed": 10
+      },
+      "grader_log_sha256_verified": true
+    },
+    {
+      "index": 0,
+      "scored": true,
+      "normally_completed": true,
+      "passed": false,
+      "step": "completed",
+      "grader_log_sha256": "d9cd587b6be4bcf1392337775ddf348b0c6cc6d8bcbbb7a48d39f45df629a2c2",
+      "patch_sha256": "82f93eceb5e1455ba318981dd29879b86424b2bbbda6777d70f33ac846f2324b",
+      "checkpoint_sha256": "953fb652002251abc41454ad6df13e61f2e140f4fd7e17e48b28bc9921eed1cf",
+      "oss_checkpoint_sha256": "ff60923ba7e2770b5091ddd4bdaf6407cf7f235c56405f695e10cacd8842145e",
+      "cleanup": "verified",
+      "session_errors": [],
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "aaab6b7b1f88e15b98e9386715154f4ffd8dcdbfaee0c48390d845b17e4a6685"
+        },
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "722c60172569aecfb13c6aec6cb63747b4592a39d0030b08f5e35d87e2604a14"
+        }
+      ],
+      "elapsed_seconds": 1130.389,
+      "calls": 45,
+      "tokens": 1500780,
+      "confirmed_tokens": 1500780,
+      "broker_failures": [],
+      "upstream_temperature": 0,
+      "max_tokens": 16384,
+      "oss_checkpoint_cli_verified": true,
+      "pytest_counts": {
+        "passed": 19,
+        "warning": 9,
+        "error": 2
+      },
+      "grader_log_sha256_verified": true
+    }
+  ],
+  "wall_seconds": 1315.915,
+  "broker_failures": [],
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null,
+  "budget_stopped": false,
+  "model": "kimi-k3",
+  "backend": "rock_sandbox",
+  "official_denominator": null,
+  "supplemental_only": true,
+  "upstream_temperature": 0,
+  "calls": 45,
+  "tokens": 1500780,
+  "confirmed_tokens": 1500780
+}

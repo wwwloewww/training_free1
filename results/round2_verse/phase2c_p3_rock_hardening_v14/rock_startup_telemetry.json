@@ -1,0 +1,57 @@
+{
+  "attempts": [
+    {
+      "stage": "grader",
+      "slot": 2,
+      "attempt": 1,
+      "experiment": "phase2c-p3hv14-e7c683f12eab48ea9d4a6c7d22736099",
+      "outcome": "running",
+      "reclaimed_verified_zero": false,
+      "submitted_monotonic": 27829297.743665256,
+      "lifetime_repolls": 0,
+      "auto_clear_seconds": 4207.0,
+      "disk_requested": "20g",
+      "disk_observed": "20g",
+      "elapsed_seconds": 76.102,
+      "last_state": "running",
+      "pull_status": null,
+      "pull_rate_limited": false
+    },
+    {
+      "stage": "solver",
+      "slot": 0,
+      "attempt": 1,
+      "experiment": "phase2c-p3hv14-71a6b7891f8d41d9b1118a03ec52b1f5",
+      "outcome": "running",
+      "reclaimed_verified_zero": false,
+      "submitted_monotonic": 27829483.258809697,
+      "lifetime_repolls": 0,
+      "auto_clear_seconds": 4205.0,
+      "disk_requested": "20g",
+      "disk_observed": "20g",
+      "elapsed_seconds": 125.583,
+      "last_state": "running",
+      "pull_status": null,
+      "pull_rate_limited": false
+    },
+    {
+      "stage": "grader",
+      "slot": 0,
+      "attempt": 1,
+      "experiment": "phase2c-p3hv14-3700234ee83b4a9fa34c51c9e9f8e121",
+      "outcome": "running",
+      "reclaimed_verified_zero": false,
+      "submitted_monotonic": 27830392.74758382,
+      "lifetime_repolls": 0,
+      "auto_clear_seconds": 4202.0,
+      "disk_requested": "20g",
+      "disk_observed": "20g",
+      "elapsed_seconds": 116.931,
+      "last_state": "running",
+      "pull_status": null,
+      "pull_rate_limited": false
+    }
+  ],
+  "total_attempts": 3,
+  "stop_errors": []
+}

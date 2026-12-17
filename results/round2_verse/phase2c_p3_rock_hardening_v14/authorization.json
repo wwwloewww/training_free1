@@ -1,0 +1,143 @@
+{
+  "baseline_commit": "a76bbd36de2f437c6e0b17e3cfc9afcc1c70239a",
+  "p0_acceptance_sha256": "64e5dd24ada461550b3d1f8afa9654fb8bafef43e37ce33733b79eeaf6ba2363",
+  "p0_delivery_sha256": "c8768683f6613fe1cc5e45a6212cccb313deb6e5bd0af29dcaadeaab9686940b",
+  "paid_delivery_sha256": "e21d7aef04898931dca12142dab0c99a7b3ea8c7e3926a93c398fbdfac6b4eab",
+  "paid_p3_completion_authorized": true,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "selected_swe_backend": "rock_sandbox",
+  "rock_project": "my_project",
+  "prior_waivers": {
+    "baseline": "fcf5985",
+    "human_review": true,
+    "cell_3a_imo": [
+      "deepseek-v4-pro",
+      "glm-5"
+    ],
+    "cell_3b_coach": [
+      "deepseek-v4-pro",
+      "glm-5"
+    ],
+    "coach_backup": "MiniMax-M2.5",
+    "cell_3a_swe": {
+      "model": "MiniMax-M2.5",
+      "started": 8,
+      "closed": 8,
+      "waived_synthetic_dialogs": 10
+    }
+  },
+  "max_total_tokens": 2637863,
+  "combined_limit": 3000000,
+  "prior_confirmed_tokens": 362137,
+  "v13_delivery_sha256": "7678dde2001ba5051209bde94b0674807662289d9159e42c6de2ddd5a1a21f76",
+  "v13_receipt_sha256": "a9e4fa4e9c8a78d93c4f15d06403f8ed0d433973aeb930b7bb460a5ad1e14b35",
+  "replay_sha256": {
+    "actor": "0b3a7f91d8c7026d26f183c6d445f9930ff1f950ea7b22735cfd64ef9dd40b7b",
+    "patch_sha256": "2a55f6f26e30a424c9be24bd196bda8886c67ef22c0991ecf1992f61b718ded8",
+    "record": "f22927d100d21a8dc5f0b456bf83e7ba6a1615b4bc9c9368554bba2ccde3d0c3",
+    "preflight": "5e6ca8fc70f39b7989e6b37f80976b5d8cbaf5a6a8fd9faa5bace84ab1f65651",
+    "executor": "92c0d962e008d0240d43206c83168a5949ef9cd7a144f6712daff53b10522fad"
+  },
+  "solver_indices": [
+    0
+  ],
+  "regrade_indices": [
+    2
+  ],
+  "stage_b_max_tokens": 16384,
+  "stage": "2C-P3-hardening-v14",
+  "model": "kimi-k3",
+  "reservation_floor": 360000,
+  "v12_delivery_sha256": "a4aa50f14163f8c88cea093ac75bee19b232db0c9a583517a5749826f33e1fdd",
+  "v12_receipt_sha256": "57678db32856629d9a7e7deb2827c554b0337a326f9ac9204022b08cbe2b6976",
+  "models_get_sha256": "f78e8587df240c1dad79210d8347e94fb70c433d0edff265f8175afa3d83b649",
+  "v11_delivery_sha256": "45b6b5f977a28058418f42337365b52ed39ff6e0b7eedab6ebea9feb63076530",
+  "v11_receipt_sha256": "69cedb7bf903bc8435c76a40e24557e85daa7e21f990700722dda4aaf0074684",
+  "v10_delivery_sha256": "910b5dc24c04ca6c65da83453668b1d8f4852f13759be7fce5b7868b61014d5f",
+  "v10_receipt_sha256": "e13df35946ba7f10b38783164f1c3635b74f6d570181e3aa56adf79d3a7a5f3e",
+  "kimi_bounds_sha256": "78eb06e423ba7c4545abada6dae21d9e259d1131aa847abbd12b37592b664410",
+  "preflight_cap": 100000,
+  "outbound_temperature_waiver": "only_initial_temperature_constraint_400_to_1.0",
+  "v9_delivery_sha256": "dc0589c09a96f60e9c9af11d100b7a8f1a4d3d721447f026408c406c5b9a7ce1",
+  "max_preentry_submissions": 2,
+  "v8_delivery_sha256": "16bd5629a38503a1a211af0b226e41ba6743af4f45df1573422ba8eff1fddb51",
+  "v7_delivery_sha256": "461fa347bbe9d434299ea017d069f1e918be349ee32076c6bd1bc440c313e00b",
+  "request_bound_calibration_sha256": "30488f457387a5af73ed8504df5d9c27959f00aa51005098008150683e510a74",
+  "wire_ceiling_policy": "ceil(ASCII_JSON_bytes/2)+2048+64*messages",
+  "input_ceiling": 1048576,
+  "extra_reasoning_reserve": 204800,
+  "v6_delivery_sha256": "8ef5fa21e6969753c72856436488e63faeec9245cdc7c4d5c438a88e89bf7dda",
+  "v6_gate_sha256": "0c4d5eeff08a9e4de4cfb225782aa8412aa4a11f8a3310535cfc1b77d99fbb62",
+  "steps": [
+    "sealed_v13_preflight",
+    "regrade_2",
+    "solve_0"
+  ],
+  "v5_delivery_sha256": "bd7d8f90b384fcf7a88c483ba58083da080412c6c2d04ead160b56e30e4005f1",
+  "v4_delivery_sha256": "48f839a3a572047f715233b39e0e7c3caf1c9f752a8b5bb6e194dea9845605cb",
+  "v3_delivery_sha256": "d703c05aeda52a630fd7f20af67c6110c245f7e684acb1b50f8f1aba9c43e833",
+  "v2_delivery_sha256": "ee3a82aa3ba379b4ab6899fa064fadb9c26365f6529006ad015f3aeceb7832f5",
+  "v1_delivery_sha256": "da0c0ed9ac5759542045443169ab7b32217a0e48de3743bcb309541fc7d8e9a6",
+  "gate_change": {
+    "slot": 11,
+    "excluded": "6d2e45d513801824726f4bf6",
+    "excluded_name": "ImperialCollegeLondon__proCAT-503",
+    "reason": "Audited upstream Environment setup changes commit above base_commit (HEAD != base_commit)",
+    "also_excluded": "01dc1570a44f80bf82d78c42",
+    "also_excluded_name": "stellarmesh__stellarmesh-51",
+    "replacement": "938032a1031115afd07387b2",
+    "replacement_name": "aeye-lab__pymovements-1408",
+    "verification": "HEAD == base_commit required for every fresh sandbox"
+  },
+  "head_policy": "HEAD == base_commit",
+  "rock_gate_capacity": 6,
+  "rock_waves": 2,
+  "gate_cases": [
+    "9ed9644b7ec4d433cc6f5313",
+    "ab715d6de2b304e008fd566e",
+    "e2d4d9a4de610df46d7b5267",
+    "e853391e78185ba49034a809",
+    "94d9fee8c66628212bbc2b74",
+    "99d4cd5529346fa4efc68bc4",
+    "3a000ea757b8c75c93c23f4a",
+    "ecdb5d248dc97b7135780921",
+    "172678f42fa7f1b1581222c5",
+    "0b7a40b8cb4f3c4290619b12",
+    "e1af4dc71b0bf07a2e2bc55b",
+    "938032a1031115afd07387b2"
+  ],
+  "micro_validation3_case_ids": [
+    "01dc1570a44f80bf82d78c42",
+    "3a000ea757b8c75c93c23f4a",
+    "938032a1031115afd07387b2"
+  ],
+  "rock_spec": {
+    "cpus": 2,
+    "memory": "4g",
+    "disk": "20g",
+    "cluster": "vpc-sg-a",
+    "auto_clear": 4200
+  },
+  "min_start_interval": 8.0,
+  "swe_source3_capacity": 3,
+  "api_concurrency_cap": 2,
+  "min_request_interval": 5.0,
+  "preflight_concurrency_cap": 1,
+  "lifetime_grace_seconds": 30,
+  "lifetime_poll_seconds": 3,
+  "cleanup_seconds": 180,
+  "rock_start_timeout_seconds": 420,
+  "rock_max_start_attempts": 5,
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallback": false,
+  "store_diff": false,
+  "temperature": 0,
+  "thinking_enabled": true,
+  "ledger": "phase2c-p3-hardening-v14.sqlite"
+}
