@@ -1,0 +1,8 @@
+{
+  "model": "kimi/kimi-k3.1-pro-highspeed",
+  "model_list_verified": true,
+  "input_ceiling": 1048576,
+  "extra_reasoning_reserve": 204800,
+  "historical_floor": 360000,
+  "wire_ceiling_policy": "ceil(ASCII_JSON_bytes/2)+2048+64*messages"
+}

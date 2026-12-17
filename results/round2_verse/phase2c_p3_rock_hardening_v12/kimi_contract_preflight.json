@@ -1,0 +1,51 @@
+{
+  "status": "failed",
+  "model": "kimi/kimi-k3.1-pro-highspeed",
+  "dialogs": [],
+  "role_temperature": 0,
+  "min_request_interval": 5.0,
+  "api_concurrency_cap": 1,
+  "max_tokens": 4096,
+  "enable_thinking": true,
+  "stream": true,
+  "include_usage": true,
+  "cap": 100000,
+  "temperature_zero_accepted": false,
+  "failure": "The product is not activated, please confirm that you have activated products and try again after activation.",
+  "upstream_temperature": 0,
+  "temperature_waiver_used": false,
+  "events": [
+    {
+      "episode": "a-check",
+      "upstream_temperature": 0,
+      "usage_observed": false,
+      "temperature_waiver_used": false,
+      "state": "unknown",
+      "outcome": "HTTPError",
+      "http_status": 400,
+      "diagnostic": "The product is not activated, please confirm that you have activated products and try again after activation.",
+      "model_match": false,
+      "finish_reason": null,
+      "tokens": null,
+      "reserved": 360000,
+      "preflight_bound": 6856,
+      "elapsed_seconds": 0.207,
+      "wire_sha256": "19530f65b8945623a51d65054f385ea2e8e02b134deb644b8b319d09b60d299e",
+      "sse_sha256": null,
+      "stream_chunks": null,
+      "first_chunk_ms": null,
+      "stream_done_seen": null,
+      "reasoning_content_characters": null,
+      "failure_reason": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      }
+    }
+  ],
+  "calls": 1,
+  "tokens": 0,
+  "unknown_requests": 1,
+  "bound_violations": 0
+}
