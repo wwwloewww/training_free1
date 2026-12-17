@@ -1,0 +1,136 @@
+{
+  "job": {
+    "task_id": "01a28365fbf910f11097f2b049079d44",
+    "status": "FAILED",
+    "seconds": 6426,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "gate0_passed": true,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "stages": [],
+  "partial_stage": "baseline_before_commit",
+  "error_type": "AssertionError",
+  "failure_frames": [
+    {
+      "file": "worker.py",
+      "line": 106,
+      "function": "main"
+    },
+    {
+      "file": "evolve.py",
+      "line": 190,
+      "function": "run"
+    },
+    {
+      "file": "evolve.py",
+      "line": 154,
+      "function": "execute"
+    },
+    {
+      "file": "evolve.py",
+      "line": 118,
+      "function": "save"
+    }
+  ],
+  "ledger": {
+    "model_api_calls": 558,
+    "api_tokens": 16168060,
+    "remaining": 15831940,
+    "retained": 0,
+    "unknown_requests": 0,
+    "roles": {
+      "optimizer": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "executor": {
+        "calls": 558,
+        "tokens": 16168060
+      }
+    },
+    "bound_violations": 0,
+    "prompt_tokens": 15964362,
+    "cached_tokens": 14828032,
+    "cache_rate": 0.9288208323013473,
+    "sdk_retries": 0,
+    "automatic_retries": 0,
+    "http_429": 0,
+    "errors": 0,
+    "peak_reserved_plus_used": 17075856,
+    "http_402": 0,
+    "failure_types": {}
+  },
+  "grade_checkpoints": 10,
+  "ledger_by_round": [
+    {
+      "round": 0,
+      "calls": 558,
+      "tokens": 16168060
+    },
+    {
+      "round": 1,
+      "calls": 0,
+      "tokens": 0
+    },
+    {
+      "round": 2,
+      "calls": 0,
+      "tokens": 0
+    },
+    {
+      "round": 3,
+      "calls": 0,
+      "tokens": 0
+    }
+  ],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "target_rounds": 3,
+  "seed": 42,
+  "worker_sha256": "9871b7615d1d2b1cf9475f82497ae2c1a947612e47d27a68d711fca9881946c5",
+  "worker_members": 1319,
+  "baseline_observations": {
+    "status": "quarantined",
+    "accepted": false,
+    "automatic_resume": false,
+    "source_worker_sha256": "9871b7615d1d2b1cf9475f82497ae2c1a947612e47d27a68d711fca9881946c5",
+    "observed_train_passed": 2,
+    "observed_validation_passed": 1,
+    "actor_count": 10,
+    "private_pid1_observations": 10,
+    "collision": {
+      "left": "actors/0006-executor",
+      "right": "actors/0009-executor",
+      "supervisor_overlap_s": 26.0896,
+      "request_gap_s": 10.2849,
+      "result_to_request_gap_s": 1.4131
+    },
+    "tree_sha256": {
+      "h0": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+      "g0": "3730517dacc3645c8e41298d1ddf3a356b7bc324fece4199e4b1b57a874ed51d"
+    },
+    "error": "supervisor_interval_namespace_collision",
+    "verified_grades": 10,
+    "empty_directories_reconstructed": true,
+    "baseline_started_to_last_actor_seconds": 5032.573,
+    "quarantine_archive": {
+      "object_suffix": "round2_verse/phase2c_1b_seed42_r1_3/checkpoints/baseline/quarantine.tar.gz",
+      "sha256": "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c",
+      "bytes": 171778,
+      "members": 64
+    },
+    "offline_restore_verified": true,
+    "recomputed_model_calls": 0
+  },
+  "pid_gate_passed": false
+}

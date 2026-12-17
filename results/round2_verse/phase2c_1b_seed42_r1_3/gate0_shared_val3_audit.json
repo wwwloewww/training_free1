@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "case": "c0cae419900e3b4b1e2aa9fc",
+      "head_equal": true,
+      "isolated": true,
+      "rw": true,
+      "closed": true,
+      "digest_verified": true,
+      "head": "7d53bab7f8cce2a5fb037052663d85596d7eb2d1",
+      "base_commit": "7d53bab7f8cce2a5fb037052663d85596d7eb2d1",
+      "isolation": {
+        "uid": 65534,
+        "gid": 65534,
+        "no_new_privs": 1,
+        "capabilities": 0,
+        "interfaces": [
+          "lo"
+        ],
+        "routes": 0,
+        "probe_sha256": "d033863478c11da04bd5780085add7dc4c71f4d7e08210f155abd2f8e0c9023c"
+      },
+      "image_digest": "sha256:dc4b97c064a4bb67707e45875ccc0556aba2facc7d024a0172b9e53e3a3361ff",
+      "readback_sha256": "61b9a9ed6f993130c67fd931166c8d6e48c72cee8bb244877f47037839778455",
+      "attempt_count": 1,
+      "startup_outcomes": [
+        "running"
+      ]
+    },
+    {
+      "case": "c5b390680323b3c988e04100",
+      "head_equal": true,
+      "isolated": true,
+      "rw": true,
+      "closed": true,
+      "digest_verified": true,
+      "head": "7c811843c9b6cd8ad7732b4a351eb74fc8c6f614",
+      "base_commit": "7c811843c9b6cd8ad7732b4a351eb74fc8c6f614",
+      "isolation": {
+        "uid": 65534,
+        "gid": 65534,
+        "no_new_privs": 1,
+        "capabilities": 0,
+        "interfaces": [
+          "lo"
+        ],
+        "routes": 0,
+        "probe_sha256": "304858e30fad1bf4eb4e2151eefdee000a66a1bd1eae7a5b70042560ef0984d6"
+      },
+      "image_digest": "sha256:9177896faaa54709d4f64f570ac05c1c1762c9ab2e250ec994a32348b4c1fd58",
+      "readback_sha256": "b92717b67a38da35c52ed368ff3f6f90f48711d1ad15e0b9305a28a61df08ca5",
+      "attempt_count": 1,
+      "startup_outcomes": [
+        "running"
+      ]
+    },
+    {
+      "case": "9f590b267bf385d02e1a091e",
+      "head_equal": true,
+      "isolated": true,
+      "rw": true,
+      "closed": true,
+      "digest_verified": true,
+      "head": "c2d2cefe4b7e54df9defd05f28aade188abfd08f",
+      "base_commit": "c2d2cefe4b7e54df9defd05f28aade188abfd08f",
+      "isolation": {
+        "uid": 65534,
+        "gid": 65534,
+        "no_new_privs": 1,
+        "capabilities": 0,
+        "interfaces": [
+          "lo"
+        ],
+        "routes": 0,
+        "probe_sha256": "021d4c7cdd43f78d36a1a55231c1917aaf32409a1747716f8bf3286c03758ef5"
+      },
+      "image_digest": "sha256:27a0637381af1afd6e8d4beb8ed3226130ea0a6394691018a2bfadcdeafaaba7",
+      "readback_sha256": "7b1a241fc406b2e0ad0fd7cdc51f7c5c7fb727a0c649aacc8def3058cafde3f3",
+      "attempt_count": 1,
+      "startup_outcomes": [
+        "running"
+      ]
+    }
+  ],
+  "remaining_active_instances": 0,
+  "api_tokens": 0,
+  "model_api_calls": 0,
+  "passed": true
+}

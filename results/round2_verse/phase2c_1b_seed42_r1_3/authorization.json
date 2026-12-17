@@ -1,0 +1,67 @@
+{
+  "stage": "phase2c_1b_seed42_r1_3",
+  "baseline": "14c718c0444952627b1b276943134810fcd9221b",
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "seed": 42,
+  "target_rounds": 3,
+  "final_validation": false,
+  "arm": "I0_aware_verse",
+  "seed_wisdom": false,
+  "models": {
+    "optimizer": "qwen4-max",
+    "outer_meta": "qwen4-max",
+    "executor": "qwen3.7-plus-2026-05-26"
+  },
+  "wall_seconds": {
+    "optimizer": 14400,
+    "outer_meta": 3600,
+    "validation_aggregate": 10800,
+    "executor_swe": 3300
+  },
+  "temperature": 0,
+  "enable_thinking": true,
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallback": false,
+  "store_diff": false,
+  "hard_token_budget": 32000000,
+  "train": [
+    "dfc6545727f3eba8bb28678f",
+    "8c2d9448255dcc8cf95abe22",
+    "72d4f460a64560dbd812539d",
+    "daf182d63a0279273930310b",
+    "fb795d6c2df1dbff15b65f00"
+  ],
+  "shared_validation": [
+    "c0cae419900e3b4b1e2aa9fc",
+    "c5b390680323b3c988e04100",
+    "9f590b267bf385d02e1a091e",
+    "c4b560030a3d15f9e47af714",
+    "4ea5d9459e55bbf3bf5437dc"
+  ],
+  "gate0": [
+    "c0cae419900e3b4b1e2aa9fc",
+    "c5b390680323b3c988e04100",
+    "9f590b267bf385d02e1a091e"
+  ],
+  "private_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "source_manifest_sha256": "2360f1402864d9e0089fdfe0927bc6884d46a96ec161a7cd2477aaff158108ca",
+  "project": "my_project",
+  "cluster": "vpc-sg-a",
+  "cpus": 2,
+  "memory": "4g",
+  "disk": "20g",
+  "auto_clear": 4200,
+  "rock_capacity": 128,
+  "min_start_interval": 0.8,
+  "max_start_attempts": 5,
+  "coach_concurrency": 1,
+  "executor_concurrency": 5,
+  "coach_interval": 4,
+  "executor_interval": 1
+}

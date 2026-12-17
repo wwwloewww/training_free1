@@ -1,0 +1,33 @@
+{
+  "status": "quarantined",
+  "accepted": false,
+  "automatic_resume": false,
+  "source_worker_sha256": "9871b7615d1d2b1cf9475f82497ae2c1a947612e47d27a68d711fca9881946c5",
+  "observed_train_passed": 2,
+  "observed_validation_passed": 1,
+  "actor_count": 10,
+  "private_pid1_observations": 10,
+  "collision": {
+    "left": "actors/0006-executor",
+    "right": "actors/0009-executor",
+    "supervisor_overlap_s": 26.0896,
+    "request_gap_s": 10.2849,
+    "result_to_request_gap_s": 1.4131
+  },
+  "tree_sha256": {
+    "h0": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+    "g0": "3730517dacc3645c8e41298d1ddf3a356b7bc324fece4199e4b1b57a874ed51d"
+  },
+  "error": "supervisor_interval_namespace_collision",
+  "verified_grades": 10,
+  "empty_directories_reconstructed": true,
+  "baseline_started_to_last_actor_seconds": 5032.573,
+  "quarantine_archive": {
+    "object_suffix": "round2_verse/phase2c_1b_seed42_r1_3/checkpoints/baseline/quarantine.tar.gz",
+    "sha256": "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c",
+    "bytes": 171778,
+    "members": 64
+  },
+  "offline_restore_verified": true,
+  "recomputed_model_calls": 0
+}

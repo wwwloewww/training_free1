@@ -1,0 +1,27 @@
+{
+  "round3_available": false,
+  "continuation_authorized": false,
+  "seed": 42,
+  "split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "verified_labels": [],
+  "restore_verified": false,
+  "recomputed_calls": 0,
+  "checkpoints": [],
+  "round3_uri": null,
+  "round3_sha256": null,
+  "h3_sha256": null,
+  "g3_sha256": null,
+  "estimated_rounds4_6_tokens": null,
+  "estimated_rounds4_6_seconds": null,
+  "remaining_scope_budget": 15831940,
+  "quarantined_baseline": {
+    "object_suffix": "round2_verse/phase2c_1b_seed42_r1_3/checkpoints/baseline/quarantine.tar.gz",
+    "sha256": "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c",
+    "bytes": 171778,
+    "members": 64
+  },
+  "baseline_accepted": false,
+  "reason": "PID lifetime evidence requires review",
+  "disposition": "failed_delivery_stop_pending_baseline_review",
+  "automatic_retry": false
+}

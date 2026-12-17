@@ -1,0 +1,18 @@
+{
+  "object_suffix": "round2_verse/phase2c_1b_seed42_r1_3/delivery/evidence.tar.gz",
+  "sha256": "da4667504886f5ed0044880bbd6dc173da420d80dd1cd56e28e587d8eb17bbc1",
+  "bytes": 11075762,
+  "members": 328,
+  "worker_sha256": "9871b7615d1d2b1cf9475f82497ae2c1a947612e47d27a68d711fca9881946c5",
+  "worker_members": 1319,
+  "nested_checkpoints": [],
+  "quarantine_archive": {
+    "object_suffix": "round2_verse/phase2c_1b_seed42_r1_3/checkpoints/baseline/quarantine.tar.gz",
+    "sha256": "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c",
+    "bytes": 171778,
+    "members": 64
+  },
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "nested_worker_members_verified": true
+}

@@ -1,0 +1,20 @@
+{
+  "offline": {
+    "tests": 17,
+    "log_sha256": "e47c7a2d9ff90aaf7f55a14090752826653e8a7eca81460864c7f3b79857c2a3",
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "bundled": {
+    "tests": 17,
+    "log_sha256": "d10d0add7cb52bba4349eb8e0d0faf561c1da7120d41e03f7cd802c3fc67e6fd",
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "postrun": {
+    "tests": 17,
+    "log_sha256": "fc85cc6271c1dae621d496a208d563a73c6191b8fc28fe8897fa1ef518f3d1eb",
+    "model_api_calls": 0,
+    "api_tokens": 0
+  }
+}
