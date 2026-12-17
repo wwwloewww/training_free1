@@ -1,0 +1,38 @@
+{
+  "synthetic_only": true,
+  "rounds": 6,
+  "verified_oss_objects": 18,
+  "cli_full_readback": true,
+  "fresh_directory_resume": true,
+  "initial_mock_calls": 42,
+  "recomputed_calls": 0,
+  "receipts": [
+    {
+      "round": 1,
+      "receipt_sha256": "c0d348b686ce4720442c50a5fda1ac005df6afda6e516ec23d536a6a52b27303"
+    },
+    {
+      "round": 2,
+      "receipt_sha256": "52eeccd456c06b3f9fd703c5de9a148a9d1a8988c07d4cf19745e06c238ef465"
+    },
+    {
+      "round": 3,
+      "receipt_sha256": "fa8222acdf22dd47c4f7848d74885386d9f942cdebc143976bdfc0a2e9ad54de"
+    },
+    {
+      "round": 4,
+      "receipt_sha256": "64dfacc69593046935f329a42053c5b5a02714de0e53958d03ee3e47d2d4976c"
+    },
+    {
+      "round": 5,
+      "receipt_sha256": "a05001ad41e65abe72e705eac86f0f6bc277c659d328ce5ce1823efb25f5d824"
+    },
+    {
+      "round": 6,
+      "receipt_sha256": "911851bb0f7f143f39e9738fc542f0a8b48bbbccaaa7ffbbbfae37595bc0b48a"
+    }
+  ],
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

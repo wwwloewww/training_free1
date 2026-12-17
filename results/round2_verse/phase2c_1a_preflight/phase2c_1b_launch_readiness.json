@@ -1,0 +1,171 @@
+{
+  "status": "awaiting_human_review",
+  "approved": false,
+  "phase2c_1b_authorized": false,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": false,
+    "sealed_test_model_eval_authorized": false
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arm": "I0_aware_verse",
+  "models": {
+    "optimizer": "qwen4-max",
+    "outer_meta": "qwen4-max",
+    "executor": "qwen3.7-plus-2026-05-26"
+  },
+  "wall_seconds": {
+    "optimizer": 14400,
+    "outer_meta": 3600,
+    "validation_aggregate": 10800,
+    "executor_swe": 3300
+  },
+  "seed_wisdom": false,
+  "temperature": 0,
+  "enable_thinking": true,
+  "sdk_retries": 0,
+  "automatic_retries": 0,
+  "fallback": false,
+  "store_diff": false,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "recommended_rock_capacity": 128,
+  "target_concurrency": 128,
+  "minimum_success_fraction": null,
+  "original_threshold_capacity": null,
+  "admission": "Use each verified slot immediately. Keep unstarted cases queued, preserve all denominators. Never retry model calls.",
+  "observed_live_at_target": 112,
+  "projection_basis": "Phase 2C-0 Rev12 5+5, 10 baseline and 6 x 18 SWE; no final validation included",
+  "hard_limit_basis": "26 episodes/round sensitivity plus 25 percent rounded upward in millions",
+  "token_estimate_per_seed": 35237150,
+  "token_sensitivity_per_seed": 47394070,
+  "proposed_hard_limit_per_seed": 60000000,
+  "proposed_hard_limit_three_seeds": 180000000,
+  "launch_blocks": [
+    "human_approval",
+    "separate_paid_authorization",
+    "approve_source_changes_and_verify_all_replacements"
+  ],
+  "incomplete_source_rows": [
+    "ce6a89f4de00cc9a6e03e05c",
+    "3472e7ce1a5d4ff87633d150",
+    "6e0f33457d6b722d9cb3bbd4",
+    "c0cae419900e3b4b1e2aa9fc",
+    "c5b390680323b3c988e04100",
+    "9f590b267bf385d02e1a091e",
+    "6d2e45d513801824726f4bf6"
+  ],
+  "unmeasured": [
+    "provider pacing and quota",
+    "queue and initial setup",
+    "unplanned stalls and retries"
+  ],
+  "final_validation_included": false,
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "seed42": {
+    "parallel_seeds": 1,
+    "useful_width_per_seed": 5,
+    "aggregate_slot_ceiling": 5,
+    "startup_seconds": 80.172,
+    "global_min_start_interval": 0.8,
+    "per_seed_min_start_interval": 0.8,
+    "coordinator_seconds_per_round": 449.212,
+    "baseline_seconds": 1372,
+    "round_seconds": 4547,
+    "hours": 7.96,
+    "validation_batch_seconds": 686,
+    "fits_validation_rpc": true
+  },
+  "three_seeds": {
+    "parallel_seeds": 3,
+    "useful_width_per_seed": 5,
+    "aggregate_slot_ceiling": 15,
+    "startup_seconds": 80.172,
+    "global_min_start_interval": 0.8,
+    "per_seed_min_start_interval": 2.4,
+    "coordinator_seconds_per_round": 449.212,
+    "baseline_seconds": 1404,
+    "round_seconds": 4605,
+    "hours": 8.07,
+    "validation_batch_seconds": 702,
+    "fits_validation_rpc": true
+  },
+  "seed42_p95_startup_scenario": {
+    "parallel_seeds": 1,
+    "useful_width_per_seed": 5,
+    "aggregate_slot_ceiling": 5,
+    "startup_seconds": 216.244,
+    "global_min_start_interval": 0.8,
+    "per_seed_min_start_interval": 0.8,
+    "coordinator_seconds_per_round": 449.212,
+    "baseline_seconds": 1917,
+    "round_seconds": 6180,
+    "hours": 10.83,
+    "validation_batch_seconds": 958,
+    "fits_validation_rpc": true
+  },
+  "three_seeds_p95_startup_scenario": {
+    "parallel_seeds": 3,
+    "useful_width_per_seed": 5,
+    "aggregate_slot_ceiling": 15,
+    "startup_seconds": 216.244,
+    "global_min_start_interval": 0.8,
+    "per_seed_min_start_interval": 2.4,
+    "coordinator_seconds_per_round": 449.212,
+    "baseline_seconds": 1949,
+    "round_seconds": 6238,
+    "hours": 10.94,
+    "validation_batch_seconds": 974,
+    "fits_validation_rpc": true
+  },
+  "slot_model": "Three independent five-case batches and three sequential probes per round. Two fresh sandboxes per episode. No overlap between rounds.",
+  "clock_model": "Historical end-to-end SWE time plus both new starts, pacing and startup-loss allowance; conservative, not a measured training duration.",
+  "historical_swe_seconds": 433.7728822785947,
+  "seed_parameters": [
+    {
+      "seed": 42,
+      "rounds": 6,
+      "train_tasks": 5,
+      "shared_validation": 5,
+      "hard_token_cap": 60000000,
+      "rock_capacity": 128,
+      "capacity_scope": "global",
+      "independent_cases_per_batch": 5,
+      "min_start_interval": 2.4,
+      "stagger_seconds": 0.0,
+      "wave": 1
+    },
+    {
+      "seed": 43,
+      "rounds": 6,
+      "train_tasks": 5,
+      "shared_validation": 5,
+      "hard_token_cap": 60000000,
+      "rock_capacity": 128,
+      "capacity_scope": "global",
+      "independent_cases_per_batch": 5,
+      "min_start_interval": 2.4,
+      "stagger_seconds": 0.8,
+      "wave": 1
+    },
+    {
+      "seed": 44,
+      "rounds": 6,
+      "train_tasks": 5,
+      "shared_validation": 5,
+      "hard_token_cap": 60000000,
+      "rock_capacity": 128,
+      "capacity_scope": "global",
+      "independent_cases_per_batch": 5,
+      "min_start_interval": 2.4,
+      "stagger_seconds": 1.6,
+      "wave": 1
+    }
+  ]
+}

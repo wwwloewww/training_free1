@@ -1,0 +1,29 @@
+{
+  "object_suffix": "round2_verse/phase2c_1a_preflight/delivery/evidence.tar.gz",
+  "bytes": 514432,
+  "sha256": "9f8eb48d9534698ef62b29a20dda87f58b4020fe16ba17e299b0236ca4f7ba81",
+  "members": 129,
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "nested_worker_members_verified": true,
+  "workers": [
+    {
+      "run": "source32-ramp",
+      "sha256": "d7468a9bcd3b6a0a87601c567df2197f1edd7517ef766da7c94b81b4c68d88c6",
+      "members": 4
+    },
+    {
+      "run": "source32-ramp-r2",
+      "sha256": "4061aaec44309139efdf65717cb169904a2ba0ceb542b0ff15187df477957105",
+      "members": 332
+    },
+    {
+      "run": "ramp-down",
+      "sha256": "43012383a1fc15b2ef864b1e1aab6ca366c6641a9183fec585066932964d937d",
+      "members": 247
+    }
+  ],
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

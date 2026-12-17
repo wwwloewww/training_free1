@@ -1,0 +1,9 @@
+{
+  "tests": 6,
+  "postrun_tests": 6,
+  "initial_sha256": "f50ba8b7f6a3d95a43d580422e49c56f7a02f2710de3a321bd99fe4eb177642e",
+  "postrun_sha256": "9187cef6d5d8364b3a1da07505cbe8ac7279e04991ed4f2120cbad5cbb5e8d1b",
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

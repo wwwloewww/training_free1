@@ -1,0 +1,29 @@
+{
+  "platform": {
+    "task_id": "01a282a043617e1b304c24c048b3a4a3",
+    "status": "FAILED",
+    "duration_seconds": 4890,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev",
+    "algo": "pytorch260",
+    "sys_env_verified": true,
+    "engine_mode": "0644",
+    "credential_names": [
+      "rock"
+    ],
+    "model_key_read": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "artifact_sha256": "4061aaec44309139efdf65717cb169904a2ba0ceb542b0ff15187df477957105",
+  "failure": "ensure_empty search transport or JSON error",
+  "checkpoints": 160,
+  "experiments": 175,
+  "stop_errors": 3,
+  "remaining_active_instances": 0,
+  "terminal_sha256": "5f38ae6d27b67502842eeda0b5ceef6362c03ee4d40a7013d7fa00171c99a789",
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

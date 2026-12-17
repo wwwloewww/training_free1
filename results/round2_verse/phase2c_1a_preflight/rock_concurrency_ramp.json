@@ -1,0 +1,167 @@
+{
+  "waves": [
+    {
+      "requested": 128,
+      "submitted": 128,
+      "ready": 112,
+      "verified_live": 112,
+      "verified_fraction": 0.875,
+      "pending_timeout": 13,
+      "pending_timeout_rate": 0.1015625,
+      "rate_limited": 0,
+      "pull_rate_limited": 0,
+      "errors": {
+        "transient": 3,
+        "pending_timeout": 13
+      },
+      "first_reply_seconds": {
+        "median": 2.665,
+        "p95": 12.244
+      },
+      "ready_seconds": {
+        "median": 80.172,
+        "p95": 216.244
+      },
+      "remaining_active_instances": 0,
+      "cluster_throttling": false,
+      "passed": false,
+      "barrier_monotonic": 103824200.45405434,
+      "experiments": 128,
+      "label": "b128",
+      "min_start_interval": 0.8,
+      "recovery": "independent live receipts and controller shutdown check",
+      "barrier_basis": "earliest confirmed alive after last completed start"
+    },
+    {
+      "requested": 64,
+      "submitted": 64,
+      "ready": 59,
+      "verified_live": 59,
+      "verified_fraction": 0.921875,
+      "pending_timeout": 5,
+      "pending_timeout_rate": 0.078125,
+      "rate_limited": 0,
+      "pull_rate_limited": 0,
+      "errors": {
+        "pending_timeout": 5
+      },
+      "first_reply_seconds": {
+        "median": 3.131,
+        "p95": 10.685
+      },
+      "ready_seconds": {
+        "median": 79.869,
+        "p95": 159.487
+      },
+      "remaining_active_instances": 0,
+      "cluster_throttling": false,
+      "passed": false,
+      "barrier_monotonic": 108039744.86460325,
+      "experiments": 64,
+      "label": "b64",
+      "min_start_interval": 0.8
+    },
+    {
+      "requested": 32,
+      "submitted": 32,
+      "ready": 28,
+      "verified_live": 28,
+      "verified_fraction": 0.875,
+      "pending_timeout": 4,
+      "pending_timeout_rate": 0.125,
+      "rate_limited": 0,
+      "pull_rate_limited": 0,
+      "errors": {
+        "pending_timeout": 4
+      },
+      "first_reply_seconds": {
+        "median": 3.738,
+        "p95": 10.272
+      },
+      "ready_seconds": {
+        "median": 78.775,
+        "p95": 162.397
+      },
+      "remaining_active_instances": 0,
+      "cluster_throttling": false,
+      "passed": false,
+      "barrier_monotonic": 108040704.61506781,
+      "experiments": 32,
+      "label": "b32",
+      "min_start_interval": 0.8
+    },
+    {
+      "requested": 16,
+      "submitted": 16,
+      "ready": 12,
+      "verified_live": 12,
+      "verified_fraction": 0.75,
+      "pending_timeout": 4,
+      "pending_timeout_rate": 0.25,
+      "rate_limited": 0,
+      "pull_rate_limited": 0,
+      "errors": {
+        "pending_timeout": 4
+      },
+      "first_reply_seconds": {
+        "median": 3.098,
+        "p95": 9.931
+      },
+      "ready_seconds": {
+        "median": 86.09,
+        "p95": 140.158
+      },
+      "remaining_active_instances": 0,
+      "cluster_throttling": false,
+      "passed": false,
+      "barrier_monotonic": 108041341.12170203,
+      "experiments": 16,
+      "label": "b16",
+      "min_start_interval": 0.8
+    },
+    {
+      "requested": 6,
+      "submitted": 6,
+      "ready": 4,
+      "verified_live": 4,
+      "verified_fraction": 0.6666666666666666,
+      "pending_timeout": 2,
+      "pending_timeout_rate": 0.3333333333333333,
+      "rate_limited": 0,
+      "pull_rate_limited": 0,
+      "errors": {
+        "pending_timeout": 2
+      },
+      "first_reply_seconds": {
+        "median": 7.147,
+        "p95": 17.519
+      },
+      "ready_seconds": {
+        "median": 159.354,
+        "p95": 193.296
+      },
+      "remaining_active_instances": 0,
+      "cluster_throttling": false,
+      "passed": false,
+      "barrier_monotonic": 108041791.48251724,
+      "experiments": 6,
+      "label": "b6",
+      "min_start_interval": 0.8
+    }
+  ],
+  "recommended_rock_capacity": 128,
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0,
+  "original_threshold_capacity": null,
+  "target_concurrency": 128,
+  "require_full_wave": false,
+  "minimum_success_fraction": null,
+  "policy": "User override after submission. Use all available verified slots up to 128. Original pass flags only describe the submitted diagnostic.",
+  "keep_failed_tasks_pending": true,
+  "diagnostic_threshold": 0.95,
+  "timeout_seconds": 300,
+  "cluster_throttle_definition": "At least 10 percent of slots reporting pull or API throttling",
+  "median_definition": "median of observed running times, P95 nearest rank",
+  "remaining_active_instances": 0
+}

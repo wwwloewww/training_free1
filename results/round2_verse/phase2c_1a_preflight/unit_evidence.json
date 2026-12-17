@@ -1,0 +1,39 @@
+{
+  "offline": {
+    "tests": 19,
+    "log_sha256": "0543fb57ada4b938e7e44c57fecb08814ca9d648f59d859eb1d67ffd5bbe6e64",
+    "model_key_read": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "bundled": {
+    "tests": 19,
+    "log_sha256": "ca3dde505c7003756e95d5c0b81c661e35cad55cd2b84f6d7551ea389a20be85",
+    "model_key_read": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "postrun": {
+    "tests": 19,
+    "log_sha256": "496dbd9cdd643bc911b110c9227580943f30656f1d3231b0c4ccab6ad94e509c",
+    "model_key_read": false,
+    "model_api_calls": 0,
+    "api_tokens": 0
+  },
+  "before_interruption": {
+    "offline": {
+      "tests": 18,
+      "log_sha256": "62b9bbed611d223aa5dff4439b38909893e4236c1162381adbfc2f863d4199a1",
+      "model_key_read": false,
+      "model_api_calls": 0,
+      "api_tokens": 0
+    },
+    "bundled": {
+      "tests": 18,
+      "log_sha256": "c0a7c9cf2adbc46f0ea517e12b9de14d95d613c61be8c378792c34cc1c406dcc",
+      "model_key_read": false,
+      "model_api_calls": 0,
+      "api_tokens": 0
+    }
+  }
+}
