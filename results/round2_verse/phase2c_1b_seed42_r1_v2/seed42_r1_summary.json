@@ -1,0 +1,149 @@
+{
+  "job": {
+    "task_id": "01a28475e30e3ec8f21295a54ff3ab7a",
+    "status": "FAILED",
+    "seconds": 631,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "incomplete_slots": [],
+  "pid": null,
+  "baseline_adopted": false,
+  "baseline_recomputed_calls": 0,
+  "gate0_rerun": false,
+  "thinking_budget": 16384,
+  "stage0_passed": false,
+  "historical_tokens": 22349281,
+  "cumulative_confirmed_tokens": 22349281,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "stages": [],
+  "partial_stage": "thinking_budget_preflight",
+  "error_type": "HTTPError",
+  "failure_frames": [
+    {
+      "file": "worker.py",
+      "line": 106,
+      "function": "main"
+    },
+    {
+      "file": "evolve.py",
+      "line": 174,
+      "function": "run"
+    },
+    {
+      "file": "meter.py",
+      "line": 192,
+      "function": "preflight"
+    },
+    {
+      "file": "request.py",
+      "line": 525,
+      "function": "open"
+    },
+    {
+      "file": "request.py",
+      "line": 634,
+      "function": "http_response"
+    },
+    {
+      "file": "request.py",
+      "line": 563,
+      "function": "error"
+    },
+    {
+      "file": "request.py",
+      "line": 496,
+      "function": "_call_chain"
+    },
+    {
+      "file": "request.py",
+      "line": 643,
+      "function": "http_error_default"
+    }
+  ],
+  "ledger": {
+    "model_api_calls": 1,
+    "api_tokens": 0,
+    "remaining": 34982000,
+    "retained": 18000,
+    "unknown_requests": 1,
+    "roles": {
+      "optimizer": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "executor": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "provider_probe": {
+        "calls": 1,
+        "tokens": 0
+      }
+    },
+    "bound_violations": 0,
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "cache_rate": null,
+    "sdk_retries": 0,
+    "automatic_retries": 0,
+    "http_429": 0,
+    "errors": 1,
+    "peak_reserved_plus_used": 18000,
+    "http_402": 0,
+    "failure_types": {
+      "HTTPError": 1
+    },
+    "incomplete": [
+      {
+        "role": "provider_probe",
+        "state": "unknown",
+        "bound": 18000,
+        "stream_bytes": 0,
+        "stream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": 0,
+        "done": false,
+        "finish": false,
+        "usage": false,
+        "reasoning_chunks": 0,
+        "content_chunks": 0,
+        "tool_chunks": 0,
+        "last_write_seconds": null
+      }
+    ],
+    "settled": 0,
+    "optimizer_probe_requests": {
+      "training_replay": 0,
+      "training_fix_probe": 0,
+      "validation_aggregate": 0,
+      "training_ablate": 0,
+      "training_substitute": 0
+    },
+    "r1_confirmed": 0,
+    "http_400": 1,
+    "heartbeat_calls": 1
+  },
+  "grade_checkpoints": 0,
+  "ledger_by_round": [
+    {
+      "round": 1,
+      "calls": 0,
+      "tokens": 0
+    }
+  ],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "target_rounds": 1,
+  "seed": 42,
+  "worker_sha256": "3c6a52f01e2a248eeeb4fa97a4d452a6d02ac67b48ad4767d9d7372ec5d4e9ff",
+  "worker_members": 12
+}

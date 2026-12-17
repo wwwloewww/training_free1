@@ -1,0 +1,17 @@
+{
+  "active_nebula_jobs": 0,
+  "remaining_active_instances": 0,
+  "experiments": 0,
+  "created": 0,
+  "remaining_encrypted_objects": 0,
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "archived_sha256": "fbd9b3d197414baaf0ae3b8d4dc756ea60332ef0faf01351e03b825e2348150a",
+  "remaining_work_files": 0,
+  "remaining_keychain_items": 0,
+  "verified_delivery_sha256": "d40da908b36afc5e3963b12cda4d87b2f2a2831b6edf2adbefe3ae771244b220"
+}

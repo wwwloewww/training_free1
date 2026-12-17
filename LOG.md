@@ -99,3 +99,8 @@
 ## Phase 2C-1B · Seed 42 · R1 · 作业失败，未自动重跑
 
 星云 `01a283ded3595630c49912a44a829199`，FAILED。隔离基线零重算，新增 6,181,221 Token。五项清零，未继续下一轮。[验收记录](results/round2_verse/phase2c_1b_seed42_r1/PHASE2C_1B_SEED42_R1_REPORT.md)
+
+
+## Phase 2C-1B · Seed 42 · R1 v2 · 作业失败，未自动重跑
+
+星云 `01a28475e30e3ec8f21295a54ff3ab7a`，FAILED。隔离基线零重算，Stage 0 首笔 qwen4-max 返回 HTTP 400，确认新增 0 Token，1 笔用量未知，保留 18,000 Token 预留。未启动 ROCK 和 R1。五项清零，未继续下一轮。[验收记录](results/round2_verse/phase2c_1b_seed42_r1_v2/PHASE2C_1B_SEED42_R1_V2_REPORT.md)

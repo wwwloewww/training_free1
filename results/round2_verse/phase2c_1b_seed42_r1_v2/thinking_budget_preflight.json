@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "cap": 20000,
+  "thinking_budget": 16384,
+  "rows": [
+    {
+      "model": "qwen4-max",
+      "http": 400,
+      "wire_sha256": "d537de5a4b761d1d5beb01f778a3c28bf98e6e32c89e55b5a842bfbb2dc390e6",
+      "thinking_budget": 16384,
+      "error_type": "HTTPError",
+      "body_sha256": "03b2b3a83e1e680d38d8b58f8fd0627b6724504d158ce8af213a7b2f6422bc7d",
+      "mentions_thinking_budget": true
+    }
+  ],
+  "confirmed": 0,
+  "retained": 18000,
+  "not_attempted": [
+    "qwen3.7-plus-2026-05-26"
+  ]
+}

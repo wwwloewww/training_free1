@@ -1,0 +1,12 @@
+{
+  "object_suffix": "round2_verse/phase2c_1b_seed42_r1_v2/delivery/evidence.tar.gz",
+  "sha256": "d40da908b36afc5e3963b12cda4d87b2f2a2831b6edf2adbefe3ae771244b220",
+  "bytes": 736745,
+  "members": 329,
+  "worker_sha256": "3c6a52f01e2a248eeeb4fa97a4d452a6d02ac67b48ad4767d9d7372ec5d4e9ff",
+  "worker_members": 12,
+  "nested_checkpoints": [],
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "nested_worker_members_verified": true
+}
