@@ -1,0 +1,16 @@
+{
+  "h0": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+  "g0": "3730517dacc3645c8e41298d1ddf3a356b7bc324fece4199e4b1b57a874ed51d",
+  "baseline_train_score": 0.4,
+  "baseline_val_score": 0.2,
+  "history_tokens": 16168060,
+  "history_calls": 558,
+  "history_db_sha256": "e1d49f624cd391512e7a3b7023d9397844ff9ddab32094546b814d3850a3fc95",
+  "source_sha256": "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c",
+  "members": 64,
+  "failed_train_traces": 3,
+  "baseline_recomputed_calls": 0,
+  "gate0_rerun": false,
+  "waiver_scope": "only the pinned historical baseline",
+  "adopted": true
+}

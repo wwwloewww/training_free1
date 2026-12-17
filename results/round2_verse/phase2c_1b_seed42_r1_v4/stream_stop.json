@@ -1,0 +1,22 @@
+{
+  "stream_chunks": 377,
+  "first_chunk_ms": 0,
+  "usage_observed": false,
+  "finish_observed": false,
+  "stream_done_seen": false,
+  "failure_reason": "Provider returned an error in SSE",
+  "partial_content_characters": 0,
+  "partial_reasoning_characters": 6049,
+  "provider_error_code": "invalid_parameter_error",
+  "local_executor_http": 503,
+  "local_optimizer_http": 402,
+  "seconds_to_unknown": 24.7526,
+  "stream_sha256": "df9c32933f8284ee6727cee0de01dd45942759a9ebf574bde572444120852248",
+  "model_calls_in_audit": 0,
+  "error_message_sha256": "48346b02eb2d877d73ae7e1b6c96f12a5a909944facbdf96f5f719cbdafbbf11",
+  "mentions": [
+    "repetit",
+    "tool"
+  ],
+  "diagnostic_terms": "Repetitive tool calls detected in the The tool call with and arguments has been repeated Please your request or adjust the tool call arguments to avoid infinite"
+}

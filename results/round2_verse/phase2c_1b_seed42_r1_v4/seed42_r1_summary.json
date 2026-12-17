@@ -1,0 +1,181 @@
+{
+  "job": {
+    "task_id": "01a2850082ee61973e7bbcfe45b9b330",
+    "status": "FAILED",
+    "seconds": 4427,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "compression": {
+    "views": 6,
+    "compacted": 6,
+    "channels": {
+      "optimizer": 3,
+      "training_replay": 1,
+      "training_fix_probe": 2
+    },
+    "original_bytes": 741540,
+    "view_bytes": 156049,
+    "saved_bytes": 585491,
+    "saved_fraction": 0.7895609137740378,
+    "raw_hash_matches": 6,
+    "largest_view": 40909
+  },
+  "incomplete_slots": [
+    {
+      "slot": "s006",
+      "task_sha256": "35e46ee938fd81ed7cf09744014310a27b57a008d1d6760c256ff7149fced8b0",
+      "purpose": "probe",
+      "partition": "shared_validation",
+      "error": "RuntimeError",
+      "solver_attempts": 1,
+      "grader_attempts": 0
+    }
+  ],
+  "pid": {
+    "role_count": 9,
+    "roles": {
+      "executor": 8,
+      "optimizer": 1
+    },
+    "overlap_pairs": 15,
+    "conflicts": 0,
+    "host_cleanup_reuses": 0
+  },
+  "baseline_adopted": true,
+  "baseline_recomputed_calls": 0,
+  "gate0_rerun": false,
+  "thinking_budget": {
+    "executor": 16384,
+    "optimizer": null,
+    "outer_meta": null
+  },
+  "stage0_passed": true,
+  "historical_tokens": 25578134,
+  "cumulative_confirmed_tokens": 35032304,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "stages": [],
+  "partial_stage": "round-1_optimizer",
+  "error_type": "RuntimeError",
+  "failure_frames": [
+    {
+      "file": "worker.py",
+      "line": 106,
+      "function": "main"
+    },
+    {
+      "file": "evolve.py",
+      "line": 189,
+      "function": "run"
+    },
+    {
+      "file": "evolve.py",
+      "line": 153,
+      "function": "execute"
+    },
+    {
+      "file": "transactions.py",
+      "line": 114,
+      "function": "run_seed"
+    },
+    {
+      "file": "evolve.py",
+      "line": 90,
+      "function": "inner"
+    },
+    {
+      "file": "rev12_coordinator.py",
+      "line": 197,
+      "function": "_actor"
+    }
+  ],
+  "ledger": {
+    "model_api_calls": 423,
+    "api_tokens": 9454170,
+    "remaining": 25128544,
+    "retained": 417286,
+    "unknown_requests": 1,
+    "roles": {
+      "optimizer": {
+        "calls": 7,
+        "tokens": 295763
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "executor": {
+        "calls": 415,
+        "tokens": 9158192
+      },
+      "provider_probe": {
+        "calls": 1,
+        "tokens": 215
+      }
+    },
+    "bound_violations": 0,
+    "prompt_tokens": 9301996,
+    "cached_tokens": 8591552,
+    "cache_rate": 0.9236245640183032,
+    "sdk_retries": 0,
+    "automatic_retries": 0,
+    "http_429": 0,
+    "errors": 2,
+    "peak_reserved_plus_used": 10017495,
+    "http_402": 1,
+    "failure_types": {
+      "IncompleteStream": 1,
+      "BudgetStop": 1
+    },
+    "coach_max_bytes": 231695,
+    "input_under_estimates": 0,
+    "minimum_input_ratio": 1.8004305560227387,
+    "incomplete": [
+      {
+        "role": "executor",
+        "state": "unknown",
+        "bound": 417286,
+        "stream_bytes": 108356,
+        "stream_sha256": "df9c32933f8284ee6727cee0de01dd45942759a9ebf574bde572444120852248",
+        "events": 378,
+        "done": false,
+        "finish": false,
+        "usage": false,
+        "reasoning_chunks": 376,
+        "content_chunks": 0,
+        "tool_chunks": 0,
+        "last_write_seconds": 24.75
+      }
+    ],
+    "settled": 422,
+    "optimizer_probe_requests": {
+      "training_replay": 1,
+      "training_fix_probe": 2,
+      "validation_aggregate": 1,
+      "training_ablate": 0,
+      "training_substitute": 0
+    },
+    "r1_confirmed": 9453955,
+    "http_400": 0,
+    "heartbeat_calls": 423
+  },
+  "grade_checkpoints": 7,
+  "ledger_by_round": [
+    {
+      "round": 1,
+      "calls": 422,
+      "tokens": 9453955
+    }
+  ],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "target_rounds": 1,
+  "seed": 42,
+  "worker_sha256": "945184f66e32c2e9bcbd6249dc53b08d88cb667d0857f9325728442e352ad629",
+  "worker_members": 1069
+}

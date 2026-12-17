@@ -1,0 +1,1372 @@
+{
+  "source_sha256": "19db4bb062b7c8c963bbfcb275709d0369e246b6e943d4a877cef94a66bb4bde",
+  "requests": 150,
+  "roles": {
+    "provider_probe": 1,
+    "optimizer": 6,
+    "executor": 143
+  },
+  "model_calls": 0,
+  "min_ratio": 1.8375106441091884,
+  "median_ratio": 2.476294003508638,
+  "max_ratio": 159.64285714285714,
+  "under_estimates": 0,
+  "formula": "(bytes+1)//2+2048+64*messages",
+  "turn6_exact": true,
+  "turn7_bytes": 1171930,
+  "turn7_messages": 24,
+  "turn7_upper": 589549,
+  "turn7_allowed": true,
+  "measurements": [
+    {
+      "role": "provider_probe",
+      "wire_sha256": "7d15c5f78ae07a4e4af3a54d7140f1aa3f4365763ff6c789462e7e162103bd63",
+      "wire_bytes": 245,
+      "prompt_tokens": 14,
+      "input_upper": 2235,
+      "ratio": 159.64285714285714,
+      "message_count": 1
+    },
+    {
+      "role": "optimizer",
+      "wire_sha256": "c23b1c76f8d4d767f2897309cbf0155d0d264d237795522cf5c6619264804209",
+      "wire_bytes": 453121,
+      "prompt_tokens": 124482,
+      "input_upper": 228737,
+      "ratio": 1.8375106441091884,
+      "message_count": 2
+    },
+    {
+      "role": "optimizer",
+      "wire_sha256": "1fdb982e670ef18e2e4d76f3199e1f70b2b4bfa453da7e01555045c600743dfb",
+      "wire_bytes": 457933,
+      "prompt_tokens": 125443,
+      "input_upper": 231463,
+      "ratio": 1.8451647361749959,
+      "message_count": 7
+    },
+    {
+      "role": "optimizer",
+      "wire_sha256": "388b1c303ae2df3b45444f5f2d34d847e9a0f4805b0b396f5e3321f76db948e8",
+      "wire_bytes": 459629,
+      "prompt_tokens": 125748,
+      "input_upper": 232631,
+      "ratio": 1.8499777332442664,
+      "message_count": 12
+    },
+    {
+      "role": "optimizer",
+      "wire_sha256": "a764c97eb1533b7f0e96112d482b8ddbf851df38b6079c484a0c299af6167c1e",
+      "wire_bytes": 460132,
+      "prompt_tokens": 125831,
+      "input_upper": 233010,
+      "ratio": 1.8517694367842583,
+      "message_count": 14
+    },
+    {
+      "role": "optimizer",
+      "wire_sha256": "75d8c48810a332b2306b3d22e123c20f47aff4b2888f0f691c4b141ea852cf8a",
+      "wire_bytes": 477677,
+      "prompt_tokens": 129803,
+      "input_upper": 242103,
+      "ratio": 1.8651571997565541,
+      "message_count": 19
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ee116ad98ed219790ba19be0901b0a37587955b23e8728eab9c7def71532daea",
+      "wire_bytes": 6242,
+      "prompt_tokens": 1573,
+      "input_upper": 5297,
+      "ratio": 3.3674507310870947,
+      "message_count": 2
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "c4cbf2c1f76c9c5759f2e4ccc9b14d46e388c837467a2eb44598f94b834f6c77",
+      "wire_bytes": 7467,
+      "prompt_tokens": 1880,
+      "input_upper": 6038,
+      "ratio": 3.2117021276595743,
+      "message_count": 4
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "809f3ea99fb33c007e16fc032a7b37b26c8dc63fbd23966850262f4c7f303ba0",
+      "wire_bytes": 12533,
+      "prompt_tokens": 3411,
+      "input_upper": 8699,
+      "ratio": 2.5502785107006742,
+      "message_count": 6
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "e80a40d0fa32ba980daf91eef2ca975459a2e575a21ce7566f1031681a39f17c",
+      "wire_bytes": 15616,
+      "prompt_tokens": 4186,
+      "input_upper": 10368,
+      "ratio": 2.4768275203057812,
+      "message_count": 8
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "2c231c35c0e1ede6320f978fe18ec83835ae63ccc753e6fd37926603b5ab9421",
+      "wire_bytes": 20456,
+      "prompt_tokens": 5229,
+      "input_upper": 12916,
+      "ratio": 2.4700707592273856,
+      "message_count": 10
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b865567f7a868c9b5d68fb3977452bb00fc090105f4be726fd74afaf5d625737",
+      "wire_bytes": 25454,
+      "prompt_tokens": 6389,
+      "input_upper": 15543,
+      "ratio": 2.432775082172484,
+      "message_count": 12
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a01cb5ffad753944562e07b049b687cfdbb99ce853e24bdc030b4f2cb9a8bf43",
+      "wire_bytes": 30536,
+      "prompt_tokens": 7461,
+      "input_upper": 18212,
+      "ratio": 2.4409596568824554,
+      "message_count": 14
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b87e39b52e26ae1f179d6d8b7d57dca675faa683ac0dec14015838b7016865af",
+      "wire_bytes": 32844,
+      "prompt_tokens": 7946,
+      "input_upper": 19494,
+      "ratio": 2.45330984142965,
+      "message_count": 16
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "054c71ff023cdd6c597063895e46d71d422ca1082831f6fe0901a1ef3bc12a4f",
+      "wire_bytes": 34022,
+      "prompt_tokens": 8188,
+      "input_upper": 20211,
+      "ratio": 2.4683683439179287,
+      "message_count": 18
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a8c7267a38275250d28cb3607ac4a42a6b208172d98b5889c46fbdf17a422391",
+      "wire_bytes": 38700,
+      "prompt_tokens": 9240,
+      "input_upper": 22678,
+      "ratio": 2.4543290043290042,
+      "message_count": 20
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "400576231b506dcd49dde2ec5ba6b36f233c1e361aefb9c7d28e46721f5aa052",
+      "wire_bytes": 43367,
+      "prompt_tokens": 10543,
+      "input_upper": 25140,
+      "ratio": 2.384520534952101,
+      "message_count": 22
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d07291ba23d3bf96207f8ff702512a3759ae71f92c829df0132329f41d2ef408",
+      "wire_bytes": 47971,
+      "prompt_tokens": 11487,
+      "input_upper": 27570,
+      "ratio": 2.400104465917994,
+      "message_count": 24
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "cb532e9909d2baf74e200ffa02475666985c015b7ac8b278e5867e1cca27ea91",
+      "wire_bytes": 48993,
+      "prompt_tokens": 11715,
+      "input_upper": 28209,
+      "ratio": 2.4079385403329066,
+      "message_count": 26
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7b6876200133045083ec837adaac39aad035c71c27bfcb6ba4bde06a9ecf0c76",
+      "wire_bytes": 49787,
+      "prompt_tokens": 11897,
+      "input_upper": 28734,
+      "ratio": 2.4152307304362446,
+      "message_count": 28
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "148e87ce96ca70c95db98bef6dd5fc75b4f67c91d5050e4667ff200087662397",
+      "wire_bytes": 55206,
+      "prompt_tokens": 13157,
+      "input_upper": 31571,
+      "ratio": 2.3995591700235614,
+      "message_count": 30
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "09f3c2cfa96f444e8ad20110a35e1e34496e6e190992e9b9bdd964457e67ab60",
+      "wire_bytes": 56995,
+      "prompt_tokens": 13727,
+      "input_upper": 32594,
+      "ratio": 2.3744445253879216,
+      "message_count": 32
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "058dad7fc1794e03a00b2be9539859720f3f780db1e1564b51e88dcb1103ea18",
+      "wire_bytes": 60037,
+      "prompt_tokens": 14684,
+      "input_upper": 34243,
+      "ratio": 2.331994007082539,
+      "message_count": 34
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "798a8a498575bdb54ec4dcf9b492e7133bd5001146481d8ed26a0ac28be278a3",
+      "wire_bytes": 61298,
+      "prompt_tokens": 15032,
+      "input_upper": 35001,
+      "ratio": 2.3284326769558277,
+      "message_count": 36
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7bff6d344cbcb53ab79e332d72e9b1fa328e934aae9515adae8c48c52db1a6cb",
+      "wire_bytes": 64357,
+      "prompt_tokens": 15633,
+      "input_upper": 36659,
+      "ratio": 2.344975372609224,
+      "message_count": 38
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "287af387eacf8d03852360ddb030d6d05ff26e23af3b6b7994d6b1b2536f9820",
+      "wire_bytes": 67306,
+      "prompt_tokens": 16238,
+      "input_upper": 38261,
+      "ratio": 2.356263086587018,
+      "message_count": 40
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a6e203c753c24f03953c8e95f3a62196d3420b939c408f40796e4b22ccbc75aa",
+      "wire_bytes": 70121,
+      "prompt_tokens": 16810,
+      "input_upper": 39797,
+      "ratio": 2.3674598453301607,
+      "message_count": 42
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "3d06157c196934643cf64536152a58b864e4dd3089af913c22aeb1e6f2022136",
+      "wire_bytes": 71766,
+      "prompt_tokens": 17179,
+      "input_upper": 40747,
+      "ratio": 2.3719075615577156,
+      "message_count": 44
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "90607545b84776ff240130a088c78c30f1dac154e2c9d05f986b23cf5b1f5f76",
+      "wire_bytes": 75508,
+      "prompt_tokens": 18069,
+      "input_upper": 42746,
+      "ratio": 2.3657092257457526,
+      "message_count": 46
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "9d2590333e5e71a8392e758f78cf613daed494de57cb7a8f74445e5f57147a76",
+      "wire_bytes": 78098,
+      "prompt_tokens": 18627,
+      "input_upper": 44169,
+      "ratio": 2.3712353035915608,
+      "message_count": 48
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "536325fd33d8545fe3b5472c9b98d1360af8c3cc0a8c04599521d7aade0069c8",
+      "wire_bytes": 82624,
+      "prompt_tokens": 19645,
+      "input_upper": 46560,
+      "ratio": 2.3700687197760244,
+      "message_count": 50
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "3c74e4aecc9fc55ea8bf7c6a37d751931365e206fcd69c8bd75be22f279c4dc3",
+      "wire_bytes": 84495,
+      "prompt_tokens": 20097,
+      "input_upper": 47624,
+      "ratio": 2.3697069214310593,
+      "message_count": 52
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7bd4d2aa6cd9d8bfc554dff0303fa52d84166af37be9a140e30521e55059016f",
+      "wire_bytes": 85335,
+      "prompt_tokens": 20276,
+      "input_upper": 48172,
+      "ratio": 2.375813769974354,
+      "message_count": 54
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "3139e1776cd9ac3fad661413aa656cd36b11f0f71c57286d761b102d0516df91",
+      "wire_bytes": 87629,
+      "prompt_tokens": 20794,
+      "input_upper": 49447,
+      "ratio": 2.377945561219583,
+      "message_count": 56
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f00d20552da05e7e65481cb437364e28596c180201d49ff824e65b5597330c62",
+      "wire_bytes": 89449,
+      "prompt_tokens": 21242,
+      "input_upper": 50485,
+      "ratio": 2.3766594482628753,
+      "message_count": 58
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d999d5b1c1c31757300c9190cf4197a52428e67a6808af64a2436a1b90df97c4",
+      "wire_bytes": 93963,
+      "prompt_tokens": 22790,
+      "input_upper": 52870,
+      "ratio": 2.3198771390960946,
+      "message_count": 60
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "08419e12137263c0f506b79c4152a310585983dbd23a89abc90e7d890a63171a",
+      "wire_bytes": 95012,
+      "prompt_tokens": 23004,
+      "input_upper": 53522,
+      "ratio": 2.3266388454181883,
+      "message_count": 62
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a6e301effc923b49da71d7aa15209c5895f13ee695f81890b0e24fd920e0b4a5",
+      "wire_bytes": 96090,
+      "prompt_tokens": 23224,
+      "input_upper": 54189,
+      "ratio": 2.3333189803651395,
+      "message_count": 64
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "473ec40b1bcb0da65c993a8f0e04e32bed4b350f5ba040a2a8003d86233f231b",
+      "wire_bytes": 97166,
+      "prompt_tokens": 23451,
+      "input_upper": 54855,
+      "ratio": 2.3391326595880773,
+      "message_count": 66
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "da6b4e2e39d3d307d671a7af63b13532538c9e205dc032c63bcf9daaedae3e86",
+      "wire_bytes": 97821,
+      "prompt_tokens": 23565,
+      "input_upper": 55311,
+      "ratio": 2.347167409293444,
+      "message_count": 68
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d4668398f3a52ab54a220f1f3a830a1176d2c0ed4f0d9a499d8e7d138fc617d3",
+      "wire_bytes": 102053,
+      "prompt_tokens": 24540,
+      "input_upper": 57555,
+      "ratio": 2.345354523227384,
+      "message_count": 70
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "1da4765eda7c74f9eb03dfeddb4a6d217cd5a0e6035e29d89f94ea39755f0f00",
+      "wire_bytes": 103135,
+      "prompt_tokens": 24772,
+      "input_upper": 58224,
+      "ratio": 2.3503956079444532,
+      "message_count": 72
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b0de77f0bf344f74f5eb0c8635763be3979f8f8224a1371a0caad5e6490ebd19",
+      "wire_bytes": 107720,
+      "prompt_tokens": 25912,
+      "input_upper": 60644,
+      "ratio": 2.340382834208089,
+      "message_count": 74
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "cc2e312c1618b6e1269c243780bc23625ff7f3f0b5b1623bfa1f8518d9607ea8",
+      "wire_bytes": 108384,
+      "prompt_tokens": 26113,
+      "input_upper": 61104,
+      "ratio": 2.339983916057136,
+      "message_count": 76
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "8873037e4115d50b84e039bd3fca025d34647d33a4f4a80462241dd6cc378cff",
+      "wire_bytes": 109014,
+      "prompt_tokens": 26219,
+      "input_upper": 61547,
+      "ratio": 2.347419810061406,
+      "message_count": 78
+    },
+    {
+      "role": "optimizer",
+      "wire_sha256": "2938fc3948082f8c2abbd988ee1b34771249d49d58ab03a617e1992ca157f6d9",
+      "wire_bytes": 951484,
+      "prompt_tokens": 248165,
+      "input_upper": 479134,
+      "ratio": 1.9307073922591824,
+      "message_count": 21
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "08b69d5f84f62858567fd1e8ee4bd69d8edb4bddb2c4683d0937c20236e0916e",
+      "wire_bytes": 16242,
+      "prompt_tokens": 3718,
+      "input_upper": 10297,
+      "ratio": 2.7694997310381924,
+      "message_count": 2
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "5f402ec2871603dbaeab0bf6f3204e359a9b8eb6f862fe720181a0bbe675fcf8",
+      "wire_bytes": 19504,
+      "prompt_tokens": 4470,
+      "input_upper": 12056,
+      "ratio": 2.6970917225950783,
+      "message_count": 4
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "2b4cacd935039ea20d5c19f2d76661ea13231bb3ae1a70f095ed153505eee6b8",
+      "wire_bytes": 24109,
+      "prompt_tokens": 5547,
+      "input_upper": 14487,
+      "ratio": 2.611681990265008,
+      "message_count": 6
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7accb350806ea7107ba66735a29a81aee9bc31e07a13af4e9873de88488429c5",
+      "wire_bytes": 28674,
+      "prompt_tokens": 6525,
+      "input_upper": 16897,
+      "ratio": 2.5895785440613026,
+      "message_count": 8
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "df48e7aa1421bda054b293f6e00aa6af76ebaa890c2049fe522be12d4024c317",
+      "wire_bytes": 33133,
+      "prompt_tokens": 7514,
+      "input_upper": 19255,
+      "ratio": 2.562549906840564,
+      "message_count": 10
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ea41b28aa89fa76968134b416084617a43bd02c087502fe494630d92502d8a28",
+      "wire_bytes": 38079,
+      "prompt_tokens": 8577,
+      "input_upper": 21856,
+      "ratio": 2.5482103299521977,
+      "message_count": 12
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "066eab60332cc6d5c6439db77e23dc97128483f1e4a52521cdaf7db47e011a62",
+      "wire_bytes": 39053,
+      "prompt_tokens": 8808,
+      "input_upper": 22471,
+      "ratio": 2.5512034514078112,
+      "message_count": 14
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "13ca7cb7210b1fbe815ade6704bf4841fbdef8d608538ed42b7ca26e0f33873a",
+      "wire_bytes": 41930,
+      "prompt_tokens": 9411,
+      "input_upper": 24037,
+      "ratio": 2.554138773775369,
+      "message_count": 16
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "3eae46760ad78534bd0ed6a5dac17bee025920542c6584aef8d6a20f34c5e84f",
+      "wire_bytes": 47120,
+      "prompt_tokens": 10566,
+      "input_upper": 26760,
+      "ratio": 2.532651902328223,
+      "message_count": 18
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "0bbdeeb19065fb349c85d52172253471bbd3533c25302e0650908bb3b86cf7cf",
+      "wire_bytes": 48926,
+      "prompt_tokens": 10964,
+      "input_upper": 27791,
+      "ratio": 2.5347500912075884,
+      "message_count": 20
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "945c17863b2084e505550e79bb263c6b22ff4f4021fe2ae36601d80ec57454d4",
+      "wire_bytes": 49783,
+      "prompt_tokens": 11139,
+      "input_upper": 28348,
+      "ratio": 2.54493222012748,
+      "message_count": 22
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "2afc98851716c4ba417fc33be3f971273952bd070e9150d53af7c495e05f87f8",
+      "wire_bytes": 51001,
+      "prompt_tokens": 11391,
+      "input_upper": 29085,
+      "ratio": 2.5533315775612326,
+      "message_count": 24
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "bf9305b4d5f5da8d1982114228ba5426a3439730e3a24e6b33dff57cec41d916",
+      "wire_bytes": 51489,
+      "prompt_tokens": 11484,
+      "input_upper": 29457,
+      "ratio": 2.5650470219435735,
+      "message_count": 26
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ac1a74a81f75118438283ebaa7fe506c5cd477853c69408025db99a25b6f02b0",
+      "wire_bytes": 53069,
+      "prompt_tokens": 11814,
+      "input_upper": 30375,
+      "ratio": 2.571102082275267,
+      "message_count": 28
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ed6782a9ea4ba51b8ad4ad0152d3d26447b6ae082d6d2974ff9772340b84d615",
+      "wire_bytes": 54565,
+      "prompt_tokens": 12243,
+      "input_upper": 31251,
+      "ratio": 2.5525606469002695,
+      "message_count": 30
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "e385766f2cf3c691ff522112125a621885635eb68f982d5e937c21b9ebda106d",
+      "wire_bytes": 57582,
+      "prompt_tokens": 13182,
+      "input_upper": 32887,
+      "ratio": 2.494841450462752,
+      "message_count": 32
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "9c70eb0c3bdabccb819946493e779020d8833ca84f63412b8d717a0b0f8a00e7",
+      "wire_bytes": 58921,
+      "prompt_tokens": 13733,
+      "input_upper": 33685,
+      "ratio": 2.45285079734945,
+      "message_count": 34
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "0fb049243befe5e0758fd6bd8606b5949e2746281dca53ebc4a280fb96b5b81b",
+      "wire_bytes": 60722,
+      "prompt_tokens": 14109,
+      "input_upper": 34713,
+      "ratio": 2.4603444609823515,
+      "message_count": 36
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "084662cce8ef0c64df0830e78a77df33a30f75d32426397de07e82795f797330",
+      "wire_bytes": 61519,
+      "prompt_tokens": 14350,
+      "input_upper": 35240,
+      "ratio": 2.4557491289198605,
+      "message_count": 38
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "1fe108a10de22f12f8819cc0d037fe9780f6923c970d6e566fe7d82a693409d1",
+      "wire_bytes": 62789,
+      "prompt_tokens": 14715,
+      "input_upper": 36003,
+      "ratio": 2.4466870540265035,
+      "message_count": 40
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "514c92dd1da1a415504450246de837de279ef72ed9a75d2b512f4ca1907119ce",
+      "wire_bytes": 64407,
+      "prompt_tokens": 15591,
+      "input_upper": 36940,
+      "ratio": 2.369315630812648,
+      "message_count": 42
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f211d1019d467b9850f3bdd4f7d741a697728cd7d883f5102fa9aa8a6a087fb6",
+      "wire_bytes": 65249,
+      "prompt_tokens": 15933,
+      "input_upper": 37489,
+      "ratio": 2.3529153329567563,
+      "message_count": 44
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7e4926e82894456adeea5a08978751d2fe2031fc735105e6e1a46cf4b7bfc665",
+      "wire_bytes": 67578,
+      "prompt_tokens": 17135,
+      "input_upper": 38781,
+      "ratio": 2.26326232856726,
+      "message_count": 46
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d0023e0ef33b5bfc7d511123821e71a7ed4561d813ba5c77d62d1a0f8a86231d",
+      "wire_bytes": 69359,
+      "prompt_tokens": 17661,
+      "input_upper": 39800,
+      "ratio": 2.253553026442444,
+      "message_count": 48
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "07fea501d0029e44c4bef901bb012aa1f68af6eb0c59966aad1071bebb21adf8",
+      "wire_bytes": 70843,
+      "prompt_tokens": 18173,
+      "input_upper": 40670,
+      "ratio": 2.237935398668354,
+      "message_count": 50
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "061807a1a8162c9cfb54343ab173784d471735f2eeed0f4726350a5441eeada8",
+      "wire_bytes": 71713,
+      "prompt_tokens": 18522,
+      "input_upper": 41233,
+      "ratio": 2.226163481265522,
+      "message_count": 52
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "014ed88ac420d6f701799559474f5029d93690d30be72c2d7d75043a6f91e312",
+      "wire_bytes": 72892,
+      "prompt_tokens": 18792,
+      "input_upper": 41950,
+      "ratio": 2.232332907620264,
+      "message_count": 54
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "918d4884001b95e4219cd4126838084a9838a6906badeb230b5a4910651db9e7",
+      "wire_bytes": 73474,
+      "prompt_tokens": 18914,
+      "input_upper": 42369,
+      "ratio": 2.240086708258433,
+      "message_count": 56
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "9d472205b8ff91bc97a8b5b2e74822e46b94a500956369e282048ed9d75c821c",
+      "wire_bytes": 74062,
+      "prompt_tokens": 19029,
+      "input_upper": 42791,
+      "ratio": 2.248725629302643,
+      "message_count": 58
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "5d2a3bf86e819a923ce310092c396e864699a35a942324f64955b026e8a90e87",
+      "wire_bytes": 74538,
+      "prompt_tokens": 19129,
+      "input_upper": 43157,
+      "ratio": 2.25610329865649,
+      "message_count": 60
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b1c0ef2545274db8a9f9bf7782952379b1bb48c6d9d22df9d0ace15919b74427",
+      "wire_bytes": 74964,
+      "prompt_tokens": 19212,
+      "input_upper": 43498,
+      "ratio": 2.2641057672288154,
+      "message_count": 62
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "87ca668238c8dcd4facec0bd65f928ee4f618f6711ab1b5982edc4ccaf4ae386",
+      "wire_bytes": 76412,
+      "prompt_tokens": 19578,
+      "input_upper": 44350,
+      "ratio": 2.26529778322607,
+      "message_count": 64
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "9dfc7a609d778215621cb6e7b4eeed65c222f2d9d9f27a2891440c4889bc6593",
+      "wire_bytes": 79095,
+      "prompt_tokens": 20394,
+      "input_upper": 45820,
+      "ratio": 2.246739237030499,
+      "message_count": 66
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "66571735246fa3d22b3f4c6ffad03b7d2463f0c915cd01c64e778416dca20bad",
+      "wire_bytes": 80453,
+      "prompt_tokens": 20669,
+      "input_upper": 46627,
+      "ratio": 2.255890463979873,
+      "message_count": 68
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "be8d26895fc05410a97b79ff7bcea141da2d97fea3ec9771461b8a705c22097c",
+      "wire_bytes": 81821,
+      "prompt_tokens": 20940,
+      "input_upper": 47439,
+      "ratio": 2.2654727793696274,
+      "message_count": 70
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b0c71bac25172d36622e482eb027395cd9d30e18f09791bc2fc022f831f3182c",
+      "wire_bytes": 82624,
+      "prompt_tokens": 21101,
+      "input_upper": 47968,
+      "ratio": 2.2732571916022937,
+      "message_count": 72
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ca5a43b2cfede0c3816db93ad731b94199fa9254f88379cdcddd2a06a851bb78",
+      "wire_bytes": 87128,
+      "prompt_tokens": 22244,
+      "input_upper": 50348,
+      "ratio": 2.2634418270095304,
+      "message_count": 74
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "850fd52b2e0479e9ac44f7c515f73327ba772f9ff589cd56faa2d9b62d0b95fe",
+      "wire_bytes": 88557,
+      "prompt_tokens": 22577,
+      "input_upper": 51191,
+      "ratio": 2.267396022500775,
+      "message_count": 76
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a110dba304dfe6d53bc2ebb8d9a4103ef9eab600816b00aecb0417d37f78f8f7",
+      "wire_bytes": 93088,
+      "prompt_tokens": 24633,
+      "input_upper": 53584,
+      "ratio": 2.1752933057280885,
+      "message_count": 78
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "4a647944189e9d2d16ecd5870b3ae6a2cb7ec953a74848c6df34529444e5590f",
+      "wire_bytes": 93673,
+      "prompt_tokens": 24753,
+      "input_upper": 54005,
+      "ratio": 2.181755746778168,
+      "message_count": 80
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f0bb6ae1cba610de30474f7688c57f37c76d715ee47619bc04abbf0b7e8295cb",
+      "wire_bytes": 97426,
+      "prompt_tokens": 25745,
+      "input_upper": 56009,
+      "ratio": 2.1755292289765005,
+      "message_count": 82
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "5f8d8ea7077dadc5939f4745a2a534c9e3d02abd69e9862d2ef4eed85104ecd9",
+      "wire_bytes": 99285,
+      "prompt_tokens": 26159,
+      "input_upper": 57067,
+      "ratio": 2.1815436369891814,
+      "message_count": 84
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "c245d6ab841bf004f8c526c9048bebe13a00d3dae4241d7b2b5aa93e57485d21",
+      "wire_bytes": 99842,
+      "prompt_tokens": 26269,
+      "input_upper": 57473,
+      "ratio": 2.1878640222315275,
+      "message_count": 86
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "09b785813f72fd0e42d50d445b87a7507b9763906a21c9aa4133f40ba8be76c8",
+      "wire_bytes": 101657,
+      "prompt_tokens": 26692,
+      "input_upper": 58509,
+      "ratio": 2.1920050951595984,
+      "message_count": 88
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "32a68cde43d933828749cc85775319b8fd7812dedce435e19bfcf46b9b3edc88",
+      "wire_bytes": 102899,
+      "prompt_tokens": 26986,
+      "input_upper": 59258,
+      "ratio": 2.1958793448454754,
+      "message_count": 90
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "1872cd166276e7f137da2c63248b2037fee7415fd295aafe5d0d89995b46efbf",
+      "wire_bytes": 107728,
+      "prompt_tokens": 27932,
+      "input_upper": 61800,
+      "ratio": 2.212516110554203,
+      "message_count": 92
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "fd4dfd21252e135941b7b607a777cc8d5190f11aa9349b53363e58c46ed7f808",
+      "wire_bytes": 109445,
+      "prompt_tokens": 28317,
+      "input_upper": 62787,
+      "ratio": 2.2172899671575377,
+      "message_count": 94
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d18ef4a44581ae2150f52a897558b74a99beea3f44b37ac118ffefd17ad22c79",
+      "wire_bytes": 110827,
+      "prompt_tokens": 28637,
+      "input_upper": 63606,
+      "ratio": 2.2211125467053114,
+      "message_count": 96
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d2688250037f8f60eb0b97273c16597adf046fcd02f3245bfd2888f0f7c029f6",
+      "wire_bytes": 111431,
+      "prompt_tokens": 28756,
+      "input_upper": 64036,
+      "ratio": 2.2268743914313536,
+      "message_count": 98
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "74967b1647091804fe90f3c1593978e08ea5ff19ac0ca2e673672d64942d7f21",
+      "wire_bytes": 9834,
+      "prompt_tokens": 2467,
+      "input_upper": 7093,
+      "ratio": 2.87515200648561,
+      "message_count": 2
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b09491e3a3d44ce67fae9bb37968091bf4ba7c914900c8fffabf072cbbf2e896",
+      "wire_bytes": 11760,
+      "prompt_tokens": 2937,
+      "input_upper": 8184,
+      "ratio": 2.7865168539325844,
+      "message_count": 4
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f91841fcf1cf09fb0e684dde9d2383d04addb472a61e62027318236f07010c44",
+      "wire_bytes": 15985,
+      "prompt_tokens": 3841,
+      "input_upper": 10425,
+      "ratio": 2.714136943504296,
+      "message_count": 6
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "68f90439c901ff3b5f0aab4b25c0d69af7cff4739b6af399a64302772c0ecee7",
+      "wire_bytes": 16807,
+      "prompt_tokens": 4033,
+      "input_upper": 10964,
+      "ratio": 2.718571782791966,
+      "message_count": 8
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "0b44810df2afe9c09e03940cb7f5bffdb5b6e2723a42fb4b556e0ee9fd0922d6",
+      "wire_bytes": 21435,
+      "prompt_tokens": 5083,
+      "input_upper": 13406,
+      "ratio": 2.6374188471375173,
+      "message_count": 10
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "b7b047799b2aebec60aa78435b34957d827e33286dd46a0ebdeb4baed8a117f0",
+      "wire_bytes": 23370,
+      "prompt_tokens": 5566,
+      "input_upper": 14501,
+      "ratio": 2.6052820697089474,
+      "message_count": 12
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ea46f86f978b57baabc259d0c912260fb5fec4768d7b371ad4722c11a8b3a646",
+      "wire_bytes": 27989,
+      "prompt_tokens": 6407,
+      "input_upper": 16939,
+      "ratio": 2.6438270641485877,
+      "message_count": 14
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "61f380282ac0ceeddd945392727455e48c5cce45bd459e6d9abe8c8c0904284b",
+      "wire_bytes": 30820,
+      "prompt_tokens": 7138,
+      "input_upper": 18482,
+      "ratio": 2.589240683664892,
+      "message_count": 16
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "0bc0adbb03c43609189e3aa92ada4538de626c72816b691680f755fc79811d1f",
+      "wire_bytes": 33150,
+      "prompt_tokens": 7606,
+      "input_upper": 19775,
+      "ratio": 2.5999211149092822,
+      "message_count": 18
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "47909ca1d2d29a03a32e728f249fbc9f7bc61b5ebf79f890d23d43c36e623918",
+      "wire_bytes": 34526,
+      "prompt_tokens": 7880,
+      "input_upper": 20591,
+      "ratio": 2.6130710659898475,
+      "message_count": 20
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "69652313c41377449419e80eb0bd8d6d48d6fce3ae69bf34fd0348c17036bba6",
+      "wire_bytes": 38064,
+      "prompt_tokens": 8337,
+      "input_upper": 22488,
+      "ratio": 2.697373155811443,
+      "message_count": 22
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "355863ff4bf920acdd3d058a1a2175e66ad9b7fc4120ac753fa47c440a6da30d",
+      "wire_bytes": 40582,
+      "prompt_tokens": 8902,
+      "input_upper": 23875,
+      "ratio": 2.681981577173669,
+      "message_count": 24
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a435d88c1c9389f3b34aec156f33816ec11f3547134a204e27c5f42aa8c904bf",
+      "wire_bytes": 46244,
+      "prompt_tokens": 9726,
+      "input_upper": 26834,
+      "ratio": 2.7589965042155047,
+      "message_count": 26
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "2f7338afe3b6ddec2d9c94d6079176d606b92499cabe05e3a1236af97d22076d",
+      "wire_bytes": 47472,
+      "prompt_tokens": 9999,
+      "input_upper": 27576,
+      "ratio": 2.757875787578758,
+      "message_count": 28
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f547f1cc9b2bd8ec051f128ba778bb7e3e72a603e26e57ea7f8ebe52569974b6",
+      "wire_bytes": 48340,
+      "prompt_tokens": 10180,
+      "input_upper": 28138,
+      "ratio": 2.7640471512770137,
+      "message_count": 30
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f9d03f7fa258851963480cf43bc6d0f3134e9767affe787f40151e68371b8eb7",
+      "wire_bytes": 48803,
+      "prompt_tokens": 10272,
+      "input_upper": 28498,
+      "ratio": 2.7743380062305296,
+      "message_count": 32
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "5c5b0ddb54b4e376bd50c8ba026abd2abe78fd2b447d57039adb46b8db4e4fe2",
+      "wire_bytes": 50546,
+      "prompt_tokens": 10940,
+      "input_upper": 29497,
+      "ratio": 2.696252285191956,
+      "message_count": 34
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "e7c35beb33b0be3fba0c73bf954815143340cf6451444895fa426768c8438f48",
+      "wire_bytes": 51026,
+      "prompt_tokens": 11029,
+      "input_upper": 29865,
+      "ratio": 2.7078610934808234,
+      "message_count": 36
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "a1f84feaabae0651f3e0e67cf95bb89a63a9702219783bdbd881bf5793a97c9a",
+      "wire_bytes": 52811,
+      "prompt_tokens": 11426,
+      "input_upper": 30886,
+      "ratio": 2.7031332049711185,
+      "message_count": 38
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "c3c40c2623663bc3dfe47064262e61bdc61f5edad601a1475a37d007577fc305",
+      "wire_bytes": 53897,
+      "prompt_tokens": 11591,
+      "input_upper": 31557,
+      "ratio": 2.722543352601156,
+      "message_count": 40
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "9b324225988a48db74cd02263237b77e4aedd71a6a717875d1f468ba21b132bb",
+      "wire_bytes": 56454,
+      "prompt_tokens": 12219,
+      "input_upper": 32963,
+      "ratio": 2.697683934855553,
+      "message_count": 42
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7b198530c9bc8d2da4a53848dbf3d13dfc8c1d424c859a919272a2538ea46f67",
+      "wire_bytes": 57929,
+      "prompt_tokens": 12543,
+      "input_upper": 33829,
+      "ratio": 2.697042174918281,
+      "message_count": 44
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "eae07d643e3006467b80826be02492df7aa2cbd86554f8c9d261dffa9254f155",
+      "wire_bytes": 59671,
+      "prompt_tokens": 12991,
+      "input_upper": 34828,
+      "ratio": 2.68093295358325,
+      "message_count": 46
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "6b3c102a947d1c1e82b74de0e0006621e1c98677fcc114937e9e5e4c2571c611",
+      "wire_bytes": 61999,
+      "prompt_tokens": 13555,
+      "input_upper": 36120,
+      "ratio": 2.66469937292512,
+      "message_count": 48
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "3cd50e9f0321db15bc95197a99adb8077a0bf2f0767c89c9d7a9e29d5a1cce5f",
+      "wire_bytes": 62708,
+      "prompt_tokens": 13720,
+      "input_upper": 36602,
+      "ratio": 2.667784256559767,
+      "message_count": 50
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "f534c7737436cc33ffa0c2a64bfcb3c58361cfb11972aca63515851b44df9cd0",
+      "wire_bytes": 63282,
+      "prompt_tokens": 13816,
+      "input_upper": 37017,
+      "ratio": 2.679284887087435,
+      "message_count": 52
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "bb986760db80768dc34469704d70eb0d67b71dd7df19c297761cf29ebe79d182",
+      "wire_bytes": 63956,
+      "prompt_tokens": 13949,
+      "input_upper": 37482,
+      "ratio": 2.6870743422467562,
+      "message_count": 54
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "317d7f60511bdc58e4f11533ec812e5db6fee85f9473dc486046316b83d8d238",
+      "wire_bytes": 66254,
+      "prompt_tokens": 14439,
+      "input_upper": 38759,
+      "ratio": 2.6843271694715702,
+      "message_count": 56
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "5e69d4d85f747753b791cfb242e9230aab4854b58c23f741667581637764aee1",
+      "wire_bytes": 68008,
+      "prompt_tokens": 14826,
+      "input_upper": 39764,
+      "ratio": 2.682045055982733,
+      "message_count": 58
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "94446ee40c10f4ac1307a3bf871d77f14e0d7ffe4872cbdc35dab4e9d6bdd9b4",
+      "wire_bytes": 70212,
+      "prompt_tokens": 15299,
+      "input_upper": 40994,
+      "ratio": 2.6795215373553827,
+      "message_count": 60
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "e1e47bfde9d3a004785c2272f98aa5d91b9208d25098f3883030219447d92960",
+      "wire_bytes": 72753,
+      "prompt_tokens": 15911,
+      "input_upper": 42393,
+      "ratio": 2.664383131167117,
+      "message_count": 62
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "39838d762f4eb1c23d038210c0f8bf8b17dcab0664f93f9efb527ee2d8d5783e",
+      "wire_bytes": 76364,
+      "prompt_tokens": 17089,
+      "input_upper": 44326,
+      "ratio": 2.5938322897770494,
+      "message_count": 64
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ffea28456af87e1a69629b17180c329b8b5fb8504360988bc04d28b9a888f2ff",
+      "wire_bytes": 78587,
+      "prompt_tokens": 17416,
+      "input_upper": 45566,
+      "ratio": 2.6163298116674323,
+      "message_count": 66
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "6c8cfca9c886345d428d179b7de9a75b61dcc60c03baa4ab3c0062f44785c993",
+      "wire_bytes": 79213,
+      "prompt_tokens": 17548,
+      "input_upper": 46007,
+      "ratio": 2.6217802598586735,
+      "message_count": 68
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "cf8811f3c9c836215285942145bd64e123a52836fec2705fa9c478b5bfd6273b",
+      "wire_bytes": 80298,
+      "prompt_tokens": 17813,
+      "input_upper": 46677,
+      "ratio": 2.6203896030988605,
+      "message_count": 70
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "dc87c8675f63fb0822d94645e2125615ebc054bd8efe23f4a28f47ef5d8ccc4b",
+      "wire_bytes": 80725,
+      "prompt_tokens": 17890,
+      "input_upper": 47019,
+      "ratio": 2.628228060368921,
+      "message_count": 72
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "5e34f5e9c7a40ab4ae302b1e79e2c747c294c573f25025813a4c7a8cd76893d5",
+      "wire_bytes": 89672,
+      "prompt_tokens": 19856,
+      "input_upper": 51620,
+      "ratio": 2.5997179693795327,
+      "message_count": 74
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "917cb5cba999f469c7b0ea48a94399645e33263dc4c8b66b58a1f8e0d8e5cbb2",
+      "wire_bytes": 92653,
+      "prompt_tokens": 20673,
+      "input_upper": 53239,
+      "ratio": 2.575291442944904,
+      "message_count": 76
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "3e8713d2537a8f1349c196ef59aab3d2cc0b3fce7a8f2167f51c02ae3e4d1a62",
+      "wire_bytes": 93373,
+      "prompt_tokens": 20820,
+      "input_upper": 53727,
+      "ratio": 2.580547550432277,
+      "message_count": 78
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "d24054b481440da12d8b91ee4eb1aeb8e16f3df11cd4b7ae7f95f2d7d37b5ae4",
+      "wire_bytes": 93993,
+      "prompt_tokens": 20945,
+      "input_upper": 54165,
+      "ratio": 2.5860587252327525,
+      "message_count": 80
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "7e0903efd51100a376520b6dd3f51ecf43ef696698e6ca8a7f68dbe45d445cfb",
+      "wire_bytes": 94592,
+      "prompt_tokens": 21069,
+      "input_upper": 54592,
+      "ratio": 2.591105415539418,
+      "message_count": 82
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "493d2b79b5f737cee4464e91a5c20d4fb10b527d9db44f1a013a8486b9b89ec0",
+      "wire_bytes": 95605,
+      "prompt_tokens": 21316,
+      "input_upper": 55227,
+      "ratio": 2.590870707449803,
+      "message_count": 84
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "40b78bdb1cc36632b28d4351d32b49bd31adb8f4a0d67a18a77085f4a4b1f02a",
+      "wire_bytes": 99537,
+      "prompt_tokens": 22161,
+      "input_upper": 57321,
+      "ratio": 2.586571003113578,
+      "message_count": 86
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "ee06e5dce782a2a84ede7debebeebc6eea5f828747ac8ed71a0b506af08c660d",
+      "wire_bytes": 100392,
+      "prompt_tokens": 22346,
+      "input_upper": 57876,
+      "ratio": 2.589993734896626,
+      "message_count": 88
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "6b13d6120b74cbcc8d14ddcd60871be6e2e149c0af3bf068b744b31a2334e053",
+      "wire_bytes": 104920,
+      "prompt_tokens": 23533,
+      "input_upper": 60268,
+      "ratio": 2.5609994475842432,
+      "message_count": 90
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "e6f779497c59729ff6d9550d130d08d19078975824d9e85dffa7e2473da4d533",
+      "wire_bytes": 107067,
+      "prompt_tokens": 24051,
+      "input_upper": 61470,
+      "ratio": 2.555818884869652,
+      "message_count": 92
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "6c9bc12e43b1ebfb2af73ff0ffc11d1e8fb20d36a39c824654e4362645132921",
+      "wire_bytes": 112418,
+      "prompt_tokens": 25572,
+      "input_upper": 64273,
+      "ratio": 2.51341310808697,
+      "message_count": 94
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "efbe0ff1017ec63c3174cee18cd51ae3230c43473309de4dbc906d232b86451a",
+      "wire_bytes": 114030,
+      "prompt_tokens": 25940,
+      "input_upper": 65207,
+      "ratio": 2.513762528912876,
+      "message_count": 96
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "0fa104996e8a9d3bdffde9fab0977146e2221493dc26aef0217356c35ccbaaa9",
+      "wire_bytes": 117133,
+      "prompt_tokens": 26779,
+      "input_upper": 66887,
+      "ratio": 2.4977407670189327,
+      "message_count": 98
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "c7946487900dc1e8a899fc8b6c1a9940c0a3e3539f28b838cc36e4ee5e4b71a2",
+      "wire_bytes": 117761,
+      "prompt_tokens": 26903,
+      "input_upper": 67329,
+      "ratio": 2.502657696167714,
+      "message_count": 100
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "9e6470f86d3564258d046d3698f91bc8aa3db0f14f261f30dcba9cdeb5f0d48c",
+      "wire_bytes": 120341,
+      "prompt_tokens": 27442,
+      "input_upper": 68747,
+      "ratio": 2.5051745499599156,
+      "message_count": 102
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "37123c61e740c2841619f684183ebc4602eb8d510a7d5467ab1d251101e0d02b",
+      "wire_bytes": 127316,
+      "prompt_tokens": 29047,
+      "input_upper": 72362,
+      "ratio": 2.4912039109030193,
+      "message_count": 104
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "60d25fedf2efb4b99c51b48fe02535b857ed896a481cd9c76c443f8f0ba4710f",
+      "wire_bytes": 132571,
+      "prompt_tokens": 30219,
+      "input_upper": 75118,
+      "ratio": 2.4857870875938977,
+      "message_count": 106
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "8b535838355f46b7a50a7ffe638dc3ccc2fb0d626ac0de852a7a5fe020fdd2bc",
+      "wire_bytes": 133406,
+      "prompt_tokens": 30400,
+      "input_upper": 75663,
+      "ratio": 2.4889144736842104,
+      "message_count": 108
+    },
+    {
+      "role": "executor",
+      "wire_sha256": "fa5ca0ae49979337878086497d74f1537f6eb4f4693a8782549e1ca5c739e557",
+      "wire_bytes": 136459,
+      "prompt_tokens": 31230,
+      "input_upper": 77318,
+      "ratio": 2.4757604867114953,
+      "message_count": 110
+    }
+  ]
+}
