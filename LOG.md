@@ -94,3 +94,8 @@
 - 2026-12-17 Phase 2C-P3 v14 两题补测，aeye-lab__pymovements-1408 未通过，stellarmesh__stellarmesh-51 未通过。新增 1,500,780 Token。第三题只重判，第二题未运行。不合并计算 Pass@1，未启动 Phase 2C-1。交付 `6069600c0d56be39d26669320fc5a3f3ec126f456984a4a3833ae5a68804ea5f`。见 [补测报告](results/round2_verse/phase2c_p3_rock_hardening_v14/PHASE2C_P3_HARDENING_V14_REPORT.md)。
 - 2026-12-17 Phase 2C-1A，源域 25/32 通过，7 个替换草案待审。ROCK 目标并发 128，按实际可用数执行。离线、打包、复验 25/19/25 项全部通过。模型调用 0，Token 0。首次交接超时，第二次回收查询中断，第三次降档续接成功。五项清零，四项授权关闭。交付 `9f8eb48d9534698ef62b29a20dda87f58b4020fe16ba17e299b0236ca4f7ba81`。见 [预检报告](results/round2_verse/phase2c_1a_preflight/PHASE2C_1A_PREFLIGHT_REPORT.md)。
 - 2026-12-17 Phase 2C-1B Seed 42 作业 `01a28365fbf910f11097f2b049079d44` FAILED。Gate 0 通过 3/3。S₀ 训练 2/5、共享验证 1/5，提交前 PID 命名空间编号冲突，基线隔离待审，未进入 R1–R3。558 次调用、16,168,060 Token。按人工裁定失败交付，不续跑。五项清零。交付 `da4667504886f5ed0044880bbd6dc173da420d80dd1cd56e28e587d8eb17bbc1`。见 [失败报告](results/round2_verse/phase2c_1b_seed42_r1_3/PHASE2C_1B_SEED42_R1_3_REPORT.md)。
+
+
+## Phase 2C-1B · Seed 42 · R1 · 作业失败，未自动重跑
+
+星云 `01a283ded3595630c49912a44a829199`，FAILED。隔离基线零重算，新增 6,181,221 Token。五项清零，未继续下一轮。[验收记录](results/round2_verse/phase2c_1b_seed42_r1/PHASE2C_1B_SEED42_R1_REPORT.md)

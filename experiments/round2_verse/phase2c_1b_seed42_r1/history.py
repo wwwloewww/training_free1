@@ -1,0 +1,136 @@
+"""Exact Git, split and OSS lineage, including both layers of the v14 delivery."""
+from concurrent.futures import ThreadPoolExecutor
+import io
+import re
+import subprocess
+import tarfile
+from .contract import *
+from ..phase2c_1.history import historical,plan as original_plan
+from infra.oss import PREFIX, BUCKET
+from ..phase2b_rev8_resume.history_layered import full_read, members, canonical
+from ..phase2b_rev8_relaunch.history import listing
+from ..phase2c_p3_rock_hardening_v14 import policy as prev
+from ..phase2c_p3_rock_hardening_v14.history import MEMOS
+from ..phase2c_probes.orchestrator import freeze_source_split
+
+LOCAL = Path(__file__).resolve().parent
+ROOT = LOCAL.parents[2]
+PUBLIC = ROOT/'results/round2_verse'/NAME
+WORK = ROOT/'work/round2_verse'/NAME
+SNAP = WORK.parent/'phase2b_rev12/verse-rev12-zero-v1/bundle'
+P0 = PUBLIC.parent/'phase2c_probes'
+SCOPE = PREFIX+'round2_verse/'+NAME+'/'
+V14 = PUBLIC.parent/prev.NAME
+
+
+def scope():
+    def git(*args):
+        return subprocess.check_output(['git',*args],cwd=ROOT)
+    assert git('rev-parse','HEAD').decode().strip()==BASELINE
+    names=set(git('ls-files','--others','--exclude-standard','-z').decode().split('\0'))
+    for f,h in MEMOS.items():
+        assert f in names and not (ROOT/f).is_symlink() and digest((ROOT/f).read_bytes())==h
+        names.remove(f)
+    for opts in ([],['--cached']):
+        names.update(git('diff',*opts,'--name-only','--no-renames','-z',BASELINE).decode().split('\0'))
+    for f in names-{'','LOG.md'}:
+        assert f.startswith(tuple(str(p.relative_to(ROOT))+'/' for p in (LOCAL,PUBLIC))), f
+    assert (ROOT/'LOG.md').read_bytes().startswith(git('show',BASELINE+':LOG.md'))
+    assert git('show',':LOG.md').startswith(git('show',BASELINE+':LOG.md'))
+    return len(git('ls-tree','-r','--name-only',BASELINE).splitlines())
+
+
+def selected():
+    frozen,split,ids=original_plan()
+    subset=[c for c in frozen if c['seed']==42 or c['role']=='shared_validation']
+    assert [c['case'] for c in subset]==TRAIN+VAL
+    prior=read(PUBLIC.parent/PRE/'source32_rock_audit.json')['rows']
+    assert all(next(r for r in prior if r['case']==k)['verified_live']==(k not in GATE) for k in TRAIN+VAL)
+    return subset,dict(seeds={'42':split['seeds']['42']},validation=split['validation'],
+                       lineage_sha256=digest(json.dumps(split,sort_keys=True).encode()))
+
+def check(final=False):
+    count=scope()
+    selected()
+    a=PUBLIC.parent/PRE
+    p=a/'delivery_archive.json'
+    assert digest(p.read_bytes())==RECEIPT_A
+    proof=read(p)
+    assert proof['sha256']==DELIVERY_A
+    from ..phase2c_1.delivery import verify_nested
+    row=dict(proof,key=PREFIX+proof['object_suffix'],kind=PRE,layout='delivery')
+    _,raw=full_read(row,True)
+    assert members(raw,row)==proof['members']
+    with tarfile.open(fileobj=io.BytesIO(raw)) as t:
+        for w in proof['workers']:
+            data=t.extractfile(w['run']+'/worker.tar.gz').read()
+            verify_nested(data,dict(w,bytes=len(data),layout='output',kind=PRE))
+        for doc in ('source32_rock_audit','historical_integrity','authorization'):
+            assert t.extractfile('results/'+doc+'.json').read()==(a/(doc+'.json')).read_bytes()
+    prior=read(a/'historical_integrity.json')
+    old=PUBLIC.parent/PRIOR
+    assert digest((old/'delivery_archive.json').read_bytes())==PRIOR_RECEIPT
+    receipt=read(old/'delivery_archive.json')
+    assert receipt['sha256']==PRIOR_DELIVERY
+    from ..phase2c_1b_seed42.delivery import verify_all
+    verify_all(receipt)
+    q=receipt['quarantine_archive']
+    assert (q['object_suffix'],q['sha256'],q['bytes'],q['members'])==(QUARANTINED_BASELINE_SUFFIX,QUARANTINED_BASELINE_SHA256,171778,64)
+    _,data=full_read(dict(q,key=PREFIX+q['object_suffix']),True)
+    from .adoption import adopt
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=WORK) as d:
+        _,_,verification=adopt(data,Path(d))
+    assert read(old/'gate0_shared_val3_audit.json')['passed']
+    if not final:
+        (WORK/'baseline.tar.gz').write_bytes(data)
+        write(PUBLIC/'baseline_adoption.json',verification)
+    else:
+        assert read(PUBLIC/'baseline_adoption.json')==verification
+    prior_inventory=read(old/'historical_integrity.json')
+    verify(AUTH)
+    prev.verify(P0/'p0_acceptance.json',V14/'authorization.json')
+    prev.sealed_gate(PUBLIC.parent/prev.V6_NAME/'rock_two_wave_gate.json')
+    for f,h in prev.FROZEN.items():
+        assert digest((SNAP/f).read_bytes())==h
+        if f.startswith('phase2b_rev8_resume/'):
+            assert digest((LOCAL.parent/f).read_bytes())==h
+    chain=[(P0/n,read(P0/n/'delivery_archive.json')['sha256']) for n in ('p0_initial','p0_repair','p0_revalidation')]
+    chain.extend([(P0,prev.DELIVERY),(PUBLIC.parent/'phase2c_probes_paid',prev.PAID_DELIVERY)])
+    chain.extend((PUBLIC.parent/getattr(prev,f'V{i}_NAME'),getattr(prev,f'V{i}_DELIVERY')) for i in range(1,14))
+    chain.append((V14,prior["deliveries"][prev.NAME]["sha256"]))
+    current=listing()
+    own='oss://'+BUCKET+'/'+SCOPE
+    assert final or not any(k.startswith(own) for k in current)
+    current={k:v for k,v in current.items() if not k.startswith(own)}
+    previous={k:v for k,v in current.items() if not k.startswith(own.replace(NAME,PRIOR))}
+    assert canonical(previous)==prior_inventory['metadata_sha256']
+    base={k:v for k,v in previous.items() if not k.startswith(own.replace(NAME,PRE))}
+    assert canonical(base)==prior['metadata_sha256']
+    reports={}
+    with ThreadPoolExecutor(4) as pool:
+        for (folder,_),(report,inventory) in zip(reversed(chain),pool.map(historical,reversed(chain))):
+            reports[folder.name]=report
+            if folder==P0 or folder.parent==P0:
+                continue
+            prefix=own.replace(NAME,folder.name)
+            base={k:v for k,v in base.items() if not k.startswith(prefix)}
+            assert inventory==base,folder.name
+    assert reports==prior['deliveries']
+    reports[PRE]=proof
+    assert reports==prior_inventory['deliveries']
+    reports[PRIOR]=receipt
+    out=dict(status='passed',baseline=BASELINE,git_files=count,oss_objects=len(current),
+             metadata_sha256=canonical(current),deliveries=reports,frozen=prev.FROZEN,
+             p0_sha256=prev.P0_SHA,v6_gate_sha256=prev.V6_GATE,source_sha256=SOURCE,split_sha256=SPLIT,model_calls_in_check=0)
+    if final:
+        assert read(PUBLIC/'historical_integrity.json')==out
+        out['verified_after_execution']=True
+    write(PUBLIC/'historical_integrity.json',out)
+    write(PUBLIC/'authorization.json',AUTH)
+    print('verified',count,len(current),len(reports))
+
+
+if __name__=='__main__':
+    import sys
+    check('--final' in sys.argv)
