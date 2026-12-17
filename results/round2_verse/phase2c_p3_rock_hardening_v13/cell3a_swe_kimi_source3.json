@@ -1,0 +1,149 @@
+{
+  "status": "incomplete",
+  "source_cases": [
+    {
+      "index": 0,
+      "scored": false,
+      "normally_completed": false,
+      "passed": null,
+      "step": "solver",
+      "error_type": "RuntimeError",
+      "session_errors": [
+        {
+          "step": "ready",
+          "command_failure": null,
+          "error_type": "RuntimeError"
+        }
+      ],
+      "actor_error": "TransportHardStop",
+      "local_broker_http_status": 400,
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "fc5d28e3075f78c816def8309159948756fc7bf1f320448aae9527b38d81e7c8"
+        }
+      ],
+      "elapsed_seconds": 512.525,
+      "upstream_temperature": 0,
+      "broker_failures": [
+        {
+          "error_type": "ValueError",
+          "broker_HTTP_status": 400,
+          "upstream_temperature": 0,
+          "episode_id": "s-0",
+          "provider_HTTP_status": null
+        }
+      ],
+      "calls": 13,
+      "tokens": 113213,
+      "confirmed_tokens": 113213,
+      "failure_diagnostic": {
+        "reason": "truncated_completion",
+        "provider_http": 200,
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "max_tokens": 4096
+      }
+    },
+    {
+      "index": 1,
+      "scored": true,
+      "normally_completed": true,
+      "passed": true,
+      "step": "completed",
+      "grader_log_sha256": "f24edf0c06c53cfbeb9757c1ff2eff8547f37cfbd6b1eb6fcaf10963952cd35e",
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "1b3098f2aa7875a2fe716abf259a57851de38c64fac2d39988e0a9bef6496314"
+        },
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "57591aea014930a539ecc39e75b8efa508ef9ce54151e44214ff962f8af27a99"
+        }
+      ],
+      "elapsed_seconds": 559.019,
+      "upstream_temperature": 0,
+      "broker_failures": [],
+      "calls": 17,
+      "tokens": 140304,
+      "confirmed_tokens": 140304,
+      "pytest_counts": {
+        "passed": 317
+      },
+      "grader_log_sha256_verified": true
+    },
+    {
+      "index": 2,
+      "scored": false,
+      "normally_completed": true,
+      "passed": null,
+      "step": "grader",
+      "error_type": "RuntimeError",
+      "session_errors": [],
+      "sessions": [
+        {
+          "stage": "solver",
+          "scrub_git": true,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "05752f355c1a8cf796fcd382125acdb37c4fdd4f394bc76aa73338584dede92c"
+        },
+        {
+          "stage": "grader",
+          "scrub_git": false,
+          "head_verified": true,
+          "isolation_verified": true,
+          "disk": "20g",
+          "sid_sha256": "d7cb047bc19f2149866bdad29619abcacf2a1b9e9f4e3987a2bdd7260f60742f"
+        }
+      ],
+      "elapsed_seconds": 997.158,
+      "upstream_temperature": 0,
+      "broker_failures": [],
+      "calls": 14,
+      "tokens": 105675,
+      "confirmed_tokens": 105675,
+      "failure_diagnostic": {
+        "reason": "rock_stop_application_error_on_grader_exit",
+        "grader_log_retained": false,
+        "first_grader_attempt": "pending_timeout"
+      }
+    }
+  ],
+  "broker_failures": [
+    {
+      "error_type": "ValueError",
+      "broker_HTTP_status": 400,
+      "upstream_temperature": 0,
+      "episode_id": "s-0",
+      "provider_HTTP_status": null
+    }
+  ],
+  "budget_stopped": true,
+  "pass_at_1": null,
+  "normal_completion_rate": null,
+  "mean_case_tokens": null,
+  "mean_case_seconds": null,
+  "wall_seconds": 997.192,
+  "model": "kimi-k3",
+  "backend": "rock_sandbox",
+  "official_denominator": 3,
+  "upstream_temperature": 0,
+  "calls": 44,
+  "tokens": 359192,
+  "confirmed_tokens": 359192
+}
