@@ -1,0 +1,136 @@
+{
+  "job": {
+    "task_id": "01a28494b42df6e0379d817d47949809",
+    "status": "FAILED",
+    "seconds": 3884,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "incomplete_slots": [],
+  "pid": {
+    "role_count": 4,
+    "roles": {
+      "executor": 3,
+      "optimizer": 1
+    },
+    "overlap_pairs": 3,
+    "conflicts": 0,
+    "host_cleanup_reuses": 0
+  },
+  "baseline_adopted": true,
+  "baseline_recomputed_calls": 0,
+  "gate0_rerun": false,
+  "thinking_budget": {
+    "executor": 16384,
+    "optimizer": null,
+    "outer_meta": null
+  },
+  "stage0_passed": true,
+  "historical_tokens": 22349281,
+  "cumulative_confirmed_tokens": 25578134,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "stages": [],
+  "partial_stage": "round-1_optimizer",
+  "error_type": "RuntimeError",
+  "failure_frames": [
+    {
+      "file": "worker.py",
+      "line": 106,
+      "function": "main"
+    },
+    {
+      "file": "evolve.py",
+      "line": 189,
+      "function": "run"
+    },
+    {
+      "file": "evolve.py",
+      "line": 153,
+      "function": "execute"
+    },
+    {
+      "file": "transactions.py",
+      "line": 114,
+      "function": "run_seed"
+    },
+    {
+      "file": "evolve.py",
+      "line": 90,
+      "function": "inner"
+    },
+    {
+      "file": "rev12_coordinator.py",
+      "line": 197,
+      "function": "_actor"
+    }
+  ],
+  "ledger": {
+    "model_api_calls": 150,
+    "api_tokens": 3228853,
+    "remaining": 31771147,
+    "retained": 0,
+    "unknown_requests": 0,
+    "roles": {
+      "optimizer": {
+        "calls": 6,
+        "tokens": 885085
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "executor": {
+        "calls": 143,
+        "tokens": 2343571
+      },
+      "provider_probe": {
+        "calls": 1,
+        "tokens": 197
+      }
+    },
+    "bound_violations": 0,
+    "prompt_tokens": 3196850,
+    "cached_tokens": 2736896,
+    "cache_rate": 0.8561227458279244,
+    "sdk_retries": 0,
+    "automatic_retries": 0,
+    "http_429": 0,
+    "errors": 1,
+    "peak_reserved_plus_used": 3717029,
+    "http_402": 0,
+    "failure_types": {
+      "ValueError": 1
+    },
+    "incomplete": [],
+    "settled": 150,
+    "optimizer_probe_requests": {
+      "training_replay": 1,
+      "training_fix_probe": 2,
+      "validation_aggregate": 0,
+      "training_ablate": 0,
+      "training_substitute": 0
+    },
+    "r1_confirmed": 3228656,
+    "http_400": 0,
+    "heartbeat_calls": 150
+  },
+  "grade_checkpoints": 3,
+  "ledger_by_round": [
+    {
+      "round": 1,
+      "calls": 149,
+      "tokens": 3228656
+    }
+  ],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "target_rounds": 1,
+  "seed": 42,
+  "worker_sha256": "2e6367f4b8cce0cfb5af92f115bd2d921ace1d33012d3fb7553a3b1215b59eea",
+  "worker_members": 452
+}

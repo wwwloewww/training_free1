@@ -1,0 +1,14 @@
+{
+  "last_settled_turn": 6,
+  "last_payload_bytes": 951484,
+  "last_reconstruction_exact": true,
+  "reconstructed_turn": 7,
+  "reconstructed_bytes": 1171930,
+  "framing_bytes": 28672,
+  "guarded_bytes": 1200602,
+  "limit_bytes": 983616,
+  "local_http": 400,
+  "local_reason": "Wire cap",
+  "model_calls_in_replay": 0,
+  "reservations_in_replay": 0
+}
