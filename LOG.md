@@ -114,3 +114,8 @@
 ## Phase 2C-1B · Seed 42 · R1 v4 · 作业失败，未自动重跑
 
 星云 `01a2850082ee61973e7bbcfe45b9b330`，FAILED。隔离基线零重算，新增 9,454,170 Token。校准 150 条历史请求，欠估 0 条。共享验证探针遇到上游重复工具调用错误，未提交 R1。五项清零，未继续下一轮。[验收记录](results/round2_verse/phase2c_1b_seed42_r1_v4/PHASE2C_1B_SEED42_R1_V4_REPORT.md)
+
+
+## Phase 2C-1B · Seed 42 · R1 v5 · 检查点已提交并异目录恢复核验
+
+星云 `01a286b3d549a6b566383b35411bb0a7`，SUCCESS。隔离基线零重算，新增 19,965,000 Token。本地循环截停 1 题。五项清零，未继续下一轮。[验收记录](results/round2_verse/phase2c_1b_seed42_r1_v5/PHASE2C_1B_SEED42_R1_V5_REPORT.md)

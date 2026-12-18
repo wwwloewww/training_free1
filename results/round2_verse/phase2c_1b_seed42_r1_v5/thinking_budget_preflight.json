@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "cap": 25000,
+  "thinking_budget": 16384,
+  "rows": [
+    {
+      "model": "qwen3.7-plus-2026-05-26",
+      "max_tokens": 4096,
+      "http": 200,
+      "wire_sha256": "7d15c5f78ae07a4e4af3a54d7140f1aa3f4365763ff6c789462e7e162103bd63",
+      "thinking_budget": 16384,
+      "tokens": 183,
+      "model_matches": true,
+      "finish_reason": "stop"
+    }
+  ],
+  "confirmed": 183,
+  "retained": 0,
+  "not_attempted": []
+}

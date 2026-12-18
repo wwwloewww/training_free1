@@ -1,0 +1,192 @@
+{
+  "local_loop_cap_episodes": 1,
+  "local_loop_cap_slots": [
+    "s005"
+  ],
+  "local_loop_cap_grading_verified": true,
+  "job": {
+    "task_id": "01a286b3d549a6b566383b35411bb0a7",
+    "status": "SUCCESS",
+    "seconds": 8394,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "compression": {
+    "views": 10,
+    "compacted": 10,
+    "channels": {
+      "optimizer": 3,
+      "training_replay": 1,
+      "training_fix_probe": 3,
+      "outer_meta": 3
+    },
+    "original_bytes": 1114105,
+    "view_bytes": 278842,
+    "saved_bytes": 835263,
+    "saved_fraction": 0.7497165886518775,
+    "raw_hash_matches": 10,
+    "largest_view": 42917
+  },
+  "incomplete_slots": [],
+  "pid": {
+    "role_count": 26,
+    "roles": {
+      "executor": 24,
+      "optimizer": 1,
+      "outer_meta": 1
+    },
+    "overlap_pairs": 48,
+    "conflicts": 0,
+    "host_cleanup_reuses": 0
+  },
+  "baseline_adopted": true,
+  "baseline_recomputed_calls": 0,
+  "gate0_rerun": false,
+  "thinking_budget": {
+    "executor": 16384,
+    "optimizer": null,
+    "outer_meta": null
+  },
+  "stage0_passed": true,
+  "historical_tokens": 35032304,
+  "cumulative_confirmed_tokens": 54997304,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "stages": [
+    {
+      "pid": {
+        "role_count": 26,
+        "roles": {
+          "executor": 24,
+          "optimizer": 1,
+          "outer_meta": 1
+        },
+        "overlap_pairs": 48,
+        "conflicts": 0,
+        "host_cleanup_reuses": 0
+      },
+      "optimizer": {
+        "probe_counts": {
+          "training_ablate": 0,
+          "training_fix_probe": 3,
+          "training_replay": 1,
+          "training_substitute": 0,
+          "validation_aggregate": 2
+        },
+        "probes": [
+          "training_fix_probe",
+          "training_replay",
+          "validation_aggregate"
+        ],
+        "submitted": true,
+        "turns": 11
+      },
+      "outer_meta": {
+        "finished": true,
+        "turns": 7
+      },
+      "label": "round-1",
+      "round": 1,
+      "admitted": false,
+      "train_passed": 2,
+      "validation_passed": 1,
+      "retained_validation_score": 0.2,
+      "h_sha256": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+      "g_sha256": "dab01357639e466ecf96f6a997ff1b7795982fd4fafc5755fa6a7723723de4ef",
+      "hard_audit": "passed",
+      "contamination": {
+        "b_literal_byte_fraction": 0.0,
+        "distinct_training_ids": 0,
+        "hit_files": [],
+        "matched_literal_bytes": 0,
+        "total_asset_bytes": 12256,
+        "training_id_occurrences": 0
+      },
+      "calls": 921,
+      "tokens": 19964817,
+      "seconds": 7659.15,
+      "checkpoint_sha256": "7020dec6ddbdc0a0b5167bda3d169df8027a29c5af9a2444447947648f1199bf",
+      "changed_files": [
+        "notes.md",
+        "prompt.md",
+        "search.md",
+        "skills/failure_modes.md",
+        "teacher_code/hooks.py"
+      ],
+      "diff_bytes": 12780,
+      "diff_sha256": "b17b4e5cd531ac1c6a80f409bc89d1c9c86c8b252ec40d012dde38e1e53b991b"
+    }
+  ],
+  "partial_stage": null,
+  "error_type": null,
+  "failure_frames": [],
+  "ledger": {
+    "model_api_calls": 922,
+    "api_tokens": 19965000,
+    "remaining": 15035000,
+    "retained": 0,
+    "unknown_requests": 0,
+    "roles": {
+      "optimizer": {
+        "calls": 11,
+        "tokens": 598320
+      },
+      "outer_meta": {
+        "calls": 7,
+        "tokens": 247402
+      },
+      "executor": {
+        "calls": 903,
+        "tokens": 19119095
+      },
+      "provider_probe": {
+        "calls": 1,
+        "tokens": 183
+      }
+    },
+    "bound_violations": 0,
+    "prompt_tokens": 19696381,
+    "cached_tokens": 18106944,
+    "cache_rate": 0.9193030943095587,
+    "sdk_retries": 0,
+    "automatic_retries": 0,
+    "http_429": 0,
+    "errors": 0,
+    "peak_reserved_plus_used": 20268743,
+    "http_402": 0,
+    "failure_types": {},
+    "coach_max_bytes": 285920,
+    "input_under_estimates": 0,
+    "minimum_input_ratio": 1.8004305560227387,
+    "incomplete": [],
+    "settled": 922,
+    "optimizer_probe_requests": {
+      "training_replay": 1,
+      "training_fix_probe": 3,
+      "validation_aggregate": 2,
+      "training_ablate": 0,
+      "training_substitute": 0
+    },
+    "r1_confirmed": 19964817,
+    "http_400": 0,
+    "heartbeat_calls": 922
+  },
+  "grade_checkpoints": 24,
+  "ledger_by_round": [
+    {
+      "round": 1,
+      "calls": 921,
+      "tokens": 19964817
+    }
+  ],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "target_rounds": 1,
+  "seed": 42,
+  "worker_sha256": "96e759659966ba0d326401e1c028ba7a63942dfd1275e8520872f4b3ded8abc7",
+  "worker_members": 2263
+}
