@@ -1,0 +1,190 @@
+{
+  "status": "failed",
+  "platform": {
+    "task_id": "01a28a379c769ee9372a52f143f5a0ff",
+    "status": "FAILED",
+    "seconds": 2544,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "error": {
+    "log_sha256": "be0fb120eea922de24abaeb7d704abd29eab4327546e1492bb3907c5914d9c7c",
+    "exit_http": 403,
+    "worker_line": 127,
+    "operation": "final_results_put",
+    "platform": {
+      "task_id": "01a28a379c769ee9372a52f143f5a0ff",
+      "status": "FAILED",
+      "seconds": 2544,
+      "cpu": 12,
+      "gpu": 0,
+      "queue": "nebula_dev"
+    },
+    "signed_headers_match": true,
+    "sent_headers_match": false,
+    "expires_after_exit": true
+  },
+  "primary_error": null,
+  "partial_only": true,
+  "verified_checkpoint_tokens": 673844,
+  "verified_checkpoint_calls": 102,
+  "micro_tokens": 256,
+  "micro_roles": {
+    "executor": {
+      "calls": 1,
+      "tokens": 210,
+      "prompt": 22,
+      "cached": 0,
+      "cache_rate": 0.0
+    },
+    "optimizer": {
+      "calls": 1,
+      "tokens": 46,
+      "prompt": 34,
+      "cached": 0,
+      "cache_rate": 0.0
+    },
+    "outer_meta": {
+      "calls": 0,
+      "tokens": 0,
+      "prompt": 0,
+      "cached": 0,
+      "cache_rate": null
+    }
+  },
+  "micro_passed_by_gate": true,
+  "baseline": {
+    "arm": "S0",
+    "generation": 0,
+    "train": {
+      "exact_label_accuracy": 0.58,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.26285714285714284
+    },
+    "validation": {
+      "exact_label_accuracy": 0.52,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.20285714285714285
+    },
+    "admitted": false,
+    "retained": {
+      "exact_label_accuracy": 0.52,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.20285714285714285
+    },
+    "delta": {
+      "exact_label_accuracy": 0.0,
+      "valid_label_rate": 0.0,
+      "normalized_MAE": 0.0
+    },
+    "retained_delta": {
+      "exact_label_accuracy": 0.0,
+      "valid_label_rate": 0.0,
+      "normalized_MAE": 0.0
+    },
+    "probes": [],
+    "validated_before_submit": false,
+    "candidate_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+    "retained_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+    "bleed": {
+      "new_h": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 0,
+        "share": 0.0
+      },
+      "reasoning": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 0,
+        "share": 0.0
+      },
+      "invalid_labels": 0,
+      "valid_drop": false
+    },
+    "isolation": {
+      "role_count": 100,
+      "roles": {
+        "executor": 100
+      },
+      "overlap_pairs": 312,
+      "conflicts": 0,
+      "host_cleanup_reuses": 62
+    },
+    "usage": {
+      "executor": {
+        "calls": 100,
+        "tokens": 673588,
+        "prompt": 430821,
+        "cached": 21888,
+        "cache_rate": 0.05080532286030625
+      },
+      "optimizer": {
+        "calls": 0,
+        "tokens": 0,
+        "prompt": 0,
+        "cached": 0,
+        "cache_rate": null
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0,
+        "prompt": 0,
+        "cached": 0,
+        "cache_rate": null
+      }
+    },
+    "tokens": 673588
+  },
+  "last_heartbeat": {
+    "step": "G0_neutral-R1",
+    "roles": {
+      "executor": {
+        "calls": 105,
+        "tokens": 706313,
+        "prompt": 453211,
+        "cached": 22464,
+        "cache_rate": 0.04956631679284042
+      },
+      "optimizer": {
+        "calls": 4,
+        "tokens": 72296,
+        "prompt": 62523,
+        "cached": 37632,
+        "cache_rate": 0.6018905042944197
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0,
+        "prompt": 0,
+        "cached": 0,
+        "cache_rate": null
+      }
+    },
+    "api_tokens": 778609,
+    "model_api_calls": 109,
+    "substage_tokens": {
+      "micro": 256,
+      "S0": 673588,
+      "G0_neutral": 104765,
+      "G3_swe_frozen": 0,
+      "I_textbook_generic": 0
+    },
+    "unknown_requests": 0,
+    "stopped": false,
+    "heartbeat_unix": 1797617673.8339891
+  },
+  "final_tokens": null,
+  "final_unknown_requests": null,
+  "automatic_relaunches": 0,
+  "transfer_conclusion": null,
+  "missing": [
+    "final_ledger",
+    "full_provider_traces",
+    "G0_R1_interruption_diagnostics",
+    "all_arm_checkpoints"
+  ]
+}

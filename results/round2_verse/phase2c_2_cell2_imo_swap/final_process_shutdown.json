@@ -1,0 +1,13 @@
+{
+  "active_nebula_jobs": 0,
+  "active_rock_instances": 0,
+  "oss_encrypted_envelopes": 0,
+  "local_work_files": 0,
+  "new_keychain_items": 0,
+  "scope": "phase2c_2_cell2_imo_swap",
+  "platform": "FAILED",
+  "worker_count": 1,
+  "restarts": 0,
+  "rock_used": false,
+  "local_temporary_directory_removed": true
+}

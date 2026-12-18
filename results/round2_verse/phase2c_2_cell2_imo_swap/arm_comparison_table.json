@@ -1,0 +1,110 @@
+{
+  "baseline": {
+    "arm": "S0",
+    "generation": 0,
+    "train": {
+      "exact_label_accuracy": 0.58,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.26285714285714284
+    },
+    "validation": {
+      "exact_label_accuracy": 0.52,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.20285714285714285
+    },
+    "admitted": false,
+    "retained": {
+      "exact_label_accuracy": 0.52,
+      "valid_label_rate": 1.0,
+      "normalized_MAE": 0.20285714285714285
+    },
+    "delta": {
+      "exact_label_accuracy": 0.0,
+      "valid_label_rate": 0.0,
+      "normalized_MAE": 0.0
+    },
+    "retained_delta": {
+      "exact_label_accuracy": 0.0,
+      "valid_label_rate": 0.0,
+      "normalized_MAE": 0.0
+    },
+    "probes": [],
+    "validated_before_submit": false,
+    "candidate_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+    "retained_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+    "bleed": {
+      "new_h": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 0,
+        "share": 0.0
+      },
+      "reasoning": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 0,
+        "share": 0.0
+      },
+      "invalid_labels": 0,
+      "valid_drop": false
+    },
+    "isolation": {
+      "role_count": 100,
+      "roles": {
+        "executor": 100
+      },
+      "overlap_pairs": 312,
+      "conflicts": 0,
+      "host_cleanup_reuses": 62
+    },
+    "usage": {
+      "executor": {
+        "calls": 100,
+        "tokens": 673588,
+        "prompt": 430821,
+        "cached": 21888,
+        "cache_rate": 0.05080532286030625
+      },
+      "optimizer": {
+        "calls": 0,
+        "tokens": 0,
+        "prompt": 0,
+        "cached": 0,
+        "cache_rate": null
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0,
+        "prompt": 0,
+        "cached": 0,
+        "cache_rate": null
+      }
+    },
+    "tokens": 673588
+  },
+  "arms": [
+    {
+      "arm": "G0_neutral",
+      "committed_rounds": 0,
+      "admissions": null,
+      "metrics": null,
+      "last_observed_tokens": 104765
+    },
+    {
+      "arm": "G3_swe_frozen",
+      "committed_rounds": 0,
+      "admissions": null,
+      "metrics": null,
+      "last_observed_tokens": 0
+    },
+    {
+      "arm": "I_textbook_generic",
+      "committed_rounds": 0,
+      "admissions": null,
+      "metrics": null,
+      "last_observed_tokens": 0
+    }
+  ]
+}

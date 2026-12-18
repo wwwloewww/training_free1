@@ -1,0 +1,28 @@
+{
+  "checkpoints": [
+    {
+      "label": "S0",
+      "members": 24,
+      "recomputed_calls": 0,
+      "retained_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+      "api_tokens": 673844,
+      "sha256": "6bc4ee7e9c860e6a6f0f36d00a8078beef5a08cd53ada5aab1acfb2e156c45d5",
+      "bytes": 77688
+    }
+  ],
+  "complete": false,
+  "restored": 1,
+  "recomputed_calls": 0,
+  "paid_resume_authorized": false,
+  "missing": [
+    "G0_neutral-R1",
+    "G0_neutral-R2",
+    "G0_neutral-R3",
+    "G3_swe_frozen-R1",
+    "G3_swe_frozen-R2",
+    "G3_swe_frozen-R3",
+    "I_textbook_generic-R1",
+    "I_textbook_generic-R2",
+    "I_textbook_generic-R3"
+  ]
+}

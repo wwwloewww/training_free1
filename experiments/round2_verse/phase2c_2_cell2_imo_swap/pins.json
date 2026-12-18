@@ -1,0 +1,12 @@
+{
+  "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+  "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+  "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+  "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+  "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+  "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+  "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+  "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495",
+  "generic_coach.txt": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+  "frozen-s0-imo-manifest.json": "cf14413aac6597b277cf67f8867af1ea80086e4f0fbbcd0da8aa1e1a66b68f9b"
+}

@@ -1,0 +1,18 @@
+{
+  "uri": "oss://dlporn-data-crawler/visual-intelligence/shucaizhou/training-free1/round2_verse/phase2c_2_cell2_imo_swap/delivery/evidence.tar.gz",
+  "bytes": 206640,
+  "sha256": "0420fac610e0e4622ffad0706ef27bfd3bdf559077840767ebf3b23937c09bc7",
+  "readback_sha256": "0420fac610e0e4622ffad0706ef27bfd3bdf559077840767ebf3b23937c09bc7",
+  "verified_members": 109,
+  "full_cli_readback": true,
+  "all_members_verified": true,
+  "scope": "failure_evidence_only",
+  "complete_experiment": false,
+  "readback_restore": {
+    "label": "S0",
+    "members": 24,
+    "recomputed_calls": 0,
+    "retained_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+    "api_tokens": 673844
+  }
+}

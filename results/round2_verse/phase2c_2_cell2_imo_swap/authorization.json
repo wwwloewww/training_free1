@@ -1,0 +1,23 @@
+{
+  "stage1c_authorized": false,
+  "verse_full_evolution_authorized": false,
+  "phase2c_1_evolution_authorized": false,
+  "phase2c_2_cell2_imo_swap_authorized": true,
+  "sealed_test_model_eval_authorized": false,
+  "seed": 42,
+  "domain": "imo_grading",
+  "arms": [
+    "G0_neutral",
+    "G3_swe_frozen",
+    "I_textbook_generic"
+  ],
+  "outer_meta": false,
+  "total": 25000000,
+  "subcaps": {
+    "micro": 50000,
+    "S0": 2500000,
+    "G0_neutral": 7000000,
+    "G3_swe_frozen": 7000000,
+    "I_textbook_generic": 7000000
+  }
+}

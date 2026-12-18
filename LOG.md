@@ -141,3 +141,7 @@
 ## 2026-12-19 · Phase 2C-1B Seed 42 R1–R3 离线取证
 
 九份私有归档复核，正式 40 份与探针 42 份分开计数。候选准入 0/3，保留树未变。修复探针 2/9 均来自已通过题，验证同树判分翻转 0/10。R3 最终提交树未验证。外层净内容 96.42% 属源域或环境特化。零模型调用、零新增算力，本阶段止于取证。[报告](results/round2_verse/phase2c_1b_seed42_r1_3_forensics/FORENSICS_REPORT.md) · [归档回执](results/round2_verse/phase2c_1b_seed42_r1_3_forensics/delivery_archive.json)
+
+## 2026-12-19 · Phase 2C-2 Cell 2 Seed 42 失败止损
+
+共享 IMO 基线训练 58%、验证 52%，合法率均为 100%。S₀ 可零重算恢复。G₀ R1 中断，最终包 PUT 因签名请求头缺失返回 403，无法核实首发异常及最终费用。账本确认 673,844 Token，最后心跳 778,609 Token。未重跑，暂无跨域结论。[失败报告](results/round2_verse/phase2c_2_cell2_imo_swap/CELL2_IMO_SWAP_REPORT.md)
