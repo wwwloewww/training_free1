@@ -1,0 +1,49 @@
+{
+  "admitted": 0,
+  "validated_candidates": 2,
+  "validation_threshold_exclusive": 0.2,
+  "retained_validation": [
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "formal_new_wins": 0,
+  "formal_losses_vs_baseline": [
+    0,
+    1,
+    2
+  ],
+  "factors": {
+    "A": "持续低分证据强，三道训练题正式 0/12，另一验证题四次回合耗尽。无法证明不可解。",
+    "B": "回归检查缺口证据强。丢分训练题零复测，最后一轮提交树未验证，保底只在正式评测后生效。",
+    "C": "类型 iii，语义特化 96.42%，存在改写。钩子生效，直接致害因果未确立。"
+  },
+  "paths": [
+    {
+      "path": "R4–R6",
+      "tokens": 65792248,
+      "evidence": "历史三轮含中断外推",
+      "risk": "无新增通过，难识别原因"
+    },
+    {
+      "path": "I_textbook_verse_seed",
+      "seed_wisdom": true,
+      "frozen_g": true,
+      "tokens_proxy": 64533298,
+      "additional_baseline_proxy": 16168060,
+      "evidence": "有效内层三轮，先修选择与复测",
+      "risk": "协议变化需要同规则对照"
+    },
+    {
+      "path": "Cell 2 imo_grading",
+      "frozen_g": "G3",
+      "scenario_only": "2 × 10 × 10000",
+      "scenario_tokens": 200000,
+      "evidence": "域外验证特化的迁移方向",
+      "risk": "单位成本未知，小样本不确定"
+    }
+  ],
+  "recommendation": "优先审阅内层修正和配对对照，暂缓原样续跑。",
+  "launched": false
+}

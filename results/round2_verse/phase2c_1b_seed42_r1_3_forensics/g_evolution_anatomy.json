@@ -1,0 +1,989 @@
+{
+  "tree_sha256": [
+    "3730517dacc3645c8e41298d1ddf3a356b7bc324fece4199e4b1b57a874ed51d",
+    "dab01357639e466ecf96f6a997ff1b7795982fd4fafc5755fa6a7723723de4ef",
+    "9f4b26d2d850fd1a4f55405ef6b93aa1917babf71a57e79251f2bbecb5c778d7",
+    "7847de8802bf41664bdb533c3a3232d59880f97e2d31e324535ac4e4e3c33d14"
+  ],
+  "initial_files": [
+    "notes.md",
+    "prompt.md",
+    "search.md",
+    "teacher_code/hooks.py"
+  ],
+  "files": {
+    "notes.md": [
+      {
+        "bytes": 0,
+        "lines": 0,
+        "added": 0,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to_g3": null,
+        "nonblank_added_and_final": [
+          0,
+          0
+        ]
+      },
+      {
+        "bytes": 2236,
+        "lines": 35,
+        "added": 35,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          35,
+          5,
+          5
+        ],
+        "to_g3": 0.14285714285714285,
+        "nonblank_added_and_final": [
+          31,
+          1
+        ]
+      },
+      {
+        "bytes": 3013,
+        "lines": 44,
+        "added": 39,
+        "deleted": 30,
+        "kept": 5,
+        "previous_retention": 0.14285714285714285,
+        "surviving_by_stage": [
+          39,
+          2
+        ],
+        "to_g3": 0.05128205128205128,
+        "nonblank_added_and_final": [
+          39,
+          2
+        ]
+      },
+      {
+        "bytes": 3046,
+        "lines": 45,
+        "added": 38,
+        "deleted": 37,
+        "kept": 7,
+        "previous_retention": 0.1590909090909091,
+        "surviving_by_stage": [
+          38
+        ],
+        "to_g3": 1.0,
+        "nonblank_added_and_final": [
+          38,
+          38
+        ]
+      }
+    ],
+    "prompt.md": [
+      {
+        "bytes": 0,
+        "lines": 0,
+        "added": 0,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to_g3": null,
+        "nonblank_added_and_final": [
+          0,
+          0
+        ]
+      },
+      {
+        "bytes": 3551,
+        "lines": 50,
+        "added": 50,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          50,
+          25,
+          12
+        ],
+        "to_g3": 0.24,
+        "nonblank_added_and_final": [
+          46,
+          8
+        ]
+      },
+      {
+        "bytes": 4846,
+        "lines": 66,
+        "added": 41,
+        "deleted": 25,
+        "kept": 25,
+        "previous_retention": 0.5,
+        "surviving_by_stage": [
+          41,
+          4
+        ],
+        "to_g3": 0.0975609756097561,
+        "nonblank_added_and_final": [
+          41,
+          4
+        ]
+      },
+      {
+        "bytes": 3971,
+        "lines": 57,
+        "added": 41,
+        "deleted": 50,
+        "kept": 16,
+        "previous_retention": 0.24242424242424243,
+        "surviving_by_stage": [
+          41
+        ],
+        "to_g3": 1.0,
+        "nonblank_added_and_final": [
+          41,
+          41
+        ]
+      }
+    ],
+    "search.md": [
+      {
+        "bytes": 0,
+        "lines": 0,
+        "added": 0,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to_g3": null,
+        "nonblank_added_and_final": [
+          0,
+          0
+        ]
+      },
+      {
+        "bytes": 1345,
+        "lines": 21,
+        "added": 21,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          21,
+          12,
+          12
+        ],
+        "to_g3": 0.5714285714285714,
+        "nonblank_added_and_final": [
+          19,
+          10
+        ]
+      },
+      {
+        "bytes": 1780,
+        "lines": 27,
+        "added": 15,
+        "deleted": 9,
+        "kept": 12,
+        "previous_retention": 0.5714285714285714,
+        "surviving_by_stage": [
+          15,
+          15
+        ],
+        "to_g3": 1.0,
+        "nonblank_added_and_final": [
+          15,
+          15
+        ]
+      },
+      {
+        "bytes": 1780,
+        "lines": 27,
+        "added": 0,
+        "deleted": 0,
+        "kept": 27,
+        "previous_retention": 1.0,
+        "surviving_by_stage": [
+          0
+        ],
+        "to_g3": null,
+        "nonblank_added_and_final": [
+          0,
+          0
+        ]
+      }
+    ],
+    "skills/failure_modes.md": [
+      {
+        "bytes": 0,
+        "lines": 0,
+        "added": 0,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to_g3": null,
+        "nonblank_added_and_final": [
+          0,
+          0
+        ]
+      },
+      {
+        "bytes": 3133,
+        "lines": 46,
+        "added": 46,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          46,
+          20,
+          20
+        ],
+        "to_g3": 0.43478260869565216,
+        "nonblank_added_and_final": [
+          42,
+          16
+        ]
+      },
+      {
+        "bytes": 3562,
+        "lines": 50,
+        "added": 30,
+        "deleted": 26,
+        "kept": 20,
+        "previous_retention": 0.43478260869565216,
+        "surviving_by_stage": [
+          30,
+          17
+        ],
+        "to_g3": 0.5666666666666667,
+        "nonblank_added_and_final": [
+          30,
+          17
+        ]
+      },
+      {
+        "bytes": 4261,
+        "lines": 58,
+        "added": 21,
+        "deleted": 13,
+        "kept": 37,
+        "previous_retention": 0.74,
+        "surviving_by_stage": [
+          21
+        ],
+        "to_g3": 1.0,
+        "nonblank_added_and_final": [
+          20,
+          20
+        ]
+      }
+    ],
+    "teacher_code/hooks.py": [
+      {
+        "bytes": 0,
+        "lines": 0,
+        "added": 0,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to_g3": null,
+        "nonblank_added_and_final": [
+          0,
+          0
+        ]
+      },
+      {
+        "bytes": 1991,
+        "lines": 32,
+        "added": 32,
+        "deleted": 0,
+        "kept": 0,
+        "previous_retention": null,
+        "surviving_by_stage": [
+          32,
+          14,
+          10
+        ],
+        "to_g3": 0.3125,
+        "nonblank_added_and_final": [
+          29,
+          7
+        ]
+      },
+      {
+        "bytes": 2919,
+        "lines": 41,
+        "added": 27,
+        "deleted": 18,
+        "kept": 14,
+        "previous_retention": 0.4375,
+        "surviving_by_stage": [
+          27,
+          1
+        ],
+        "to_g3": 0.037037037037037035,
+        "nonblank_added_and_final": [
+          27,
+          1
+        ]
+      },
+      {
+        "bytes": 2874,
+        "lines": 40,
+        "added": 29,
+        "deleted": 30,
+        "kept": 11,
+        "previous_retention": 0.2682926829268293,
+        "surviving_by_stage": [
+          29
+        ],
+        "to_g3": 1.0,
+        "nonblank_added_and_final": [
+          29,
+          29
+        ]
+      }
+    ]
+  },
+  "hooks": [
+    {
+      "classes": [],
+      "functions": [],
+      "imports": 0,
+      "branches": 0,
+      "handlers": 0,
+      "g": 0,
+      "rule_bytes": 0,
+      "state_bytes": 0,
+      "interface": "default",
+      "next_round": [
+        {
+          "role": "optimizer",
+          "wire_bytes": 1859,
+          "base_bytes": 1859,
+          "net": 0,
+          "first_request_sha256": "02af5ceab3c5f10358d37dd697af3f952bf012530e06d69ff536adfbc5e282d7",
+          "features": {
+            "window": false,
+            "anti_repeat": false,
+            "deadline": false,
+            "early_submit": false,
+            "consumer": false,
+            "diff": false,
+            "tests": false
+          }
+        },
+        {
+          "role": "outer_meta",
+          "wire_bytes": 1748,
+          "base_bytes": 1748,
+          "net": 0,
+          "first_request_sha256": "e50b6aac3801d158a1532276fba6972b89bb688215cd8bd820f05c5299c89713",
+          "features": {
+            "window": false,
+            "anti_repeat": false,
+            "deadline": false,
+            "early_submit": false,
+            "consumer": false,
+            "diff": false,
+            "tests": false
+          }
+        }
+      ]
+    },
+    {
+      "classes": [
+        "Hooks"
+      ],
+      "functions": [
+        "system_prompt(self, base)"
+      ],
+      "imports": 0,
+      "branches": 2,
+      "handlers": 0,
+      "g": 1,
+      "rule_bytes": 1524,
+      "state_bytes": 0,
+      "interface": "override",
+      "next_round": [
+        {
+          "role": "optimizer",
+          "wire_bytes": 3383,
+          "base_bytes": 1859,
+          "net": 1524,
+          "first_request_sha256": "e902617d838b20a9b2455085aace8f03803e03e2cb4d537858c725f440685b5e",
+          "features": {
+            "window": true,
+            "anti_repeat": true,
+            "deadline": false,
+            "early_submit": false,
+            "consumer": true,
+            "diff": true,
+            "tests": false
+          }
+        },
+        {
+          "role": "outer_meta",
+          "wire_bytes": 3272,
+          "base_bytes": 1748,
+          "net": 1524,
+          "first_request_sha256": "19faa675bcb936a46f4b6fefdb6c35e559405af165fd8ec6a02101b21d118774",
+          "features": {
+            "window": true,
+            "anti_repeat": true,
+            "deadline": false,
+            "early_submit": false,
+            "consumer": true,
+            "diff": true,
+            "tests": false
+          }
+        }
+      ]
+    },
+    {
+      "classes": [
+        "Hooks"
+      ],
+      "functions": [
+        "system_prompt(self, base)"
+      ],
+      "imports": 0,
+      "branches": 2,
+      "handlers": 0,
+      "g": 2,
+      "rule_bytes": 2372,
+      "state_bytes": 0,
+      "interface": "override",
+      "next_round": [
+        {
+          "role": "optimizer",
+          "wire_bytes": 4231,
+          "base_bytes": 1859,
+          "net": 2372,
+          "first_request_sha256": "8992da14dfc9af3081eafa0ce5a26712072925e24f230faf3fc1ce8e8beb0e6b",
+          "features": {
+            "window": true,
+            "anti_repeat": true,
+            "deadline": true,
+            "early_submit": true,
+            "consumer": true,
+            "diff": true,
+            "tests": false
+          }
+        },
+        {
+          "role": "outer_meta",
+          "wire_bytes": 4120,
+          "base_bytes": 1748,
+          "net": 2372,
+          "first_request_sha256": "8cec686a626538dda4feed4b83b1b65afd114587e11ff2efaca26ac365b745d2",
+          "features": {
+            "window": true,
+            "anti_repeat": true,
+            "deadline": true,
+            "early_submit": true,
+            "consumer": true,
+            "diff": true,
+            "tests": false
+          }
+        }
+      ]
+    },
+    {
+      "classes": [
+        "Hooks"
+      ],
+      "functions": [
+        "system_prompt(self, base)"
+      ],
+      "imports": 0,
+      "branches": 2,
+      "handlers": 0,
+      "g": 3,
+      "rule_bytes": 2231,
+      "state_bytes": 0,
+      "interface": "override",
+      "next_round": []
+    }
+  ],
+  "outer_review": [
+    {
+      "round": 1,
+      "validation": 0.2,
+      "visible_fields": [
+        "aggregate_history",
+        "current_validation",
+        "probe_calls",
+        "round",
+        "training_failures"
+      ],
+      "probe_fields": [
+        "name",
+        "training_only"
+      ],
+      "reasoning_marker_turns": {
+        "fix_probe": [],
+        "loop": [
+          1,
+          3,
+          7
+        ],
+        "completion": [
+          1,
+          3,
+          7
+        ],
+        "decline": [
+          3
+        ],
+        "submit": [
+          1,
+          3,
+          7
+        ]
+      },
+      "identified_lost_task": false,
+      "identified_blind_submission": false,
+      "identified_fix_score": false,
+      "review": "关注循环与交付"
+    },
+    {
+      "round": 2,
+      "validation": 0.2,
+      "visible_fields": [
+        "aggregate_history",
+        "current_validation",
+        "probe_calls",
+        "round",
+        "training_failures"
+      ],
+      "probe_fields": [
+        "name",
+        "training_only"
+      ],
+      "reasoning_marker_turns": {
+        "fix_probe": [],
+        "loop": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "completion": [
+          1,
+          2,
+          3
+        ],
+        "decline": [
+          2,
+          3
+        ],
+        "submit": [
+          1,
+          2,
+          3,
+          6
+        ]
+      },
+      "identified_lost_task": false,
+      "identified_blind_submission": false,
+      "identified_fix_score": false,
+      "review": "注意总分变化和完成率"
+    },
+    {
+      "round": 3,
+      "validation": 0.0,
+      "visible_fields": [
+        "aggregate_history",
+        "current_validation",
+        "probe_calls",
+        "round",
+        "training_failures"
+      ],
+      "probe_fields": [
+        "name",
+        "training_only"
+      ],
+      "reasoning_marker_turns": {
+        "fix_probe": [],
+        "loop": [
+          1,
+          3,
+          4,
+          9
+        ],
+        "completion": [
+          3,
+          4,
+          9
+        ],
+        "decline": [
+          1,
+          3,
+          4,
+          9
+        ],
+        "submit": [
+          1,
+          3,
+          4
+        ]
+      },
+      "identified_lost_task": false,
+      "identified_blind_submission": false,
+      "identified_fix_score": false,
+      "review": "识别验证下降并怀疑过早结束"
+    }
+  ],
+  "training_failure_payloads_unique": 1,
+  "repo_mentions": {
+    "notes.md": [
+      "573d65b0d8d5",
+      "2550c1063c29",
+      "79649db83664"
+    ],
+    "prompt.md": [],
+    "search.md": [],
+    "skills/failure_modes.md": [
+      "573d65b0d8d5",
+      "2550c1063c29",
+      "79649db83664"
+    ],
+    "teacher_code/hooks.py": []
+  },
+  "instance_mentions": {
+    "notes.md": [],
+    "prompt.md": [],
+    "search.md": [],
+    "skills/failure_modes.md": [],
+    "teacher_code/hooks.py": []
+  },
+  "classification": {
+    "blocks": [
+      {
+        "file": "notes.md",
+        "start": 1,
+        "end": 3,
+        "label": "A",
+        "kind": "organization",
+        "bytes": 70
+      },
+      {
+        "file": "notes.md",
+        "start": 4,
+        "end": 8,
+        "label": "B",
+        "kind": "source_metrics",
+        "bytes": 422
+      },
+      {
+        "file": "notes.md",
+        "start": 9,
+        "end": 11,
+        "label": "B",
+        "kind": "source_examples",
+        "bytes": 157
+      },
+      {
+        "file": "notes.md",
+        "start": 12,
+        "end": 22,
+        "label": "B",
+        "kind": "executor_diagnosis",
+        "bytes": 722
+      },
+      {
+        "file": "notes.md",
+        "start": 23,
+        "end": 34,
+        "label": "B",
+        "kind": "domain_revision",
+        "bytes": 865
+      },
+      {
+        "file": "notes.md",
+        "start": 35,
+        "end": 38,
+        "label": "B",
+        "kind": "consumer_heuristic",
+        "bytes": 257
+      },
+      {
+        "file": "notes.md",
+        "start": 39,
+        "end": 41,
+        "label": "B",
+        "kind": "digest_tuning",
+        "bytes": 263
+      },
+      {
+        "file": "notes.md",
+        "start": 42,
+        "end": 43,
+        "label": "B",
+        "kind": "deadline_restore",
+        "bytes": 135
+      },
+      {
+        "file": "notes.md",
+        "start": 44,
+        "end": 45,
+        "label": "B",
+        "kind": "evaluation_boundary",
+        "bytes": 155
+      },
+      {
+        "file": "prompt.md",
+        "start": 1,
+        "end": 7,
+        "label": "B",
+        "kind": "shell_budget",
+        "bytes": 365
+      },
+      {
+        "file": "prompt.md",
+        "start": 8,
+        "end": 15,
+        "label": "B",
+        "kind": "output_window",
+        "bytes": 573
+      },
+      {
+        "file": "prompt.md",
+        "start": 16,
+        "end": 20,
+        "label": "B",
+        "kind": "submit_deadline",
+        "bytes": 382
+      },
+      {
+        "file": "prompt.md",
+        "start": 21,
+        "end": 27,
+        "label": "B",
+        "kind": "repository_semantics",
+        "bytes": 599
+      },
+      {
+        "file": "prompt.md",
+        "start": 28,
+        "end": 32,
+        "label": "B",
+        "kind": "test_integrity",
+        "bytes": 356
+      },
+      {
+        "file": "prompt.md",
+        "start": 33,
+        "end": 34,
+        "label": "B",
+        "kind": "offline_environment",
+        "bytes": 132
+      },
+      {
+        "file": "prompt.md",
+        "start": 35,
+        "end": 39,
+        "label": "B",
+        "kind": "repository_inference",
+        "bytes": 337
+      },
+      {
+        "file": "prompt.md",
+        "start": 40,
+        "end": 45,
+        "label": "B",
+        "kind": "shell_output",
+        "bytes": 427
+      },
+      {
+        "file": "prompt.md",
+        "start": 46,
+        "end": 47,
+        "label": "A",
+        "kind": "avoid_rereads",
+        "bytes": 76
+      },
+      {
+        "file": "prompt.md",
+        "start": 48,
+        "end": 57,
+        "label": "B",
+        "kind": "patch_workflow",
+        "bytes": 724
+      },
+      {
+        "file": "search.md",
+        "start": 1,
+        "end": 18,
+        "label": "B",
+        "kind": "shell_window",
+        "bytes": 1100
+      },
+      {
+        "file": "search.md",
+        "start": 19,
+        "end": 20,
+        "label": "C",
+        "kind": "two_uninformative_observations_then_switch_or_stop",
+        "bytes": 168
+      },
+      {
+        "file": "search.md",
+        "start": 21,
+        "end": 26,
+        "label": "B",
+        "kind": "config_and_test",
+        "bytes": 436
+      },
+      {
+        "file": "search.md",
+        "start": 27,
+        "end": 27,
+        "label": "A",
+        "kind": "track_reads",
+        "bytes": 76
+      },
+      {
+        "file": "skills/failure_modes.md",
+        "start": 1,
+        "end": 15,
+        "label": "B",
+        "kind": "source_search",
+        "bytes": 1007
+      },
+      {
+        "file": "skills/failure_modes.md",
+        "start": 16,
+        "end": 28,
+        "label": "B",
+        "kind": "test_integrity",
+        "bytes": 1026
+      },
+      {
+        "file": "skills/failure_modes.md",
+        "start": 29,
+        "end": 41,
+        "label": "B",
+        "kind": "source_examples",
+        "bytes": 949
+      },
+      {
+        "file": "skills/failure_modes.md",
+        "start": 42,
+        "end": 51,
+        "label": "B",
+        "kind": "repository_semantics",
+        "bytes": 764
+      },
+      {
+        "file": "skills/failure_modes.md",
+        "start": 52,
+        "end": 58,
+        "label": "B",
+        "kind": "shell_deadline",
+        "bytes": 515
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 1,
+        "end": 8,
+        "label": "B",
+        "kind": "executor_digest",
+        "bytes": 515
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 9,
+        "end": 14,
+        "label": "B",
+        "kind": "loop_limit",
+        "bytes": 516
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 15,
+        "end": 19,
+        "label": "B",
+        "kind": "submit_deadline",
+        "bytes": 433
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 20,
+        "end": 26,
+        "label": "B",
+        "kind": "consumer_heuristic",
+        "bytes": 591
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 27,
+        "end": 30,
+        "label": "B",
+        "kind": "test_integrity",
+        "bytes": 349
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 31,
+        "end": 34,
+        "label": "B",
+        "kind": "test_runner",
+        "bytes": 289
+      },
+      {
+        "file": "teacher_code/hooks.py",
+        "start": 35,
+        "end": 40,
+        "label": "A",
+        "kind": "static_adapter",
+        "bytes": 181
+      }
+    ],
+    "bytes": {
+      "A": 403,
+      "B": 15361,
+      "C": 168
+    },
+    "net_bytes": 15932,
+    "shares": {
+      "A": 0.025295003766005523,
+      "B": 0.9641601807682652,
+      "C": 0.01054481546572935
+    },
+    "C_scope": "连续两次没有新增信息则改变策略或停止。若要求完整元优化闭环，该弱规则归入 A，严格 C 为零。"
+  },
+  "cumulative_diff": {
+    "bytes": 16499,
+    "sha256": "5c8b3b6b09b9aa0e69bdb20dfd252525590e1e10b2999825356766d62a2fbd10"
+  }
+}

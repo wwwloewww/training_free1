@@ -1,0 +1,9 @@
+{
+  "stage1c_authorized": false,
+  "verse_full_evolution_authorized": false,
+  "phase2c_1_evolution_authorized": false,
+  "sealed_test_model_eval_authorized": false,
+  "model_key_read": false,
+  "model_api_calls": 0,
+  "api_tokens": 0
+}

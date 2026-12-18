@@ -137,3 +137,7 @@
 ## Phase 2C-1B · Seed 42 · R3 v4 已提交，硬停待审
 
 星云 `01a28963e87495ce3c53d6e84ac9a3ae`，SUCCESS。修复 Conversely 静态审计误判，复用 8 份探针和 7 次优化器响应。正式训练 1/5、验证 0/5，候选未采纳，保留 h₂，更新 g₃。新增 15,980,374 Token，累计子预算 45,827,564 / 55,000,000。检查点异目录恢复通过，五项清零，未进入 R4。[验收报告](results/round2_verse/phase2c_1b_seed42_r2_3_v4/REPORT.md)
+
+## 2026-12-19 · Phase 2C-1B Seed 42 R1–R3 离线取证
+
+九份私有归档复核，正式 40 份与探针 42 份分开计数。候选准入 0/3，保留树未变。修复探针 2/9 均来自已通过题，验证同树判分翻转 0/10。R3 最终提交树未验证。外层净内容 96.42% 属源域或环境特化。零模型调用、零新增算力，本阶段止于取证。[报告](results/round2_verse/phase2c_1b_seed42_r1_3_forensics/FORENSICS_REPORT.md) · [归档回执](results/round2_verse/phase2c_1b_seed42_r1_3_forensics/delivery_archive.json)

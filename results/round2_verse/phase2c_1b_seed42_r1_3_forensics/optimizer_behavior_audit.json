@@ -1,0 +1,2102 @@
+{
+  "chains": [
+    {
+      "stage": "R1",
+      "actions": [
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 2,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "harness_code/hooks.py"
+        },
+        {
+          "turn": 3,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 3,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 3,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 3,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 4,
+          "tool": "training_replay",
+          "denied": false,
+          "tree": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+          "manifest": "36bffa35e818d3243e363b99e44599ee0dfa72eafdf236018c5812af70c36bcb",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "573d65b0d8d5": {
+              "slot": "s000",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 28,
+              "executor_calls": 28,
+              "executor_tokens": 530866,
+              "wall_seconds": 348.37,
+              "patch_bytes": 279727,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 42,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 20,
+                "other": 1,
+                "version_check": 5,
+                "inline_or_other_script": 7,
+                "edit": 3,
+                "test_runner": 3
+              },
+              "first_edit_signal": 13,
+              "first_test_runner": 18,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 4,
+              "changed_files": 5
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 5,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+          "manifest": "36bffa35e818d3243e363b99e44599ee0dfa72eafdf236018c5812af70c36bcb",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "2550c1063c29": {
+              "slot": "s001",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 23,
+              "executor_calls": 23,
+              "executor_tokens": 241154,
+              "wall_seconds": 196.579,
+              "patch_bytes": 730,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 48,
+              "failed_tests": 4,
+              "error_tests": 4,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 15,
+                "edit": 1,
+                "version_check": 2,
+                "test_runner": 3,
+                "inline_or_other_script": 1
+              },
+              "first_edit_signal": 12,
+              "first_test_runner": 14,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 1,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 5,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+          "manifest": "36bffa35e818d3243e363b99e44599ee0dfa72eafdf236018c5812af70c36bcb",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "79649db83664": {
+              "slot": "s002",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 47,
+              "executor_calls": 47,
+              "executor_tokens": 861513,
+              "wall_seconds": 398.493,
+              "patch_bytes": 11727,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 84,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 30,
+                "edit": 9,
+                "version_check": 5,
+                "test_runner": 5
+              },
+              "first_edit_signal": 16,
+              "first_test_runner": 27,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 4,
+              "changed_files": 3
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 6,
+          "tool": "validation_aggregate",
+          "denied": false,
+          "tree": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+          "manifest": "36bffa35e818d3243e363b99e44599ee0dfa72eafdf236018c5812af70c36bcb",
+          "passed": 1,
+          "n": 5,
+          "cases": {
+            "8bdff031d313": {
+              "slot": "s003",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 57,
+              "executor_calls": 57,
+              "executor_tokens": 1280862,
+              "wall_seconds": 480.764,
+              "patch_bytes": 3566,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 33,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 26,
+                "edit": 15,
+                "version_check": 6,
+                "test_runner": 6,
+                "script": 3
+              },
+              "first_edit_signal": 19,
+              "first_test_runner": 26,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 5,
+              "changed_files": 2
+            },
+            "0dff0bfa0b26": {
+              "slot": "s004",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 11,
+              "executor_calls": 11,
+              "executor_tokens": 52807,
+              "wall_seconds": 91.409,
+              "patch_bytes": 1907,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 2,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 4,
+                "inline_or_other_script": 3,
+                "edit": 1,
+                "version_check": 1,
+                "test_runner": 1
+              },
+              "first_edit_signal": 6,
+              "first_test_runner": 8,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 2,
+              "changed_files": 1
+            },
+            "35e46ee938fd": {
+              "slot": "s005",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": {
+                "kind": "repetitive_tool_loop_cap",
+                "consecutive": 2,
+                "total": 2
+              },
+              "turns": 40,
+              "executor_calls": 40,
+              "executor_tokens": 679510,
+              "wall_seconds": 757.97,
+              "patch_bytes": 0,
+              "stop_reason": "loop_cap",
+              "pytest_outcome_category": "empty_patch",
+              "passed_tests": 1,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 39,
+                "version_check": 1
+              },
+              "first_edit_signal": null,
+              "first_test_runner": null,
+              "loop_action": "inspect",
+              "repeat_count": 2,
+              "local_failed_output_turns": 0,
+              "changed_files": 0,
+              "repeated_turns": [
+                39,
+                40
+              ],
+              "error_signals": 0
+            },
+            "fdf8bc147263": {
+              "slot": "s006",
+              "passed": true,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 62,
+              "executor_calls": 62,
+              "executor_tokens": 1611639,
+              "wall_seconds": 883.326,
+              "patch_bytes": 1173,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "passed",
+              "passed_tests": 14,
+              "failed_tests": 0,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 33,
+                "inline_or_other_script": 3,
+                "edit": 11,
+                "script": 4,
+                "test_runner": 7,
+                "version_check": 3
+              },
+              "first_edit_signal": 15,
+              "first_test_runner": 37,
+              "loop_action": null,
+              "repeat_count": 3,
+              "local_failed_output_turns": 7,
+              "changed_files": 1
+            },
+            "b975a9950c5f": {
+              "slot": "s007",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 9,
+              "executor_calls": 9,
+              "executor_tokens": 42092,
+              "wall_seconds": 114.044,
+              "patch_bytes": 994,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 5,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "ca6aa3a8a92c6f13080dd1052610e342dc3284c51e321e9c083c58483d6ed378",
+              "tool_counts": {
+                "inspect": 7,
+                "other": 1,
+                "edit": 2,
+                "version_check": 1,
+                "test_runner": 1
+              },
+              "first_edit_signal": 5,
+              "first_test_runner": 7,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 2,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "normal_completion_rate",
+            "pass_at_1"
+          ]
+        },
+        {
+          "turn": 7,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 7,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 8,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 9,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+          "manifest": "e00c0edc7579027898c4b2860d07892aaef51d7912d83876ba08d830e684a28c",
+          "passed": 1,
+          "n": 1,
+          "cases": {
+            "ce6291605775": {
+              "slot": "s008",
+              "passed": true,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 11,
+              "executor_calls": 11,
+              "executor_tokens": 54118,
+              "wall_seconds": 81.124,
+              "patch_bytes": 418,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "passed",
+              "passed_tests": 4,
+              "failed_tests": 0,
+              "error_tests": 0,
+              "harness_sha256": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+              "tool_counts": {
+                "inspect": 6,
+                "edit": 1,
+                "version_check": 1,
+                "inline_or_other_script": 1,
+                "test_runner": 1
+              },
+              "first_edit_signal": 5,
+              "first_test_runner": 10,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 1,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 10,
+          "tool": "validation_aggregate",
+          "denied": false,
+          "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+          "manifest": "e00c0edc7579027898c4b2860d07892aaef51d7912d83876ba08d830e684a28c",
+          "passed": 1,
+          "n": 5,
+          "cases": {
+            "0dff0bfa0b26": {
+              "slot": "s009",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 15,
+              "executor_calls": 15,
+              "executor_tokens": 103875,
+              "wall_seconds": 116.969,
+              "patch_bytes": 1770,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 2,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+              "tool_counts": {
+                "inspect": 5,
+                "inline_or_other_script": 1,
+                "edit": 2,
+                "script": 1,
+                "test_runner": 2,
+                "version_check": 2,
+                "other": 1
+              },
+              "first_edit_signal": 7,
+              "first_test_runner": 10,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 2,
+              "changed_files": 1
+            },
+            "fdf8bc147263": {
+              "slot": "s010",
+              "passed": true,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 54,
+              "executor_calls": 54,
+              "executor_tokens": 1013586,
+              "wall_seconds": 401.354,
+              "patch_bytes": 2041,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "passed",
+              "passed_tests": 14,
+              "failed_tests": 0,
+              "error_tests": 0,
+              "harness_sha256": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+              "tool_counts": {
+                "inspect": 25,
+                "inline_or_other_script": 3,
+                "edit": 15,
+                "script": 2,
+                "test_runner": 5,
+                "version_check": 3
+              },
+              "first_edit_signal": 20,
+              "first_test_runner": 38,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 9,
+              "changed_files": 1
+            },
+            "b975a9950c5f": {
+              "slot": "s011",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 14,
+              "executor_calls": 14,
+              "executor_tokens": 83778,
+              "wall_seconds": 151.94,
+              "patch_bytes": 1033,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 5,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+              "tool_counts": {
+                "inspect": 6,
+                "edit": 3,
+                "script": 1,
+                "test_runner": 2,
+                "version_check": 1
+              },
+              "first_edit_signal": 6,
+              "first_test_runner": 11,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            },
+            "8bdff031d313": {
+              "slot": "s012",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 25,
+              "executor_calls": 25,
+              "executor_tokens": 305957,
+              "wall_seconds": 158.063,
+              "patch_bytes": 2664,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 33,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+              "tool_counts": {
+                "inspect": 14,
+                "edit": 4,
+                "version_check": 2,
+                "inline_or_other_script": 1,
+                "test_runner": 3
+              },
+              "first_edit_signal": 13,
+              "first_test_runner": 20,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 1,
+              "changed_files": 2
+            },
+            "35e46ee938fd": {
+              "slot": "s013",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 76,
+              "executor_calls": 76,
+              "executor_tokens": 2764430,
+              "wall_seconds": 1152.807,
+              "patch_bytes": 2307,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 1,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+              "tool_counts": {
+                "other": 1,
+                "inspect": 43,
+                "edit": 19,
+                "test_runner": 11,
+                "version_check": 1
+              },
+              "first_edit_signal": 28,
+              "first_test_runner": 41,
+              "loop_action": null,
+              "repeat_count": 4,
+              "local_failed_output_turns": 12,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "normal_completion_rate",
+            "pass_at_1"
+          ]
+        },
+        {
+          "turn": 11,
+          "tool": "submit_proposal",
+          "denied": false,
+          "manifest": "e00c0edc7579027898c4b2860d07892aaef51d7912d83876ba08d830e684a28c",
+          "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+          "validated": true
+        }
+      ],
+      "turns": 11,
+      "turn_limit": 60,
+      "optional_tools_registered": true
+    },
+    {
+      "stage": "R2",
+      "actions": [
+        {
+          "turn": 1,
+          "tool": "read_asset",
+          "denied": true,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_asset",
+          "denied": true,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_asset",
+          "denied": true,
+          "file": "memory.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_asset",
+          "denied": true,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 2,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 2,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 2,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 2,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 3,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "harness_code/hooks.py"
+        },
+        {
+          "turn": 4,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 4,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 4,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 5,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 6,
+          "tool": "training_replay",
+          "denied": false,
+          "tree": "b22ed67949de46845885485bacc1da704aafe867cae0a322dd2870d30a60d8ab",
+          "manifest": "ce2c9176af87bc3a0e4d27dd3b96950f9cb81b8a5e4bd085c037ad6c202dd4b9",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "573d65b0d8d5": {
+              "slot": "s000",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 43,
+              "executor_calls": 43,
+              "executor_tokens": 888572,
+              "wall_seconds": 367.273,
+              "patch_bytes": 5531,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 42,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "b22ed67949de46845885485bacc1da704aafe867cae0a322dd2870d30a60d8ab",
+              "tool_counts": {
+                "inspect": 19,
+                "inline_or_other_script": 4,
+                "edit": 6,
+                "test_runner": 6,
+                "script": 1,
+                "version_check": 6
+              },
+              "first_edit_signal": 19,
+              "first_test_runner": 28,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 0,
+              "changed_files": 3
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 7,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "b22ed67949de46845885485bacc1da704aafe867cae0a322dd2870d30a60d8ab",
+          "manifest": "ce2c9176af87bc3a0e4d27dd3b96950f9cb81b8a5e4bd085c037ad6c202dd4b9",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "2550c1063c29": {
+              "slot": "s001",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 78,
+              "executor_calls": 78,
+              "executor_tokens": 2137528,
+              "wall_seconds": 1399.046,
+              "patch_bytes": 3586,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 48,
+              "failed_tests": 4,
+              "error_tests": 4,
+              "harness_sha256": "b22ed67949de46845885485bacc1da704aafe867cae0a322dd2870d30a60d8ab",
+              "tool_counts": {
+                "inspect": 35,
+                "edit": 5,
+                "test_runner": 29,
+                "inline_or_other_script": 1,
+                "version_check": 3,
+                "other": 4
+              },
+              "first_edit_signal": 16,
+              "first_test_runner": 20,
+              "loop_action": null,
+              "repeat_count": 3,
+              "local_failed_output_turns": 7,
+              "changed_files": 2
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 7,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "b22ed67949de46845885485bacc1da704aafe867cae0a322dd2870d30a60d8ab",
+          "manifest": "ce2c9176af87bc3a0e4d27dd3b96950f9cb81b8a5e4bd085c037ad6c202dd4b9",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "79649db83664": {
+              "slot": "s002",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 41,
+              "executor_calls": 41,
+              "executor_tokens": 611558,
+              "wall_seconds": 387.052,
+              "patch_bytes": 5336,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 84,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "b22ed67949de46845885485bacc1da704aafe867cae0a322dd2870d30a60d8ab",
+              "tool_counts": {
+                "inspect": 29,
+                "edit": 7,
+                "test_runner": 7,
+                "version_check": 3
+              },
+              "first_edit_signal": 10,
+              "first_test_runner": 21,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 8,
+              "changed_files": 2
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 8,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 9,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 10,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+          "manifest": "0668e746aa2e93cd0be0c4d40864898776d4734bec229508c70e96896ab6208b",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "79649db83664": {
+              "slot": "s003",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 45,
+              "executor_calls": 45,
+              "executor_tokens": 698530,
+              "wall_seconds": 369.197,
+              "patch_bytes": 1652,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 84,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+              "tool_counts": {
+                "inspect": 44,
+                "edit": 7,
+                "version_check": 4,
+                "test_runner": 1
+              },
+              "first_edit_signal": 19,
+              "first_test_runner": 41,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 5,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 11,
+          "tool": "validation_aggregate",
+          "denied": false,
+          "tree": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+          "manifest": "0668e746aa2e93cd0be0c4d40864898776d4734bec229508c70e96896ab6208b",
+          "passed": 0,
+          "n": 5,
+          "cases": {
+            "b975a9950c5f": {
+              "slot": "s004",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 16,
+              "executor_calls": 16,
+              "executor_tokens": 88782,
+              "wall_seconds": 149.127,
+              "patch_bytes": 3364,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 5,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+              "tool_counts": {
+                "inspect": 7,
+                "edit": 2,
+                "test_runner": 4,
+                "other": 1,
+                "version_check": 1
+              },
+              "first_edit_signal": 7,
+              "first_test_runner": 9,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 2
+            },
+            "fdf8bc147263": {
+              "slot": "s005",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": {
+                "kind": "repetitive_tool_loop_cap",
+                "consecutive": 1,
+                "total": 5
+              },
+              "turns": 77,
+              "executor_calls": 77,
+              "executor_tokens": 1535707,
+              "wall_seconds": 473.539,
+              "patch_bytes": 4659,
+              "stop_reason": "loop_cap",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 13,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+              "tool_counts": {
+                "inspect": 50,
+                "inline_or_other_script": 9,
+                "edit": 11,
+                "test_runner": 1,
+                "script": 5,
+                "version_check": 1
+              },
+              "first_edit_signal": 27,
+              "first_test_runner": 35,
+              "loop_action": "script",
+              "repeat_count": 5,
+              "local_failed_output_turns": 4,
+              "changed_files": 2,
+              "repeated_turns": [
+                47,
+                50,
+                64,
+                73,
+                77
+              ],
+              "error_signals": 0
+            },
+            "35e46ee938fd": {
+              "slot": "s006",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": {
+                "kind": "repetitive_tool_loop_cap",
+                "consecutive": 2,
+                "total": 2
+              },
+              "turns": 44,
+              "executor_calls": 44,
+              "executor_tokens": 819852,
+              "wall_seconds": 526.103,
+              "patch_bytes": 0,
+              "stop_reason": "loop_cap",
+              "pytest_outcome_category": "empty_patch",
+              "passed_tests": 1,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+              "tool_counts": {
+                "other": 1,
+                "inspect": 43
+              },
+              "first_edit_signal": null,
+              "first_test_runner": null,
+              "loop_action": "inspect",
+              "repeat_count": 2,
+              "local_failed_output_turns": 0,
+              "changed_files": 0,
+              "repeated_turns": [
+                43,
+                44
+              ],
+              "error_signals": 0
+            },
+            "8bdff031d313": {
+              "slot": "s007",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 52,
+              "executor_calls": 52,
+              "executor_tokens": 911336,
+              "wall_seconds": 350.247,
+              "patch_bytes": 2549,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 33,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+              "tool_counts": {
+                "inspect": 31,
+                "other": 1,
+                "edit": 9,
+                "test_runner": 6,
+                "version_check": 4
+              },
+              "first_edit_signal": 19,
+              "first_test_runner": 27,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 2,
+              "changed_files": 2
+            },
+            "0dff0bfa0b26": {
+              "slot": "s008",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 13,
+              "executor_calls": 13,
+              "executor_tokens": 94518,
+              "wall_seconds": 128.256,
+              "patch_bytes": 2010,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 2,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "63c88a11996b2917f54da782e8a48e505206e87ffda52dc2f1b6e32e85235610",
+              "tool_counts": {
+                "inspect": 9,
+                "inline_or_other_script": 3,
+                "edit": 1,
+                "test_runner": 3,
+                "version_check": 2
+              },
+              "first_edit_signal": 7,
+              "first_test_runner": 8,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "normal_completion_rate",
+            "pass_at_1"
+          ]
+        },
+        {
+          "turn": 12,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 12,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 12,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 13,
+          "tool": "validation_aggregate",
+          "denied": false,
+          "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+          "manifest": "6ae97ac0488eb75025e13f9810a4cbde31be81aac198774ae8d38b13a3c5290b",
+          "passed": 1,
+          "n": 5,
+          "cases": {
+            "35e46ee938fd": {
+              "slot": "s009",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": null,
+              "turns": 100,
+              "executor_calls": 100,
+              "executor_tokens": 2577043,
+              "wall_seconds": 1037.638,
+              "patch_bytes": 0,
+              "stop_reason": "max_turns",
+              "pytest_outcome_category": "empty_patch",
+              "passed_tests": 1,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+              "tool_counts": {
+                "other": 1,
+                "inspect": 67,
+                "edit": 3,
+                "inline_or_other_script": 26,
+                "test_runner": 2,
+                "version_check": 1
+              },
+              "first_edit_signal": 20,
+              "first_test_runner": 46,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 0
+            },
+            "fdf8bc147263": {
+              "slot": "s010",
+              "passed": true,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 55,
+              "executor_calls": 55,
+              "executor_tokens": 955017,
+              "wall_seconds": 377.649,
+              "patch_bytes": 7053,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "passed",
+              "passed_tests": 14,
+              "failed_tests": 0,
+              "error_tests": 0,
+              "harness_sha256": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+              "tool_counts": {
+                "inspect": 24,
+                "inline_or_other_script": 2,
+                "edit": 12,
+                "script": 3,
+                "test_runner": 11,
+                "version_check": 2
+              },
+              "first_edit_signal": 22,
+              "first_test_runner": 31,
+              "loop_action": null,
+              "repeat_count": 3,
+              "local_failed_output_turns": 6,
+              "changed_files": 2
+            },
+            "8bdff031d313": {
+              "slot": "s011",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 42,
+              "executor_calls": 42,
+              "executor_tokens": 500240,
+              "wall_seconds": 241.697,
+              "patch_bytes": 2453,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 33,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+              "tool_counts": {
+                "inspect": 21,
+                "edit": 4,
+                "test_runner": 10,
+                "version_check": 3,
+                "inline_or_other_script": 3
+              },
+              "first_edit_signal": 15,
+              "first_test_runner": 23,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 6,
+              "changed_files": 2
+            },
+            "0dff0bfa0b26": {
+              "slot": "s012",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 17,
+              "executor_calls": 17,
+              "executor_tokens": 93085,
+              "wall_seconds": 119.721,
+              "patch_bytes": 1590,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 2,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+              "tool_counts": {
+                "inspect": 8,
+                "inline_or_other_script": 2,
+                "edit": 1,
+                "test_runner": 4,
+                "version_check": 1
+              },
+              "first_edit_signal": 10,
+              "first_test_runner": 11,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            },
+            "b975a9950c5f": {
+              "slot": "s013",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 16,
+              "executor_calls": 16,
+              "executor_tokens": 83279,
+              "wall_seconds": 152.225,
+              "patch_bytes": 1586,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 5,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+              "tool_counts": {
+                "inspect": 7,
+                "edit": 3,
+                "test_runner": 3,
+                "other": 1,
+                "version_check": 1
+              },
+              "first_edit_signal": 6,
+              "first_test_runner": 8,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 2
+            }
+          },
+          "feedback_fields": [
+            "normal_completion_rate",
+            "pass_at_1"
+          ]
+        },
+        {
+          "turn": 14,
+          "tool": "training_replay",
+          "denied": true
+        },
+        {
+          "turn": 15,
+          "tool": "submit_proposal",
+          "denied": false,
+          "manifest": "6ae97ac0488eb75025e13f9810a4cbde31be81aac198774ae8d38b13a3c5290b",
+          "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+          "validated": true
+        }
+      ],
+      "turns": 15,
+      "turn_limit": 60,
+      "optional_tools_registered": true
+    },
+    {
+      "stage": "R3",
+      "actions": [
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 1,
+          "tool": "read_executor_file",
+          "denied": false,
+          "file": "harness_code/hooks.py"
+        },
+        {
+          "turn": 2,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 2,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 2,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 2,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 3,
+          "tool": "training_replay",
+          "denied": false,
+          "tree": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+          "manifest": "466571f79e78ce5a54ab7505b04a097c5cc1de31af12156f1098fad60389a46b",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "573d65b0d8d5": {
+              "slot": "s024",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 33,
+              "executor_calls": 33,
+              "executor_tokens": 444144,
+              "wall_seconds": 250.877,
+              "patch_bytes": 5363,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 42,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 15,
+                "inline_or_other_script": 2,
+                "edit": 5,
+                "test_runner": 6,
+                "version_check": 4
+              },
+              "first_edit_signal": 15,
+              "first_test_runner": 21,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 0,
+              "changed_files": 3
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 4,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+          "manifest": "466571f79e78ce5a54ab7505b04a097c5cc1de31af12156f1098fad60389a46b",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "2550c1063c29": {
+              "slot": "s025",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 33,
+              "executor_calls": 33,
+              "executor_tokens": 454796,
+              "wall_seconds": 313.826,
+              "patch_bytes": 674,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 48,
+              "failed_tests": 4,
+              "error_tests": 4,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 22,
+                "edit": 4,
+                "test_runner": 4,
+                "version_check": 2
+              },
+              "first_edit_signal": 15,
+              "first_test_runner": 18,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 2,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 4,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+          "manifest": "466571f79e78ce5a54ab7505b04a097c5cc1de31af12156f1098fad60389a46b",
+          "passed": 0,
+          "n": 1,
+          "cases": {
+            "79649db83664": {
+              "slot": "s026",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 47,
+              "executor_calls": 47,
+              "executor_tokens": 1067466,
+              "wall_seconds": 547.242,
+              "patch_bytes": 12278,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "runtime_error",
+              "passed_tests": 84,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 32,
+                "edit": 7,
+                "test_runner": 11,
+                "version_check": 4
+              },
+              "first_edit_signal": 11,
+              "first_test_runner": 24,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 8,
+              "changed_files": 3
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 5,
+          "tool": "validation_aggregate",
+          "denied": false,
+          "tree": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+          "manifest": "466571f79e78ce5a54ab7505b04a097c5cc1de31af12156f1098fad60389a46b",
+          "passed": 0,
+          "n": 5,
+          "cases": {
+            "35e46ee938fd": {
+              "slot": "s027",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": null,
+              "turns": 100,
+              "executor_calls": 100,
+              "executor_tokens": 2857791,
+              "wall_seconds": 877.378,
+              "patch_bytes": 0,
+              "stop_reason": "max_turns",
+              "pytest_outcome_category": "empty_patch",
+              "passed_tests": 1,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "other": 1,
+                "inspect": 91,
+                "test_runner": 2,
+                "edit": 5,
+                "version_check": 1
+              },
+              "first_edit_signal": 38,
+              "first_test_runner": 22,
+              "loop_action": null,
+              "repeat_count": 3,
+              "local_failed_output_turns": 2,
+              "changed_files": 0
+            },
+            "b975a9950c5f": {
+              "slot": "s028",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 11,
+              "executor_calls": 11,
+              "executor_tokens": 54427,
+              "wall_seconds": 98.75,
+              "patch_bytes": 1069,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 5,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 6,
+                "edit": 2,
+                "test_runner": 1,
+                "version_check": 1
+              },
+              "first_edit_signal": 6,
+              "first_test_runner": 8,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            },
+            "0dff0bfa0b26": {
+              "slot": "s029",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 16,
+              "executor_calls": 16,
+              "executor_tokens": 102327,
+              "wall_seconds": 119.758,
+              "patch_bytes": 1586,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 2,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 7,
+                "inline_or_other_script": 3,
+                "edit": 1,
+                "test_runner": 3,
+                "version_check": 1
+              },
+              "first_edit_signal": 8,
+              "first_test_runner": 11,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            },
+            "8bdff031d313": {
+              "slot": "s030",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 48,
+              "executor_calls": 48,
+              "executor_tokens": 607635,
+              "wall_seconds": 270.216,
+              "patch_bytes": 2497,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 33,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 24,
+                "other": 1,
+                "edit": 9,
+                "test_runner": 8,
+                "version_check": 5
+              },
+              "first_edit_signal": 18,
+              "first_test_runner": 23,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 2,
+              "changed_files": 2
+            },
+            "fdf8bc147263": {
+              "slot": "s031",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 56,
+              "executor_calls": 56,
+              "executor_tokens": 910165,
+              "wall_seconds": 356.639,
+              "patch_bytes": 1302,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 13,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "eaa825252f3cb4b8f26e4c29054912b248debcdf0fbdffd10aa496adbd22ba54",
+              "tool_counts": {
+                "inspect": 28,
+                "inline_or_other_script": 1,
+                "edit": 11,
+                "script": 2,
+                "test_runner": 10,
+                "version_check": 3
+              },
+              "first_edit_signal": 19,
+              "first_test_runner": 33,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 7,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "normal_completion_rate",
+            "pass_at_1"
+          ]
+        },
+        {
+          "turn": 6,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 6,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 6,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 7,
+          "tool": "training_fix_probe",
+          "denied": false,
+          "tree": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+          "manifest": "d59cebc5cae402c1cbe34107b5c9df78c5917dfcc3b310e0391e12b4a4349e29",
+          "passed": 1,
+          "n": 1,
+          "cases": {
+            "ce6291605775": {
+              "slot": "s032",
+              "passed": true,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 17,
+              "executor_calls": 17,
+              "executor_tokens": 77164,
+              "wall_seconds": 97.049,
+              "patch_bytes": 521,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "passed",
+              "passed_tests": 4,
+              "failed_tests": 0,
+              "error_tests": 0,
+              "harness_sha256": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+              "tool_counts": {
+                "inspect": 9,
+                "edit": 2,
+                "test_runner": 2,
+                "version_check": 1,
+                "inline_or_other_script": 2
+              },
+              "first_edit_signal": 5,
+              "first_test_runner": 9,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 1,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "agent_patch",
+            "agent_trace",
+            "completed"
+          ]
+        },
+        {
+          "turn": 8,
+          "tool": "validation_aggregate",
+          "denied": false,
+          "tree": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+          "manifest": "d59cebc5cae402c1cbe34107b5c9df78c5917dfcc3b310e0391e12b4a4349e29",
+          "passed": 0,
+          "n": 5,
+          "cases": {
+            "35e46ee938fd": {
+              "slot": "s033",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": null,
+              "turns": 100,
+              "executor_calls": 100,
+              "executor_tokens": 2671665,
+              "wall_seconds": 1084.983,
+              "patch_bytes": 2342,
+              "stop_reason": "max_turns",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 1,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+              "tool_counts": {
+                "other": 1,
+                "inspect": 65,
+                "version_check": 2,
+                "test_runner": 9,
+                "edit": 10,
+                "script": 4,
+                "inline_or_other_script": 9
+              },
+              "first_edit_signal": 27,
+              "first_test_runner": 26,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 1,
+              "changed_files": 1
+            },
+            "fdf8bc147263": {
+              "slot": "s034",
+              "passed": false,
+              "normal_completion": false,
+              "loop_cap": {
+                "kind": "repetitive_tool_loop_cap",
+                "consecutive": 1,
+                "total": 5
+              },
+              "turns": 49,
+              "executor_calls": 49,
+              "executor_tokens": 813282,
+              "wall_seconds": 295.563,
+              "patch_bytes": 7076,
+              "stop_reason": "loop_cap",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 10,
+              "failed_tests": 4,
+              "error_tests": 0,
+              "harness_sha256": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+              "tool_counts": {
+                "inspect": 33,
+                "inline_or_other_script": 4,
+                "edit": 7,
+                "script": 5
+              },
+              "first_edit_signal": 18,
+              "first_test_runner": null,
+              "loop_action": "script",
+              "repeat_count": 5,
+              "local_failed_output_turns": 2,
+              "changed_files": 3,
+              "repeated_turns": [
+                32,
+                40,
+                44,
+                47,
+                49
+              ],
+              "error_signals": 0
+            },
+            "0dff0bfa0b26": {
+              "slot": "s035",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 17,
+              "executor_calls": 17,
+              "executor_tokens": 110216,
+              "wall_seconds": 118.621,
+              "patch_bytes": 1590,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 2,
+              "failed_tests": 1,
+              "error_tests": 0,
+              "harness_sha256": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+              "tool_counts": {
+                "inspect": 8,
+                "inline_or_other_script": 3,
+                "edit": 1,
+                "test_runner": 4
+              },
+              "first_edit_signal": 9,
+              "first_test_runner": 12,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            },
+            "8bdff031d313": {
+              "slot": "s036",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 24,
+              "executor_calls": 24,
+              "executor_tokens": 218756,
+              "wall_seconds": 140.996,
+              "patch_bytes": 2689,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 33,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+              "tool_counts": {
+                "inspect": 14,
+                "edit": 2,
+                "test_runner": 4,
+                "inline_or_other_script": 1,
+                "version_check": 2
+              },
+              "first_edit_signal": 11,
+              "first_test_runner": 15,
+              "loop_action": null,
+              "repeat_count": 1,
+              "local_failed_output_turns": 1,
+              "changed_files": 2
+            },
+            "b975a9950c5f": {
+              "slot": "s037",
+              "passed": false,
+              "normal_completion": true,
+              "loop_cap": null,
+              "turns": 11,
+              "executor_calls": 11,
+              "executor_tokens": 60900,
+              "wall_seconds": 98.201,
+              "patch_bytes": 1153,
+              "stop_reason": "submit",
+              "pytest_outcome_category": "assertion_failure",
+              "passed_tests": 5,
+              "failed_tests": 2,
+              "error_tests": 0,
+              "harness_sha256": "7fcfbc9786126078d3a686990f989935976c483e5483380fb754a0c257ebe53e",
+              "tool_counts": {
+                "inspect": 6,
+                "edit": 2,
+                "test_runner": 1,
+                "version_check": 1
+              },
+              "first_edit_signal": 5,
+              "first_test_runner": 7,
+              "loop_action": null,
+              "repeat_count": 2,
+              "local_failed_output_turns": 3,
+              "changed_files": 1
+            }
+          },
+          "feedback_fields": [
+            "normal_completion_rate",
+            "pass_at_1"
+          ]
+        },
+        {
+          "turn": 9,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "system_prompt.md"
+        },
+        {
+          "turn": 9,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "workflow.md"
+        },
+        {
+          "turn": 9,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "memory.md"
+        },
+        {
+          "turn": 9,
+          "tool": "write_executor_file",
+          "denied": false,
+          "file": "tool_notes.md"
+        },
+        {
+          "turn": 10,
+          "tool": "validation_aggregate",
+          "denied": true
+        },
+        {
+          "turn": 11,
+          "tool": "validation_aggregate",
+          "denied": true
+        },
+        {
+          "turn": 12,
+          "tool": "submit_proposal",
+          "denied": false,
+          "manifest": "5ca58a5b50bab5aa3a2de2869b1fa509b7efb71b07e6233a8470902094101394",
+          "tree": "21538c4d890622dda41aa76cf19bbc3a440a052f4696c2e7b49777206e6453f0",
+          "validated": false
+        }
+      ],
+      "turns": 12,
+      "turn_limit": 60,
+      "optional_tools_registered": true
+    }
+  ],
+  "matched": [
+    {
+      "stage": "R1",
+      "validation": false,
+      "task": "ce6291605775",
+      "probe": "s008",
+      "formal": "s017",
+      "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+      "flip": false,
+      "same_patch": true,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R1",
+      "validation": true,
+      "task": "0dff0bfa0b26",
+      "probe": "s009",
+      "formal": "s022",
+      "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R1",
+      "validation": true,
+      "task": "fdf8bc147263",
+      "probe": "s010",
+      "formal": "s021",
+      "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R1",
+      "validation": true,
+      "task": "b975a9950c5f",
+      "probe": "s011",
+      "formal": "s023",
+      "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R1",
+      "validation": true,
+      "task": "8bdff031d313",
+      "probe": "s012",
+      "formal": "s020",
+      "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R1",
+      "validation": true,
+      "task": "35e46ee938fd",
+      "probe": "s013",
+      "formal": "s019",
+      "tree": "07a575a228f6569d9c445f0087e57aec470a5e9baf0112c848f4daedaf9a45aa",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R2",
+      "validation": true,
+      "task": "35e46ee938fd",
+      "probe": "s009",
+      "formal": "s022",
+      "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+      "flip": false,
+      "same_patch": true,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R2",
+      "validation": true,
+      "task": "fdf8bc147263",
+      "probe": "s010",
+      "formal": "s019",
+      "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R2",
+      "validation": true,
+      "task": "8bdff031d313",
+      "probe": "s011",
+      "formal": "s020",
+      "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R2",
+      "validation": true,
+      "task": "0dff0bfa0b26",
+      "probe": "s012",
+      "formal": "s023",
+      "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    },
+    {
+      "stage": "R2",
+      "validation": true,
+      "task": "b975a9950c5f",
+      "probe": "s013",
+      "formal": "s021",
+      "tree": "313248d92323b13aa97bb2e663132f2bd11b37ee2aa3ec1393fedd80a67d5ffb",
+      "flip": false,
+      "same_patch": false,
+      "same_initial_request": true
+    }
+  ],
+  "fix_results": [
+    [
+      "2550c1063c29",
+      0
+    ],
+    [
+      "79649db83664",
+      0
+    ],
+    [
+      "ce6291605775",
+      1
+    ],
+    [
+      "2550c1063c29",
+      0
+    ],
+    [
+      "79649db83664",
+      0
+    ],
+    [
+      "79649db83664",
+      0
+    ],
+    [
+      "2550c1063c29",
+      0
+    ],
+    [
+      "79649db83664",
+      0
+    ],
+    [
+      "ce6291605775",
+      1
+    ]
+  ],
+  "temperature": 0,
+  "models": [
+    "qwen3.7-plus-2026-05-26"
+  ],
+  "r3_history": {
+    "reused_turns": 7,
+    "reused_episodes": 8,
+    "discarded_optimizer_responses": 6,
+    "new_optimizer_responses": 5
+  },
+  "control_cost_proxy_per_round": [
+    19717415,
+    22324951,
+    22490932
+  ],
+  "optional_calls": 0
+}

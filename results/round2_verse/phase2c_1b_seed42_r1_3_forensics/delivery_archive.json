@@ -1,0 +1,11 @@
+{
+  "uri": "oss://dlporn-data-crawler/visual-intelligence/shucaizhou/training-free1/round2_verse/phase2c_1b_seed42_r1_3_forensics/delivery/evidence.tar.gz",
+  "bytes": 3786731,
+  "sha256": "4be646dddd08215032ccdea95a3bfa89a0748e79401f40dd64e7611185eeff2a",
+  "readback_sha256": "4be646dddd08215032ccdea95a3bfa89a0748e79401f40dd64e7611185eeff2a",
+  "full_cli_readback": true,
+  "member_count": 74,
+  "verified_members": 74,
+  "member_index_sha256": "3ed69fcf5ed39dbaea18c2367bb2e8d635b776a39eb6a2e48aafa367985ccd1c",
+  "all_members_match": true
+}

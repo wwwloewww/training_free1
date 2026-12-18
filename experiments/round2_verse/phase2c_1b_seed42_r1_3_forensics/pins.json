@@ -1,0 +1,61 @@
+{
+  "archives": [
+    [
+      "r1_3/checkpoints/baseline/quarantine.tar.gz",
+      "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c"
+    ],
+    [
+      "r1_3/delivery/evidence.tar.gz",
+      "da4667504886f5ed0044880bbd6dc173da420d80dd1cd56e28e587d8eb17bbc1"
+    ],
+    [
+      "r1_v5/checkpoints/round-1/evidence.tar.gz",
+      "7020dec6ddbdc0a0b5167bda3d169df8027a29c5af9a2444447947648f1199bf"
+    ],
+    [
+      "r1_v5/delivery/evidence.tar.gz",
+      "8c45d916a144f46d4b8df1fa8bc81b12bda60263d0f54b0dd7d6a2158a16d33d"
+    ],
+    [
+      "r2_3_v2/delivery/evidence.tar.gz",
+      "92cee9daaccb81ad9c6759c62cc2f27ff0a2ad448748efb0d5e9287b557d5e96"
+    ],
+    [
+      "r2_3_v3/resume/checkpoints/round-2/evidence.tar.gz",
+      "ae8018ea65a7acac8477b305e4157e9b1253e1c1ef8b3155f5ef1e5686373b2c"
+    ],
+    [
+      "r2_3_v3/resume/delivery/evidence.tar.gz",
+      "ad5b2e73f9d75ee49bece4549cb54bce342999f23e71a714559aa7946c01ec32"
+    ],
+    [
+      "r2_3_v4/resume/checkpoints/round-3/evidence.tar.gz",
+      "7d32dfb13ce3e5bc0fd21725528d40d677364270ed7d9f2b139fced735e849f1"
+    ],
+    [
+      "r2_3_v4/resume/delivery/evidence.tar.gz",
+      "255dde2586b6f44c9b8fa95fc934dd314ea5f5fee2953cdee28bca3758d33f48"
+    ]
+  ],
+  "frozen": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "bytes": [
+    171778,
+    11075762,
+    275112,
+    20738893,
+    21068748,
+    265907,
+    27597223,
+    451913,
+    40022003
+  ]
+}

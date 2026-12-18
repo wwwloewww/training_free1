@@ -1,0 +1,10 @@
+{
+  "active_nebula_jobs": 0,
+  "active_rock_instances": 0,
+  "oss_encrypted_envelopes": 0,
+  "local_work_files": 0,
+  "new_keychain_items": 0,
+  "scope": "本次取证，未发起任何作业、沙箱、信封或钥匙串操作。未查询其他云端资源。",
+  "temporary_directory_removed": true,
+  "post_readback_pytest_passed": 8
+}
