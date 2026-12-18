@@ -1,0 +1,48 @@
+{
+  "exit_order": [
+    {
+      "slot": "s015",
+      "actor": "0016-executor",
+      "error_type": "RuntimeError",
+      "broker_http": null,
+      "seconds": 25.197,
+      "after_first_exit_ms": 0.0
+    },
+    {
+      "slot": "s014",
+      "actor": "0017-executor",
+      "error_type": "TransportHardStop",
+      "broker_http": 402,
+      "seconds": 76.959,
+      "after_first_exit_ms": 54951.809
+    },
+    {
+      "slot": "s018",
+      "actor": "0020-executor",
+      "error_type": "TransportHardStop",
+      "broker_http": 402,
+      "seconds": 48.455,
+      "after_first_exit_ms": 57440.77
+    },
+    {
+      "slot": "s017",
+      "actor": "0019-executor",
+      "error_type": "TransportHardStop",
+      "broker_http": 402,
+      "seconds": 65.027,
+      "after_first_exit_ms": 57847.84
+    },
+    {
+      "slot": "s016",
+      "actor": "0018-executor",
+      "error_type": "TransportHardStop",
+      "broker_http": 402,
+      "seconds": 77.782,
+      "after_first_exit_ms": 61609.987
+    }
+  ],
+  "submitted_checkpoint": false,
+  "failed_stage": "round-2_validation",
+  "ungraded_slots": 5,
+  "model_calls_in_diagnosis": 0
+}

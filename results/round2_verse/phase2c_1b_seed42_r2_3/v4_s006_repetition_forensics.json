@@ -1,0 +1,180 @@
+{
+  "slot": "s006",
+  "assistant_turns": 51,
+  "request_turn": 52,
+  "total_tool_calls": 51,
+  "trailing_consecutive_identical": 1,
+  "max_consecutive_identical": 1,
+  "max_total_identical": 10,
+  "proceed": true,
+  "model_calls": 0,
+  "signatures": [
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "6fb9d06d98fc",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "ffecbc8b6df1",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "4fb2bc11ad23",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "2a112695fb83",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "7f11d47e6044",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "9e8acd6c80b8",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "2e0b84613acb",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "9b5199698e4c",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "073bfbaa2402",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "3ea8b53a18d2",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "5b0ee108c49f",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "a3c07a345d35",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "e902c90a5478",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "f1d2ec3e03e7",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "ab492e12922a",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "d5a0dad227b4",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "569c64eefeec",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "26e03b1c9995",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "b7625080bb2b",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "e00a5e745867",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "c0dec70ef4de",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "9463f3cb0e09",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "b851a5256262",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "d06aef58ce94",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "8b2a93023359",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "1dad78312030",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "253f33413741",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "b7370a2604b3",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "d81cb2527c44",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "d210b8cf28b2",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "1993ef0c006e",
+      "count": 1
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "e674c09a74bd",
+      "count": 10
+    },
+    {
+      "tool": "bash",
+      "args_sha256_prefix": "c90a4c971d60",
+      "count": 10
+    }
+  ],
+  "MAX_CONSECUTIVE_IDENTICAL_TOOL_CALLS": 2,
+  "MAX_TOTAL_IDENTICAL_TOOL_CALLS": 5
+}
