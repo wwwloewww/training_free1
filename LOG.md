@@ -133,3 +133,7 @@
 ## Phase 2C-1B · Seed 42 · R2 外层恢复成功，R3 停机待审
 
 星云 `01a289117ac36c366d7f1828408da5f1`，FAILED。R2 复用全部 24 份判分并完成外层更新，检查点已回读和异目录恢复。R3 生成的 Conversely 触发 converse 子串规则，候选未提交。8 份探针的云端 ACK 全部完成。本次新增 7,522,106 Token，累计子预算使用 29,847,190 / 55,000,000。五项清零，未重跑或进入 R4。[验收与取证](results/round2_verse/phase2c_1b_seed42_r2_3_v3/REPORT.md)
+
+## Phase 2C-1B · Seed 42 · R3 v4 已提交，硬停待审
+
+星云 `01a28963e87495ce3c53d6e84ac9a3ae`，SUCCESS。修复 Conversely 静态审计误判，复用 8 份探针和 7 次优化器响应。正式训练 1/5、验证 0/5，候选未采纳，保留 h₂，更新 g₃。新增 15,980,374 Token，累计子预算 45,827,564 / 55,000,000。检查点异目录恢复通过，五项清零，未进入 R4。[验收报告](results/round2_verse/phase2c_1b_seed42_r2_3_v4/REPORT.md)

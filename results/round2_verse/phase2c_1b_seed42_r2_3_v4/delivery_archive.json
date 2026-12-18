@@ -1,0 +1,25 @@
+{
+  "object_suffix": "round2_verse/phase2c_1b_seed42_r2_3_v4/resume/delivery/evidence.tar.gz",
+  "sha256": "255dde2586b6f44c9b8fa95fc934dd314ea5f5fee2953cdee28bca3758d33f48",
+  "bytes": 40022003,
+  "members": 351,
+  "worker_sha256": "77919fffcf9e8ffbebd1041de2e9ac4cc326e86678ea1fbd9ba0505bc0789989",
+  "worker_members": 4657,
+  "nested_checkpoints": [
+    {
+      "bytes": 265907,
+      "label": "round-2",
+      "members": 28,
+      "sha256": "ae8018ea65a7acac8477b305e4157e9b1253e1c1ef8b3155f5ef1e5686373b2c"
+    },
+    {
+      "bytes": 451913,
+      "label": "round-3",
+      "members": 92,
+      "sha256": "7d32dfb13ce3e5bc0fd21725528d40d677364270ed7d9f2b139fced735e849f1"
+    }
+  ],
+  "oss_cli_full_readback_verified": true,
+  "all_member_sha256_verified": true,
+  "nested_worker_members_verified": true
+}

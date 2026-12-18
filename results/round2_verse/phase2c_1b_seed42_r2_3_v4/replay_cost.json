@@ -1,0 +1,9 @@
+{
+  "executor_calls": 344,
+  "executor_tokens": 6498751,
+  "optimizer_calls": 7,
+  "optimizer_tokens": 361698,
+  "excluded_responses": 6,
+  "excluded_tokens": 432861,
+  "replayed_history_tokens": 6860449
+}

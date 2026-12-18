@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "baseline": "f1d3920111575617208b38cb16172715b7a19cd8",
+  "oss_objects": 13990,
+  "metadata_sha256": "5669c91e831a597928be97d838926280e8c7997f9498d73d94dd7389a2990b34",
+  "previous_sha256": "ad5b2e73f9d75ee49bece4549cb54bce342999f23e71a714559aa7946c01ec32",
+  "worker_sha256": "ef46556b1f226722fd16a9ff1509502708d46ae520305896a3a1f1c5d13be2eb",
+  "previous_inventory_sha256": "ef795da3483b4307620b4b732b7559e39906965f6d94962016669a4bfa8eb422",
+  "split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "frozen": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495"
+  },
+  "model_calls_in_check": 0,
+  "verified_after_execution": true
+}

@@ -1,0 +1,36 @@
+{
+  "round3_available": true,
+  "round1_sha256": "7020dec6ddbdc0a0b5167bda3d169df8027a29c5af9a2444447947648f1199bf",
+  "continuation_authorized": false,
+  "seed": 42,
+  "split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "verified_labels": [
+    "round-2",
+    "round-3"
+  ],
+  "restore_verified": true,
+  "recomputed_calls": 0,
+  "checkpoints": [
+    {
+      "uri": "oss://dlporn-data-crawler/visual-intelligence/shucaizhou/training-free1/round2_verse/phase2c_1b_seed42_r2_3_v3/resume/checkpoints/round-2/evidence.tar.gz",
+      "sha256": "ae8018ea65a7acac8477b305e4157e9b1253e1c1ef8b3155f5ef1e5686373b2c"
+    },
+    {
+      "uri": "oss://dlporn-data-crawler/visual-intelligence/shucaizhou/training-free1/round2_verse/phase2c_1b_seed42_r2_3_v4/resume/checkpoints/round-3/evidence.tar.gz",
+      "sha256": "7d32dfb13ce3e5bc0fd21725528d40d677364270ed7d9f2b139fced735e849f1"
+    }
+  ],
+  "baseline_sha256": "13f8145bbe7c6203fb59f0f7402ccf346343ac6c62956c5de360d9d9ae81347c",
+  "h3_sha256": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+  "g3_sha256": "7847de8802bf41664bdb533c3a3232d59880f97e2d31e324535ac4e4e3c33d14",
+  "estimate_method": "sum of R1-R3 including interrupted R3 spend and all prior job durations, excluding provider probe tokens",
+  "estimated_r4_r6_tokens": 65792248,
+  "seconds_include_v2_job_and_timeout": true,
+  "estimated_r4_r6_seconds": 29164.725,
+  "remaining_scope_budget": 9172436,
+  "round1_restore_verified": true,
+  "last_verified_round": 3,
+  "round1_object_suffix": "round2_verse/phase2c_1b_seed42_r1_v5/checkpoints/round-1/evidence.tar.gz",
+  "h1_sha256": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+  "g1_sha256": "dab01357639e466ecf96f6a997ff1b7795982fd4fafc5755fa6a7723723de4ef"
+}
