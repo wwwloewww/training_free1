@@ -129,3 +129,7 @@
 ## Phase 2C-1B · Seed 42 · R2–R3 v2 · 提前停止，未自动重跑
 
 星云 `01a287ffbd1d43da12db26bd4fbeaf02`，FAILED。新增 22,325,084 Token，本地循环截停 3 题。五项清零，未进入 R4。[验收记录](results/round2_verse/phase2c_1b_seed42_r2_3_v2/PHASE2C_1B_SEED42_R2_3_V2_REPORT.md)
+
+## Phase 2C-1B · Seed 42 · R2 外层恢复成功，R3 停机待审
+
+星云 `01a289117ac36c366d7f1828408da5f1`，FAILED。R2 复用全部 24 份判分并完成外层更新，检查点已回读和异目录恢复。R3 生成的 Conversely 触发 converse 子串规则，候选未提交。8 份探针的云端 ACK 全部完成。本次新增 7,522,106 Token，累计子预算使用 29,847,190 / 55,000,000。五项清零，未重跑或进入 R4。[验收与取证](results/round2_verse/phase2c_1b_seed42_r2_3_v3/REPORT.md)

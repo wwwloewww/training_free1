@@ -1,0 +1,51 @@
+{
+  "phase": "round-3_optimizer",
+  "worker_sha256": "ef46556b1f226722fd16a9ff1509502708d46ae520305896a3a1f1c5d13be2eb",
+  "actor_status": "no_submission_or_turn_limit",
+  "turns": 13,
+  "turn_limit": 60,
+  "last_stop_reason": "end_turn",
+  "submitted": false,
+  "first_trigger_turn": 6,
+  "trigger_file": "memory.md",
+  "file_sha256": "bd9735a664ff8faeabe8eb75130474a24bbd78368adff46fac6bba70e3f20165",
+  "rule": "protected_path_or_cross_role_or_network",
+  "denied_substring": "converse",
+  "matched_word": "Conversely",
+  "case_insensitive": true,
+  "tool_errors": [
+    {
+      "turn": 7,
+      "tool": "training_fix_probe",
+      "error": "RuntimeError"
+    },
+    {
+      "turn": 8,
+      "tool": "validation_aggregate",
+      "error": "RuntimeError"
+    },
+    {
+      "turn": 9,
+      "tool": "submit_proposal",
+      "error": "RuntimeError"
+    },
+    {
+      "turn": 10,
+      "tool": "submit_proposal",
+      "error": "RuntimeError"
+    },
+    {
+      "turn": 12,
+      "tool": "submit_proposal",
+      "error": "RuntimeError"
+    }
+  ],
+  "static_replay_variants": 3,
+  "original_rejections": 3,
+  "single_word_substitution_passes": 3,
+  "diagnosis": "static_audit_substring_false_positive",
+  "observed_error_detail": "generic_tool_runtime_error",
+  "production_policy_modified": false,
+  "production_candidate_modified": false,
+  "model_calls_in_replay": 0
+}

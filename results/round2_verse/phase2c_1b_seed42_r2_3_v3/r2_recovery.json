@@ -1,0 +1,40 @@
+{
+  "source_sha256": "92cee9daaccb81ad9c6759c62cc2f27ff0a2ad448748efb0d5e9287b557d5e96",
+  "worker_sha256": "97682c77db8e3ae5e68278f0aad12628cca8475bc2c42911d6d130ea6b7f9d68",
+  "roles": {
+    "role_count": 25,
+    "roles": {
+      "executor": 24,
+      "optimizer": 1
+    },
+    "overlap_pairs": 54,
+    "conflicts": 0,
+    "host_cleanup_reuses": 0
+  },
+  "official_regraded": 24,
+  "recovered_late": 4,
+  "formal_tree_copies": 10,
+  "candidate_tree": "6ae97ac0488eb75025e13f9810a4cbde31be81aac198774ae8d38b13a3c5290b",
+  "train": {
+    "pass_at_1": 0.2,
+    "normal_completion_rate": 1.0
+  },
+  "validation": {
+    "pass_at_1": 0.2,
+    "normal_completion_rate": 0.6
+  },
+  "admitted": false,
+  "h_retained": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+  "g_input": "dab01357639e466ecf96f6a997ff1b7795982fd4fafc5755fa6a7723723de4ef",
+  "outer_input_sha256": "a4deddba6cd232b403247049d64a1c4e6b917eec930f4169fbdead402f72db56",
+  "accepted_probes": 6,
+  "next_slot": "s024",
+  "prior_calls": 1130,
+  "spent": 22325084,
+  "remaining": 32674916,
+  "new_model_calls": 0,
+  "new_tokens": 0,
+  "round2_committed": false,
+  "next_action": "outer_meta",
+  "paid_resume_started": false
+}

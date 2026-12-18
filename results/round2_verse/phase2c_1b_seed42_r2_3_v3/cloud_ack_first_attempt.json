@@ -1,0 +1,23 @@
+{
+  "prefix": "visual-intelligence/shucaizhou/training-free1/round2_verse/phase2c_1b_seed42_r2_3_v3/synthetic/52bdd380fb4f/",
+  "job": "tf1-cloud-ack-52bdd380fb4f",
+  "checks": [
+    "50e443d340d7d8e97b4b4c7bdfe3deedeb610db35e9821c00943a989d5dc4f42",
+    "6d71114aa1ad8a1b49daae13674b3aa146ae859d15957c288d8071777ee22e37",
+    "400110e4fb7fcd744196ea0aa2b8f4133cbd695adbac743f8d2c12d1c31d7906"
+  ],
+  "code": {
+    "worker.py": "6c7c804fcb6741afd5500ce1b700c34f42731b9300a24c731423056189b895f9",
+    "durable.py": "c5b02f5f9070dc865eb32954f11debbfa37b5c7ef69734dc5dd760bf71f5af79",
+    "checkpoints.py": "af56ce1ce1e94b8d93c9ff11fbb82979775e808de602cad3660cc89e17c30728",
+    "cloud_ack.py": "7d9c1ce75145aa8991a3e312149e583c568f7723949ba1ee2a29b6f47ef0e09a",
+    "contract.py": "2aa1ae922c240dc19992f29d3ad2e8f789a5fef8f4f68f64bc1136127f91b757"
+  },
+  "task_id": "01a288ff492a2cb732f24d684d51b07d",
+  "status": "FAILED",
+  "http_error": 405,
+  "reason": "implicit_POST_instead_of_signed_PUT",
+  "grades_uploaded": 5,
+  "acks": 0,
+  "api_tokens": 0
+}
