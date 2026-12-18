@@ -1,0 +1,430 @@
+{
+  "offline_recovered_slots": [
+    "s019",
+    "s020",
+    "s021",
+    "s022"
+  ],
+  "tool_failures": [
+    {
+      "slot": "s019",
+      "tool_name": "official_grade",
+      "step": "complete",
+      "error_type": "TimeoutError",
+      "reason": "tool_failure",
+      "frames": [
+        {
+          "file": "backend.py",
+          "line": 169,
+          "function": "execute"
+        },
+        {
+          "file": "durable.py",
+          "line": 75,
+          "function": "grade"
+        },
+        {
+          "file": "durable.py",
+          "line": 53,
+          "function": "commit_log"
+        },
+        {
+          "file": "backend.py",
+          "line": 170,
+          "function": "<lambda>"
+        }
+      ],
+      "http": 200,
+      "request_id_sha256": "dceec75f8d27a4f694b95eab31b37b14a4fde314fb74fb57daa626b8a535602c"
+    },
+    {
+      "slot": "s020",
+      "tool_name": "official_grade",
+      "step": "complete",
+      "error_type": "TimeoutError",
+      "reason": "tool_failure",
+      "frames": [
+        {
+          "file": "backend.py",
+          "line": 169,
+          "function": "execute"
+        },
+        {
+          "file": "durable.py",
+          "line": 75,
+          "function": "grade"
+        },
+        {
+          "file": "durable.py",
+          "line": 53,
+          "function": "commit_log"
+        },
+        {
+          "file": "backend.py",
+          "line": 170,
+          "function": "<lambda>"
+        }
+      ],
+      "http": 200,
+      "request_id_sha256": "ec465fcfaa18f7452813caec9901c753deae11cff88b5ce8e4d14e2aeceee70d"
+    },
+    {
+      "slot": "s021",
+      "tool_name": "official_grade",
+      "step": "complete",
+      "error_type": "TimeoutError",
+      "reason": "tool_failure",
+      "frames": [
+        {
+          "file": "backend.py",
+          "line": 169,
+          "function": "execute"
+        },
+        {
+          "file": "durable.py",
+          "line": 75,
+          "function": "grade"
+        },
+        {
+          "file": "durable.py",
+          "line": 53,
+          "function": "commit_log"
+        },
+        {
+          "file": "backend.py",
+          "line": 170,
+          "function": "<lambda>"
+        }
+      ],
+      "http": 200,
+      "request_id_sha256": "c4f552e4ef36dc47a6ee9117f68e27222d8da3878b191a639688c20d57467fc3"
+    },
+    {
+      "slot": "s022",
+      "tool_name": "official_grade",
+      "step": "complete",
+      "error_type": "TimeoutError",
+      "reason": "tool_failure",
+      "frames": [
+        {
+          "file": "backend.py",
+          "line": 169,
+          "function": "execute"
+        },
+        {
+          "file": "durable.py",
+          "line": 75,
+          "function": "grade"
+        },
+        {
+          "file": "durable.py",
+          "line": 53,
+          "function": "commit_log"
+        },
+        {
+          "file": "backend.py",
+          "line": 170,
+          "function": "<lambda>"
+        }
+      ],
+      "http": 200,
+      "request_id_sha256": "88300c15560df2ffd68431c4a66c093247ad58efc33146d501eb97b8828a8eaf"
+    }
+  ],
+  "rock_read_retries": {},
+  "round1_restore": {
+    "restored": true,
+    "recomputed_calls": 0,
+    "h1_sha256": "a043a9e31b4f987c0b00f0f4020168255ca28780695f7eab05a37c7e100dc914",
+    "g1_sha256": "dab01357639e466ecf96f6a997ff1b7795982fd4fafc5755fa6a7723723de4ef",
+    "history_length": 2,
+    "failed_traces": 3,
+    "validation_score": 0.2,
+    "source_sha256": "7020dec6ddbdc0a0b5167bda3d169df8027a29c5af9a2444447947648f1199bf"
+  },
+  "cumulative_diff": null,
+  "local_loop_cap_episodes": 3,
+  "local_loop_cap_slots": [
+    "s005",
+    "s006",
+    "s019"
+  ],
+  "local_loop_cap_grading_verified": true,
+  "job": {
+    "task_id": "01a287ffbd1d43da12db26bd4fbeaf02",
+    "status": "FAILED",
+    "seconds": 12542,
+    "cpu": 12,
+    "gpu": 0,
+    "queue": "nebula_dev"
+  },
+  "compression": {
+    "views": 7,
+    "compacted": 7,
+    "channels": {
+      "optimizer": 3,
+      "training_replay": 1,
+      "training_fix_probe": 3
+    },
+    "original_bytes": 824949,
+    "view_bytes": 182723,
+    "saved_bytes": 642226,
+    "saved_fraction": 0.7785038832703598,
+    "raw_hash_matches": 7,
+    "largest_view": 40909
+  },
+  "incomplete_slots": [
+    {
+      "slot": "s019",
+      "task_sha256": "fdf8bc14726314ce19db4fd569e76ffa1bb07d813ed3331376d92458ceafa28f",
+      "purpose": "candidate_validation",
+      "partition": "shared_validation",
+      "error": "TimeoutError",
+      "solver_attempts": 1,
+      "grader_attempts": 1
+    },
+    {
+      "slot": "s020",
+      "task_sha256": "8bdff031d3135957d7473d7e187c721d466f58f604cd98b57f79cc6d43d01fdb",
+      "purpose": "candidate_validation",
+      "partition": "shared_validation",
+      "error": "TimeoutError",
+      "solver_attempts": 1,
+      "grader_attempts": 1
+    },
+    {
+      "slot": "s021",
+      "task_sha256": "b975a9950c5f7753bd7bdd3e373ec4bb3a40385dd7d4837c22ef1b2958f00edc",
+      "purpose": "candidate_validation",
+      "partition": "shared_validation",
+      "error": "TimeoutError",
+      "solver_attempts": 1,
+      "grader_attempts": 3
+    },
+    {
+      "slot": "s022",
+      "task_sha256": "35e46ee938fd81ed7cf09744014310a27b57a008d1d6760c256ff7149fced8b0",
+      "purpose": "candidate_validation",
+      "partition": "shared_validation",
+      "error": "TimeoutError",
+      "solver_attempts": 1,
+      "grader_attempts": 1
+    }
+  ],
+  "pid": {
+    "round-2": {
+      "role_count": 25,
+      "roles": {
+        "executor": 24,
+        "optimizer": 1
+      },
+      "overlap_pairs": 54,
+      "conflicts": 0,
+      "host_cleanup_reuses": 0
+    },
+    "round-3": null
+  },
+  "baseline_adopted": true,
+  "baseline_recomputed_calls": 0,
+  "gate0_rerun": false,
+  "thinking_budget": {
+    "executor": 16384,
+    "optimizer": null,
+    "outer_meta": null
+  },
+  "stage0_passed": true,
+  "historical_tokens": 68272989,
+  "cumulative_confirmed_tokens": 90598073,
+  "source_split_sha256": "bc68cc48104b7672ffd25cd86f355c08e78824a0dcd91f7f09b654a779ec1404",
+  "stages": [],
+  "partial_stage": "round-2_validation",
+  "error_type": "TimeoutError",
+  "failure_frames": [
+    {
+      "file": "worker.py",
+      "line": 106,
+      "function": "main"
+    },
+    {
+      "file": "evolve.py",
+      "line": 221,
+      "function": "run"
+    },
+    {
+      "file": "evolve.py",
+      "line": 167,
+      "function": "execute"
+    },
+    {
+      "file": "transactions.py",
+      "line": 118,
+      "function": "run_seed"
+    },
+    {
+      "file": "evolve.py",
+      "line": 106,
+      "function": "validate"
+    },
+    {
+      "file": "evolve.py",
+      "line": 80,
+      "function": "measure"
+    },
+    {
+      "file": "backend.py",
+      "line": 117,
+      "function": "batch"
+    },
+    {
+      "file": "_base.py",
+      "line": 621,
+      "function": "result_iterator"
+    },
+    {
+      "file": "_base.py",
+      "line": 319,
+      "function": "_result_or_cancel"
+    },
+    {
+      "file": "_base.py",
+      "line": 458,
+      "function": "result"
+    },
+    {
+      "file": "_base.py",
+      "line": 403,
+      "function": "__get_result"
+    },
+    {
+      "file": "thread.py",
+      "line": 58,
+      "function": "run"
+    },
+    {
+      "file": "backend.py",
+      "line": 117,
+      "function": "<lambda>"
+    },
+    {
+      "file": "rev12_coordinator.py",
+      "line": 222,
+      "function": "execute"
+    },
+    {
+      "file": "backend.py",
+      "line": 169,
+      "function": "execute"
+    },
+    {
+      "file": "durable.py",
+      "line": 75,
+      "function": "grade"
+    },
+    {
+      "file": "durable.py",
+      "line": 53,
+      "function": "commit_log"
+    },
+    {
+      "file": "backend.py",
+      "line": 170,
+      "function": "<lambda>"
+    },
+    {
+      "file": "checkpoints.py",
+      "line": 121,
+      "function": "grade_ack"
+    }
+  ],
+  "ledger": {
+    "model_api_calls": 1130,
+    "api_tokens": 22325084,
+    "remaining": 32674916,
+    "retained": 0,
+    "unknown_requests": 0,
+    "roles": {
+      "optimizer": {
+        "calls": 15,
+        "tokens": 778067
+      },
+      "outer_meta": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "executor": {
+        "calls": 1114,
+        "tokens": 21546884
+      },
+      "provider_probe": {
+        "calls": 1,
+        "tokens": 133
+      }
+    },
+    "bound_violations": 0,
+    "prompt_tokens": 22026916,
+    "cached_tokens": 20280256,
+    "cache_rate": 0.9207033794472181,
+    "sdk_retries": 0,
+    "automatic_retries": 0,
+    "http_429": 0,
+    "errors": 0,
+    "peak_reserved_plus_used": 22687187,
+    "http_402": 0,
+    "failure_types": {},
+    "coach_max_bytes": 270649,
+    "input_under_estimates": 0,
+    "minimum_input_ratio": 1.8022134596905133,
+    "incomplete": [],
+    "settled": 1130,
+    "optimizer_probe_requests": {
+      "training_replay": 2,
+      "training_fix_probe": 3,
+      "validation_aggregate": 2,
+      "training_ablate": 0,
+      "training_substitute": 0
+    },
+    "evolution_confirmed": 22324951,
+    "http_400": 0,
+    "heartbeat_calls": 1130
+  },
+  "grade_checkpoints": 24,
+  "ledger_by_round": [
+    {
+      "round": 2,
+      "calls": 1129,
+      "tokens": 22324951
+    },
+    {
+      "round": 3,
+      "calls": 0,
+      "tokens": 0
+    }
+  ],
+  "authorizations": {
+    "stage1c_authorized": false,
+    "verse_full_evolution_authorized": false,
+    "phase2c_1_evolution_authorized": true,
+    "sealed_test_model_eval_authorized": false
+  },
+  "target_rounds": 3,
+  "seed": 42,
+  "worker_sha256": "97682c77db8e3ae5e68278f0aad12628cca8475bc2c42911d6d130ea6b7f9d68",
+  "worker_members": 2681,
+  "partial_round2": {
+    "train_passed": 1,
+    "validation_passed_offline": 1,
+    "validation_worker_complete": false,
+    "admitted": null,
+    "retained_validation_score": 0.2,
+    "outer_meta_started": false,
+    "checkpoint_sha256": null,
+    "stop_reason": "grade_ack_timeout",
+    "ack_timeout_seconds": 900,
+    "ack_delay_seconds": {
+      "s019": 3859,
+      "s020": 3653,
+      "s021": 3307,
+      "s022": 3362
+    }
+  }
+}

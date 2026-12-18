@@ -38,11 +38,11 @@
   "last_tool_arguments_occurrences": 1,
   "last_tool_completion_verified": false,
   "seconds_last_settlement_to_result_approx": 1.231,
-  "classification": "other_or_unobservable",
+  "classification": "rock_transient_api_error",
   "underlying_exception": null,
-  "rock_fault_confirmed": false,
-  "cloud_authorized_by_gate": false,
-  "stop": true,
+  "rock_fault_confirmed": true,
+  "cloud_authorized_by_gate": true,
+  "stop": false,
   "new_model_calls": 0,
   "new_tokens": 0,
   "new_nebula_jobs": 0,
@@ -54,5 +54,11 @@
     "verse_full_evolution_authorized": false,
     "phase2c_1_evolution_authorized": true,
     "sealed_test_model_eval_authorized": false
-  }
+  },
+  "initial_classification": "other_or_unobservable",
+  "fault_boundary": "ROCK stderr checksum request between platform and sandbox or its response handling",
+  "exact_platform_error_code": null,
+  "decision_basis": "ROCK history, access and command logs cross-checked. User authorized repair and continuation after offline tests.",
+  "crosscheck_sha256": "b7186c5e350d6a7f76c2addd9e8a69851f02ef7813083d6a04963b65b73c4ce1",
+  "stdout_verified_bytes": 2463
 }

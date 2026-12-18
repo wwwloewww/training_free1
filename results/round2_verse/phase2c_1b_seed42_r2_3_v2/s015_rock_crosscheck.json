@@ -1,0 +1,31 @@
+{
+  "slot": "s015",
+  "actor": "0016-executor",
+  "source_commit": "7a424e7c752cbc4531888c55a4d160096cb728b2",
+  "source_delivery_sha256": "ef8dc77fc79549869aae19cde2fab4ece3b55d8c7dbbcd04ed0716e8154cb4ac",
+  "project": "my_project",
+  "sandbox_id_sha256": "a39375bef5cc7d9e71ff78d4b3905b25be3a8a0c90be1d174124a11bacdb6841",
+  "source_sha256": {
+    "full": "a08afcfb62c99f9ce8bad9617f350941dbba3ea44f98467dc616592f6eff129c",
+    "access.log": "021301d7a3578ccea0bc0f1943abe3a1a2d17c602acae50a2d908151cfbd72f0",
+    "command.log": "a4c57d13235ce50c40c6f91bf8d284e448f8f670ac670ac077065c66ad840d3b"
+  },
+  "completed_prior_turns": 5,
+  "prior_operations_matched": 25,
+  "turn": 6,
+  "stdout_reconstructed_bytes": 2463,
+  "stdout_sha256": "d3d400252b9c1fbebd37ba55bf0302df7498b2c50a9bafb663ed593593e021e1",
+  "stdout_hash_matches": true,
+  "last_operation": "sha256_stderr",
+  "platform_time": "2026-12-18T13:46:15+08:00",
+  "platform_http": 200,
+  "platform_ms": 158,
+  "sandbox_access_entry": false,
+  "sandbox_command_entry": false,
+  "stderr_content_read_requested": false,
+  "fault_boundary": "ROCK stderr checksum request between platform and sandbox or its response handling",
+  "exact_platform_error_code": null,
+  "provider_calls_added": 0,
+  "new_sandboxes": 0,
+  "rerun": false
+}
