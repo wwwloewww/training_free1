@@ -1,6 +1,6 @@
 """Verify closed worker evidence, without importing generated hooks or resending requests."""
 from control import *
-import tarfile,io,sqlite3,contextlib,tempfile,math
+import gzip,tarfile,io,sqlite3,contextlib,tempfile,math
 sys.path.insert(0,str(B))
 from checkpoint import verify,resume,pack
 from phase2b_rev8_resume.imo_domain import normalized_label,POINTS
@@ -10,7 +10,7 @@ from lifetimes import validate
 OUT=T/'delivery'
 OSS='oss://dlporn-data-crawler/'
 def fetch(key,p,h=None):
-    assert key.startswith(SCOPE) and '..' not in key
+    assert (key.startswith(SCOPE) or key in (point('S0'),point('S0')+'.ack')) and '..' not in key
     p.parent.mkdir(parents=True,exist_ok=True)
     if not p.exists():
         tmp=p.with_name(p.name+'.downloading')
@@ -52,6 +52,9 @@ def retrieve():
         for n in ('failure.json','provider/failures.json','preflight.json','terminal.json'):
             if 'output/'+n in index:print(n,str(json.load(t.extractfile('output/'+n)))[:600])
         summary=json.load(t.extractfile('output/summary.json')) if 'output/summary.json' in index else dict(acks={},rows={})
+        if 'output/baseline_restore.json' in index:
+            log=json.loads(gzip.decompress(fetch(SCOPE+'ledger.gz',OUT/'ledger.gz')))
+            print('journal',log['sequence'],log['primary'])
         for label,proof in summary['acks'].items():
             assert label in LABELS
             key=point(label)
@@ -110,9 +113,24 @@ def reconcile():
                 with contextlib.closing(sqlite3.connect('file:'+str(db)+'?immutable=1',uri=True)) as conn:
                     assert conn.execute('pragma integrity_check').fetchone()==('ok',)
                     assert json.loads(conn.execute('select policy from settings').fetchone()[0])==AUTH
-                    for rid,stage,role,model,bound,used,state,meta in conn.execute('select * from events order by rowid'):
+                    allrows=conn.execute('select * from events order by rowid').fetchall()
+                    if 'output/baseline_restore.json' in names:
+                        original=Path(tmp)/'baseline.db'
+                        original.write_bytes(get('states/S0/ledger.sqlite'))
+                        with contextlib.closing(sqlite3.connect('file:'+str(original)+'?immutable=1',uri=True)) as old:
+                            assert old.execute('select * from events order by rowid').fetchall()==allrows[:102]
+                        log=json.loads(gzip.decompress((OUT/'ledger.gz').read_bytes()))
+                        exact=[dict(request_id=i,stage=a,role=r,model=m,reserved=b,used=u,state=s,**json.loads(t)) for i,a,r,m,b,u,s,t in allrows]
+                        assert exact==log['ledger']['events'] and log['summary']==usage
+                        assert all(e['stage'] in ARM for e in exact[102:])
+                        assert log['sequence']>=1+2*(len(exact)-102) or plat['status']!='SUCCESS'
+                    for rid,stage,role,model,bound,used,state,meta in allrows:
                         m=json.loads(meta)
                         assert role in MODELS and stage in CAPS and model==MODELS[role]
+                        if stage in ('micro','S0'):
+                            assert state=='settled' and used==m['usage']['total_tokens']<=bound
+                            events.append(dict(stage=stage,role=role,state=state,used=used,**m))
+                            continue
                         raw=get('provider/'+rid+'.json')
                         assert sha(raw)==m['wire_sha256']
                         doc=json.loads(raw)
@@ -131,6 +149,7 @@ def reconcile():
         for label in acks:
             proofs.append(dict(read(OUT/'acks'/(label+'.restore.json')),sha256=acks[label]['sha256'],bytes=acks[label]['bytes']))
         for i,row in enumerate(rows):
+            if i and LABELS[i] not in acks:raise ValueError('Uncommitted row cannot be scored')
             label=LABELS[i];stage='states/'+label+'/'
             assert row['arm']==('S0' if not i else ARM[(i-1)//3])
             records=obj(stage+'roles.json')
@@ -151,7 +170,7 @@ def reconcile():
         if passed:
             assert len(rows)==len(acks)==10 and list(acks)==LABELS and all(e['state']=='settled' for e in events)
             assert [e['role'] for e in events if e['stage']=='micro']==list(MODELS)
-            assert usage['api_tokens']<=TOTAL and all(usage['substage_tokens'][k]<=v for k,v in CAPS.items())
+            assert usage['original_budget_charged']==usage['api_tokens']+OLD_G0<=TOTAL and all(usage['substage_tokens'][k]<=v for k,v in CAPS.items())
             assert obj('terminal.json')['csv']==CSV and obj('preflight.json')['csv']==CSV
             assert obs['engine_namespace_stopped']
         print('success',passed,'tokens',usage['api_tokens'],'checkpoints',len(acks))
@@ -189,16 +208,17 @@ def report(s,reason):
         lines.append('最终保留准确率按臂比较，G₃ 相对 G₀ 为 %+.2f 个百分点，相对通用教材为 %+.2f 个百分点。仅为单种子共享验证结果，不能证明跨任务总体效应。'%((v[1]-v[0])*100,(v[1]-v[2])*100))
         lines.append('三臂准入次数依次为 '+ '、'.join(str(x['admissions'])+'/3' for x in table)+'。')
     else:lines.append('三臂对照不完整，不推断正迁移、零效应或负迁移。未自动重跑。')
-    lines.extend(['',f"星云任务 `{s['platform']['task_id']}` 使用 12 CPU、0 GPU。已核验 {len(proof)} 个云端检查点。",f"模型请求 {usage['model_api_calls']} 笔，确认 {usage['api_tokens']:,} / 25,000,000 Token，未知请求 {usage['unknown_requests']} 笔。未使用 ROCK 或外层模型。",'','概念命中率分母是对应新增文本或推理的 UTF-8 字节数，术语共现无法单独证明输出格式受污染。详见[逐轮证据](arm_comparison_table.json)、[检查点](resume_manifest.json)和[回读回执](delivery_archive.json)。'])
+    lines.extend(['',f"星云任务 `{s['platform']['task_id']}` 使用 12 CPU、0 GPU。已核验 {len(proof)} 个云端检查点。",f"可核验账本含微探针和共享基线，共 {usage['model_api_calls']} 笔，确认 {usage['api_tokens']:,} Token，账本内未知请求 {usage['unknown_requests']} 笔。旧 G₀ 末次心跳为 104,765，缺失尾段按上界另留 6,895,235，旧作业首因未定。原总预算计入 {usage.get('original_budget_charged',OLD_G0):,} / 25,000,000 Token。未使用 ROCK 或外层模型。",'','概念命中率分母是对应新增文本或推理的 UTF-8 字节数，术语共现无法单独证明输出格式受污染。详见[逐轮证据](arm_comparison_table.json)、[检查点](resume_manifest.json)和[回读回执](delivery_archive.json)。'])
     (P/'CELL2_IMO_SWAP_REPORT.md').write_text('\n'.join(lines)+'\n')
     write(P/'cell2_imo_swap_summary.json',dict(s,reason=reason))
 def prepare_delivery():
     tests('final')
     assert read(T/'tested.json')==manifest()
+    shutil.copyfile(T/'old.gz',OUT/'prior_failure.tar.gz')
     for name in manifest():
         p=OUT/'submitted'/name;p.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(B/name,p)
-    for name in ('intent.json','task.json','platform.json','offline.log','packaging.log','final.log','preflight-missing-cluster.json'):
+    for name in ('intent.json','task.json','platform.json','offline.log','packaging.log','final.log','cleanup.json','terminal.json'):
         shutil.copyfile(T/name,OUT/name)
     (OUT/'reports').mkdir(exist_ok=True)
     for p in P.iterdir():
@@ -286,3 +306,35 @@ def interrupted():
     summary=dict(status='failed',platform=plat,error=failure,primary_error=None,partial_only=True,verified_checkpoint_tokens=proof['api_tokens'],verified_checkpoint_calls=len(events),micro_tokens=256,micro_roles=totals(events[:2]),micro_passed_by_gate=True,baseline=row,last_heartbeat=observed,final_tokens=None,final_unknown_requests=None,automatic_relaunches=0,transfer_conclusion=None,missing=['final_ledger','full_provider_traces','G0_R1_interruption_diagnostics','all_arm_checkpoints'])
     write(P/'cell2_imo_swap_summary.json',summary)
     print('reconciled',proof)
+
+def timeout_evidence():
+    """Match complete task views privately. Different student answers can share a problem."""
+    j=json.loads(gzip.decompress((OUT/'ledger.gz').read_bytes()))
+    assert j['primary']['error']=='TimeoutExpired'
+    events=j['ledger']['events']
+    assert len(events)==586 and all(r['state']=='settled' for r in events)
+    wires={}
+    with tarfile.open(OUT/'worker.tar.gz','r|gz') as t:
+        for m in t:
+            if m.name=='output/states/G0_neutral-R3/roles.json':
+                roles=json.load(t.extractfile(m))
+            if m.name.startswith('output/j3/actors/0038-executor/'):
+                if m.name.endswith('/actor_start.json'):start=m.mtime
+                if m.name.endswith('/episode.json'):episode=json.load(t.extractfile(m))
+            if m.name.startswith('output/provider/') and m.name.endswith('.json'):
+                wires[Path(m.name).stem]=json.load(t.extractfile(m))
+    actor,=[x for x in roles if x['run']=='actors/0038-executor']
+    assert actor['status']=='failed_before_result' and actor['start_receipt']
+    group=[r for r in events if r['generation']==3 and r['role']=='executor']
+    hit,=[r for r in group if json.loads(wires[r['request_id']]['messages'][-1]['content'])==episode['task_view']]
+    assert hit==events[-1] and all(r['reserved']==300000 for r in events[-12:])
+    wait=hit['reserved_unix']-start
+    latency=hit['settled_unix']-hit['reserved_unix']
+    assert wait+latency>episode['wall_seconds']==600 and latency<300
+    return dict(primary=j['primary'],journal_sequence=j['sequence'],ledger_matches_sqlite=True,
+        actor_start_to_reservation_s=round(wait,2),reservation_to_settlement_s=round(latency,2),
+        max_r3_executor_s=round(max(r['settled_unix']-r['reserved_unix'] for r in group),2),
+        actor_timeout_s=600,provider_timeout_s=300,matched_request_number=586,
+        final_reservation=hit['reserved'],final_headroom_before_reservation=NEW_ARM_LIMIT-sum(r['used'] for r in events[102:-1]),
+        cause='Executor lifetime included waiting for serial budget admission. The request settled after the actor deadline.',
+        previous_attempt_primary=None,prior_tail_usage=None,prior_upper_charge=OLD_G0,automatic_relaunches=0)

@@ -1,0 +1,37 @@
+{
+  "baseline": "7285649dd179e568e3fece6529499b9145fe8d1d",
+  "prior_delivery": "e6c5e2699a14c23ae55bbcaee0d9d02876bc9018a53fef896bdf94651f57a760",
+  "checkpoint": "7d32dfb13ce3e5bc0fd21725528d40d677364270ed7d9f2b139fced735e849f1",
+  "frozen": {
+    "pinned-evaluators/domains/imo/grading_utils.py": "f8ec017e6dcc5e2a6297f8fa870421e47ee548486132fa0f8c172a976c358b6a",
+    "pinned-evaluators/domains/report.py": "cceed174a160ed6ac380da9e90afacc549537e1a57544ef04baceb8f29780fad",
+    "frozen-imo-split-manifest.json": "802f91c858f2d5686dd9d2d696182d6d4ba228cc67d77660da4164d84c091d62",
+    "phase2b_rev8_resume/codec.py": "2b07b6050e298b0e901306b0f3330937dfb21391d67c99b609c30528af509129",
+    "phase2b_rev8_resume/codec_core.py": "79f6fec3dd4c28d0d6f751553d8082c4a811cec9515ed9362ca2ebe498fc14c6",
+    "phase2b_rev8_resume/native_streaming.py": "86b3073c0e96410fbd8157e8bc58262e9dd77a45fff53f645868653dcb831e49",
+    "phase2b_rev8_resume/broker.py": "d79db281dac209cd66282eee7ca3d5802c978baf3295c6f09cbde4d9124e8991",
+    "phase2b_rev8_resume/budget.py": "ebbbd14d4ac5a2d7eee099929aa11f785c20cfec6e2355ce71fea95ab9cbf495",
+    "generic_coach.txt": "dec311aeaec4c10425a19970da9b7fccefd308711cff63f66fa9362ce107cac6",
+    "frozen-s0-imo-manifest.json": "cf14413aac6597b277cf67f8867af1ea80086e4f0fbbcd0da8aa1e1a66b68f9b"
+  },
+  "csv_pins": [
+    "b9fde082ac71974ebc922dcfe2df1aa5183ec9fce9ce8f3939f901f04852c53d",
+    "9db81376b07c47b1929df92f99ec2affe6469852be60a508a3a6c26d9854d251"
+  ],
+  "seed": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+  "trees": [
+    "3730517dacc3645c8e41298d1ddf3a356b7bc324fece4199e4b1b57a874ed51d",
+    "7847de8802bf41664bdb533c3a3232d59880f97e2d31e324535ac4e4e3c33d14",
+    "c14393243f88dd1318b6df66cf8cffe15595144a5eaeb7e31ef14801b6dec3f6"
+  ],
+  "net_injection": [
+    0,
+    2231,
+    329
+  ],
+  "before": true,
+  "after": true,
+  "csv_preverified": true,
+  "csv_postverified": true,
+  "verified_members": true
+}

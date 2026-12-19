@@ -6,10 +6,12 @@ from experiments.round2_verse.phase2c_1b_seed42_r2_3_v3.cloud_ack import TOOL_SH
 from experiments.round2_verse.phase2b_rev8_resume.credential_envelope import envelope
 BASE_KEY='visual-intelligence/shucaizhou/training-free1/round2_verse/'
 SCOPE=BASE_KEY+NAME+'/'
+PRIOR_SCOPE=SCOPE
+SCOPE+='resume/'
 ENV=SCOPE+'bailian-envelope.json'
-JOB='trainingfree1-cell2-imo-swap-seed42'
+JOB='trainingfree1-cell2-imo-swap-seed42-resume'
 LABELS=['S0']+[a+'-R'+str(i) for a in ARM for i in (1,2,3)]
-def point(k):return SCOPE+'checkpoints/'+k+'/evidence.tar.gz'
+def point(k):return (PRIOR_SCOPE if k=='S0' else SCOPE)+'checkpoints/'+k+'/evidence.tar.gz'
 def manifest():
     return {str(p.relative_to(B)):sha(p.read_bytes()) for p in sorted(B.rglob('*')) if p.is_file() and not p.name.startswith('private-') and p.name!='source-manifest.json'}
 def tests(tag):
@@ -35,10 +37,15 @@ def ready():
     assert read(P/'authorization.json')==AUTH and read(T/'tested.json')==manifest()
     assert all(read(P/'unit_evidence.json')[k]['tests']>=12 for k in ('offline','packaging'))
     assert not (T/'intent.json').exists()
-    r=read(P.parent/'phase2c_1b_seed42_r2_3_v3/cloud_ack_smoke.json')
+    r=read(P.parent.parent/'phase2c_1b_seed42_r2_3_v3/cloud_ack_smoke.json')
     assert r['verified_acks']==7 and r['status']=='SUCCESS' and r['code']['cloud_ack.py']==sha((B/'cloud_ack.py').read_bytes())
     return True
 def prepare():
+    assert AUTH['paid_resume_enabled'] and 0<NEW_ARM_LIMIT<=REMAINING//3
+    journal=read(P/"unit_evidence.json")["journal"]
+    assert journal["verified"] and journal["code"]==sha((B/"recovery.py").read_bytes())
+    check_transport=read(P/'unit_evidence.json')['transport']
+    assert check_transport['worker']==sha((B/'worker.py').read_bytes()) and check_transport['cli_readback']
     ready()
     import oss2
     s=store()
@@ -58,7 +65,9 @@ def prepare():
     tool=BASE_KEY+'phase2b/storage-tools/'+TOOL_SHA+'/ossutil64'
     assert s.object_exists(inputs) and s.object_exists(tool)
     cfg=dict(operation=NAME,base=route['base_url'],run_id=uuid.uuid4().hex[:12],nonce=uuid.uuid4().hex,
-        envelope=get(ENV),input=get(inputs),tool=get(tool),points={k:spec(point(k)) for k in LABELS},
+        envelope=get(ENV),input=get(inputs),tool=get(tool),points={k:spec(point(k)) for k in LABELS[1:]},
+        s0=get(point('S0')),s0_ack=get(point('S0')+'.ack'),
+        journal=dict(put=put(SCOPE+'ledger.gz',immutable=False),get=get(SCOPE+'ledger.gz')),
         hard_token_budget=TOTAL,model_calls_allowed=True,status_put=put(SCOPE+'status.json','application/json',False),results_put=put(SCOPE+'results.tar.gz'))
     write(B/'private-offline.json',cfg)
     write(B/'private-transfer.json',sign_transfer(s,SCOPE))

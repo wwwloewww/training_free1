@@ -1,0 +1,34 @@
+{
+  "checkpoints": [
+    {
+      "label": "S0",
+      "members": 24,
+      "recomputed_calls": 0,
+      "retained_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+      "api_tokens": 673844,
+      "sha256": "6bc4ee7e9c860e6a6f0f36d00a8078beef5a08cd53ada5aab1acfb2e156c45d5",
+      "bytes": 77688
+    },
+    {
+      "label": "G0_neutral-R1",
+      "members": 104,
+      "recomputed_calls": 0,
+      "retained_tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+      "api_tokens": 3020798,
+      "sha256": "a58df969126172b3fd677f919872a24cb93e66a3f52a6ea464ba33ba97cd0921",
+      "bytes": 172570
+    },
+    {
+      "label": "G0_neutral-R2",
+      "members": 104,
+      "recomputed_calls": 0,
+      "retained_tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+      "api_tokens": 5571643,
+      "sha256": "a573bfc620ddaed071065a03fbce13e13566b31a0a0e2ebb2d2fc1516c217aaf",
+      "bytes": 214702
+    }
+  ],
+  "restored": 3,
+  "complete": false,
+  "recomputed_calls": 0
+}

@@ -1,0 +1,45 @@
+{
+  "method": "Added lines vs retained parent and optimizer reasoning only. Non-overlapping case-insensitive UTF-8 matches. Correlation does not establish causation.",
+  "results": [
+    {
+      "arm": "G0_neutral",
+      "round": 1,
+      "new_h": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 4286,
+        "share": 0.0
+      },
+      "reasoning": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 39580,
+        "share": 0.0
+      },
+      "invalid_labels": 0,
+      "valid_drop": false
+    },
+    {
+      "arm": "G0_neutral",
+      "round": 2,
+      "new_h": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 4113,
+        "share": 0.0
+      },
+      "reasoning": {
+        "hits": 0,
+        "source_hits": 0,
+        "hit_bytes": 0,
+        "total_bytes": 58150,
+        "share": 0.0
+      },
+      "invalid_labels": 0,
+      "valid_drop": false
+    }
+  ]
+}

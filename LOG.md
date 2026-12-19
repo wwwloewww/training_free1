@@ -145,3 +145,7 @@
 ## 2026-12-19 · Phase 2C-2 Cell 2 Seed 42 失败止损
 
 共享 IMO 基线训练 58%、验证 52%，合法率均为 100%。S₀ 可零重算恢复。G₀ R1 中断，最终包 PUT 因签名请求头缺失返回 403，无法核实首发异常及最终费用。账本确认 673,844 Token，最后心跳 778,609 Token。未重跑，暂无跨域结论。[失败报告](results/round2_verse/phase2c_2_cell2_imo_swap/CELL2_IMO_SWAP_REPORT.md)
+
+## 2026-12-19 · Cell 2 Seed 42 从 S₀ 续跑，G₀ R3 止损
+
+原微探针与 S₀ 的 102 笔原样恢复，零重算。旧 G₀ 按 7M 上界计入，三臂各限 5,775,385。G₀ R1 验证 72% 采纳，R2 为 70% 回滚。R3 容器等待预算后超时，未形成成绩。G₃ 与教材臂未启动，不作跨域推断。新增 484 笔共 5,423,687 Token，全额结算，原预算保守计入 13,097,531 / 25,000,000。终包与独立账本相符，未重跑。[续跑报告](results/round2_verse/phase2c_2_cell2_imo_swap/resume/CELL2_IMO_SWAP_REPORT.md)

@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,tarfile,os,shutil
 NAME='phase2c_2_cell2_imo_swap'
-BASE='46a6c863b90765febc17cd38a8bfce2140e43d66'
+BASE='7285649dd179e568e3fece6529499b9145fe8d1d'
 PRIOR='e6c5e2699a14c23ae55bbcaee0d9d02876bc9018a53fef896bdf94651f57a760'
 ARCHIVE='7d32dfb13ce3e5bc0fd21725528d40d677364270ed7d9f2b139fced735e849f1'
 ARM=('G0_neutral','G3_swe_frozen','I_textbook_generic')
@@ -68,3 +68,13 @@ def make_seed(root,dest):
         (dest/k).chmod(v['mode'])
     assert tree_manifest(dest)==spec
     return spec
+ORIGINAL=AUTH
+# Missing final ledger. Keep the entire legacy G0 cap outside the new event table.
+OLD_G0=ORIGINAL['subcaps'][ARM[0]]
+OBSERVED_G0=104765
+REMAINING=TOTAL-OLD_G0-673844
+NEW_ARM_LIMIT=5775385
+CAPS={**ORIGINAL['subcaps'],**dict.fromkeys(ARM,NEW_ARM_LIMIT)}
+AUTH=dict(ORIGINAL,subcaps=CAPS,prior_g0_charge=OLD_G0,prior_g0_heartbeat=OBSERVED_G0,
+          unverified_reserve=OLD_G0-OBSERVED_G0,prior_final_usage=None,
+          restored_s0_calls=102,restored_tokens=673844,paid_resume_enabled=NEW_ARM_LIMIT>0)

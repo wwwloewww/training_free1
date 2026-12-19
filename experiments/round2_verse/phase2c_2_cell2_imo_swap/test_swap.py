@@ -196,3 +196,100 @@ def test_final_put_headers(monkeypatch):
     worker.put('https://example.invalid/status',b'{}','application/json')
     assert seen==[('PUT',{'content-type':'application/octet-stream','x-oss-forbid-overwrite':'true'}),('PUT',{'content-type':'application/json'})]
     assert "put(cfg['results_put'], payload, 'application/octet-stream',immutable=True)" in (D/'worker.py').read_text()
+
+def test_resume_from_prior(tmp_path):
+    from recovery import restore_base
+    db=Ledger(tmp_path/'new.db')
+    data=(T/'s0.gz').read_bytes()
+    with pytest.raises(AssertionError):restore_base(data[:-1],tmp_path,B,db)
+    rows,acks=restore_base(data,tmp_path,B,db)
+    assert len(rows)==1 and list(acks)==['S0']
+    assert db.summary()['model_api_calls']==102 and db.summary()['api_tokens']==673844
+    for arm in ARM:
+        assert checkpoint.resume(data,tmp_path/arm)['recomputed_calls']==0
+        assert tree(tmp_path/arm/'retained')==S0
+    db.db.close()
+
+def test_journal_loss_prevents_dispatch(tmp_path,monkeypatch):
+    db=Ledger(tmp_path/'new.db')
+    def reject():raise OSError('no readback')
+    db.journal=SimpleNamespace(publish=reject,failure=lambda e:None)
+    broker=Proxy(tmp_path/'p','fake','https://example.aliyuncs.com',db)
+    broker.stage=ARM[0]
+    with pytest.raises(OSError):broker.send('executor',dict(model=MODELS['executor'],messages=[],max_tokens=8192))
+    assert db.export()['stopped'] and db.summary()['unknown_requests']==1
+    assert not list(broker.out.glob('*.sse'))
+    db.db.close()
+
+def test_journal_order(tmp_path,monkeypatch):
+    import recovery,io,gzip
+    db=Ledger(tmp_path/'new.db')
+    data=[]
+    def record(req,timeout):
+        data.append(req.data)
+        r=io.BytesIO();r.status=200;return r
+    monkeypatch.setattr(urllib.request,'build_opener',lambda *a:SimpleNamespace(open=record))
+    monkeypatch.setattr(recovery.cloud_ack,'request',lambda url:io.BytesIO(data[-1]))
+    db.journal=recovery.Journal(dict(journal=dict(put='https://example.invalid/log',get='read')),db)
+    def send(i):
+        rid=db.reserve(ARM[0],'executor',MODELS['executor'],300000,dict(generation=1))
+        db.settle(rid,dict(prompt_tokens=5,completion_tokens=5,total_tokens=10))
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:list(pool.map(send,range(6)))
+    rid=db.reserve(ARM[0],'executor',MODELS['executor'],300000,dict(generation=1))
+    db.unknown(rid,'TimeoutError')
+    db.journal.failure(TimeoutError('sensitive'))
+    db.journal.failure(OSError())
+    seq=[json.loads(gzip.decompress(x)) for x in data]
+    assert [x['sequence'] for x in seq]==list(range(1,17))
+    assert seq[0]['ledger']['events'][0]['state']=='pending'
+    assert seq[-1]['summary']['unknown_requests']==1 and seq[-1]['summary']['confirmed_tokens']==60
+    assert seq[-1]['primary']['error']=='TimeoutError' and 'sensitive' not in str(seq)
+    db.db.close()
+
+@pytest.mark.parametrize('primary,upload',[(True,True),(True,False),(False,True)])
+def test_worker_combined_failure(tmp_path,monkeypatch,primary,upload):
+    import worker,engine,urllib.error
+    monkeypatch.chdir(tmp_path)
+    for key in ('DASHSCOPE_API_KEY','OPENAI_API_KEY','ANTHROPIC_API_KEY','AWS_SECRET_ACCESS_KEY'):monkeypatch.delenv(key,raising=False)
+    monkeypatch.setattr(worker.sys,'platform','linux')
+    monkeypatch.setattr(worker.os,'geteuid',lambda:0)
+    monkeypatch.setattr(worker.subprocess,'run',lambda *a,**kw:None)
+    write(tmp_path/'private-offline.json',dict(operation=NAME,status_put='status',results_put='final',model_calls_allowed=True,hard_token_budget=TOTAL))
+    write(tmp_path/'source-manifest.json',dict(files={}))
+    states=[]
+    def run(*args):
+        if primary:raise TimeoutError('private message')
+    def put(url,body,mime,**opts):
+        if url=='status':states.append(json.loads(body))
+        elif upload:raise urllib.error.HTTPError('private',403,'private',{},None)
+    monkeypatch.setattr(engine,'run',run)
+    monkeypatch.setattr(worker,'put',put)
+    if upload:
+        with pytest.raises(urllib.error.HTTPError):worker.main()
+        assert states[-1]['archive_http']==403
+    else:assert worker.main()==1
+    if primary:
+        assert states[-1]['error_type']=='TimeoutError' and states[-1]['frames'][-1]['function']=='run'
+        assert 'private message' not in str(states)
+
+def test_prior_budget(tmp_path):
+    db=Ledger(tmp_path/'budget.db')
+    from recovery import restore_base
+    restore_base((T/'s0.gz').read_bytes(),tmp_path,B,db)
+    assert db.summary()['original_budget_charged']==7673844
+    assert db.limit==18000000 and OLD_G0-OBSERVED_G0==6895235
+    assert sum(CAPS[a] for a in ARM)<=REMAINING
+    for arm in ARM:
+        with pytest.raises(BudgetStop):db.reserve(arm,'optimizer',MODELS['optimizer'],NEW_ARM_LIMIT+1,{})
+    db.db.close()
+
+def test_three_equal_fuses(tmp_path):
+    from recovery import restore_base
+    db=Ledger(tmp_path/'budget.db')
+    restore_base((T/'s0.gz').read_bytes(),tmp_path,B,db)
+    assert NEW_ARM_LIMIT==5775385
+    for a in ARM:
+        db.reserve(a,'optimizer',MODELS['optimizer'],NEW_ARM_LIMIT,{})
+        with pytest.raises(BudgetStop):db.reserve(a,'executor',MODELS['executor'],1,{})
+    assert db.summary()['original_budget_charged']==24999999
+    db.db.close()

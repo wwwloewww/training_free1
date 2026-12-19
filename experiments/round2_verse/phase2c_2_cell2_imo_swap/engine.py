@@ -5,6 +5,7 @@ from phase2b_rev8_resume.credential_envelope import keypair,open_envelope
 from meter import Ledger,Proxy
 import time,urllib.error,tempfile
 from checkpoint import ack
+from recovery import Journal,restore_base,S0_PROOF
 
 def credential(cfg,progress):
     priv,pub=keypair()
@@ -25,6 +26,7 @@ def credential(cfg,progress):
     raise TimeoutError()
 
 def run(root,out,cfg,progress):
+    assert AUTH["paid_resume_enabled"] and 0<NEW_ARM_LIMIT<=REMAINING//3
     check(root)
     adapter=IMOGradingAdapter(root/'frozen-imo-split-manifest.json',root/'pinned-evaluators')
     raw=root/'trusted-csv'
@@ -63,16 +65,19 @@ def run(root,out,cfg,progress):
             assert not any(dry.counts.values())
         finally:co.close()
     db=Ledger(out/'ledger.sqlite')
-    rows=[];acks={}
+    with ack.request(cfg['s0_ack']) as resp:assert json.load(resp)==S0_PROOF
+    with ack.request(cfg['s0']) as resp:baseline=resp.read(S0_PROOF['bytes']+1)
+    rows,acks=restore_base(baseline,out,root,db)
+    db.journal=Journal(cfg,db)
+    db.journal.publish()
     def save():
         write(out/'summary.json',dict(rows=rows,acks=acks,usage=db.summary()))
     try:
         # The key can only be acquired after restoring both approved partitions.
         broker=Proxy(out/'provider',credential(cfg,progress),cfg['base'],db)
-        progress(step='micro',handoff_complete=True)
-        broker.micro();save()
-        baseline=None
-        for arm,r in [(ARM[0],0)]+[(a,i) for a in ARM for i in (1,2,3)]:
+        save()
+        progress(step='S0-restored',committed=1,handoff_complete=True,**db.summary())
+        for arm,r in [(a,i) for a in ARM for i in (1,2,3)]:
             label=arm+'-R'+str(r) if r else 'S0'
             broker.stage=arm if r else 'S0';broker.generation=r
             progress(step=label,**db.summary())
@@ -112,11 +117,11 @@ def run(root,out,cfg,progress):
             acks[label]=checkpoint.commit(cfg['points'][label],tool,data,label)
             save()
             progress(step=label+'-ack',committed=len(acks),**u)
-            if not r:
-                baseline=data
-                assert gate(row['train']) and gate(row['validation']), 'baseline gate'
             previous=stage/'retained'
         assert len(acks)==10
+    except BaseException as exc:
+        db.journal.failure(exc)
+        raise
     finally:
         save()
         db.db.close()

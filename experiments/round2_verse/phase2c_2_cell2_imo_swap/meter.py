@@ -24,7 +24,7 @@ class Ledger(Phase2BBudget):
     def __init__(self,path):
         assert not path.exists()
         self.lock=threading.RLock()
-        self.limit,self.subcaps,self.simulation_only=TOTAL,CAPS,False
+        self.limit,self.subcaps,self.simulation_only=TOTAL-OLD_G0,CAPS,False
         self.db=db=sqlite3.connect(str(path),timeout=30,check_same_thread=False,isolation_level=None)
         db.execute('PRAGMA journal_mode=WAL')
         db.execute('PRAGMA synchronous=FULL')
@@ -34,17 +34,36 @@ class Ledger(Phase2BBudget):
         db.execute('INSERT INTO settings(id,policy) VALUES(1,?)',(json.dumps(AUTH,sort_keys=True),))
     def reserve(self,stage,role,model,upper_bound,metadata):
         with self.lock:
+            if self.journal and stage not in ARM:raise BudgetStop()
             if model!=MODELS.get(role) or (stage=='S0' and role!='executor'):raise PermissionError()
             if self.db.execute("select count(*) from events where state not in ('settled','pending')").fetchone()[0]:raise BudgetStop()
             if stage=='micro' and self.db.execute("select count(*) from events where stage=? and role=?",(stage,role)).fetchone()[0]:raise BudgetStop()
-            return super().reserve(stage,role,model,upper_bound,metadata)
+            rid=super().reserve(stage,role,model,upper_bound,metadata)
+            self.persist()
+            return rid
+    journal=None
+    def persist(self):
+        if self.journal:
+            try:self.journal.publish()
+            except BaseException:
+                self.db.execute('UPDATE settings SET stopped=1')
+                raise
+    def settle(self,rid,usage):
+        with self.lock:
+            super().settle(rid,usage)
+            self.persist()
+    def unknown(self,rid,reason_type):
+        with self.lock:
+            super().unknown(rid,reason_type)
+            self.persist()
     def snapshot(self,p):
         with self.lock,contextlib.closing(sqlite3.connect(str(p))) as db:
             self.db.backup(db)
             assert db.execute('pragma integrity_check').fetchone()==('ok',)
     def summary(self):
         x=self.export();rows=x.pop('events')
-        x.update(api_tokens=x['confirmed_tokens'],model_api_calls=len(rows),roles=totals(rows),
+        x.update(original_total=TOTAL,prior_g0_charge=OLD_G0,unverified_reserve=OLD_G0-OBSERVED_G0,
+            original_budget_charged=OLD_G0+x['confirmed_plus_retained_reservations'],api_tokens=x['confirmed_tokens'],model_api_calls=len(rows),roles=totals(rows),
             substage_tokens={k:sum(r['used'] or 0 for r in rows if r['stage']==k) for k in CAPS},
             sdk_retries=0,automatic_retries=0,grader_llm_calls=0,bound_violations=sum(r['state']=='bound_violation' for r in rows))
         return x
@@ -75,6 +94,7 @@ class Proxy(Phase2BBroker):
         self.failed.set()
         with self.lock,self.budget.lock:
             self.budget.db.execute('UPDATE settings SET stopped=1')
+            if self.budget.journal:self.budget.journal.failure(e)
             self.failures.append(dict(error=type(e).__name__,http=getattr(e,'code',None)))
             write(self.out/'failures.json',self.failures)
     def guard(self):
@@ -101,7 +121,7 @@ class Proxy(Phase2BBroker):
                 self.guard()
                 with self.budget.lock:
                     used,pending=self.budget.db.execute("SELECT COALESCE(SUM(used),0),COALESCE(SUM(CASE WHEN state='pending' THEN bound ELSE 0 END),0) FROM events WHERE stage=?",(self.stage,)).fetchone()
-                if not pending or used+pending+bound<=CAPS[self.stage]:break
+                if not pending or used+pending+bound<=self.budget.subcaps[self.stage]:break
                 time.sleep(.2)
             time.sleep(max(0,self.next_at-time.monotonic()))
             self.guard()

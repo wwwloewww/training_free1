@@ -6,19 +6,25 @@ ROOT=D.parents[2]
 sys.path.insert(0,str(ROOT))
 from experiments.round2_verse.phase2c_1b_seed42_r2_3_v4.audit_rule import patch
 P=ROOT/'results/round2_verse'/NAME
-T=Path('/private/tmp/tf1-swap-46a6c86')
+P=P/'resume'
+T=Path('/private/tmp/imo-resume-7285649')
 B=T/'bundle'
 SOURCE=ROOT/'work/round2_verse/phase2b_rev12/verse-rev12-zero-v1/bundle'
 V=D.parent/'phase2c_1b_seed42_r2_3_v2'
 def baseline():
     for ref in ['HEAD','origin/main']:
         assert subprocess.check_output(['git','rev-parse',ref]).decode().strip()==BASE
-    old=P.parent/'phase2c_1b_seed42_r1_3_forensics'
+    old=P.parent.parent/'phase2c_1b_seed42_r1_3_forensics'
     assert sha((old/'delivery_archive.json').read_bytes())==PRIOR
     assert read(old/'g_evolution_anatomy.json')['hooks'][3]['rule_bytes']==2231
     assert sha((T/'r3.gz').read_bytes())==ARCHIVE
+    assert sha((T/'old.gz').read_bytes())==read(P.parent/'delivery_archive.json')['sha256']=='0420fac610e0e4622ffad0706ef27bfd3bdf559077840767ebf3b23937c09bc7'
+    with tarfile.open(T/'old.gz') as prior:
+        status=json.load(prior.extractfile('last-heartbeat.json'))
+        assert status['api_tokens']==673844+OBSERVED_G0 and status['model_api_calls']==109
+        assert status['substage_tokens'][ARM[0]]==OBSERVED_G0 and status['unknown_requests']==0
     for k,h in read(D/'pins.json').items():
-        p=P.parent/'phase2b_rev12'/k if k in ('generic_coach.txt','frozen-s0-imo-manifest.json') else SOURCE/k
+        p=P.parent.parent/'phase2b_rev12'/k if k in ('generic_coach.txt','frozen-s0-imo-manifest.json') else SOURCE/k
         assert sha(p.read_bytes())==h,k
         if k.startswith(PK+'/'):assert sha((D.parent/k).read_bytes())==h
     assert (SOURCE/PK/'imo_domain.py').read_bytes()==(D.parent/PK/'imo_domain.py').read_bytes()
@@ -39,11 +45,11 @@ def build():
         files+=[PK+'/'+n+'.py' for n in '__init__ budget broker codec codec_core native_streaming model_policy gate_policy rev12_actor rev12_coordinator rev12_domains visibility rev9_probes rpc pid_isolation runtime g_loader imo_domain restore_imo_inputs credential_envelope'.split()]
         files+=[PK+'/micro_prompt_contracts.json']
         for k in set(files)|set(read(D/'pins.json')):
-            src=P.parent/'phase2b_rev12'/k if k in ('generic_coach.txt','frozen-s0-imo-manifest.json') else SOURCE/k
+            src=P.parent.parent/'phase2b_rev12'/k if k in ('generic_coach.txt','frozen-s0-imo-manifest.json') else SOURCE/k
             (b/k).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(src,b/k)
         for p in [D/'pins.json',P/'authorization.json',V/'lifetimes.py',V/'trace_view.py',V.parent/'phase2c_1b_seed42_r2_3_v3/cloud_ack.py']+list(D.glob('*.py')):
-            if p.name not in ('control.py','build.py','collect.py','test_swap.py','pytest_local.py'):shutil.copyfile(p,b/p.name)
+            if p.name not in ('check_transport.py','control.py','build.py','collect.py','test_swap.py','pytest_local.py'):shutil.copyfile(p,b/p.name)
         check(b)
         hashes=coaches(b,T/'r3.gz',b/'coaches')
         write(b/'trees.json',hashes)

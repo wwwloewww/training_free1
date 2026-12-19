@@ -111,10 +111,13 @@ def main():
         # task text, test output, or task identifier in the public status.
         import traceback
         write(output/'failure.json',[dict(file=Path(f.filename).name,line=f.lineno,function=f.name) for f in traceback.extract_tb(error.__traceback__)])
-        state.update(error_type=type(error).__name__)
+        state.update(error_type=type(error).__name__,frames=read(output/'failure.json'))
+        print(json.dumps(dict(step=state.get('step'),error=state['error_type'],frames=state['frames'])),file=sys.stderr,flush=True)
+        try:heartbeat()
+        except Exception:pass
     finally:
         done.set()
-        thread.join(timeout=15)
+        thread.join()
         if (root / 'engine-namespace.json').exists():
             from engine_ns import stop
             try:
@@ -136,7 +139,8 @@ def main():
             put(cfg['results_put'], payload, 'application/octet-stream',immutable=True)
         except Exception as failure:
             state.update(archive='failed',archive_error=type(failure).__name__,archive_http=getattr(failure,'code',None))
-            heartbeat()
+            try:heartbeat()
+            except Exception:pass
             raise
         state.update(archive='uploaded')
         state.update(terminal=True, artifact=artifact)

@@ -1,0 +1,9 @@
+{
+  "uri": "oss://dlporn-data-crawler/visual-intelligence/shucaizhou/training-free1/round2_verse/phase2c_2_cell2_imo_swap/resume/delivery/evidence.tar.gz",
+  "bytes": 14650513,
+  "sha256": "8c6643b38d991ad4b47b72fd11d879bb0512a9acd174ce61cd6161b1b81658bc",
+  "readback_sha256": "8c6643b38d991ad4b47b72fd11d879bb0512a9acd174ce61cd6161b1b81658bc",
+  "verified_members": 117,
+  "full_cli_readback": true,
+  "all_members_verified": true
+}

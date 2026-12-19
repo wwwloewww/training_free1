@@ -1,0 +1,450 @@
+{
+  "arms": [
+    {
+      "arm": "G0_neutral",
+      "rounds": 2,
+      "admissions": 1,
+      "last_retained": {
+        "exact_label_accuracy": 0.72,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.10857142857142857
+      },
+      "formal_round_cost": 4897799
+    },
+    {
+      "arm": "G3_swe_frozen",
+      "rounds": 0,
+      "admissions": 0,
+      "last_retained": null,
+      "formal_round_cost": 0
+    },
+    {
+      "arm": "I_textbook_generic",
+      "rounds": 0,
+      "admissions": 0,
+      "last_retained": null,
+      "formal_round_cost": 0
+    }
+  ],
+  "rounds": [
+    {
+      "arm": "S0",
+      "generation": 0,
+      "train": {
+        "exact_label_accuracy": 0.58,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.26285714285714284
+      },
+      "validation": {
+        "exact_label_accuracy": 0.52,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.20285714285714285
+      },
+      "admitted": false,
+      "retained": {
+        "exact_label_accuracy": 0.52,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.20285714285714285
+      },
+      "delta": {
+        "exact_label_accuracy": 0.0,
+        "valid_label_rate": 0.0,
+        "normalized_MAE": 0.0
+      },
+      "retained_delta": {
+        "exact_label_accuracy": 0.0,
+        "valid_label_rate": 0.0,
+        "normalized_MAE": 0.0
+      },
+      "probes": [],
+      "validated_before_submit": false,
+      "candidate_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+      "retained_tree": "3ff0b8b883ec64c45ee845bd8dbde937ade9f05db00a40f6e6818434647cd29d",
+      "bleed": {
+        "new_h": {
+          "hits": 0,
+          "source_hits": 0,
+          "hit_bytes": 0,
+          "total_bytes": 0,
+          "share": 0.0
+        },
+        "reasoning": {
+          "hits": 0,
+          "source_hits": 0,
+          "hit_bytes": 0,
+          "total_bytes": 0,
+          "share": 0.0
+        },
+        "invalid_labels": 0,
+        "valid_drop": false
+      },
+      "isolation": {
+        "role_count": 100,
+        "roles": {
+          "executor": 100
+        },
+        "overlap_pairs": 312,
+        "conflicts": 0,
+        "host_cleanup_reuses": 62
+      },
+      "usage": {
+        "executor": {
+          "calls": 100,
+          "tokens": 673588,
+          "prompt": 430821,
+          "cached": 21888,
+          "cache_rate": 0.05080532286030625
+        },
+        "optimizer": {
+          "calls": 0,
+          "tokens": 0,
+          "prompt": 0,
+          "cached": 0,
+          "cache_rate": null
+        },
+        "outer_meta": {
+          "calls": 0,
+          "tokens": 0,
+          "prompt": 0,
+          "cached": 0,
+          "cache_rate": null
+        }
+      },
+      "tokens": 673588
+    },
+    {
+      "arm": "G0_neutral",
+      "generation": 1,
+      "train": {
+        "exact_label_accuracy": 0.66,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.16857142857142857
+      },
+      "validation": {
+        "exact_label_accuracy": 0.72,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.10857142857142857
+      },
+      "admitted": true,
+      "retained": {
+        "exact_label_accuracy": 0.72,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.10857142857142857
+      },
+      "delta": {
+        "exact_label_accuracy": 0.19999999999999996,
+        "valid_label_rate": 0.0,
+        "normalized_MAE": -0.09428571428571428
+      },
+      "retained_delta": {
+        "exact_label_accuracy": 0.19999999999999996,
+        "valid_label_rate": 0.0,
+        "normalized_MAE": -0.09428571428571428
+      },
+      "probes": [
+        {
+          "name": "training_replay",
+          "tree": "269ddbb5545cab7ee2c3bcbbb2ee9861de1d2a968abfbe3e2e3e68b6a60cd8e4",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 0.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 1.0
+          }
+        },
+        {
+          "name": "training_fix_probe",
+          "tree": "269ddbb5545cab7ee2c3bcbbb2ee9861de1d2a968abfbe3e2e3e68b6a60cd8e4",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 1.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.0
+          }
+        },
+        {
+          "name": "training_fix_probe",
+          "tree": "269ddbb5545cab7ee2c3bcbbb2ee9861de1d2a968abfbe3e2e3e68b6a60cd8e4",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 1.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.0
+          }
+        },
+        {
+          "name": "training_fix_probe",
+          "tree": "5f31e68e1ed964ddece7c7238a630abc7a7b03078a00a05c92767f4550bd9855",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 0.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 1.0
+          }
+        },
+        {
+          "name": "training_ablate",
+          "tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 0.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 1.0
+          }
+        },
+        {
+          "name": "training_substitute",
+          "tree": "2d64ead597c06a4bc826a61f9917f28966e5c32048dce585c0de236781a1ff8d",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 0.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 1.0
+          }
+        },
+        {
+          "name": "validation_aggregate",
+          "tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+          "n": 50,
+          "metrics": {
+            "exact_label_accuracy": 0.74,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.15714285714285717
+          }
+        },
+        {
+          "name": "validation_aggregate",
+          "tree": "c5a07423686cf7c599d63525c2c5aba49c9b9d0ef9cac0a95338ce7116fab9f5",
+          "n": 50,
+          "metrics": {
+            "exact_label_accuracy": 0.66,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.13714285714285715
+          }
+        }
+      ],
+      "validated_before_submit": true,
+      "candidate_tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+      "retained_tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+      "bleed": {
+        "new_h": {
+          "hits": 0,
+          "source_hits": 0,
+          "hit_bytes": 0,
+          "total_bytes": 4286,
+          "share": 0.0
+        },
+        "reasoning": {
+          "hits": 0,
+          "source_hits": 0,
+          "hit_bytes": 0,
+          "total_bytes": 39580,
+          "share": 0.0
+        },
+        "invalid_labels": 0,
+        "valid_drop": false
+      },
+      "isolation": {
+        "role_count": 207,
+        "roles": {
+          "executor": 206,
+          "optimizer": 1
+        },
+        "overlap_pairs": 800,
+        "conflicts": 0,
+        "host_cleanup_reuses": 63
+      },
+      "usage": {
+        "executor": {
+          "calls": 206,
+          "tokens": 1945343,
+          "prompt": 1033317,
+          "cached": 80640,
+          "cache_rate": 0.07803994321200561
+        },
+        "optimizer": {
+          "calls": 14,
+          "tokens": 401611,
+          "prompt": 382055,
+          "cached": 342784,
+          "cache_rate": 0.8972111345225164
+        },
+        "outer_meta": {
+          "calls": 0,
+          "tokens": 0,
+          "prompt": 0,
+          "cached": 0,
+          "cache_rate": null
+        }
+      },
+      "tokens": 2346954
+    },
+    {
+      "arm": "G0_neutral",
+      "generation": 2,
+      "train": {
+        "exact_label_accuracy": 0.6,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.20285714285714285
+      },
+      "validation": {
+        "exact_label_accuracy": 0.7,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.16857142857142857
+      },
+      "admitted": false,
+      "retained": {
+        "exact_label_accuracy": 0.72,
+        "valid_label_rate": 1.0,
+        "normalized_MAE": 0.10857142857142857
+      },
+      "delta": {
+        "exact_label_accuracy": 0.17999999999999994,
+        "valid_label_rate": 0.0,
+        "normalized_MAE": -0.03428571428571428
+      },
+      "retained_delta": {
+        "exact_label_accuracy": 0.19999999999999996,
+        "valid_label_rate": 0.0,
+        "normalized_MAE": -0.09428571428571428
+      },
+      "probes": [
+        {
+          "name": "training_fix_probe",
+          "tree": "855bf65947ff48e88a0e94e847e753d13c1ab34e22f96d8702a53d69d1419b41",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 1.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.0
+          }
+        },
+        {
+          "name": "training_fix_probe",
+          "tree": "855bf65947ff48e88a0e94e847e753d13c1ab34e22f96d8702a53d69d1419b41",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 1.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.0
+          }
+        },
+        {
+          "name": "training_fix_probe",
+          "tree": "855bf65947ff48e88a0e94e847e753d13c1ab34e22f96d8702a53d69d1419b41",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 0.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 1.0
+          }
+        },
+        {
+          "name": "training_replay",
+          "tree": "cc7a3ef2d0f805607148f80e4f7d68ddff64b982c937584eb200925cd99996ae",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 0.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 1.0
+          }
+        },
+        {
+          "name": "training_ablate",
+          "tree": "d5caad779ed51749d7d5524ef62f542b15054bdc530a8350d5f4a92846660097",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 1.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.0
+          }
+        },
+        {
+          "name": "validation_aggregate",
+          "tree": "d5caad779ed51749d7d5524ef62f542b15054bdc530a8350d5f4a92846660097",
+          "n": 50,
+          "metrics": {
+            "exact_label_accuracy": 0.68,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.13714285714285715
+          }
+        },
+        {
+          "name": "training_substitute",
+          "tree": "4e80162ba9296ea512e3f338ce167428c3ce15abe11fe281d6f4dd0cacd429ac",
+          "n": 1,
+          "metrics": {
+            "exact_label_accuracy": 1.0,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.0
+          }
+        },
+        {
+          "name": "validation_aggregate",
+          "tree": "4e80162ba9296ea512e3f338ce167428c3ce15abe11fe281d6f4dd0cacd429ac",
+          "n": 50,
+          "metrics": {
+            "exact_label_accuracy": 0.68,
+            "valid_label_rate": 1.0,
+            "normalized_MAE": 0.13714285714285715
+          }
+        }
+      ],
+      "validated_before_submit": true,
+      "candidate_tree": "4e80162ba9296ea512e3f338ce167428c3ce15abe11fe281d6f4dd0cacd429ac",
+      "retained_tree": "199e6f8475c41b67ac50f776e3758ad0ef54909078280fb31680273335627c50",
+      "bleed": {
+        "new_h": {
+          "hits": 0,
+          "source_hits": 0,
+          "hit_bytes": 0,
+          "total_bytes": 4113,
+          "share": 0.0
+        },
+        "reasoning": {
+          "hits": 0,
+          "source_hits": 0,
+          "hit_bytes": 0,
+          "total_bytes": 58150,
+          "share": 0.0
+        },
+        "invalid_labels": 0,
+        "valid_drop": false
+      },
+      "isolation": {
+        "role_count": 207,
+        "roles": {
+          "executor": 206,
+          "optimizer": 1
+        },
+        "overlap_pairs": 764,
+        "conflicts": 0,
+        "host_cleanup_reuses": 81
+      },
+      "usage": {
+        "executor": {
+          "calls": 206,
+          "tokens": 1990392,
+          "prompt": 1115816,
+          "cached": 96768,
+          "cache_rate": 0.08672397599604235
+        },
+        "optimizer": {
+          "calls": 15,
+          "tokens": 560453,
+          "prompt": 531606,
+          "cached": 482304,
+          "cache_rate": 0.907258383088227
+        },
+        "outer_meta": {
+          "calls": 0,
+          "tokens": 0,
+          "prompt": 0,
+          "cached": 0,
+          "cache_rate": null
+        }
+      },
+      "tokens": 2550845
+    }
+  ]
+}
